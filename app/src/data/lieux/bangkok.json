@@ -5714,6 +5714,1803 @@
       "lienOfficiel": "https://www.thipsamai.com/",
       "verifieLe": "2026-11-13",
       "notes": "Le site liste aussi des succursales (ICONSIAM 10:00–22:00, Siam Paragon rez-de-chaussée 10:00–22:00) ; cette fiche décrit le siège. Position et adresse : Google Maps (source secondaire)."
+    },
+    {
+      "id": "bkk-sea-life-ocean-world",
+      "nom": "SEA LIFE Bangkok Ocean World",
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Pathum Wan",
+      "adresse": "ชั้น บี1 บี2 สยามพารากอน 991 Rama I Rd, Pathum Wan, Bangkok 10330, Thaïlande",
+      "gps": {
+        "lat": 13.7459351,
+        "lng": 100.5352057,
+        "source": {
+          "lien": "https://www.google.com/maps/place/SEA+LIFE+Bangkok/@13.746799,100.5350071,18z/data=!3m1!4b1!4m6!3m5!1s0x30e29ecde53c821f:0xdd059f2a7a0bc650!8m2!3d13.7459351!4d100.5352057!16s%2Fm%2F0c3ympw",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "famille",
+        "nature"
+      ],
+      "etiquettes": [
+        "aquarium",
+        "enfants",
+        "couvert",
+        "siam"
+      ],
+      "incontournable": null,
+      "description": "Aquarium au centre commercial Siam Paragon, cité par des classements de sorties en famille.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "20:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "20:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "20:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "20:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "20:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "20:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "10:00",
+              "ferme": "20:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires affichés par Google Maps le 22/11/2026 (renseignés par l'établissement ou ses clients) : à confirmer, surtout pendant les fêtes de fin d'année.",
+        "source": {
+          "lien": "https://www.google.com/maps/place/SEA+LIFE+Bangkok/@13.746799,100.5350071,18z/data=!3m1!4b1!4m6!3m5!1s0x30e29ecde53c821f:0xdd059f2a7a0bc650!8m2!3d13.7459351!4d100.5352057!16s%2Fm%2F0c3ympw",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://www.visitsealife.com/bangkok/",
+      "verifieLe": "2026-11-22",
+      "notes": "Description d'après un guide de voyage (résultat de recherche, source secondaire). Un guide donne 990 à 1 290 THB : site peu établi, non retenu. Prix à vérifier : aucune source de prix lue. Position, adresse et horaires : fiche Google Maps (source secondaire)."
+    },
+    {
+      "id": "bkk-kidzania",
+      "nom": "KidZania Bangkok (Siam Paragon)",
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Pathum Wan (Pathum Wan)",
+      "adresse": "991 Rama I Rd, Khwaeng Pathum Wan, Pathum Wan, Bangkok 10330, Thaïlande",
+      "gps": {
+        "lat": 13.7477778,
+        "lng": 100.5352778,
+        "source": {
+          "lien": "https://www.google.com/maps/place/KidZania/@13.7477778,100.5352778,17z/data=!3m1!4b1!4m6!3m5!1s0x30e29ece7681aea3:0xf1dee21af9daff0e!8m2!3d13.7477778!4d100.5352778!16s%2Fg%2F11b6dw3lyz",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "famille"
+      ],
+      "etiquettes": [
+        "enfants",
+        "métiers",
+        "jeux de rôle",
+        "couvert"
+      ],
+      "incontournable": null,
+      "description": "Ville miniature où les enfants essaient des métiers (jeux de rôle), au centre commercial Siam Paragon.",
+      "duree": null,
+      "prix": null,
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-11-22",
+      "notes": "Description d'après un guide de voyage (résultat de recherche, source secondaire). Un guide donne 600 à 950 THB : source unique, non retenue. Prix à vérifier : aucune source de prix lue. Position, adresse et horaires : fiche Google Maps (source secondaire)."
+    },
+    {
+      "id": "bkk-madame-tussauds",
+      "nom": "Madame Tussauds Bangkok (Siam Discovery)",
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Pathum Wan",
+      "adresse": "Siam Discovery, 989 Rama I Rd, Pathum Wan, Bangkok 10330, Thaïlande",
+      "gps": {
+        "lat": 13.746418,
+        "lng": 100.531671,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Madame+Tussauds+BANGKOK/@13.746418,100.531671,17z/data=!3m1!4b1!4m6!3m5!1s0x30e29ecd6402071d:0x73f83d10c6a04468!8m2!3d13.746418!4d100.531671!16s%2Fg%2F11jgf48x5",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "famille",
+        "culture"
+      ],
+      "etiquettes": [
+        "musée de cire",
+        "couvert",
+        "siam"
+      ],
+      "incontournable": null,
+      "description": "Musée de cire du quartier de Siam, avec une zone interactive Marvel selon un classement de voyage.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "19:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "19:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "19:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "19:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "19:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "19:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "10:00",
+              "ferme": "19:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires affichés par Google Maps le 22/11/2026 (renseignés par l'établissement ou ses clients) : à confirmer, surtout pendant les fêtes de fin d'année.",
+        "source": {
+          "lien": "https://www.google.com/maps/place/Madame+Tussauds+BANGKOK/@13.746418,100.531671,17z/data=!3m1!4b1!4m6!3m5!1s0x30e29ecd6402071d:0x73f83d10c6a04468!8m2!3d13.746418!4d100.531671!16s%2Fg%2F11jgf48x5",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://www.madametussauds.com/bangkok/",
+      "verifieLe": "2026-11-22",
+      "notes": "Description d'après un guide de voyage (résultat de recherche, source secondaire). Prix à vérifier : aucune source de prix lue. Position, adresse et horaires : fiche Google Maps (source secondaire)."
+    },
+    {
+      "id": "bkk-safari-world",
+      "nom": "Safari World",
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Khlong Sam Wa (Sam Wa Tawan Tok)",
+      "adresse": "99 Panya Indra Rd, Sam Wa Tawan Tok, Khlong Sam Wa, Bangkok 10510, Thaïlande",
+      "gps": {
+        "lat": 13.8661089,
+        "lng": 100.7052516,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Safari+World/@13.8661089,100.7052516,17z/data=!3m1!4b1!4m6!3m5!1s0x311d630d80329d73:0x5d1594b915327b6c!8m2!3d13.8661089!4d100.7052516!16s%2Fm%2F047sllp",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "famille",
+        "nature"
+      ],
+      "etiquettes": [
+        "safari",
+        "parc marin",
+        "journée"
+      ],
+      "incontournable": null,
+      "description": "Parc safari et parc marin à l'est de Bangkok ; un classement cite son parc pour enfants (cinq zones thématiques, toboggan en spirale).",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": "ferme",
+          "mardi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "16:30"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "16:30"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "16:30"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "16:30"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "17:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "09:00",
+              "ferme": "17:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires affichés par Google Maps le 22/11/2026 (renseignés par l'établissement ou ses clients) : à confirmer, surtout pendant les fêtes de fin d'année.",
+        "source": {
+          "lien": "https://www.google.com/maps/place/Safari+World/@13.8661089,100.7052516,17z/data=!3m1!4b1!4m6!3m5!1s0x311d630d80329d73:0x5d1594b915327b6c!8m2!3d13.8661089!4d100.7052516!16s%2Fm%2F047sllp",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://www.safariworld.online/",
+      "verifieLe": "2026-11-22",
+      "notes": "Description d'après un guide de voyage (résultat de recherche, source secondaire). Excursion d'une journée hors du centre : prévoir le trajet (distance à vol d'oiseau affichée dans l'app). Prix à vérifier : aucune source de prix lue. Position, adresse et horaires : fiche Google Maps (source secondaire)."
+    },
+    {
+      "id": "bkk-dream-world",
+      "nom": "Dream World (Rangsit)",
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Province de Pathum Thani 12130 (Thanyaburi)",
+      "adresse": "Bueng Yitho, Thanyaburi, Province de Pathum Thani 12130, Thaïlande",
+      "gps": {
+        "lat": 13.9881551,
+        "lng": 100.6752221,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Dream+World/@13.9881551,100.6752221,17z/data=!3m1!4b1!4m6!3m5!1s0x311d7ef1f4e1f30f:0x4893bc162bfb8f2a!8m2!3d13.9881551!4d100.6752221!16s%2Fm%2F0403m0y",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "famille"
+      ],
+      "etiquettes": [
+        "parc d'attractions",
+        "enfants",
+        "journée"
+      ],
+      "incontournable": null,
+      "description": "Parc d'attractions au nord de Bangkok ; un guide dit ses attractions bonnes pour les petits, avec des manèges moins intenses que les grands parcs.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "17:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "17:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "17:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "17:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "17:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "18:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "10:00",
+              "ferme": "18:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires affichés par Google Maps le 22/11/2026 (renseignés par l'établissement ou ses clients) : à confirmer, surtout pendant les fêtes de fin d'année.",
+        "source": {
+          "lien": "https://www.google.com/maps/place/Dream+World/@13.9881551,100.6752221,17z/data=!3m1!4b1!4m6!3m5!1s0x311d7ef1f4e1f30f:0x4893bc162bfb8f2a!8m2!3d13.9881551!4d100.6752221!16s%2Fm%2F0403m0y",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://www.dreamworld.co.th/",
+      "verifieLe": "2026-11-22",
+      "notes": "Description d'après un guide de voyage (résultat de recherche, source secondaire). Excursion hors du centre : prévoir le trajet. Prix à vérifier : aucune source de prix lue. Position, adresse et horaires : fiche Google Maps (source secondaire)."
+    },
+    {
+      "id": "bkk-lumpini-park",
+      "nom": "Parc Lumphini",
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Pathum Wan (Lumphini)",
+      "adresse": "Lumphini, Pathum Wan, Bangkok 10330, Thaïlande",
+      "gps": {
+        "lat": 13.7314281,
+        "lng": 100.5416984,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Parc+Lumpini/@13.7314281,100.5416984,17z/data=!3m1!4b1!4m6!3m5!1s0x30e29f26ed4bb01b:0xac01b20801f96936!8m2!3d13.7314281!4d100.5416984!16zL20vMDlyeGN6",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "nature",
+        "promenades"
+      ],
+      "etiquettes": [
+        "parc",
+        "promenade",
+        "gratuit"
+      ],
+      "incontournable": null,
+      "description": "Grand parc public du centre de Bangkok (position Google Maps).",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "04:30",
+              "ferme": "22:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "04:30",
+              "ferme": "22:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "04:30",
+              "ferme": "22:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "04:30",
+              "ferme": "22:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "04:30",
+              "ferme": "22:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "04:30",
+              "ferme": "22:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "04:30",
+              "ferme": "22:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires affichés par Google Maps le 22/11/2026 (renseignés par l'établissement ou ses clients) : à confirmer, surtout pendant les fêtes de fin d'année.",
+        "source": {
+          "lien": "https://www.google.com/maps/place/Parc+Lumpini/@13.7314281,100.5416984,17z/data=!3m1!4b1!4m6!3m5!1s0x30e29f26ed4bb01b:0xac01b20801f96936!8m2!3d13.7314281!4d100.5416984!16zL20vMDlyeGN6",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-11-22",
+      "notes": "Prix à vérifier : aucune source de prix lue. Position, adresse et horaires : fiche Google Maps (source secondaire)."
+    },
+    {
+      "id": "bkk-wat-saket",
+      "nom": "Wat Saket (Mont d'Or)",
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Pom Prap Sattru Phai (Ban Bat)",
+      "adresse": "344 Chakkraphatdi Phong Rd, Ban Bat, Pom Prap Sattru Phai, Bangkok 10100, Thaïlande",
+      "gps": {
+        "lat": 13.7527691,
+        "lng": 100.5066745,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Wat+Saket+Ratchawora+Mahawihan/@13.7527691,100.5066745,17z/data=!3m1!4b1!4m6!3m5!1s0x30e2995d372de33f:0x8c17a8af81664094!8m2!3d13.7527691!4d100.5066745!16zL20vMGg2dzcw",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "culture",
+        "spots"
+      ],
+      "etiquettes": [
+        "temple",
+        "escalier",
+        "panorama"
+      ],
+      "incontournable": null,
+      "description": "Temple bâti sur une colline artificielle, le Mont d'Or (Golden Mount), qui domine le vieux Bangkok (catégorie Google Maps).",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "07:00",
+              "ferme": "19:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "07:00",
+              "ferme": "19:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "07:00",
+              "ferme": "19:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "07:00",
+              "ferme": "19:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "07:00",
+              "ferme": "19:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "07:00",
+              "ferme": "19:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "07:00",
+              "ferme": "19:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires affichés par Google Maps le 22/11/2026 (renseignés par l'établissement ou ses clients) : à confirmer, surtout pendant les fêtes de fin d'année.",
+        "source": {
+          "lien": "https://www.google.com/maps/place/Wat+Saket+Ratchawora+Mahawihan/@13.7527691,100.5066745,17z/data=!3m1!4b1!4m6!3m5!1s0x30e2995d372de33f:0x8c17a8af81664094!8m2!3d13.7527691!4d100.5066745!16zL20vMGg2dzcw",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://thai.tourismthailand.org/Attraction/%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AA%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%81%E0%B8%A8-%E0%B8%A3%E0%B8%B2%E0%B8%8A%E0%B8%A7%E0%B8%A3%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%A7%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3-%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%A0%E0%B8%B9%E0%B9%80%E0%B8%82%E0%B8%B2%E0%B8%97%E0%B8%AD%E0%B8%87",
+      "verifieLe": "2026-11-22",
+      "notes": "L'accès à la colline (escaliers, pente) n'est pas décrit par la source : à vérifier pour une personne qui marche peu. Prix à vérifier : aucune source de prix lue. Position, adresse et horaires : fiche Google Maps (source secondaire)."
+    },
+    {
+      "id": "bkk-erawan-shrine",
+      "nom": "Sanctuaire d'Erawan",
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Pathum Wan (Lumphini)",
+      "adresse": "494 Ratchadamri Rd, Lumphini, Pathum Wan, Bangkok 10330, Thaïlande",
+      "gps": {
+        "lat": 13.7443437,
+        "lng": 100.5404554,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Sanctuaire+d'Erawan/@13.7443437,100.5404554,17z/data=!3m1!4b1!4m6!3m5!1s0x30e29ed00cedd871:0x30fa1bb9eee21654!8m2!3d13.7443437!4d100.5404554!16zL20vMDdjejIz",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "culture"
+      ],
+      "etiquettes": [
+        "sanctuaire",
+        "offrandes",
+        "ratchaprasong"
+      ],
+      "incontournable": null,
+      "description": "Sanctuaire hindou très fréquenté, au carrefour de Ratchaprasong (catégorie Google Maps).",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "06:00",
+              "ferme": "22:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "06:00",
+              "ferme": "22:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "06:00",
+              "ferme": "22:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "06:00",
+              "ferme": "22:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "06:00",
+              "ferme": "22:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "06:00",
+              "ferme": "22:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "06:00",
+              "ferme": "22:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires affichés par Google Maps le 22/11/2026 (renseignés par l'établissement ou ses clients) : à confirmer, surtout pendant les fêtes de fin d'année.",
+        "source": {
+          "lien": "https://www.google.com/maps/place/Sanctuaire+d'Erawan/@13.7443437,100.5404554,17z/data=!3m1!4b1!4m6!3m5!1s0x30e29ed00cedd871:0x30fa1bb9eee21654!8m2!3d13.7443437!4d100.5404554!16zL20vMDdjejIz",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://www.erawanshrine.com/",
+      "verifieLe": "2026-11-22",
+      "notes": "Prix à vérifier : aucune source de prix lue. Position, adresse et horaires : fiche Google Maps (source secondaire)."
+    },
+    {
+      "id": "bkk-wat-benchamabophit",
+      "nom": "Wat Benchamabophit (temple de marbre)",
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Dusit District (Dusit)",
+      "adresse": "69 Rama V Rd, Dusit, Dusit District, Bangkok 10300, Thaïlande",
+      "gps": {
+        "lat": 13.7665279,
+        "lng": 100.5141165,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Wat+Benchama+Bophit/@13.7665279,100.5141165,17z/data=!3m1!4b1!4m6!3m5!1s0x30e29958d30cc7bd:0xff336ee0fefc0a3f!8m2!3d13.7665279!4d100.5141165!16zL20vMDZueW5i",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "culture",
+        "spots"
+      ],
+      "etiquettes": [
+        "temple",
+        "marbre"
+      ],
+      "incontournable": null,
+      "description": "Temple bouddhiste connu sous le nom de temple de marbre (catégorie Google Maps).",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "06:00",
+              "ferme": "18:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "06:00",
+              "ferme": "18:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "06:00",
+              "ferme": "18:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "06:00",
+              "ferme": "18:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "06:00",
+              "ferme": "18:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "06:00",
+              "ferme": "18:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "06:00",
+              "ferme": "18:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires affichés par Google Maps le 22/11/2026 (renseignés par l'établissement ou ses clients) : à confirmer, surtout pendant les fêtes de fin d'année.",
+        "source": {
+          "lien": "https://www.google.com/maps/place/Wat+Benchama+Bophit/@13.7665279,100.5141165,17z/data=!3m1!4b1!4m6!3m5!1s0x30e29958d30cc7bd:0xff336ee0fefc0a3f!8m2!3d13.7665279!4d100.5141165!16zL20vMDZueW5i",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://watben5.com/",
+      "verifieLe": "2026-11-22",
+      "notes": "Prix à vérifier : aucune source de prix lue. Position, adresse et horaires : fiche Google Maps (source secondaire)."
+    },
+    {
+      "id": "bkk-musee-national",
+      "nom": "Musée national de Bangkok",
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Phra Nakhon (Phra Borom Maha Ratchawang)",
+      "adresse": "4 Soi Na Phra That, Phra Borom Maha Ratchawang, Phra Nakhon, Bangkok 10200, Thaïlande",
+      "gps": {
+        "lat": 13.7576171,
+        "lng": 100.4925167,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Mus%C3%A9e+national+de+Bangkok/@13.7576171,100.4925167,17z/data=!3m1!4b1!4m6!3m5!1s0x30e2990cc24b766d:0x55fea5dec504fd3b!8m2!3d13.7576171!4d100.4925167!16s%2Fm%2F02vnrfw",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "culture"
+      ],
+      "etiquettes": [
+        "musée",
+        "histoire"
+      ],
+      "incontournable": null,
+      "description": "Musée d'histoire et d'art thaïlandais, près du Grand Palais (catégorie Google Maps).",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": "ferme",
+          "mardi": "ferme",
+          "mercredi": [
+            {
+              "ouvre": "08:30",
+              "ferme": "16:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "08:30",
+              "ferme": "16:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "08:30",
+              "ferme": "16:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "08:30",
+              "ferme": "16:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "08:30",
+              "ferme": "16:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires affichés par Google Maps le 22/11/2026 (renseignés par l'établissement ou ses clients) : à confirmer, surtout pendant les fêtes de fin d'année.",
+        "source": {
+          "lien": "https://www.google.com/maps/place/Mus%C3%A9e+national+de+Bangkok/@13.7576171,100.4925167,17z/data=!3m1!4b1!4m6!3m5!1s0x30e2990cc24b766d:0x55fea5dec504fd3b!8m2!3d13.7576171!4d100.4925167!16s%2Fm%2F02vnrfw",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-11-22",
+      "notes": "Prix à vérifier : aucune source de prix lue. Position, adresse et horaires : fiche Google Maps (source secondaire)."
+    },
+    {
+      "id": "bkk-museum-siam",
+      "nom": "Museum Siam",
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Phra Nakhon (Phra Borom Maha Ratchawang)",
+      "adresse": "4 Sanam Chai Rd, Phra Borom Maha Ratchawang, Phra Nakhon, Bangkok 10200, Thaïlande",
+      "gps": {
+        "lat": 13.744147,
+        "lng": 100.494137,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Mus%C3%A9e+du+Siam/@13.744147,100.494137,17z/data=!3m1!4b1!4m6!3m5!1s0x30e29904e60c66bb:0x2d5ff22f7bc5bea0!8m2!3d13.744147!4d100.494137!16s%2Fm%2F0zdjzkr",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "culture",
+        "famille"
+      ],
+      "etiquettes": [
+        "musée",
+        "histoire"
+      ],
+      "incontournable": null,
+      "description": "Musée d'histoire de la Thaïlande près de Wat Pho (catégorie Google Maps).",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": "ferme",
+          "mardi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "18:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "18:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "18:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "18:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "18:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "10:00",
+              "ferme": "18:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires affichés par Google Maps le 22/11/2026 (renseignés par l'établissement ou ses clients) : à confirmer, surtout pendant les fêtes de fin d'année.",
+        "source": {
+          "lien": "https://www.google.com/maps/place/Mus%C3%A9e+du+Siam/@13.744147,100.494137,17z/data=!3m1!4b1!4m6!3m5!1s0x30e29904e60c66bb:0x2d5ff22f7bc5bea0!8m2!3d13.744147!4d100.494137!16s%2Fm%2F0zdjzkr",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://museumsiam.org/",
+      "verifieLe": "2026-11-22",
+      "notes": "Prix à vérifier : aucune source de prix lue. Position, adresse et horaires : fiche Google Maps (source secondaire)."
+    },
+    {
+      "id": "bkk-wat-mangkon-kamalawat",
+      "nom": "Wat Mangkon Kamalawat (temple de Chinatown)",
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Pom Prap Sattru Phai",
+      "adresse": "423 ถ. เจริญกรุง Pom Prap, Pom Prap Sattru Phai, Bangkok 10100, Thaïlande",
+      "gps": {
+        "lat": 13.7430288,
+        "lng": 100.5091598,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Wat+Mangkon+Kamalawat+(Wat+Leng+Noei+Yi)/@13.7430288,100.5091598,17z/data=!3m1!4b1!4m6!3m5!1s0x30e299224425e267:0x49ffc07b039505ce!8m2!3d13.7430288!4d100.5091598!16s%2Fm%2F0b6kn54",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "culture"
+      ],
+      "etiquettes": [
+        "temple",
+        "chinatown",
+        "yaowarat"
+      ],
+      "incontournable": null,
+      "description": "Grand temple chinois de Yaowarat, au cœur de Chinatown (catégorie Google Maps).",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "16:30"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "16:30"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "16:30"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "16:30"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "16:30"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "17:30"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "08:00",
+              "ferme": "17:30"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires affichés par Google Maps le 22/11/2026 (renseignés par l'établissement ou ses clients) : à confirmer, surtout pendant les fêtes de fin d'année.",
+        "source": {
+          "lien": "https://www.google.com/maps/place/Wat+Mangkon+Kamalawat+(Wat+Leng+Noei+Yi)/@13.7430288,100.5091598,17z/data=!3m1!4b1!4m6!3m5!1s0x30e299224425e267:0x49ffc07b039505ce!8m2!3d13.7430288!4d100.5091598!16s%2Fm%2F0b6kn54",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "mixte",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://www.facebook.com/Wat.Mangkonkamalawat.Temple/",
+      "verifieLe": "2026-11-22",
+      "notes": "Prix à vérifier : aucune source de prix lue. Position, adresse et horaires : fiche Google Maps (source secondaire)."
+    },
+    {
+      "id": "bkk-sampeng-lane",
+      "nom": "Sampeng Lane (Soi Wanit 1)",
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "เขต จักรวรรดิ์",
+      "adresse": "ถนน จักรวรรดิ Chakkrawat, เขต จักรวรรดิ์, Bangkok 10100, Thaïlande",
+      "gps": {
+        "lat": 13.7429396,
+        "lng": 100.5042721,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Sampheng+Market/@13.7391812,100.5085477,15z/data=!4m10!1m2!2m1!1sSampeng+Lane+Soi+Wanit+1+Bangkok!3m6!1s0x30e2991921614843:0x9f71909b43747bed!8m2!3d13.7429396!4d100.5042721!15sCiBTYW1wZW5nIExhbmUgU29pIFdhbml0IDEgQmFuZ2tva1oiIiBzYW1wZW5nIGxhbmUgc29pIHdhbml0IDEgYmFuZ2tva5IBBm1hcmtldOABAA!16s%2Fg%2F122b8_ns",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "marches",
+        "promenades"
+      ],
+      "etiquettes": [
+        "marché",
+        "ruelle",
+        "chinatown"
+      ],
+      "incontournable": null,
+      "description": "Ruelle commerçante et marché de Chinatown (position Google Maps).",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "17:00"
+            },
+            {
+              "ouvre": "23:00",
+              "ferme": "05:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "17:00"
+            },
+            {
+              "ouvre": "23:00",
+              "ferme": "05:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "17:00"
+            },
+            {
+              "ouvre": "23:00",
+              "ferme": "05:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "17:00"
+            },
+            {
+              "ouvre": "23:00",
+              "ferme": "05:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "17:00"
+            },
+            {
+              "ouvre": "23:00",
+              "ferme": "05:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "17:00"
+            },
+            {
+              "ouvre": "23:00",
+              "ferme": "05:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "09:00",
+              "ferme": "17:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires affichés par Google Maps le 22/11/2026 (renseignés par l'établissement ou ses clients) : à confirmer, surtout pendant les fêtes de fin d'année.",
+        "source": {
+          "lien": "https://www.google.com/maps/place/Sampheng+Market/@13.7391812,100.5085477,15z/data=!4m10!1m2!2m1!1sSampeng+Lane+Soi+Wanit+1+Bangkok!3m6!1s0x30e2991921614843:0x9f71909b43747bed!8m2!3d13.7429396!4d100.5042721!15sCiBTYW1wZW5nIExhbmUgU29pIFdhbml0IDEgQmFuZ2tva1oiIiBzYW1wZW5nIGxhbmUgc29pIHdhbml0IDEgYmFuZ2tva5IBBm1hcmtldOABAA!16s%2Fg%2F122b8_ns",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-11-22",
+      "notes": "Prix à vérifier : aucune source de prix lue. Position, adresse et horaires : fiche Google Maps (source secondaire)."
+    },
+    {
+      "id": "bkk-mbk-center",
+      "nom": "MBK Center",
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Subdistrict (Wang Mai)",
+      "adresse": "444 Phaya Thai Rd, Wang Mai, Subdistrict, Bangkok 10330, Thaïlande",
+      "gps": {
+        "lat": 13.7447542,
+        "lng": 100.529956,
+        "source": {
+          "lien": "https://www.google.com/maps/place/MBK+Center/@13.7447542,100.529956,17z/data=!3m1!4b1!4m6!3m5!1s0x30e29f93237736ed:0x405eb31f977656de!8m2!3d13.7447542!4d100.529956!16zL20vMDgyemh4",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "marches"
+      ],
+      "etiquettes": [
+        "centre commercial",
+        "marché couvert",
+        "siam"
+      ],
+      "incontournable": null,
+      "description": "Grand centre commercial de Siam, aux nombreuses boutiques (catégorie Google Maps).",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "22:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "22:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "22:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "22:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "22:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "22:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "10:00",
+              "ferme": "22:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires affichés par Google Maps le 22/11/2026 (renseignés par l'établissement ou ses clients) : à confirmer, surtout pendant les fêtes de fin d'année.",
+        "source": {
+          "lien": "https://www.google.com/maps/place/MBK+Center/@13.7447542,100.529956,17z/data=!3m1!4b1!4m6!3m5!1s0x30e29f93237736ed:0x405eb31f977656de!8m2!3d13.7447542!4d100.529956!16zL20vMDgyemh4",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://www.mbk-center.co.th/",
+      "verifieLe": "2026-11-22",
+      "notes": "Prix à vérifier : aucune source de prix lue. Position, adresse et horaires : fiche Google Maps (source secondaire)."
+    },
+    {
+      "id": "bkk-terminal-21",
+      "nom": "Terminal 21 (Asok)",
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Watthana (Khlong Toei Nuea)",
+      "adresse": "88 Soi Sukhumvit 19, Khlong Toei Nuea, Watthana, Bangkok 10110, Thaïlande",
+      "gps": {
+        "lat": 13.7379635,
+        "lng": 100.5604058,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Terminal+21+Asok/@13.7379635,100.5604058,17z/data=!3m1!4b1!4m6!3m5!1s0x30e29f1e6e996bb9:0x3383716c9b049379!8m2!3d13.7379635!4d100.5604058!16s%2Fg%2F11h7ps3x1v",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "marches"
+      ],
+      "etiquettes": [
+        "centre commercial",
+        "sukhumvit"
+      ],
+      "incontournable": null,
+      "description": "Centre commercial à thème de Sukhumvit, à côté des stations Asok (catégorie Google Maps).",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "22:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "22:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "22:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "22:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "22:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "22:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "10:00",
+              "ferme": "22:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires affichés par Google Maps le 22/11/2026 (renseignés par l'établissement ou ses clients) : à confirmer, surtout pendant les fêtes de fin d'année.",
+        "source": {
+          "lien": "https://www.google.com/maps/place/Terminal+21+Asok/@13.7379635,100.5604058,17z/data=!3m1!4b1!4m6!3m5!1s0x30e29f1e6e996bb9:0x3383716c9b049379!8m2!3d13.7379635!4d100.5604058!16s%2Fg%2F11h7ps3x1v",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://www.terminal21.co.th/asok/",
+      "verifieLe": "2026-11-22",
+      "notes": "Prix à vérifier : aucune source de prix lue. Position, adresse et horaires : fiche Google Maps (source secondaire)."
+    },
+    {
+      "id": "bkk-train-night-market",
+      "nom": "Train Night Market Srinakarin (Talad Rot Fai)",
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Prawet (Nong Bon)",
+      "adresse": "1, 4 Srinagarindra Rd, Nong Bon, Prawet, Bangkok 10250, Thaïlande",
+      "gps": {
+        "lat": 13.6923443,
+        "lng": 100.6512123,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Train+Night+Market+Srinagarindra/@13.6923443,100.6512123,17z/data=!3m1!4b1!4m6!3m5!1s0x311d60702ccc800d:0xbcf75e2906d1c09b!8m2!3d13.6923443!4d100.6512123!16s%2Fg%2F1pp2txn70",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "marches",
+        "nocturne"
+      ],
+      "etiquettes": [
+        "marché de nuit",
+        "vintage",
+        "street food"
+      ],
+      "incontournable": null,
+      "description": "Marché de nuit aux stands de vêtements vintage, de nourriture et de bars (catégorie Google Maps).",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": "ferme",
+          "mardi": "ferme",
+          "mercredi": "ferme",
+          "jeudi": [
+            {
+              "ouvre": "17:00",
+              "ferme": "01:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "17:00",
+              "ferme": "01:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "17:00",
+              "ferme": "01:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "17:00",
+              "ferme": "01:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires affichés par Google Maps le 22/11/2026 (renseignés par l'établissement ou ses clients) : à confirmer, surtout pendant les fêtes de fin d'année.",
+        "source": {
+          "lien": "https://www.google.com/maps/place/Train+Night+Market+Srinagarindra/@13.6923443,100.6512123,17z/data=!3m1!4b1!4m6!3m5!1s0x311d60702ccc800d:0xbcf75e2906d1c09b!8m2!3d13.6923443!4d100.6512123!16s%2Fg%2F1pp2txn70",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://web.facebook.com/taradrodfi/",
+      "verifieLe": "2026-11-22",
+      "notes": "Excursion hors du centre : prévoir le trajet. Les horaires de Google Maps peuvent ne valoir que pour certains jours. Prix à vérifier : aucune source de prix lue. Position, adresse et horaires : fiche Google Maps (source secondaire)."
+    },
+    {
+      "id": "bkk-khlong-lat-mayom",
+      "nom": "Marché flottant de Khlong Lat Mayom",
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Taling Chan (Bang Ramat)",
+      "adresse": "30/1 หมู่ที่ 15 Bang Ramat Rd, Bang Ramat, Taling Chan, Bangkok 10170, Thaïlande",
+      "gps": {
+        "lat": 13.7616655,
+        "lng": 100.4157885,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Khlong+Lad+Mayom+Floating+Market/@13.7616655,100.4157885,17z/data=!3m1!4b1!4m6!3m5!1s0x30e29dc7f755d7cd:0x69bf75ee8bc19eb1!8m2!3d13.7616655!4d100.4157885!16s%2Fg%2F11h7fz3vtp",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "marches",
+        "spots"
+      ],
+      "etiquettes": [
+        "marché flottant",
+        "week-end",
+        "nourriture"
+      ],
+      "incontournable": null,
+      "description": "Marché flottant au bord d'un canal, à l'ouest de Bangkok (catégorie Google Maps).",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": "ferme",
+          "mardi": [
+            {
+              "ouvre": "16:00",
+              "ferme": "22:00"
+            }
+          ],
+          "mercredi": "ferme",
+          "jeudi": "ferme",
+          "vendredi": "ferme",
+          "samedi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "17:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "08:00",
+              "ferme": "17:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires affichés par Google Maps le 22/11/2026 (renseignés par l'établissement ou ses clients) : à confirmer, surtout pendant les fêtes de fin d'année.",
+        "source": {
+          "lien": "https://www.google.com/maps/place/Khlong+Lad+Mayom+Floating+Market/@13.7616655,100.4157885,17z/data=!3m1!4b1!4m6!3m5!1s0x30e29dc7f755d7cd:0x69bf75ee8bc19eb1!8m2!3d13.7616655!4d100.4157885!16s%2Fg%2F11h7fz3vtp",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://www.facebook.com/taladnamkhlongladmayom/",
+      "verifieLe": "2026-11-22",
+      "notes": "Jours d'ouverture à vérifier (horaires de Google Maps seulement). Prix à vérifier : aucune source de prix lue. Position, adresse et horaires : fiche Google Maps (source secondaire)."
+    },
+    {
+      "id": "bkk-raan-jay-fai",
+      "nom": "Raan Jay Fai",
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Phra Nakhon (Samran Rat)",
+      "adresse": "327 Maha Chai Rd, Samran Rat, Phra Nakhon, Bangkok 10200, Thaïlande",
+      "gps": {
+        "lat": 13.7525912,
+        "lng": 100.5048189,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Jay+Fai/@13.7525912,100.5048189,17z/data=!3m1!4b1!4m6!3m5!1s0x30e29916f7bc1a6b:0xd7abaa5b13a1d242!8m2!3d13.7525912!4d100.5048189!16s%2Fg%2F11hbnv0kwc",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "nourriture"
+      ],
+      "etiquettes": [
+        "restaurant",
+        "omelette au crabe",
+        "michelin"
+      ],
+      "incontournable": null,
+      "description": "Célèbre restaurant de rue du vieux Bangkok (catégorie Google Maps).",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": "ferme",
+          "mardi": "ferme",
+          "mercredi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "19:30"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "19:30"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "19:30"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "19:30"
+            }
+          ],
+          "dimanche": "ferme"
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires affichés par Google Maps le 22/11/2026 (renseignés par l'établissement ou ses clients) : à confirmer, surtout pendant les fêtes de fin d'année.",
+        "source": {
+          "lien": "https://www.google.com/maps/place/Jay+Fai/@13.7525912,100.5048189,17z/data=!3m1!4b1!4m6!3m5!1s0x30e29916f7bc1a6b:0xd7abaa5b13a1d242!8m2!3d13.7525912!4d100.5048189!16s%2Fg%2F11hbnv0kwc",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "mixte",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://www.instagram.com/jayfaibangkok",
+      "verifieLe": "2026-11-22",
+      "notes": "Réputé difficile à réserver : aucune règle de réservation lue, à vérifier. La distinction Michelin n'a pas été relue ici. Prix à vérifier : aucune source de prix lue. Position, adresse et horaires : fiche Google Maps (source secondaire)."
+    },
+    {
+      "id": "bkk-tk-seafood",
+      "nom": "T&K Seafood (Yaowarat)",
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Samphanthawong",
+      "adresse": "49, 51 Phadung Dao Rd, Samphanthawong, Bangkok 10100, Thaïlande",
+      "gps": {
+        "lat": 13.7400778,
+        "lng": 100.510636,
+        "source": {
+          "lien": "https://www.google.com/maps/place/T+%26+K+Seafood/@13.7400778,100.510636,17z/data=!3m1!4b1!4m6!3m5!1s0x30e29921726b262f:0xe57403745890580b!8m2!3d13.7400778!4d100.510636!16s%2Fg%2F11d_9f8n_v",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "nourriture",
+        "nocturne"
+      ],
+      "etiquettes": [
+        "fruits de mer",
+        "chinatown",
+        "soirée"
+      ],
+      "incontournable": null,
+      "description": "Restaurant de fruits de mer de Yaowarat (catégorie Google Maps).",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "16:00",
+              "ferme": "24:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "16:00",
+              "ferme": "24:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "16:00",
+              "ferme": "24:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "16:00",
+              "ferme": "24:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "16:00",
+              "ferme": "24:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "16:00",
+              "ferme": "24:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "16:00",
+              "ferme": "24:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires affichés par Google Maps le 22/11/2026 (renseignés par l'établissement ou ses clients) : à confirmer, surtout pendant les fêtes de fin d'année.",
+        "source": {
+          "lien": "https://www.google.com/maps/place/T+%26+K+Seafood/@13.7400778,100.510636,17z/data=!3m1!4b1!4m6!3m5!1s0x30e29921726b262f:0xe57403745890580b!8m2!3d13.7400778!4d100.510636!16s%2Fg%2F11d_9f8n_v",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "mixte",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://www.facebook.com/tkseafood/",
+      "verifieLe": "2026-11-22",
+      "notes": "Prix à vérifier : aucune source de prix lue. Position, adresse et horaires : fiche Google Maps (source secondaire)."
+    },
+    {
+      "id": "bkk-nay-mong-hoi-tod",
+      "nom": "Nay Mong Hoi Tod",
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Pom Prap Sattru Phai (Pom Prap)",
+      "adresse": "539 Phlap Phla Chai Rd, Pom Prap, Pom Prap Sattru Phai, Bangkok 10100, Thaïlande",
+      "gps": {
+        "lat": 13.7421953,
+        "lng": 100.510739,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Nai+Mong+Fry+Oyster/@13.7421953,100.510739,17z/data=!3m1!4b1!4m6!3m5!1s0x30e29923c5c9bd6f:0xb1ac821cce78091e!8m2!3d13.7421953!4d100.510739!16s%2Fg%2F11b7q8_jhx",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "nourriture"
+      ],
+      "etiquettes": [
+        "omelette aux huîtres",
+        "chinatown"
+      ],
+      "incontournable": null,
+      "description": "Restaurant d'omelette aux huîtres près de Chinatown (catégorie Google Maps).",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": "ferme",
+          "mardi": "ferme",
+          "mercredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "16:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "16:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "16:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "19:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "10:00",
+              "ferme": "19:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires affichés par Google Maps le 22/11/2026 (renseignés par l'établissement ou ses clients) : à confirmer, surtout pendant les fêtes de fin d'année.",
+        "source": {
+          "lien": "https://www.google.com/maps/place/Nai+Mong+Fry+Oyster/@13.7421953,100.510739,17z/data=!3m1!4b1!4m6!3m5!1s0x30e29923c5c9bd6f:0xb1ac821cce78091e!8m2!3d13.7421953!4d100.510739!16s%2Fg%2F11b7q8_jhx",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "mixte",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://www.facebook.com/hoithod539/",
+      "verifieLe": "2026-11-22",
+      "notes": "Prix à vérifier : aucune source de prix lue. Position, adresse et horaires : fiche Google Maps (source secondaire)."
     }
   ]
 }

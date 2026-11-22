@@ -1160,6 +1160,862 @@
       "notes": "Saison selon le guide : novembre à février = meilleur temps (25 à 30 °C) ; mars à mai = chaud et sec (32 à 35 °C) ; juin à octobre = pluie occasionnelle. La page ne parle pas des courants : vérifier sur place avant de se baigner. Horaires non indiqués. Aucun site officiel lu.",
       "id": "pat-wong-amat-beach",
       "nom": "Wong Amat Beach (Naklua)"
+    },
+    {
+      "id": "pat-mini-siam",
+      "nom": "Mini Siam",
+      "zone": "Pattaya",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Bang Lamung District",
+      "adresse": "387 Sukhumvit Rd Village No.6 Pattaya City, Bang Lamung District, Chon Buri 20150, Thaïlande",
+      "gps": {
+        "lat": 12.9552873,
+        "lng": 100.908925,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Mini+Siam/@12.9552873,100.908925,17z/data=!3m1!4b1!4m6!3m5!1s0x30e29ee0d267281b:0x3cecc615bcc2c12a!8m2!3d12.9552873!4d100.908925!16s%2Fm%2F0n4cc7q",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "famille",
+        "spots"
+      ],
+      "etiquettes": [
+        "maquettes",
+        "monuments",
+        "enfants"
+      ],
+      "incontournable": null,
+      "description": "Parc de maquettes à l'échelle 1:25 de monuments célèbres du monde, selon un guide (visite le soir : monuments éclairés).",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "19:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "19:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "19:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "19:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "19:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "19:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "09:00",
+              "ferme": "19:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires affichés par Google Maps le 22/11/2026 (renseignés par l'établissement ou ses clients) : à confirmer, surtout pendant les fêtes de fin d'année.",
+        "source": {
+          "lien": "https://www.google.com/maps/place/Mini+Siam/@12.9552873,100.908925,17z/data=!3m1!4b1!4m6!3m5!1s0x30e29ee0d267281b:0x3cecc615bcc2c12a!8m2!3d12.9552873!4d100.908925!16s%2Fm%2F0n4cc7q",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-11-22",
+      "notes": "Description d'après un guide de voyage (résultat de recherche, source secondaire). Prix à vérifier : aucune source de prix lue. Position, adresse et horaires : fiche Google Maps (source secondaire)."
+    },
+    {
+      "id": "pat-art-in-paradise",
+      "nom": "Art in Paradise",
+      "zone": "Pattaya",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Bang Lamung District",
+      "adresse": "หมู่ที่ 9 78/34 Pattaya Sai Song Rd, Bang Lamung District, Chon Buri 20150, Thaïlande",
+      "gps": {
+        "lat": 12.9482448,
+        "lng": 100.8897897,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Art+In+Paradise+Pattaya/@12.9482448,100.8897897,17z/data=!3m1!4b1!4m6!3m5!1s0x3102bdfe2de3acc5:0x76b78a551b17b09f!8m2!3d12.9482448!4d100.8897897!16s%2Fg%2F12llhdk8v",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "famille",
+        "culture"
+      ],
+      "etiquettes": [
+        "illusions 3D",
+        "photo",
+        "couvert"
+      ],
+      "incontournable": null,
+      "description": "Musée d'art en illusion d'optique 3D, où l'on se photographie « dans » les tableaux ; un guide le cite comme sortie par temps de pluie.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "21:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "21:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "21:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "21:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "21:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "21:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "09:00",
+              "ferme": "21:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires affichés par Google Maps le 22/11/2026 (renseignés par l'établissement ou ses clients) : à confirmer, surtout pendant les fêtes de fin d'année.",
+        "source": {
+          "lien": "https://www.google.com/maps/place/Art+In+Paradise+Pattaya/@12.9482448,100.8897897,17z/data=!3m1!4b1!4m6!3m5!1s0x3102bdfe2de3acc5:0x76b78a551b17b09f!8m2!3d12.9482448!4d100.8897897!16s%2Fg%2F12llhdk8v",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-11-22",
+      "notes": "Description d'après un guide de voyage (résultat de recherche, source secondaire). Prix à vérifier : aucune source de prix lue. Position, adresse et horaires : fiche Google Maps (source secondaire)."
+    },
+    {
+      "id": "pat-columbia-pictures-aquaverse",
+      "nom": "Columbia Pictures Aquaverse (ex-Cartoon Network Amazone)",
+      "zone": "Pattaya",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Sattahip District (Na Chom Thian)",
+      "adresse": "888 หมู่ 8 Sukhumvit Rd, Na Chom Thian, Sattahip District, Chon Buri 20250, Thaïlande",
+      "gps": {
+        "lat": 12.7844267,
+        "lng": 100.9142196,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Columbia+Pictures+Aquaverse/@12.7844267,100.9142196,17z/data=!3m1!4b1!4m6!3m5!1s0x3102924027b5fced:0xf8afe12456c6fa8e!8m2!3d12.7844267!4d100.9142196!16s%2Fg%2F119vkh6tq",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "famille",
+        "sport"
+      ],
+      "etiquettes": [
+        "parc aquatique",
+        "toboggans",
+        "Cartoon Network"
+      ],
+      "incontournable": null,
+      "description": "Parc aquatique de Na Chom Thian, au sud de Pattaya. Des guides l'appellent encore « Cartoon Network Amazone » (parc aquatique sur le thème de Cartoon Network : Ben 10, Les Supers Nanas) ; Google Maps le nomme aujourd'hui « Columbia Pictures Aquaverse ».",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "18:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "18:00"
+            }
+          ],
+          "mercredi": "ferme",
+          "jeudi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "18:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "18:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "18:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "10:00",
+              "ferme": "18:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires affichés par Google Maps le 22/11/2026 (renseignés par l'établissement ou ses clients) : à confirmer, surtout pendant les fêtes de fin d'année.",
+        "source": {
+          "lien": "https://www.google.com/maps/place/Columbia+Pictures+Aquaverse/@12.7844267,100.9142196,17z/data=!3m1!4b1!4m6!3m5!1s0x3102924027b5fced:0xf8afe12456c6fa8e!8m2!3d12.7844267!4d100.9142196!16s%2Fg%2F119vkh6tq",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://columbiapicturesaquaverse.com/",
+      "verifieLe": "2026-11-22",
+      "notes": "Description d'après un guide de voyage (résultat de recherche, source secondaire). Hors du centre de Pattaya : prévoir le trajet. Prix à vérifier : aucune source de prix lue. Position, adresse et horaires : fiche Google Maps (source secondaire)."
+    },
+    {
+      "id": "pat-underwater-world",
+      "nom": "Underwater World Pattaya",
+      "zone": "Pattaya",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "ตำบล หนองปรือ Bang Lamung District",
+      "adresse": "22 22 หมู่ 11 Sukhumvit Rd, ตำบล หนองปรือ Bang Lamung District, Chon Buri 20150, Thaïlande",
+      "gps": {
+        "lat": 12.896693,
+        "lng": 100.896062,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Underwater+World+Pattaya/@12.896693,100.896062,17z/data=!3m1!4b1!4m6!3m5!1s0x3102942c85ccddd1:0x4fe63d30f2bd8e1!8m2!3d12.896693!4d100.896062!16s%2Fg%2F120lqrfg",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "famille",
+        "nature"
+      ],
+      "etiquettes": [
+        "aquarium",
+        "tunnel",
+        "requins"
+      ],
+      "incontournable": null,
+      "description": "Aquarium avec un tunnel de 100 m où passent requins, raies et poissons tropicaux (guide).",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "18:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "18:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "18:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "18:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "18:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "18:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "09:00",
+              "ferme": "18:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires affichés par Google Maps le 22/11/2026 (renseignés par l'établissement ou ses clients) : à confirmer, surtout pendant les fêtes de fin d'année.",
+        "source": {
+          "lien": "https://www.google.com/maps/place/Underwater+World+Pattaya/@12.896693,100.896062,17z/data=!3m1!4b1!4m6!3m5!1s0x3102942c85ccddd1:0x4fe63d30f2bd8e1!8m2!3d12.896693!4d100.896062!16s%2Fg%2F120lqrfg",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://underwaterworldpattaya.com/",
+      "verifieLe": "2026-11-22",
+      "notes": "Description d'après un guide de voyage (résultat de recherche, source secondaire). Prix à vérifier : aucune source de prix lue. Position, adresse et horaires : fiche Google Maps (source secondaire)."
+    },
+    {
+      "id": "pat-khao-kheow-open-zoo",
+      "nom": "Khao Kheow Open Zoo",
+      "zone": "Pattaya",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Si Racha District (Bang Phra)",
+      "adresse": "6383+66, 235, Bang Phra, Si Racha District, Chon Buri 20110, Thaïlande",
+      "gps": {
+        "lat": 13.2155625,
+        "lng": 101.0530625,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Zoo+de+Chonburi/@13.2165615,101.0541791,17z/data=!4m10!1m2!2m1!1sKhao+Kheow+Open+Zoo+Si+Racha!3m6!1s0x3102cbe39be70053:0xa646ca64787640be!8m2!3d13.2155625!4d101.0530625!15sChxLaGFvIEtoZW93IE9wZW4gWm9vIFNpIFJhY2hhWh4iHGtoYW8ga2hlb3cgb3BlbiB6b28gc2kgcmFjaGGSAQN6b2_gAQA!16s%2Fg%2F122dld_y",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "famille",
+        "nature"
+      ],
+      "etiquettes": [
+        "zoo",
+        "safari",
+        "animaux"
+      ],
+      "incontournable": null,
+      "description": "Zoo en plein air avec safari et nourrissage des animaux, option de safari de nuit selon un guide ; compter environ 3 heures.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "17:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "17:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "17:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "17:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "17:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "17:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "08:00",
+              "ferme": "17:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires affichés par Google Maps le 22/11/2026 (renseignés par l'établissement ou ses clients) : à confirmer, surtout pendant les fêtes de fin d'année.",
+        "source": {
+          "lien": "https://www.google.com/maps/place/Zoo+de+Chonburi/@13.2165615,101.0541791,17z/data=!4m10!1m2!2m1!1sKhao+Kheow+Open+Zoo+Si+Racha!3m6!1s0x3102cbe39be70053:0xa646ca64787640be!8m2!3d13.2155625!4d101.0530625!15sChxLaGFvIEtoZW93IE9wZW4gWm9vIFNpIFJhY2hhWh4iHGtoYW8ga2hlb3cgb3BlbiB6b28gc2kgcmFjaGGSAQN6b2_gAQA!16s%2Fg%2F122dld_y",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://khaokheowopenzoo.com/",
+      "verifieLe": "2026-11-22",
+      "notes": "Description d'après un guide de voyage (résultat de recherche, source secondaire). Hors de Pattaya même (Si Racha) : prévoir le trajet. Prix à vérifier : aucune source de prix lue. Position, adresse et horaires : fiche Google Maps (source secondaire)."
+    },
+    {
+      "id": "pat-viewpoint-khao-phra-tamnak",
+      "nom": "Point de vue de Khao Phra Tamnak",
+      "zone": "Pattaya",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Bang Lamung District (Pattaya City)",
+      "adresse": "เขา Phra Tamnak, Pattaya City, Bang Lamung District, Chon Buri 20150, Thaïlande",
+      "gps": {
+        "lat": 12.9249162,
+        "lng": 100.8644444,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Phra+Tamnak+Mountain+Viewpoint/@12.9249162,100.8599383,17z/data=!4m10!1m2!2m1!1sPattaya+Viewpoint+Khao+Phra+Tamnak!3m6!1s0x31029667aa040deb:0x49df5e91803a768!8m2!3d12.9249162!4d100.8644444!15sCiJQYXR0YXlhIFZpZXdwb2ludCBLaGFvIFBocmEgVGFtbmFrWiQiInBhdHRheWEgdmlld3BvaW50IGtoYW8gcGhyYSB0YW1uYWuSAQtzY2VuaWNfc3BvdJoBI0NoWkRTVWhOTUc5blMwVkpRMEZuU1VOc2FuRlBVVVJuRUFF4AEA-gEECAAQLg!16s%2Fg%2F1hdzklpwv",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "spots",
+        "nature"
+      ],
+      "etiquettes": [
+        "panorama",
+        "coucher de soleil",
+        "gratuit"
+      ],
+      "incontournable": null,
+      "description": "Belvédère sur la baie de Pattaya et la ville, à Pratumnak (une seule source de guide, à confirmer).",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "07:00",
+              "ferme": "22:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "07:00",
+              "ferme": "22:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "07:00",
+              "ferme": "22:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "07:00",
+              "ferme": "22:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "07:00",
+              "ferme": "22:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "07:00",
+              "ferme": "22:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "07:00",
+              "ferme": "22:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires affichés par Google Maps le 22/11/2026 (renseignés par l'établissement ou ses clients) : à confirmer, surtout pendant les fêtes de fin d'année.",
+        "source": {
+          "lien": "https://www.google.com/maps/place/Phra+Tamnak+Mountain+Viewpoint/@12.9249162,100.8599383,17z/data=!4m10!1m2!2m1!1sPattaya+Viewpoint+Khao+Phra+Tamnak!3m6!1s0x31029667aa040deb:0x49df5e91803a768!8m2!3d12.9249162!4d100.8644444!15sCiJQYXR0YXlhIFZpZXdwb2ludCBLaGFvIFBocmEgVGFtbmFrWiQiInBhdHRheWEgdmlld3BvaW50IGtoYW8gcGhyYSB0YW1uYWuSAQtzY2VuaWNfc3BvdJoBI0NoWkRTVWhOTUc5blMwVkpRMEZuU1VOc2FuRlBVVVJuRUFF4AEA-gEECAAQLg!16s%2Fg%2F1hdzklpwv",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://www.tourismthailand.org/Attraction/phra-tamnak-mountain-viewpoint",
+      "verifieLe": "2026-11-22",
+      "notes": "Description d'après un guide de voyage (résultat de recherche, source secondaire). Prix à vérifier : aucune source de prix lue. Position, adresse et horaires : fiche Google Maps (source secondaire)."
+    },
+    {
+      "id": "pat-terminal-21",
+      "nom": "Terminal 21 Pattaya",
+      "zone": "Pattaya",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Bang Lamung District",
+      "adresse": "777 777/1 ตำบล Muang Pattaya, Bang Lamung District, Chon Buri 20150, Thaïlande",
+      "gps": {
+        "lat": 12.9499016,
+        "lng": 100.8900113,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Terminal21+Pattaya/@12.9499016,100.8900113,17z/data=!3m1!4b1!4m6!3m5!1s0x3102bdfe74ed1bbd:0xa7affe9a9b93b608!8m2!3d12.9499016!4d100.8900113!16s%2Fg%2F11f3dcd796",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "marches"
+      ],
+      "etiquettes": [
+        "centre commercial",
+        "restaurants"
+      ],
+      "incontournable": null,
+      "description": "Centre commercial à thème de Pattaya, au bord de la route de la plage (catégorie Google Maps).",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "11:00",
+              "ferme": "22:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "11:00",
+              "ferme": "22:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "11:00",
+              "ferme": "22:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "11:00",
+              "ferme": "22:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "11:00",
+              "ferme": "23:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "11:00",
+              "ferme": "23:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "11:00",
+              "ferme": "23:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires affichés par Google Maps le 22/11/2026 (renseignés par l'établissement ou ses clients) : à confirmer, surtout pendant les fêtes de fin d'année.",
+        "source": {
+          "lien": "https://www.google.com/maps/place/Terminal21+Pattaya/@12.9499016,100.8900113,17z/data=!3m1!4b1!4m6!3m5!1s0x3102bdfe74ed1bbd:0xa7affe9a9b93b608!8m2!3d12.9499016!4d100.8900113!16s%2Fg%2F11f3dcd796",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://www.terminal21.co.th/pattaya/",
+      "verifieLe": "2026-11-22",
+      "notes": "Prix à vérifier : aucune source de prix lue. Position, adresse et horaires : fiche Google Maps (source secondaire)."
+    },
+    {
+      "id": "pat-jomtien-night-market",
+      "nom": "Marché de nuit de Jomtien",
+      "zone": "Pattaya",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Bang Lamung District (Pattaya City)",
+      "adresse": "Kwan Mueang Rd, Pattaya City, Bang Lamung District, Chon Buri 20150, Thaïlande",
+      "gps": {
+        "lat": 12.8913718,
+        "lng": 100.8739541,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Jomtien+Night+Market/@12.8913718,100.8739541,17z/data=!3m1!4b1!4m6!3m5!1s0x3102968e7c4a4443:0xd8aecda65e1557ba!8m2!3d12.8913718!4d100.8739541!16s%2Fg%2F11f15h66f9",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "marches",
+        "nocturne"
+      ],
+      "etiquettes": [
+        "marché de nuit",
+        "street food"
+      ],
+      "incontournable": null,
+      "description": "Marché de nuit de Jomtien (catégorie Google Maps).",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "17:00",
+              "ferme": "23:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "17:00",
+              "ferme": "23:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "17:00",
+              "ferme": "23:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "17:00",
+              "ferme": "23:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "17:00",
+              "ferme": "23:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "17:00",
+              "ferme": "23:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "17:00",
+              "ferme": "23:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires affichés par Google Maps le 22/11/2026 (renseignés par l'établissement ou ses clients) : à confirmer, surtout pendant les fêtes de fin d'année.",
+        "source": {
+          "lien": "https://www.google.com/maps/place/Jomtien+Night+Market/@12.8913718,100.8739541,17z/data=!3m1!4b1!4m6!3m5!1s0x3102968e7c4a4443:0xd8aecda65e1557ba!8m2!3d12.8913718!4d100.8739541!16s%2Fg%2F11f15h66f9",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://www.facebook.com/Jomtien.Night.Market18",
+      "verifieLe": "2026-11-22",
+      "notes": "Prix à vérifier : aucune source de prix lue. Position, adresse et horaires : fiche Google Maps (source secondaire)."
+    },
+    {
+      "id": "pat-silverlake-vineyard",
+      "nom": "Silverlake Vineyard",
+      "zone": "Pattaya",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Sattahip District",
+      "adresse": "9, 2, นาจอมเทียน, Sattahip District, Chon Buri 20250, Thaïlande",
+      "gps": {
+        "lat": 12.7603895,
+        "lng": 100.9651641,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Silverlake+Wine+%26+Grill+Restaurant/@12.7604468,100.9646914,17z/data=!4m10!1m2!2m1!1sSilverlake+Vineyard+Pattaya!3m6!1s0x310292a737dda159:0x39d678d6d2ea0528!8m2!3d12.7603895!4d100.9651641!15sChtTaWx2ZXJsYWtlIFZpbmV5YXJkIFBhdHRheWFaHSIbc2lsdmVybGFrZSB2aW5leWFyZCBwYXR0YXlhkgESaXRhbGlhbl9yZXN0YXVyYW50mgFEQ2k5RFFVbFJRVU52WkVOb2RIbGpSamx2VDI1dmVtUnJiM2xWVm1Nd1lXdFpNRmd5VGtoV1JVWnVXVEp3VGxwdFl4QULgAQD6AQQIABBJ!16s%2Fg%2F11r8wxsll",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "nature",
+        "spots"
+      ],
+      "etiquettes": [
+        "vignoble",
+        "panorama",
+        "photo"
+      ],
+      "incontournable": null,
+      "description": "Vignoble et parc d'agrément à l'est de Pattaya (catégorie Google Maps).",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "11:00",
+              "ferme": "21:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "11:00",
+              "ferme": "21:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "11:00",
+              "ferme": "21:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "11:00",
+              "ferme": "21:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "11:00",
+              "ferme": "21:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "11:00",
+              "ferme": "21:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "11:00",
+              "ferme": "21:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires affichés par Google Maps le 22/11/2026 (renseignés par l'établissement ou ses clients) : à confirmer, surtout pendant les fêtes de fin d'année.",
+        "source": {
+          "lien": "https://www.google.com/maps/place/Silverlake+Wine+%26+Grill+Restaurant/@12.7604468,100.9646914,17z/data=!4m10!1m2!2m1!1sSilverlake+Vineyard+Pattaya!3m6!1s0x310292a737dda159:0x39d678d6d2ea0528!8m2!3d12.7603895!4d100.9651641!15sChtTaWx2ZXJsYWtlIFZpbmV5YXJkIFBhdHRheWFaHSIbc2lsdmVybGFrZSB2aW5leWFyZCBwYXR0YXlhkgESaXRhbGlhbl9yZXN0YXVyYW50mgFEQ2k5RFFVbFJRVU52WkVOb2RIbGpSamx2VDI1dmVtUnJiM2xWVm1Nd1lXdFpNRmd5VGtoV1JVWnVXVEp3VGxwdFl4QULgAQD6AQQIABBJ!16s%2Fg%2F11r8wxsll",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://www.silverlakewinethailand.com/",
+      "verifieLe": "2026-11-22",
+      "notes": "Hors du centre : prévoir le trajet. Prix à vérifier : aucune source de prix lue. Position, adresse et horaires : fiche Google Maps (source secondaire)."
     }
   ]
 }

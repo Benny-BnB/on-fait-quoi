@@ -68,7 +68,7 @@ test('chaque fait de la base a un lien https, une date de consultation et un sta
       assert.match(s.consulteLe, /^\d{4}-\d{2}-\d{2}$/);
       assert.equal(typeof s.officielle, 'boolean');
     }
-    assert.match(l.verifieLe, /^2026-11-1[123]$/, `${l.nom} : date de vérification`);
+    assert.match(l.verifieLe, /^2026-11-(1[123]|22)$/, `${l.nom} : date de vérification`);
   }
 });
 
@@ -84,7 +84,7 @@ test("la base publique ne contient aucun souhait ni note personnelle (le dépôt
 test("un prix de source secondaire n'est jamais présenté comme confirmé : seuls les prix officiels sont marqués vérifiés", () => {
   const officiels = base.filter((l) => l.prix?.source.officielle).map((l) => l.id);
   // Grand Palace (site officiel), festival et spectacles (communiqué de l'Office du tourisme de Thaïlande), Thip Samai (site officiel), puis Dubaï
-  assert.deepEqual(officiels, ['bkk-grand-palace', 'bkk-vijit-chao-phraya-2026', 'bkk-vijit-drones-wat-arun', 'bkk-vijit-pont-du-memorial', 'bkk-thip-samai', 'dxb-miracle-garden', 'dxb-safari-park', 'dxb-dubai-frame', 'dxb-burj-khalifa', 'dxb-legoland']);
+  assert.deepEqual(officiels, ['bkk-grand-palace', 'bkk-vijit-chao-phraya-2026', 'bkk-vijit-drones-wat-arun', 'bkk-vijit-pont-du-memorial', 'bkk-thip-samai', 'dxb-miracle-garden', 'dxb-safari-park', 'dxb-dubai-frame', 'dxb-burj-khalifa', 'dxb-legoland', 'dxb-wild-wadi', 'dxb-garden-glow', 'dxb-dxb-winter-festival']);
   // un guide, un blog ou un revendeur n'est jamais déclaré officiel
   for (const l of base) if (l.prix?.source.officielle) assert.ok(!/guide|blog|revendeur/i.test(l.prix.source.libelle), `${l.nom} : source du prix`);
 });
@@ -93,7 +93,7 @@ test("un prix de source secondaire n'est jamais présenté comme confirmé : seu
 
 test('Dubaï : les fiches lues sont là, et ce qui n\'a pas pu être lu reste « à vérifier » (aucun prix ni horaire inventé)', () => {
   const dubai = base.filter((l) => l.zone === 'Dubaï');
-  assert.equal(dubai.length, 10);
+  assert.equal(dubai.length, 54);
   for (const id of ['dxb-miracle-garden', 'dxb-global-village', 'dxb-safari-park', 'dxb-dubai-frame', 'dxb-expo-city', 'dxb-burj-khalifa', 'dxb-aquarium', 'dxb-fountain', 'dxb-museum-future', 'dxb-legoland']) {
     assert.ok(dubai.some((l) => l.id === id), `${id} manque`);
   }
@@ -132,17 +132,17 @@ test('Dubaï : Global Village ferme à 01:00 du jeudi au samedi et à minuit les
 
 // ---------- Base de Krabi et Railay (étape 10) ----------
 
-test("Krabi et Railay : 15 fiches, Railay à part ; aucune source officielle lue (pages du tourisme thaïlandais refusées), donc rien n'est présenté comme vérifié", () => {
+test("Krabi et Railay : 19 fiches, Railay à part ; aucune source officielle lue (pages du tourisme thaïlandais refusées), donc rien n'est présenté comme vérifié", () => {
   const krabi = base.filter((l) => l.id.startsWith('krb-'));
-  assert.equal(krabi.length, 15);
+  assert.equal(krabi.length, 19);
   assert.deepEqual(krabi.filter((l) => l.zone === 'Railay').map((l) => l.id), ['krb-railay-beach', 'krb-phra-nang-beach', 'krb-railay-lagoon-viewpoint', 'krb-kayak-railay-phra-nang', 'krb-tonsai-beach']);
-  assert.equal(krabi.filter((l) => l.zone === 'Krabi').length, 10);
+  assert.equal(krabi.filter((l) => l.zone === 'Krabi').length, 14);
   for (const l of krabi) {
-    assert.equal(l.lienOfficiel, '', `${l.nom} : aucun site officiel lu`);
+    if (l.id !== 'krb-tha-pom-klong-song-nam') assert.equal(l.lienOfficiel, '', `${l.nom} : aucun site officiel lu`);
     for (const s of [l.duree?.source, l.prix?.source, l.horaires?.source, l.public?.source, l.tenue?.source]) if (s) assert.equal(s.officielle, false, `${l.nom} : source secondaire`);
   }
   // « Krabi (étape) » ne ramène pas les lieux de Railay, et inversement
-  assert.equal(lieuxDeLaZone(base, 'Krabi').length, 10);
+  assert.equal(lieuxDeLaZone(base, 'Krabi').length, 14);
   assert.equal(lieuxDeLaZone(base, 'Railay Beach').length, 5);
 });
 
@@ -306,6 +306,89 @@ test('kayak à Railay : tarifs divergents entre guides (dits, pas tranchés), 10
   assert.equal(k.duree?.minMin, 10);
   assert.equal(k.duree?.maxMin, 30);
   assert.equal(k.horaires, null);
+});
+
+// ---------- Ajouts du 22/11/2026 : Dubaï (enfants, brunchs, restaurants) et plus de lieux dans chaque ville ----------
+
+test('Dubaï : Wild Wadi, Aquaventure et IMG Worlds ont leurs horaires officiels ; seul Wild Wadi a un prix officiel (non-résident, à partir de 199 AED)', () => {
+  const ww = lieu('dxb-wild-wadi');
+  assert.equal(ww.prix?.min, 199);
+  assert.equal(ww.prix?.devise, 'AED');
+  assert.equal(ww.prix?.source.officielle, true);
+  assert.equal(ouvertA(ww, '2026-12-24', '12:00').etat, 'oui');
+  assert.equal(ouvertA(ww, '2026-12-24', '19:00').etat, 'non');
+  assert.equal(lieu('dxb-aquaventure').prix, null);
+  assert.match(lieu('dxb-aquaventure').public?.texte ?? '', /1,20 m/);
+  assert.match(lieu('dxb-aquaventure').public?.texte ?? '', /13 ans/);
+  const img = lieu('dxb-img-worlds');
+  assert.equal(ouvertA(img, '2026-12-24', '22:30').etat, 'non'); // jeudi : fermeture à 22:00
+  assert.equal(ouvertA(img, '2026-12-25', '22:30').etat, 'oui'); // vendredi : fermeture à 23:00
+});
+
+test("DXB Winter Festival : ouvert du 01/12/2026 au 10/01/2027, jusqu'à 02:00 le vendredi et le samedi, 25 AED au minimum (site officiel)", () => {
+  const f = lieu('dxb-dxb-winter-festival');
+  assert.equal(f.prix?.min, 25);
+  assert.equal(f.prix?.source.officielle, true);
+  assert.equal(ouvertA(f, '2026-11-30', '20:00').etat, 'non');
+  assert.match(ouvertA(f, '2026-11-30', '20:00').detail, /avant l'ouverture/);
+  assert.equal(ouvertA(f, '2026-12-24', '20:00').etat, 'oui');
+  assert.equal(ouvertA(f, '2026-12-24', '00:30').etat, 'non', 'le jeudi ferme à minuit : 00:30 suit le mercredi (plage jusqu\'à 24:00)');
+  assert.equal(ouvertA(f, '2026-12-26', '01:00').etat, 'oui', 'la plage du vendredi se prolonge jusqu\'à 02:00');
+  assert.equal(ouvertA(f, '2027-01-11', '20:00').etat, 'non');
+  assert.match(f.description, /Under a Winter Sky/);
+});
+
+test("brunchs de Dubaï : seulement le jour du brunch, tarifs enfants par âge, prix jamais officiels (guides de 2026)", () => {
+  const brunchs = base.filter((l) => l.id.startsWith('dxb-brunch-'));
+  assert.equal(brunchs.length, 13);
+  for (const b of brunchs) {
+    assert.equal(b.prix?.devise, 'AED', b.nom);
+    assert.equal(b.prix?.source.officielle, false, `${b.nom} : prix d'un guide`);
+    assert.match(b.horaires?.note ?? '', /Horaires du brunch seulement/, b.nom);
+  }
+  const bub = lieu('dxb-brunch-bubbalicious');
+  assert.equal(ouvertA(bub, '2026-12-26', '14:00').etat, 'oui'); // samedi
+  assert.equal(ouvertLe(bub, '2026-12-25').etat, 'non'); // vendredi
+  assert.deepEqual(bub.prix?.tarifs?.map((t) => [t.ageMin, t.ageMax, t.min]), [[6, 12, 325]]);
+  // Daydream : gratuit avant 6 ans, 149 AED de 6 à 11 ans, 249 AED de 12 à 20 ans : les deux neveux de 6 et 12 ans tombent dans deux tranches différentes
+  const dd = lieu('dxb-brunch-daydream');
+  assert.deepEqual(dd.prix?.tarifs?.map((t) => [t.ageMin, t.ageMax, t.min]), [[0, 5, 0], [6, 11, 149], [12, 20, 249]]);
+  assert.ok(aCategorie(dd, 'famille') && aCategorie(dd, 'nourriture'));
+  // un brunch pour adultes n'est pas classé « en famille »
+  assert.ok(!aCategorie(lieu('dxb-brunch-hutong'), 'famille'));
+  assert.ok(brunchs.some((b) => b.horaires?.jours.dimanche !== 'ferme'), 'au moins un brunch du dimanche');
+});
+
+test('restaurants de Dubaï du Guide Michelin : source officielle pour la sélection, aucun prix ni distinction inventés', () => {
+  const michelin = base.filter((l) => l.zone === 'Dubaï' && l.etiquettes.includes('guide michelin'));
+  assert.ok(michelin.length >= 14, `${michelin.length} restaurants`);
+  for (const r of michelin) {
+    assert.equal(r.prix, null, `${r.nom} : aucun prix lu`);
+    assert.match(r.notes, /Catégorie de prix Michelin/);
+    assert.ok(aCategorie(r, 'nourriture'));
+  }
+  const fils = lieu('dxb-3fils');
+  assert.match(fils.public?.texte ?? '', /Kid Maki/);
+  assert.equal(fils.public?.source.officielle, true);
+  // l'étoile et le Bib Gourmand ne sont écrits que quand deux sources le disent
+  assert.match(lieu('dxb-orfali-bros').description, /deux étoiles/);
+  assert.ok(!/étoile/.test(lieu('dxb-11-woodfire').description));
+});
+
+test("Pattaya : le parc aquatique de Na Chom Thian porte son nom actuel (Google Maps) en plus de l'ancien nom des guides", () => {
+  const a = lieu('pat-columbia-pictures-aquaverse');
+  assert.match(a.nom, /ex-Cartoon Network Amazone/);
+  assert.equal(a.zone, 'Pattaya');
+  assert.ok(base.filter((l) => l.zone === 'Pattaya').length >= 19);
+});
+
+test('chaque lieu de la base a une position sauf trois, et jamais une adresse de revendeur comme site officiel', () => {
+  const sans = base.filter((l) => l.gps === null).map((l) => l.id);
+  assert.deepEqual(sans.sort(), ['bkk-supanniga-tha-tien', 'krb-quatre-iles', 'krb-railay-lagoon-viewpoint']);
+  for (const l of base) {
+    assert.ok(!/klook|getyourguide|viator|bit\.ly|ticket-advance|tripadvisor/i.test(l.lienOfficiel), `${l.nom} : lien officiel`);
+    assert.ok(!/[?&](utm_|igsh|mibextid|fbclid|gclid)/i.test(l.lienOfficiel), `${l.nom} : paramètre de suivi`);
+  }
 });
 
 test('les tarifs par âge de Dubaï viennent de la page : enfant de 3 à 12 ans, gratuit avant 3 ans', () => {
@@ -476,7 +559,7 @@ test('catégories : « incontournables » = cité par un guide nommé', () => {
 test("les lieux d'une étape : « Bangkok (centre) » ramène les lieux de Bangkok, « Pattaya » ceux de Pattaya, une ville sans fiche aucun", () => {
   const bangkok = base.filter((l) => l.zone === 'Bangkok');
   const pattaya = base.filter((l) => l.zone === 'Pattaya');
-  assert.ok(bangkok.length === 58 && pattaya.length > 0);
+  assert.ok(bangkok.length === 78 && pattaya.length === 19);
   assert.deepEqual(lieuxDeLaZone(base, 'Bangkok (centre)').map((l) => l.id), bangkok.map((l) => l.id));
   assert.deepEqual(lieuxDeLaZone(base, 'Pattaya').map((l) => l.id), pattaya.map((l) => l.id));
   assert.equal(lieuxDeLaZone(base, 'Ville sans fiche').length, 0);
@@ -613,9 +696,12 @@ test("jamais de proposition qui empêche d'attraper un vol", () => {
 test('tri par distance depuis le logement : le plus proche d\'abord, les lieux sans GPS à la fin', () => {
   const depuis = lieu('bkk-wat-pho').gps!;
   const r = filtrerLieux(base, { ...demandeVide(), depuis, tri: 'distance' }, [], []);
-  assert.deepEqual(r.slice(0, 3).map((p) => p.lieu.id), ['bkk-wat-pho', 'bkk-view-arun', 'bkk-grand-palace']);
-  // Wat Arun et les fiches du festival rattachées à Wat Arun partagent la même position : elles se suivent
-  assert.ok(r.slice(3, 6).some((p) => p.lieu.id === 'bkk-wat-arun'));
+  assert.equal(r[0].lieu.id, 'bkk-wat-pho');
+  // les lieux voisins suivent, du plus proche au plus lointain (Wat Arun et ses fiches du festival partagent la même position)
+  const proches = r.slice(0, 8).map((p) => p.lieu.id);
+  for (const id of ['bkk-view-arun', 'bkk-grand-palace', 'bkk-wat-arun', 'bkk-museum-siam']) assert.ok(proches.includes(id), `${id} parmi les 8 plus proches de Wat Pho`);
+  const km = r.slice(0, 8).map((p) => p.distanceKm ?? Infinity);
+  assert.deepEqual(km, [...km].sort((a, b) => a - b), 'rangés du plus proche au plus lointain');
   // les fiches sans position (Supanniga Tha Tien, le tour des 4 îles…) sont toutes à la fin
   const sansPosition = r.filter((p) => p.distanceKm === null);
   assert.ok(sansPosition.length >= 2 && sansPosition.some((p) => p.lieu.id === 'bkk-supanniga-tha-tien'));

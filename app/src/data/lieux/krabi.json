@@ -1299,6 +1299,322 @@
       "lienOfficiel": "",
       "verifieLe": "2026-11-13",
       "notes": "Le guide ne donne ni horaires ni droit d'entrée pour la baie. Le sentier sur pilotis de Tha Pom Klong Song Nam, site voisin, coûte 50 THB, ouvert de 08:00 à 17:00 d'après un autre guide (non confirmé). Source secondaire."
+    },
+    {
+      "id": "krb-tha-pom-klong-song-nam",
+      "nom": "Tha Pom Klong Song Nam (mangrove)",
+      "zone": "Krabi",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Mueang Krabi District (Khao Khram)",
+      "adresse": "บ้านหนองจิก, Khao Khram, Mueang Krabi District, Krabi 81000, Thaïlande",
+      "gps": {
+        "lat": 8.2149389,
+        "lng": 98.7774563,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Thapom+Klong+Song+Nam/@8.2149389,98.7774563,17z/data=!3m1!4b1!4m6!3m5!1s0x3051a3333cde377f:0x6b02265c6cc9260a!8m2!3d8.2149389!4d98.7774563!16s%2Fg%2F11cnq4mk7y",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "nature",
+        "promenades"
+      ],
+      "etiquettes": [
+        "mangrove",
+        "passerelle",
+        "canal"
+      ],
+      "incontournable": null,
+      "description": "Sentier sur pilotis dans la mangrove et canal d'eau claire (un guide donne 50 THB, 08:00–17:00, non confirmé).",
+      "duree": null,
+      "prix": null,
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://www.khaokram.go.th/",
+      "verifieLe": "2026-11-22",
+      "notes": "Description d'après un guide de voyage (résultat de recherche, source secondaire). Prix à vérifier : aucune source de prix lue. Position, adresse et horaires : fiche Google Maps (source secondaire)."
+    },
+    {
+      "id": "krb-khao-ngon-nak",
+      "nom": "Khao Ngon Nak (Dragon Crest)",
+      "zone": "Krabi",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Mueang Krabi District (Nong Thale)",
+      "adresse": "Nong Thale, Mueang Krabi District, Krabi 81000, Thaïlande",
+      "gps": {
+        "lat": 8.0972826,
+        "lng": 98.7494398,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Dragon's+Crest+(Ngon+Nak+Nature+Trail)/@8.0927709,98.7624801,15z/data=!4m10!1m2!2m1!1sKhao+Ngon+Nak+Nature+Trail+Dragon+Crest+Krabi!3m6!1s0x3051bee72d230a65:0x2fa76fb09a1537d4!8m2!3d8.0972826!4d98.7494398!15sCi1LaGFvIE5nb24gTmFrIE5hdHVyZSBUcmFpbCBEcmFnb24gQ3Jlc3QgS3JhYmlaLyIta2hhbyBuZ29uIG5hayBuYXR1cmUgdHJhaWwgZHJhZ29uIGNyZXN0IGtyYWJpkgELaGlraW5nX2FyZWGaAURDaTlEUVVsUlFVTnZaRU5vZEhsalJqbHZUMjE0Y2xORVNuZGtWM2cxVFVSa01GUXdUbE5OTW1SbVlraFNNMDFWUlJBQuABAPoBBAgAEEo!16s%2Fg%2F11b6_13ljt",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "promenades",
+        "sport"
+      ],
+      "etiquettes": [
+        "randonnée",
+        "point de vue",
+        "crête"
+      ],
+      "incontournable": null,
+      "description": "Randonnée vers une crête en forme de dragon avec vue sur la côte (catégorie Google Maps).",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "14:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "14:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "14:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "14:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "14:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "14:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "08:00",
+              "ferme": "14:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires affichés par Google Maps le 22/11/2026 (renseignés par l'établissement ou ses clients) : à confirmer, surtout pendant les fêtes de fin d'année.",
+        "source": {
+          "lien": "https://www.google.com/maps/place/Dragon's+Crest+(Ngon+Nak+Nature+Trail)/@8.0927709,98.7624801,15z/data=!4m10!1m2!2m1!1sKhao+Ngon+Nak+Nature+Trail+Dragon+Crest+Krabi!3m6!1s0x3051bee72d230a65:0x2fa76fb09a1537d4!8m2!3d8.0972826!4d98.7494398!15sCi1LaGFvIE5nb24gTmFrIE5hdHVyZSBUcmFpbCBEcmFnb24gQ3Jlc3QgS3JhYmlaLyIta2hhbyBuZ29uIG5hayBuYXR1cmUgdHJhaWwgZHJhZ29uIGNyZXN0IGtyYWJpkgELaGlraW5nX2FyZWGaAURDaTlEUVVsUlFVTnZaRU5vZEhsalJqbHZUMjE0Y2xORVNuZGtWM2cxVFVSa01GUXdUbE5OTW1SbVlraFNNMDFWUlJBQuABAPoBBAgAEEo!16s%2Fg%2F11b6_13ljt",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-11-22",
+      "notes": "Randonnée : chaussures adaptées ; durée, difficulté et horaires non lus, à vérifier avant d'y aller avec des enfants. Prix à vérifier : aucune source de prix lue. Position, adresse et horaires : fiche Google Maps (source secondaire)."
+    },
+    {
+      "id": "krb-klong-thom-hot-springs",
+      "nom": "Sources chaudes de Klong Thom",
+      "zone": "Krabi",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Khlong Thom District",
+      "adresse": "116 Huai Nam Khao, Khlong Thom District, Krabi 81120, Thaïlande",
+      "gps": {
+        "lat": 7.9046061,
+        "lng": 99.1084065,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Saline+Hot+Spring+Khlong+Thom/@7.9046061,99.1084065,17z/data=!3m1!4b1!4m6!3m5!1s0x3051f71d90a7858f:0x7b6e329f413b92b8!8m2!3d7.9046061!4d99.1084065!16s%2Fg%2F11b7q8qrv9",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "bien-etre",
+        "nature"
+      ],
+      "etiquettes": [
+        "sources chaudes",
+        "bassins"
+      ],
+      "incontournable": null,
+      "description": "Sources chaudes naturelles et bassins en forêt, au sud de Krabi Town (catégorie Google Maps).",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "05:00",
+              "ferme": "20:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "05:00",
+              "ferme": "20:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "05:00",
+              "ferme": "20:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "05:00",
+              "ferme": "20:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "05:00",
+              "ferme": "20:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "05:00",
+              "ferme": "20:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "05:00",
+              "ferme": "20:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires affichés par Google Maps le 22/11/2026 (renseignés par l'établissement ou ses clients) : à confirmer, surtout pendant les fêtes de fin d'année.",
+        "source": {
+          "lien": "https://www.google.com/maps/place/Saline+Hot+Spring+Khlong+Thom/@7.9046061,99.1084065,17z/data=!3m1!4b1!4m6!3m5!1s0x3051f71d90a7858f:0x7b6e329f413b92b8!8m2!3d7.9046061!4d99.1084065!16s%2Fg%2F11b7q8qrv9",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-11-22",
+      "notes": "Prix à vérifier : aucune source de prix lue. Position, adresse et horaires : fiche Google Maps (source secondaire)."
+    },
+    {
+      "id": "krb-wat-kaew-korawaram",
+      "nom": "Wat Kaew Korawaram",
+      "zone": "Krabi",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Mueang Krabi District (Pak Nam)",
+      "adresse": "ถนนอิศรา Krabi, Pak Nam, Mueang Krabi District, Krabi 81000, Thaïlande",
+      "gps": {
+        "lat": 8.0632606,
+        "lng": 98.9141363,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Wat+Kaew+Korawaram/@8.0632606,98.9141363,17z/data=!3m1!4b1!4m6!3m5!1s0x30519499dd6e8769:0x3986b64b212aa162!8m2!3d8.0632606!4d98.9141363!16s%2Fg%2F1hf1f19bv",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "culture"
+      ],
+      "etiquettes": [
+        "temple",
+        "krabi town"
+      ],
+      "incontournable": null,
+      "description": "Temple de Krabi Town (catégorie Google Maps).",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "16:30"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "16:30"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "16:30"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "16:30"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "16:30"
+            }
+          ],
+          "samedi": "ferme",
+          "dimanche": "ferme"
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires affichés par Google Maps le 22/11/2026 (renseignés par l'établissement ou ses clients) : à confirmer, surtout pendant les fêtes de fin d'année.",
+        "source": {
+          "lien": "https://www.google.com/maps/place/Wat+Kaew+Korawaram/@8.0632606,98.9141363,17z/data=!3m1!4b1!4m6!3m5!1s0x30519499dd6e8769:0x3986b64b212aa162!8m2!3d8.0632606!4d98.9141363!16s%2Fg%2F1hf1f19bv",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-11-22",
+      "notes": "Prix à vérifier : aucune source de prix lue. Position, adresse et horaires : fiche Google Maps (source secondaire)."
     }
   ]
 }
