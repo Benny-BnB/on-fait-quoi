@@ -5148,6 +5148,890 @@
       "lienOfficiel": "https://orfalibros.com/",
       "verifieLe": "2026-11-22",
       "notes": "Le Guide Michelin classe ce restaurant dans sa sélection de Dubaï ; ce n'est pas un avis de l'app. Catégorie de prix Michelin : $$$$. Prix à vérifier : aucune source de prix lue. Position, adresse et horaires : fiche Google Maps (source secondaire)."
+    },
+    {
+      "id": "dxb-brunch-noel-solara",
+      "nom": "Brunch de Noël à Solara (Address Dubai Mall) — vendredi 25/12/2026",
+      "zone": "Dubaï",
+      "fuseau": "Asia/Dubai",
+      "quartier": "Downtown Dubai",
+      "adresse": "Al Ohood Street, Sheikh Mohammed bin Rashid Boulevard, Dubaï (Address Dubai Mall) — adresse de la page de réservation officielle de Solara",
+      "gps": {
+        "lat": 25.1946032,
+        "lng": 55.2827355,
+        "source": {
+          "lien": "https://www.google.com/maps/place/NAZCAA/@25.1959163,55.2812412,18z/data=!4m10!1m2!2m1!1sSolara+Address+Dubai+Mall+Dubai!3m6!1s0x3e5f69406367a3d9:0xb23aa6676d138f59!8m2!3d25.1946032!4d55.2827355!15sCh9Tb2xhcmEgQWRkcmVzcyBEdWJhaSBNYWxsIER1YmFpIgJIAVoZIhdzb2xhcmEgZHViYWkgbWFsbCBkdWJhaZIBCnJlc3RhdXJhbnSaASRDaGREU1VoTk1HOW5TMFZKUTBGblNVTkNjalZQTTNSQlJSQULgAQD6AQQIKhBD!16s%2Fg%2F11sckjr6c_",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "nourriture",
+        "famille"
+      ],
+      "etiquettes": [
+        "brunch",
+        "enfants"
+      ],
+      "incontournable": null,
+      "description": "Buffet festif à partager le jour de Noël, avec duo musical en direct et visite du Père Noël (page de réservation officielle du restaurant).",
+      "duree": null,
+      "prix": {
+        "min": 395,
+        "max": 795,
+        "devise": "AED",
+        "note": "Par adulte : soft 395 AED ; house sélectionnée 595 AED ; Champagne 795 AED. Formule « soft » = sans alcool ; les formules plus chères ajoutent des boissons (alcoolisées d'après les guides : house, sparkling, Champagne). Prix de la page officielle de l'établissement : à confirmer auprès de l'établissement avant de réserver.",
+        "source": {
+          "lien": "https://www.sevenrooms.com/experiences/solaraatadfv/christmas-day-brunch-at-solara-5264870020333568",
+          "libelle": "Page de réservation officielle de Solara (SevenRooms)",
+          "consulteLe": "2026-11-22",
+          "officielle": true
+        },
+        "tarifs": [
+          {
+            "libelle": "Enfant de moins de 5 ans",
+            "ageMin": 0,
+            "ageMax": 4,
+            "min": 0,
+            "max": 0
+          },
+          {
+            "libelle": "Enfant de 5 à 12 ans (moitié prix)",
+            "ageMin": 5,
+            "ageMax": 12,
+            "min": 197.5,
+            "max": 397.5
+          }
+        ]
+      },
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": "ferme",
+          "mardi": "ferme",
+          "mercredi": "ferme",
+          "jeudi": "ferme",
+          "vendredi": [
+            {
+              "ouvre": "13:00",
+              "ferme": "16:00"
+            }
+          ],
+          "samedi": "ferme",
+          "dimanche": "ferme"
+        },
+        "fermetures": [
+          {
+            "du": "2026-01-01",
+            "au": "2026-12-24",
+            "motif": "pas de brunch ce jour-là (valable seulement le 25/12/2026)"
+          },
+          {
+            "du": "2026-12-26",
+            "au": "2027-12-31",
+            "motif": "pas de brunch ce jour-là (valable seulement le 25/12/2026)"
+          }
+        ],
+        "derniereEntree": "",
+        "note": "Horaires du brunch seulement (pas de l'hôtel ni du restaurant) : vendredi 13:00–16:00, selon la source. Valable seulement aux dates indiquées. Les brunchs changent de formule selon la saison : à confirmer.",
+        "source": {
+          "lien": "https://www.sevenrooms.com/experiences/solaraatadfv/christmas-day-brunch-at-solara-5264870020333568",
+          "libelle": "Page de réservation officielle de Solara (SevenRooms)",
+          "consulteLe": "2026-11-22",
+          "officielle": true
+        }
+      },
+      "reservation": {
+        "necessaire": null,
+        "lien": "",
+        "note": "Réservation en ligne sur la page du restaurant (« Book Now »).",
+        "source": {
+          "lien": "https://www.sevenrooms.com/experiences/solaraatadfv/christmas-day-brunch-at-solara-5264870020333568",
+          "libelle": "Page de réservation officielle de Solara (SevenRooms)",
+          "consulteLe": "2026-11-22",
+          "officielle": true
+        }
+      },
+      "tenue": null,
+      "interieur": "interieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://nazcaa.com/",
+      "verifieLe": "2026-11-22",
+      "notes": "Moitié prix de 5 à 12 ans : les deux tarifs enfants ci-dessus (197,5 à 397,5 AED) sont la moitié du prix adulte de la formule choisie. Un rabais de 50 % pour les employés d'Emaar est aussi annoncé. Position et adresse : fiche Google Maps (hôtel Address Dubai Mall : la fiche trouvée est celle d'un autre restaurant du même hôtel, seule la position de l'hôtel est retenue) ; ce sont celles du lieu, pas du brunch (source secondaire)."
+    },
+    {
+      "id": "dxb-brunch-noel-prime68",
+      "nom": "Brunch de Noël à Prime68 (JW Marriott Marquis) — vendredi 25/12/2026",
+      "zone": "Dubaï",
+      "fuseau": "Asia/Dubai",
+      "quartier": "Business Bay",
+      "adresse": "57P4+8J - Business Bay - Dubai - Émirats arabes unis",
+      "gps": {
+        "lat": 25.1854005,
+        "lng": 55.2580876,
+        "source": {
+          "lien": "https://www.google.com/maps/place/JW+Marriott+Marquis+Hotel+Dubai/@25.1854005,55.2580876,17z/data=!4m9!3m8!1s0x3e5f69d9899848e1:0x3854c26d172674ac!5m2!4m1!1i2!8m2!3d25.1854005!4d55.2580876!16zL20vMGJ5N3Q4",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "nourriture",
+        "famille"
+      ],
+      "etiquettes": [
+        "brunch",
+        "enfants"
+      ],
+      "incontournable": null,
+      "description": "Brunch de Noël en menu de cinq services au 68e étage, avec animation en direct et vue panoramique sur la ville (page officielle de l'hôtel).",
+      "duree": null,
+      "prix": {
+        "min": 450,
+        "max": 695,
+        "devise": "AED",
+        "note": "Par adulte : soft 450 AED ; house 595 AED ; Champagne 695 AED. Formule « soft » = sans alcool ; les formules plus chères ajoutent des boissons (alcoolisées d'après les guides : house, sparkling, Champagne). Prix de la page officielle de l'établissement : à confirmer auprès de l'établissement avant de réserver.",
+        "source": {
+          "lien": "https://www.marriott.com/en-us/hotels/dxbjw-jw-marriott-marquis-hotel-dubai/experiences/holidays/",
+          "libelle": "Site officiel du JW Marriott Marquis Hotel Dubai (page des fêtes)",
+          "consulteLe": "2026-11-22",
+          "officielle": true
+        },
+        "tarifs": [
+          {
+            "libelle": "Enfant de 8 ans et plus",
+            "ageMin": 8,
+            "ageMax": null,
+            "min": 250,
+            "max": 250
+          }
+        ]
+      },
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": "ferme",
+          "mardi": "ferme",
+          "mercredi": "ferme",
+          "jeudi": "ferme",
+          "vendredi": [
+            {
+              "ouvre": "13:00",
+              "ferme": "16:00"
+            }
+          ],
+          "samedi": "ferme",
+          "dimanche": "ferme"
+        },
+        "fermetures": [
+          {
+            "du": "2026-01-01",
+            "au": "2026-12-24",
+            "motif": "pas de brunch ce jour-là (valable seulement le 25/12/2026)"
+          },
+          {
+            "du": "2026-12-26",
+            "au": "2027-12-31",
+            "motif": "pas de brunch ce jour-là (valable seulement le 25/12/2026)"
+          }
+        ],
+        "derniereEntree": "",
+        "note": "Horaires du brunch seulement (pas de l'hôtel ni du restaurant) : vendredi 13:00–16:00, selon la source. Valable seulement aux dates indiquées. Les brunchs changent de formule selon la saison : à confirmer.",
+        "source": {
+          "lien": "https://www.marriott.com/en-us/hotels/dxbjw-jw-marriott-marquis-hotel-dubai/experiences/holidays/",
+          "libelle": "Site officiel du JW Marriott Marquis Hotel Dubai (page des fêtes)",
+          "consulteLe": "2026-11-22",
+          "officielle": true
+        }
+      },
+      "reservation": {
+        "necessaire": null,
+        "lien": "",
+        "note": "« Reserve Now » sur la page des fêtes de l'hôtel.",
+        "source": {
+          "lien": "https://www.marriott.com/en-us/hotels/dxbjw-jw-marriott-marquis-hotel-dubai/experiences/holidays/",
+          "libelle": "Site officiel du JW Marriott Marquis Hotel Dubai (page des fêtes)",
+          "consulteLe": "2026-11-22",
+          "officielle": true
+        }
+      },
+      "tenue": null,
+      "interieur": "interieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://www.marriott.com/en-us/hotels/dxbjw-jw-marriott-marquis-hotel-dubai/overview/",
+      "verifieLe": "2026-11-22",
+      "notes": "Le tarif enfant (250 AED) vaut pour les enfants de 8 ans et plus : le prix pour un enfant de 6 ans n'est pas indiqué (à demander à l'hôtel). Position et adresse : fiche Google Maps (JW Marriott Marquis Hotel Dubai) ; ce sont celles du lieu, pas du brunch (source secondaire)."
+    },
+    {
+      "id": "dxb-noel-kitchen6",
+      "nom": "Noël à Kitchen6 (JW Marriott Marquis) — 24 et 25/12/2026",
+      "zone": "Dubaï",
+      "fuseau": "Asia/Dubai",
+      "quartier": "Business Bay",
+      "adresse": "57P4+8J - Business Bay - Dubai - Émirats arabes unis",
+      "gps": {
+        "lat": 25.1854005,
+        "lng": 55.2580876,
+        "source": {
+          "lien": "https://www.google.com/maps/place/JW+Marriott+Marquis+Hotel+Dubai/@25.1854005,55.2580876,17z/data=!4m9!3m8!1s0x3e5f69d9899848e1:0x3854c26d172674ac!5m2!4m1!1i2!8m2!3d25.1854005!4d55.2580876!16zL20vMGJ5N3Q4",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "nourriture",
+        "famille"
+      ],
+      "etiquettes": [
+        "noël",
+        "buffet",
+        "enfants"
+      ],
+      "incontournable": null,
+      "description": "Six stations de cuisine en direct pour un repas de Noël détendu en famille, avec chants de Noël, coin enfants et visite du Père Noël (page officielle de l'hôtel).",
+      "duree": null,
+      "prix": {
+        "min": 285,
+        "max": 435,
+        "devise": "AED",
+        "note": "Par adulte : soft 285 AED ; house 435 AED. Formule « soft » = sans alcool ; les formules plus chères ajoutent des boissons (alcoolisées d'après les guides : house, sparkling, Champagne). Prix de la page officielle de l'établissement : à confirmer auprès de l'établissement avant de réserver.",
+        "source": {
+          "lien": "https://www.marriott.com/en-us/hotels/dxbjw-jw-marriott-marquis-hotel-dubai/experiences/holidays/",
+          "libelle": "Site officiel du JW Marriott Marquis Hotel Dubai (page des fêtes)",
+          "consulteLe": "2026-11-22",
+          "officielle": true
+        }
+      },
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": "ferme",
+          "mardi": "ferme",
+          "mercredi": "ferme",
+          "jeudi": [
+            {
+              "ouvre": "18:30",
+              "ferme": "23:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "13:00",
+              "ferme": "16:00"
+            },
+            {
+              "ouvre": "18:30",
+              "ferme": "23:00"
+            }
+          ],
+          "samedi": "ferme",
+          "dimanche": "ferme"
+        },
+        "fermetures": [
+          {
+            "du": "2026-01-01",
+            "au": "2026-12-23",
+            "motif": "pas de brunch ce jour-là (valable seulement le 24/12/2026, 25/12/2026)"
+          },
+          {
+            "du": "2026-12-26",
+            "au": "2027-12-31",
+            "motif": "pas de brunch ce jour-là (valable seulement le 24/12/2026, 25/12/2026)"
+          }
+        ],
+        "derniereEntree": "",
+        "note": "Horaires du brunch seulement (pas de l'hôtel ni du restaurant) : jeudi 18:30–23:00 ; vendredi 13:00–16:00, 18:30–23:00, selon la source. Valable seulement aux dates indiquées. Les brunchs changent de formule selon la saison : à confirmer.",
+        "source": {
+          "lien": "https://www.marriott.com/en-us/hotels/dxbjw-jw-marriott-marquis-hotel-dubai/experiences/holidays/",
+          "libelle": "Site officiel du JW Marriott Marquis Hotel Dubai (page des fêtes)",
+          "consulteLe": "2026-11-22",
+          "officielle": true
+        }
+      },
+      "reservation": {
+        "necessaire": null,
+        "lien": "",
+        "note": "« Reserve Now » sur la page des fêtes de l'hôtel.",
+        "source": {
+          "lien": "https://www.marriott.com/en-us/hotels/dxbjw-jw-marriott-marquis-hotel-dubai/experiences/holidays/",
+          "libelle": "Site officiel du JW Marriott Marquis Hotel Dubai (page des fêtes)",
+          "consulteLe": "2026-11-22",
+          "officielle": true
+        }
+      },
+      "tenue": null,
+      "interieur": "interieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://www.marriott.com/en-us/hotels/dxbjw-jw-marriott-marquis-hotel-dubai/overview/",
+      "verifieLe": "2026-11-22",
+      "notes": "Réveillon le 24/12 de 18:30 à 23:00 ; le 25/12 de 13:00 à 16:00 et de 18:30 à 23:00. Aucun tarif enfant n'est indiqué : à demander à l'hôtel. Position et adresse : fiche Google Maps (JW Marriott Marquis Hotel Dubai) ; ce sont celles du lieu, pas du brunch (source secondaire)."
+    },
+    {
+      "id": "dxb-brunch-noel-sloanes",
+      "nom": "Brunch de Noël à Sloane's (Grosvenor House) — vendredi 25/12/2026",
+      "zone": "Dubaï",
+      "fuseau": "Asia/Dubai",
+      "quartier": "Marsa Dubai",
+      "adresse": "Al Emreef St - Marsa Dubai - Dubai - Émirats arabes unis",
+      "gps": {
+        "lat": 25.0856709,
+        "lng": 55.1438937,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Grosvenor+House+West+Marina+Beach/@25.0856709,55.1438937,17z/data=!3m1!5s0x3e5f6b516f4a09f3:0x5ab7404bf3598f2d!4m9!3m8!1s0x3e5f6b517bfeed49:0x618af643301b939b!5m2!4m1!1i2!8m2!3d25.0856709!4d55.1438937!16s%2Fm%2F03wcz5g",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "nourriture",
+        "famille"
+      ],
+      "etiquettes": [
+        "brunch",
+        "enfants"
+      ],
+      "incontournable": null,
+      "description": "Brunch de Noël traditionnel avec le Père Noël et ses lutins, un batteur et un coin de jeux pour enfants (guide).",
+      "duree": null,
+      "prix": {
+        "min": 980,
+        "max": 1250,
+        "devise": "AED",
+        "note": "Par adulte : formule à partir de 980 AED ; formule Champagne 1250 AED. Formule « soft » = sans alcool ; les formules plus chères ajoutent des boissons (alcoolisées d'après les guides : house, sparkling, Champagne). Prix d'un guide de 2026 (source secondaire) : à confirmer auprès de l'établissement avant de réserver.",
+        "source": {
+          "lien": "https://candypants.events/dubai-guides/christmas-brunch-dubai/",
+          "libelle": "Candypants (guide des brunchs de Noël 2026, mis à jour en octobre 2026)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        },
+        "tarifs": [
+          {
+            "libelle": "Enfant de 6 à 12 ans",
+            "ageMin": 6,
+            "ageMax": 12,
+            "min": 350,
+            "max": 350
+          }
+        ]
+      },
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": "ferme",
+          "mardi": "ferme",
+          "mercredi": "ferme",
+          "jeudi": "ferme",
+          "vendredi": [
+            {
+              "ouvre": "13:00",
+              "ferme": "16:00"
+            }
+          ],
+          "samedi": "ferme",
+          "dimanche": "ferme"
+        },
+        "fermetures": [
+          {
+            "du": "2026-01-01",
+            "au": "2026-12-24",
+            "motif": "pas de brunch ce jour-là (valable seulement le 25/12/2026)"
+          },
+          {
+            "du": "2026-12-26",
+            "au": "2027-12-31",
+            "motif": "pas de brunch ce jour-là (valable seulement le 25/12/2026)"
+          }
+        ],
+        "derniereEntree": "",
+        "note": "Horaires du brunch seulement (pas de l'hôtel ni du restaurant) : vendredi 13:00–16:00, selon la source. Valable seulement aux dates indiquées. Les brunchs changent de formule selon la saison : à confirmer.",
+        "source": {
+          "lien": "https://candypants.events/dubai-guides/christmas-brunch-dubai/",
+          "libelle": "Candypants (guide des brunchs de Noël 2026, mis à jour en octobre 2026)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "reservation": {
+        "necessaire": null,
+        "lien": "",
+        "note": "Réserver avant de venir ; obligation non précisée par la source.",
+        "source": {
+          "lien": "https://candypants.events/dubai-guides/christmas-brunch-dubai/",
+          "libelle": "Candypants (guide des brunchs de Noël 2026, mis à jour en octobre 2026)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Tenue : élégante décontractée, pas de short (d'après le guide).",
+        "source": {
+          "lien": "https://candypants.events/dubai-guides/christmas-brunch-dubai/",
+          "libelle": "Candypants (guide des brunchs de Noël 2026, mis à jour en octobre 2026)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://www.marriott.com/en-us/hotels/dxbgl-grosvenor-house-a-luxury-collection-hotel-dubai/overview/",
+      "verifieLe": "2026-11-22",
+      "notes": "Prix élevé : le guide donne 980 et 1 250 AED par adulte, 350 AED de 6 à 12 ans (soit moins de la moitié du prix adulte). Position et adresse : fiche Google Maps (Grosvenor House Dubai) ; ce sont celles du lieu, pas du brunch (source secondaire)."
+    },
+    {
+      "id": "dxb-brunch-vendredi-zeta77",
+      "nom": "Brunch du vendredi à Zeta Seventy Seven (Address Beach Resort, JBR)",
+      "zone": "Dubaï",
+      "fuseau": "Asia/Dubai",
+      "quartier": "Jumeirah Beach Residence",
+      "adresse": "Address Beach Resort - The Walk - Jumeirah Beach Residence - Dubai - Émirats arabes unis",
+      "gps": {
+        "lat": 25.0725843,
+        "lng": 55.1265674,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Address+Beach+Resort/@25.0725843,55.1265674,17z/data=!4m9!3m8!1s0x3e5f135803049521:0x68975cf6bbcdaa60!5m2!4m1!1i2!8m2!3d25.0725843!4d55.1265674!16s%2Fg%2F11c5bjz_5n",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "nourriture"
+      ],
+      "etiquettes": [
+        "brunch",
+        "adultes"
+      ],
+      "incontournable": null,
+      "description": "Brunch du vendredi au 77e étage avec piscine à débordement, en trois services au choix (guide). L'accès à la piscine n'est pas inclus avec la formule soft.",
+      "duree": null,
+      "prix": {
+        "min": 377,
+        "max": 777,
+        "devise": "AED",
+        "note": "Par adulte : soft 377 AED ; house 477 AED ; premium 577 AED ; premium plus 777 AED. Formule « soft » = sans alcool ; les formules plus chères ajoutent des boissons (alcoolisées d'après les guides : house, sparkling, Champagne). Prix d'un guide de 2026 (source secondaire) : à confirmer auprès de l'établissement avant de réserver.",
+        "source": {
+          "lien": "https://candypants.events/dubai-guides/friday-brunch-dubai/",
+          "libelle": "Candypants (guide des brunchs du vendredi 2026, mis à jour en octobre 2026)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": "ferme",
+          "mardi": "ferme",
+          "mercredi": "ferme",
+          "jeudi": "ferme",
+          "vendredi": [
+            {
+              "ouvre": "12:30",
+              "ferme": "16:00"
+            },
+            {
+              "ouvre": "16:30",
+              "ferme": "20:00"
+            },
+            {
+              "ouvre": "20:30",
+              "ferme": "24:00"
+            }
+          ],
+          "samedi": "ferme",
+          "dimanche": "ferme"
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires du brunch seulement (pas de l'hôtel ni du restaurant) : vendredi 12:30–16:00, 16:30–20:00, 20:30–24:00, selon la source. Les brunchs changent de formule selon la saison : à confirmer.",
+        "source": {
+          "lien": "https://candypants.events/dubai-guides/friday-brunch-dubai/",
+          "libelle": "Candypants (guide des brunchs du vendredi 2026, mis à jour en octobre 2026)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "reservation": {
+        "necessaire": null,
+        "lien": "",
+        "note": "Réserver avant de venir ; obligation non précisée par la source.",
+        "source": {
+          "lien": "https://candypants.events/dubai-guides/friday-brunch-dubai/",
+          "libelle": "Candypants (guide des brunchs du vendredi 2026, mis à jour en octobre 2026)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "tenue": null,
+      "interieur": "interieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://www.addresshotels.com/en/resorts/address-beach-resort/",
+      "verifieLe": "2026-11-22",
+      "notes": "Le guide ne donne aucun tarif ni règle pour les enfants : à demander. Position et adresse : fiche Google Maps (Address Beach Resort) ; ce sont celles du lieu, pas du brunch (source secondaire)."
+    },
+    {
+      "id": "dxb-brunch-vendredi-cove-beach",
+      "nom": "Brunch du vendredi à Cove Beach (JBR)",
+      "zone": "Dubaï",
+      "fuseau": "Asia/Dubai",
+      "quartier": "Jumeirah Beach Residence",
+      "adresse": "JBR - The Walk - Marsa Dubai - Jumeirah Beach Residence - Dubai - Émirats arabes unis",
+      "gps": {
+        "lat": 25.0798106,
+        "lng": 55.1349009,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Cove+Beach+Dubai/@25.0798106,55.1349009,17z/data=!3m1!4b1!4m6!3m5!1s0x3e5f6a5a97383665:0x96e6f8c936cc284!8m2!3d25.0798106!4d55.1349009!16s%2Fg%2F11c3k2zrwj",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "nourriture"
+      ],
+      "etiquettes": [
+        "brunch",
+        "adultes"
+      ],
+      "incontournable": null,
+      "description": "Brunch raffiné du vendredi après-midi au bord de la plage, avec un bar à produits crus (guide). La formule intermédiaire inclut du vin maison, pas des spiritueux.",
+      "duree": null,
+      "prix": {
+        "min": 250,
+        "max": 550,
+        "devise": "AED",
+        "note": "Par adulte : soft 250 AED ; vin maison 420 AED ; bulles 550 AED. Formule « soft » = sans alcool ; les formules plus chères ajoutent des boissons (alcoolisées d'après les guides : house, sparkling, Champagne). Prix d'un guide de 2026 (source secondaire) : à confirmer auprès de l'établissement avant de réserver.",
+        "source": {
+          "lien": "https://candypants.events/dubai-guides/friday-brunch-dubai/",
+          "libelle": "Candypants (guide des brunchs du vendredi 2026, mis à jour en octobre 2026)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": "ferme",
+          "mardi": "ferme",
+          "mercredi": "ferme",
+          "jeudi": "ferme",
+          "vendredi": [
+            {
+              "ouvre": "12:30",
+              "ferme": "16:00"
+            }
+          ],
+          "samedi": "ferme",
+          "dimanche": "ferme"
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires du brunch seulement (pas de l'hôtel ni du restaurant) : vendredi 12:30–16:00, selon la source. Les brunchs changent de formule selon la saison : à confirmer.",
+        "source": {
+          "lien": "https://candypants.events/dubai-guides/friday-brunch-dubai/",
+          "libelle": "Candypants (guide des brunchs du vendredi 2026, mis à jour en octobre 2026)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "reservation": {
+        "necessaire": null,
+        "lien": "",
+        "note": "Réserver avant de venir ; obligation non précisée par la source.",
+        "source": {
+          "lien": "https://candypants.events/dubai-guides/friday-brunch-dubai/",
+          "libelle": "Candypants (guide des brunchs du vendredi 2026, mis à jour en octobre 2026)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "tenue": null,
+      "interieur": "interieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://covebeach.com/",
+      "verifieLe": "2026-11-22",
+      "notes": "Position et adresse : fiche Google Maps (Cove Beach) ; ce sont celles du lieu, pas du brunch (source secondaire)."
+    },
+    {
+      "id": "dxb-brunch-vendredi-zero-gravity",
+      "nom": "Brunch du vendredi à Zero Gravity (Dubai Marina)",
+      "zone": "Dubaï",
+      "fuseau": "Asia/Dubai",
+      "quartier": "Dubai Marina, Skydive Dubai Drop Zone",
+      "adresse": "Dubai Marina, Skydive Dubai Drop Zone - King Salman Bin Abdulaziz Al Saud St - Dubai - Émirats arabes unis",
+      "gps": {
+        "lat": 25.0890189,
+        "lng": 55.1374003,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Zero+Gravity+Dubai/@25.0890189,55.1374003,17z/data=!3m1!4b1!4m6!3m5!1s0x3e5f14b2cdab2381:0x65be5b0cfdf7dfa!8m2!3d25.0890189!4d55.1374003!16s%2Fg%2F1q5gm0cqg",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "nourriture"
+      ],
+      "etiquettes": [
+        "brunch",
+        "adultes"
+      ],
+      "incontournable": null,
+      "description": "Brunch de plage avec DJ, à côté de Skydive Dubai, présenté par le guide comme le brunch de jour du vendredi au meilleur rapport qualité-prix.",
+      "duree": null,
+      "prix": {
+        "min": 199,
+        "max": 450,
+        "devise": "AED",
+        "note": "Par adulte : soft 199 AED ; house 350 AED ; premium 450 AED. Formule « soft » = sans alcool ; les formules plus chères ajoutent des boissons (alcoolisées d'après les guides : house, sparkling, Champagne). Prix d'un guide de 2026 (source secondaire) : à confirmer auprès de l'établissement avant de réserver.",
+        "source": {
+          "lien": "https://candypants.events/dubai-guides/friday-brunch-dubai/",
+          "libelle": "Candypants (guide des brunchs du vendredi 2026, mis à jour en octobre 2026)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": "ferme",
+          "mardi": "ferme",
+          "mercredi": "ferme",
+          "jeudi": "ferme",
+          "vendredi": [
+            {
+              "ouvre": "13:00",
+              "ferme": "16:00"
+            }
+          ],
+          "samedi": "ferme",
+          "dimanche": "ferme"
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires du brunch seulement (pas de l'hôtel ni du restaurant) : vendredi 13:00–16:00, selon la source. Les brunchs changent de formule selon la saison : à confirmer.",
+        "source": {
+          "lien": "https://candypants.events/dubai-guides/friday-brunch-dubai/",
+          "libelle": "Candypants (guide des brunchs du vendredi 2026, mis à jour en octobre 2026)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "reservation": {
+        "necessaire": null,
+        "lien": "",
+        "note": "Réserver avant de venir ; obligation non précisée par la source.",
+        "source": {
+          "lien": "https://candypants.events/dubai-guides/friday-brunch-dubai/",
+          "libelle": "Candypants (guide des brunchs du vendredi 2026, mis à jour en octobre 2026)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "tenue": null,
+      "interieur": "interieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://0-gravity.ae/",
+      "verifieLe": "2026-11-22",
+      "notes": "Ambiance de plage et de DJ : pas de tarif enfant donné par le guide. Position et adresse : fiche Google Maps (Zero Gravity) ; ce sont celles du lieu, pas du brunch (source secondaire)."
+    },
+    {
+      "id": "dxb-brunch-vendredi-demon-duck",
+      "nom": "Demon Friday Feast (Demon Duck, Banyan Tree Dubai, Bluewaters)",
+      "zone": "Dubaï",
+      "fuseau": "Asia/Dubai",
+      "quartier": "Bluewaters Island",
+      "adresse": "34JC+67 Banyan Tree - Marsa Dubai - Bluewaters Island - Dubai - Émirats arabes unis",
+      "gps": {
+        "lat": 25.0805625,
+        "lng": 55.1206875,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Banyan+Tree+Dubai/@25.0805625,55.1206875,17z/data=!4m9!3m8!1s0x3e5f150026bcdc57:0x1cb90db20f18b5e!5m2!4m1!1i2!8m2!3d25.0805625!4d55.1206875!16s%2Fg%2F11l6t7f34w",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "nourriture",
+        "famille"
+      ],
+      "etiquettes": [
+        "brunch",
+        "enfants"
+      ],
+      "incontournable": null,
+      "description": "Dîner-brunch du vendredi soir de cuisine chinoise et pan-asiatique, avec terrasse au coucher du soleil ; tous les âges sont accueillis (guide).",
+      "duree": null,
+      "prix": {
+        "min": 495,
+        "max": 795,
+        "devise": "AED",
+        "note": "Par adulte : soft 495 AED ; house 595 AED ; Champagne 795 AED. Formule « soft » = sans alcool ; les formules plus chères ajoutent des boissons (alcoolisées d'après les guides : house, sparkling, Champagne). Prix d'un guide de 2026 (source secondaire) : à confirmer auprès de l'établissement avant de réserver.",
+        "source": {
+          "lien": "https://liloneoftheashes.com/2026/10/15/friday-evening-brunches-dubai/",
+          "libelle": "Dubai Family Leisure Guide (page du 15/10/2026)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": "ferme",
+          "mardi": "ferme",
+          "mercredi": "ferme",
+          "jeudi": "ferme",
+          "vendredi": [
+            {
+              "ouvre": "18:00",
+              "ferme": "21:00"
+            }
+          ],
+          "samedi": "ferme",
+          "dimanche": "ferme"
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires du brunch seulement (pas de l'hôtel ni du restaurant) : vendredi 18:00–21:00, selon la source. Les brunchs changent de formule selon la saison : à confirmer.",
+        "source": {
+          "lien": "https://liloneoftheashes.com/2026/10/15/friday-evening-brunches-dubai/",
+          "libelle": "Dubai Family Leisure Guide (page du 15/10/2026)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "reservation": {
+        "necessaire": null,
+        "lien": "",
+        "note": "Réserver avant de venir ; obligation non précisée par la source.",
+        "source": {
+          "lien": "https://liloneoftheashes.com/2026/10/15/friday-evening-brunches-dubai/",
+          "libelle": "Dubai Family Leisure Guide (page du 15/10/2026)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "tenue": null,
+      "interieur": "interieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://www.banyantree.com/united-arab-emirates/dubai",
+      "verifieLe": "2026-11-22",
+      "notes": "Le guide annonce une offre « 1 acheté, 1 offert » sur la formule soft avec l'appli Entertainer jusqu'à fin décembre 2026. Aucun tarif enfant n'est donné. Position et adresse : fiche Google Maps (Banyan Tree Dubai) ; ce sont celles du lieu, pas du brunch (source secondaire)."
+    },
+    {
+      "id": "dxb-brunch-vendredi-croft",
+      "nom": "Best of British Brunch (The Croft, Dubai Marriott Harbour)",
+      "zone": "Dubaï",
+      "fuseau": "Asia/Dubai",
+      "quartier": "Marsa Dubai",
+      "adresse": "King Salman Bin Abdulaziz Al Saud St - Marsa Dubai - Dubai - Émirats arabes unis",
+      "gps": {
+        "lat": 25.0877138,
+        "lng": 55.1460248,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Dubai+Marriott+Harbour+Hotel+%26+Suites/@25.0877138,55.1460248,17z/data=!3m1!5s0x3e5f6b50527e5e61:0x2d74ad2d62ca7f17!4m9!3m8!1s0x3e5f6b5045d9e0cd:0x507ebc6013b40df9!5m2!4m1!1i2!8m2!3d25.0877138!4d55.1460248!16s%2Fm%2F03cc_h1",
+          "libelle": "Google Maps (fiche du lieu)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "nourriture",
+        "famille"
+      ],
+      "etiquettes": [
+        "brunch",
+        "enfants"
+      ],
+      "incontournable": null,
+      "description": "Repas britannique servi à table pour partager (assiette du fermier, bangers and mash, fish and chips), vue sur Dubai Marina ; tous les âges sont accueillis (guide).",
+      "duree": null,
+      "prix": {
+        "min": 199,
+        "max": 299,
+        "devise": "AED",
+        "note": "Par adulte : soft 199 AED ; house 299 AED. Formule « soft » = sans alcool ; les formules plus chères ajoutent des boissons (alcoolisées d'après les guides : house, sparkling, Champagne). Prix d'un guide de 2026 (source secondaire) : à confirmer auprès de l'établissement avant de réserver.",
+        "source": {
+          "lien": "https://liloneoftheashes.com/2026/10/15/friday-evening-brunches-dubai/",
+          "libelle": "Dubai Family Leisure Guide (page du 15/10/2026)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        },
+        "tarifs": [
+          {
+            "libelle": "Enfant de 6 à 12 ans",
+            "ageMin": 6,
+            "ageMax": 12,
+            "min": 99,
+            "max": 99
+          }
+        ]
+      },
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": "ferme",
+          "mardi": "ferme",
+          "mercredi": "ferme",
+          "jeudi": "ferme",
+          "vendredi": [
+            {
+              "ouvre": "19:00",
+              "ferme": "22:00"
+            }
+          ],
+          "samedi": "ferme",
+          "dimanche": "ferme"
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires du brunch seulement (pas de l'hôtel ni du restaurant) : vendredi 19:00–22:00, selon la source. Les brunchs changent de formule selon la saison : à confirmer.",
+        "source": {
+          "lien": "https://liloneoftheashes.com/2026/10/15/friday-evening-brunches-dubai/",
+          "libelle": "Dubai Family Leisure Guide (page du 15/10/2026)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "reservation": {
+        "necessaire": null,
+        "lien": "",
+        "note": "Réserver avant de venir ; obligation non précisée par la source.",
+        "source": {
+          "lien": "https://liloneoftheashes.com/2026/10/15/friday-evening-brunches-dubai/",
+          "libelle": "Dubai Family Leisure Guide (page du 15/10/2026)",
+          "consulteLe": "2026-11-22",
+          "officielle": false
+        }
+      },
+      "tenue": null,
+      "interieur": "interieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://www.marriott.com/en-us/hotels/dxbhr-dubai-marriott-harbour-hotel-and-suites/overview/",
+      "verifieLe": "2026-11-22",
+      "notes": "Forfait de 3 heures. Le guide annonce « 1 acheté, 1 offert » sur la formule soft avec l'appli More Cravings, et +100 AED pour passer à la formule house. Position et adresse : fiche Google Maps (Dubai Marriott Harbour Hotel & Suites) ; ce sont celles du lieu, pas du brunch (source secondaire)."
     }
   ]
 }

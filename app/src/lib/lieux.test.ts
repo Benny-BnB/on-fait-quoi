@@ -84,7 +84,7 @@ test("la base publique ne contient aucun souhait ni note personnelle (le dépôt
 test("un prix de source secondaire n'est jamais présenté comme confirmé : seuls les prix officiels sont marqués vérifiés", () => {
   const officiels = base.filter((l) => l.prix?.source.officielle).map((l) => l.id);
   // Grand Palace (site officiel), festival et spectacles (communiqué de l'Office du tourisme de Thaïlande), Thip Samai (site officiel), puis Dubaï
-  assert.deepEqual(officiels, ['bkk-grand-palace', 'bkk-vijit-chao-phraya-2026', 'bkk-vijit-drones-wat-arun', 'bkk-vijit-pont-du-memorial', 'bkk-thip-samai', 'dxb-miracle-garden', 'dxb-safari-park', 'dxb-dubai-frame', 'dxb-burj-khalifa', 'dxb-legoland', 'dxb-wild-wadi', 'dxb-garden-glow', 'dxb-dxb-winter-festival']);
+  assert.deepEqual(officiels, ['bkk-grand-palace', 'bkk-vijit-chao-phraya-2026', 'bkk-vijit-drones-wat-arun', 'bkk-vijit-pont-du-memorial', 'bkk-thip-samai', 'dxb-miracle-garden', 'dxb-safari-park', 'dxb-dubai-frame', 'dxb-burj-khalifa', 'dxb-legoland', 'dxb-wild-wadi', 'dxb-garden-glow', 'dxb-dxb-winter-festival', 'dxb-brunch-noel-solara', 'dxb-brunch-noel-prime68', 'dxb-noel-kitchen6']);
   // un guide, un blog ou un revendeur n'est jamais déclaré officiel
   for (const l of base) if (l.prix?.source.officielle) assert.ok(!/guide|blog|revendeur/i.test(l.prix.source.libelle), `${l.nom} : source du prix`);
 });
@@ -93,7 +93,7 @@ test("un prix de source secondaire n'est jamais présenté comme confirmé : seu
 
 test('Dubaï : les fiches lues sont là, et ce qui n\'a pas pu être lu reste « à vérifier » (aucun prix ni horaire inventé)', () => {
   const dubai = base.filter((l) => l.zone === 'Dubaï');
-  assert.equal(dubai.length, 54);
+  assert.equal(dubai.length, 63);
   for (const id of ['dxb-miracle-garden', 'dxb-global-village', 'dxb-safari-park', 'dxb-dubai-frame', 'dxb-expo-city', 'dxb-burj-khalifa', 'dxb-aquarium', 'dxb-fountain', 'dxb-museum-future', 'dxb-legoland']) {
     assert.ok(dubai.some((l) => l.id === id), `${id} manque`);
   }
@@ -338,12 +338,13 @@ test("DXB Winter Festival : ouvert du 01/12/2026 au 10/01/2027, jusqu'à 02:00 l
   assert.match(f.description, /Under a Winter Sky/);
 });
 
-test("brunchs de Dubaï : seulement le jour du brunch, tarifs enfants par âge, prix jamais officiels (guides de 2026)", () => {
+test("brunchs de Dubaï : seulement le jour du brunch, tarifs enfants par âge, prix officiels seulement pour Noël (pages des établissements)", () => {
   const brunchs = base.filter((l) => l.id.startsWith('dxb-brunch-'));
-  assert.equal(brunchs.length, 13);
+  assert.equal(brunchs.length, 21);
   for (const b of brunchs) {
     assert.equal(b.prix?.devise, 'AED', b.nom);
-    assert.equal(b.prix?.source.officielle, false, `${b.nom} : prix d'un guide`);
+    const officiel = ['dxb-brunch-noel-solara', 'dxb-brunch-noel-prime68'].includes(b.id);
+    assert.equal(b.prix?.source.officielle, officiel, `${b.nom} : prix ${officiel ? 'de la page officielle' : "d'un guide"}`);
     assert.match(b.horaires?.note ?? '', /Horaires du brunch seulement/, b.nom);
   }
   const bub = lieu('dxb-brunch-bubbalicious');
@@ -357,6 +358,36 @@ test("brunchs de Dubaï : seulement le jour du brunch, tarifs enfants par âge, 
   // un brunch pour adultes n'est pas classé « en famille »
   assert.ok(!aCategorie(lieu('dxb-brunch-hutong'), 'famille'));
   assert.ok(brunchs.some((b) => b.horaires?.jours.dimanche !== 'ferme'), 'au moins un brunch du dimanche');
+});
+
+test("brunchs de Noël : valables seulement le vendredi 25/12/2026, avec leurs tarifs enfants (Solara : moitié prix de 5 à 12 ans ; Prime68 : à partir de 8 ans)", () => {
+  const so = lieu('dxb-brunch-noel-solara');
+  assert.equal(ouvertA(so, '2026-12-25', '14:00').etat, 'oui');
+  assert.equal(ouvertA(so, '2026-12-25', '17:00').etat, 'non');
+  assert.equal(ouvertA(so, '2026-11-27', '14:00').etat, 'non', 'un autre vendredi : pas de brunch de Noël');
+  assert.match(ouvertA(so, '2026-11-27', '14:00').detail, /valable seulement le 25\/12\/2026/);
+  assert.equal(ouvertA(so, '2027-12-24', '14:00').etat, 'non');
+  assert.deepEqual(so.prix?.tarifs?.map((t) => [t.ageMin, t.ageMax, t.min, t.max]), [[0, 4, 0, 0], [5, 12, 197.5, 397.5]]);
+  assert.equal(so.prix?.source.officielle, true);
+  const pr = lieu('dxb-brunch-noel-prime68');
+  assert.deepEqual(pr.prix?.tarifs?.map((t) => [t.ageMin, t.ageMax, t.min]), [[8, null, 250]]);
+  assert.match(pr.notes, /enfant de 6 ans n'est pas indiqué/);
+  const k6 = lieu('dxb-noel-kitchen6');
+  assert.equal(ouvertA(k6, '2026-12-24', '19:00').etat, 'oui');
+  assert.equal(ouvertA(k6, '2026-12-25', '14:00').etat, 'oui');
+  assert.equal(ouvertA(k6, '2026-12-25', '17:00').etat, 'non');
+  assert.equal(ouvertA(k6, '2026-12-26', '14:00').etat, 'non');
+  assert.ok(aCategorie(lieu('dxb-brunch-noel-sloanes'), 'famille'));
+});
+
+test('brunchs du vendredi : Zeta Seventy Seven a trois services (12:30, 16:30, 20:30), les autres un seul', () => {
+  const z = lieu('dxb-brunch-vendredi-zeta77');
+  assert.equal(ouvertA(z, '2026-11-27', '14:00').etat, 'oui');
+  assert.equal(ouvertA(z, '2026-11-27', '16:15').etat, 'non');
+  assert.equal(ouvertA(z, '2026-11-27', '21:00').etat, 'oui');
+  assert.equal(ouvertLe(z, '2026-11-28').etat, 'non'); // samedi
+  assert.ok(base.filter((l) => l.id.startsWith('dxb-brunch-vendredi-')).length >= 5);
+  assert.equal(lieu('dxb-brunch-vendredi-croft').prix?.tarifs?.[0].min, 99);
 });
 
 test('restaurants de Dubaï du Guide Michelin : source officielle pour la sélection, aucun prix ni distinction inventés', () => {
