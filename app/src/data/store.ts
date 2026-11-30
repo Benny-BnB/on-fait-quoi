@@ -13,6 +13,7 @@ import { META_VIDE, donneesVidesQ, type MetaSauvegarde } from '../lib/sauvegarde
 import { FORMAT_FICHIER, VERSION_FORMAT } from './validation.ts';
 import { libelleVol } from '../lib/vols.ts';
 import { mettreAJourSuivi } from '../lib/lieux.ts';
+import { fusionner } from '../lib/fusion.ts';
 
 // meta = dates de la dernière sauvegarde et de la dernière modification ; avantImport = date de la copie gardée avant le dernier import ('' = aucune)
 type Etat = { charge: boolean; donnees: Donnees; erreurStockage: string | null; meta: MetaSauvegarde; avantImport: string };
@@ -401,7 +402,7 @@ export function supprimerPratiquePerso(id: string): Promise<void> {
   return modifier((d) => ({ ...d, pratiquePerso: d.pratiquePerso.filter((f) => f.id !== id) }));
 }
 
-export async function importerDonnees(partiel: Partial<Donnees>): Promise<void> {
+export async function importerDonnees(partiel: Partial<Donnees>, fusion = false): Promise<void> {
   // Avant de remplacer quoi que ce soit, on garde une copie de ce qu'il y a dans le téléphone :
   // « Annuler le dernier import » la remet. (Rien à garder si le téléphone est vide.)
   if (!donneesVidesQ(etat.donnees)) {
@@ -412,6 +413,11 @@ export async function importerDonnees(partiel: Partial<Donnees>): Promise<void> 
     } catch {
       // pas de copie possible : l'import continue, mais « Annuler » ne sera pas proposé
     }
+  }
+  if (fusion) {
+    // Fusion : on ajoute et on met à jour élément par élément, sans rien supprimer (voir lib/fusion.ts)
+    await modifier((d) => normaliser(fusionner(normaliser(d), partiel)));
+    return;
   }
   await modifier((d) => {
     const vols = partiel.vols ?? d.vols;

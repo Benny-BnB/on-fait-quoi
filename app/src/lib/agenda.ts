@@ -55,6 +55,7 @@ export type ResultatAgenda = {
 };
 
 const MS_MINUTE = 60000;
+const SEUIL_VALISE = 5;
 
 function evenementVol(v: Vol, d: Donnees): EvenementAgenda | null {
   const debut = instantDepart(v);
@@ -214,9 +215,31 @@ export function evenementsAgenda(d: Donnees, contenu: ContenuAgenda, lieux: Lieu
   }
 
   if (contenu.taches) {
+    // Une valise détaillée compte des dizaines d'affaires : au-delà de 5 affaires avec la même échéance, un seul événement les résume
+    const valises = new Map<string, Tache[]>();
     for (const t of d.taches) {
+      if (t.liste !== 'a-emporter' || t.fait || !dateValide(t.echeance)) continue;
+      valises.set(t.echeance, [...(valises.get(t.echeance) ?? []), t]);
+    }
+    const resumees = new Set([...valises].filter(([, ts]) => ts.length > SEUIL_VALISE).map(([jour]) => jour));
+    for (const t of d.taches) {
+      if (t.liste === 'a-emporter' && resumees.has(t.echeance)) continue;
       const e = evenementTache(t);
       if (e) evenements.push(e);
+    }
+    for (const jour of resumees) {
+      const ts = valises.get(jour) ?? [];
+      evenements.push({
+        uid: `valise-${jour}`,
+        genre: 'tache',
+        titre: `À emporter : valise (${ts.length} affaires)`,
+        details: [`Échéance : ${formatDateIso(jour)}`, ...ts.map((t) => `• ${t.titre}`)],
+        lieu: '',
+        fuseau: '',
+        debutMs: null,
+        finMs: null,
+        jour,
+      });
     }
   }
 

@@ -4,13 +4,16 @@ import { enregistrerTache, supprimerTache, useStore } from '../data/store.ts';
 import type { Tache } from '../data/types.ts';
 import { LIBELLES_LISTE, LISTES_TACHE } from '../data/types.ts';
 import { ajouterJours, lienSur } from '../lib/sejour.ts';
+import { rubriquesUtilisees } from '../lib/taches.ts';
 import { aujourdhuiIso, dateValide } from '../lib/temps.ts';
 import { BoutonConfirme, Champ, ListeErreurs, Page } from './commun.tsx';
 import { aller, lienListe } from './routeur.ts';
 
 function nettoyer(t: Tache): Tache {
   const titre = t.titre.trim();
-  return { ...t, titre, note: t.note.trim(), lien: t.lien.trim(), faitLe: t.fait ? t.faitLe || aujourdhuiIso() : '' };
+  const categorie = (t.categorie ?? '').trim();
+  const { categorie: _ancienne, ...reste } = t;
+  return { ...reste, ...(categorie !== '' ? { categorie } : {}), titre, note: t.note.trim(), lien: t.lien.trim(), faitLe: t.fait ? t.faitLe || aujourdhuiIso() : '' };
 }
 
 function erreursTache(t: Tache): string[] {
@@ -26,6 +29,8 @@ function erreursTache(t: Tache): string[] {
 }
 
 function Editeur(props: { initial: Tache; nouveau: boolean }) {
+  const { donnees } = useStore();
+  const rubriques = rubriquesUtilisees(donnees.taches);
   const [tache, definirTache] = useState<Tache>(props.initial);
   const [tentative, definirTentative] = useState(false); // vrai après un premier essai d'enregistrement
   const maj = (partiel: Partial<Tache>) => definirTache((t) => ({ ...t, ...partiel }));
@@ -63,6 +68,17 @@ function Editeur(props: { initial: Tache; nouveau: boolean }) {
             ))}
           </select>
         </Champ>
+
+        {tache.liste === 'a-emporter' && (
+          <Champ etiquette="Rubrique de la valise (facultatif)">
+            <input type="text" list="rubriques-valise" value={tache.categorie ?? ''} placeholder="Documents, Vêtements…" autocomplete="off" onInput={(e) => maj({ categorie: e.currentTarget.value })} />
+            <datalist id="rubriques-valise">
+              {rubriques.map((r) => (
+                <option key={r} value={r} />
+              ))}
+            </datalist>
+          </Champ>
+        )}
 
         <fieldset class="groupe">
           <legend>Dates (facultatives)</legend>

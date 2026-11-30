@@ -12,10 +12,10 @@ export const FORMAT_FICHIER = 'on-fait-quoi';
 // Les sections ajoutées plus tard sont facultatives : un ancien fichier reste valide, la version ne change pas
 export const VERSION_FORMAT = 1;
 
-const CLES_CONNUES = ['format', 'version', 'exporteLe', 'vols', 'compteurs', 'reglages', 'etapes', 'logements', 'trajets', 'taches', 'personnes', 'creneaux', 'joursPlan', 'lieuxPerso', 'suiviLieux', 'groupes', 'pratiquePerso'];
+const CLES_CONNUES = ['format', 'version', 'exporteLe', 'vols', 'compteurs', 'reglages', 'etapes', 'logements', 'trajets', 'taches', 'personnes', 'creneaux', 'joursPlan', 'lieuxPerso', 'suiviLieux', 'groupes', 'pratiquePerso', 'mode'];
 
 export type ResultatImport =
-  | { ok: true; donnees: Partial<Donnees>; avertissements: string[] }
+  | { ok: true; donnees: Partial<Donnees>; avertissements: string[]; fusion: boolean }
   | { ok: false; erreurs: string[] };
 
 type Objet = Record<string, unknown>;
@@ -224,7 +224,7 @@ function lireGps(brut: unknown, qui: string, erreurs: string[]): Coordonnees | n
   return { lat: brut.lat, lng: brut.lng };
 }
 
-function lireLogement(brut: unknown, index: number, erreurs: string[], ids: Set<string>, idsEtapes: Set<string>): Logement | null {
+function lireLogement(brut: unknown, index: number, erreurs: string[], ids: Set<string>, idsEtapes: Set<string> | null): Logement | null {
   const nom = `Logement n°${index + 1}`;
   if (!estObjet(brut)) {
     erreurs.push(`${nom} : ce n'est pas un logement valide.`);
@@ -241,7 +241,7 @@ function lireLogement(brut: unknown, index: number, erreurs: string[], ids: Set<
 
   const etapeId = texte(brut, 'etapeId');
   if (!etapeId) erreurs.push(`${qui} : « etapeId » manquant.`);
-  else if (!idsEtapes.has(etapeId)) erreurs.push(`${qui} : l'étape « ${etapeId} » n'existe pas dans le fichier.`);
+  else if (idsEtapes !== null && !idsEtapes.has(etapeId)) erreurs.push(`${qui} : l'étape « ${etapeId} » n'existe pas dans le fichier.`);
 
   const statutBrut = brut.statut ?? 'a-verifier';
   if (!STATUTS_LOGEMENT.some((s) => s === statutBrut)) {
@@ -392,6 +392,8 @@ function lireTache(brut: unknown, index: number, erreurs: string[], ids: Set<str
   if (faitLe !== '' && !dateValide(faitLe)) erreurs.push(`${qui} : date « faitLe » invalide « ${faitLe} » (format AAAA-MM-JJ attendu).`);
   const lien = texte(brut, 'lien');
   if (lien !== '' && lienSur(lien) === null) erreurs.push(`${qui} : le lien doit commencer par https:// ou http://.`);
+  const categorie = texte(brut, 'categorie');
+  if (categorie.length > 60) erreurs.push(`${qui} : la rubrique est trop longue (60 caractères au plus).`);
 
   if (erreurs.length > avant) return null;
   const fait = brut.fait === true;
@@ -405,6 +407,7 @@ function lireTache(brut: unknown, index: number, erreurs: string[], ids: Set<str
     faitLe: fait ? faitLe : '',
     note: texte(brut, 'note'),
     lien,
+    ...(categorie !== '' ? { categorie } : {}),
   };
 }
 
@@ -656,6 +659,18 @@ export function validerImport(brut: unknown): ResultatImport {
   const avertissements: string[] = [];
   const donnees: Partial<Donnees> = {};
 
+  // « mode » : absent ou « remplacement » = chaque section du fichier remplace celle du téléphone ;
+  // « fusion » = on ajoute et on met à jour élément par élément, sans rien supprimer (voir lib/fusion.ts)
+  if (brut.mode !== undefined && brut.mode !== 'remplacement' && brut.mode !== 'fusion') {
+    erreurs.push('Le champ « mode » doit valoir « remplacement » ou « fusion ».');
+  }
+  const fusion = brut.mode === 'fusion';
+  if (fusion) {
+    for (const interdite of ['vols', 'compteurs', 'reglages']) {
+      if (brut[interdite] !== undefined) erreurs.push(`La fusion ne gère pas la section « ${interdite} » : utilise un import normal pour celle-ci.`);
+    }
+  }
+
   for (const cle of Object.keys(brut)) {
     if (!CLES_CONNUES.includes(cle)) avertissements.push(`Section « ${cle} » ignorée (pas encore gérée par cette version).`);
   }
@@ -702,7 +717,7 @@ export function validerImport(brut: unknown): ResultatImport {
   if (brut.logements !== undefined) {
     if (!Array.isArray(brut.logements)) {
       erreurs.push('« logements » doit être une liste.');
-    } else if (!idsEtapes) {
+    } else if (!idsEtapes && !fusion) {
       erreurs.push('Les logements ont besoin des étapes : ajoute la section « etapes » dans le même fichier.');
     } else {
       const ids = new Set<string>();
@@ -716,7 +731,7 @@ export function validerImport(brut: unknown): ResultatImport {
       erreurs.push('« trajets » doit être une liste.');
     } else {
       const ids = new Set<string>();
-      const idsLogements = donnees.logements ? new Set(donnees.logements.map((l) => l.id)) : null;
+      const idsLogements = donnees.logements && !fusion ? new Set(donnees.logements.map((l) => l.id)) : null;
       const trajets = brut.trajets.map((t, i) => lireTrajet(t, i, erreurs, ids, idsVols, idsLogements));
       donnees.trajets = trajets.filter((t): t is Trajet => t !== null);
     }
@@ -749,7 +764,7 @@ export function validerImport(brut: unknown): ResultatImport {
       erreurs.push('« groupes » doit être une liste.');
     } else {
       const ids = new Set<string>();
-      const idsPourVerif = idsPersonnes ?? (donnees.personnes ? new Set(donnees.personnes.map((p) => p.id)) : null);
+      const idsPourVerif = fusion ? null : idsPersonnes ?? (donnees.personnes ? new Set(donnees.personnes.map((p) => p.id)) : null);
       const groupes = brut.groupes.map((g, i) => lireGroupe(g, i, erreurs, ids, idsPourVerif));
       donnees.groupes = groupes.filter((g): g is Groupe => g !== null);
     }
@@ -760,12 +775,13 @@ export function validerImport(brut: unknown): ResultatImport {
       erreurs.push('« creneaux » doit être une liste.');
     } else {
       const ids = new Set<string>();
-      const lus = brut.creneaux.map((c, i) => lireCreneau(c, i, erreurs, ids, idsPersonnes));
+      const lus = brut.creneaux.map((c, i) => lireCreneau(c, i, erreurs, ids, fusion ? null : idsPersonnes));
       const creneaux = lus.filter((c): c is Creneau => c !== null);
       // Un plan B doit dépendre d'un créneau principal qui existe (et qui n'est pas lui-même un plan B)
       for (const c of creneaux) {
         if (c.planBDe === '') continue;
         const principal = creneaux.find((x) => x.id === c.planBDe);
+        if (!principal && fusion) continue; // vérifié après la fusion
         if (!principal) erreurs.push(`Créneau « ${c.titre} » : son principal « ${c.planBDe} » n'existe pas dans le fichier.`);
         else if (principal.planBDe !== '') erreurs.push(`Créneau « ${c.titre} » : un plan B ne peut pas avoir lui-même un plan B.`);
       }
@@ -777,7 +793,7 @@ export function validerImport(brut: unknown): ResultatImport {
     if (!Array.isArray(brut.joursPlan)) {
       erreurs.push('« joursPlan » doit être une liste.');
     } else {
-      const jours = brut.joursPlan.map((j, i) => lireJourPlan(j, i, erreurs, idsPersonnes));
+      const jours = brut.joursPlan.map((j, i) => lireJourPlan(j, i, erreurs, fusion ? null : idsPersonnes));
       donnees.joursPlan = jours.filter((j): j is JourPlan => j !== null);
     }
   }
@@ -812,7 +828,7 @@ export function validerImport(brut: unknown): ResultatImport {
   if (!donnees.vols && !donnees.compteurs && !donnees.reglages && !donnees.etapes && !donnees.logements && !donnees.trajets && !donnees.taches && !donnees.personnes && !donnees.groupes && !donnees.creneaux && !donnees.joursPlan && !donnees.lieuxPerso && !donnees.suiviLieux && !donnees.pratiquePerso) {
     return { ok: false, erreurs: ['Le fichier ne contient ni vols, ni compteurs, ni réglages, ni étapes, ni logements, ni trajets, ni tâches, ni personnes, ni groupes, ni créneaux, ni lieux, ni fiches Pratique.'] };
   }
-  return { ok: true, donnees, avertissements };
+  return { ok: true, donnees, avertissements, fusion };
 }
 
 // Point d'entrée pour du texte collé ou lu dans un fichier

@@ -84,7 +84,7 @@ export function CarteCompteur(props: { compteur: Compteur; donnees: Donnees; mai
       )}
 
       {props.onMasquer && (
-        <button type="button" class="bouton secondaire petit" onClick={props.onMasquer}>
+        <button type="button" class="bouton-texte" onClick={props.onMasquer}>
           Masquer ce compteur
         </button>
       )}

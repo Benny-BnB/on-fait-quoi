@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import type { Donnees, Tache } from '../data/types.ts';
 import { REGLAGES_PAR_DEFAUT } from '../data/defauts.ts';
-import { debutVoyage, delaiRelatif, descriptionDates, estEnRetard, groupeUrgence, grouperTaches, joursDeRetard, progression, tachesFaites } from './taches.ts';
+import { aDesRubriques, debutVoyage, delaiRelatif, descriptionDates, estEnRetard, groupeUrgence, grouperParRubrique, grouperTaches, joursDeRetard, progression, rubriquesUtilisees, tachesFaites } from './taches.ts';
 
 const AUJOURDHUI = '2027-03-10';
 const DEBUT = '2027-04-01';
@@ -129,4 +129,29 @@ test('début du voyage : à défaut de vol, la première étape ; sinon inconnu'
   const e = { id: 'e', nom: 'E', pays: '', devise: '', fuseau: 'Europe/Brussels', debut: '2027-05-03', fin: '2027-05-06' };
   assert.equal(debutVoyage(donnees({ etapes: [e, { ...e, id: 'e2', debut: '2027-05-01' }] })), '2027-05-01');
   assert.equal(debutVoyage(donnees({})), '');
+});
+
+test('la valise est rangée par rubrique, dans l\'ordre de la liste, « Autres affaires » en dernier', () => {
+  const l = [
+    tache('1', { liste: 'a-emporter', categorie: 'Documents' }),
+    tache('2', { liste: 'a-emporter' }),
+    tache('3', { liste: 'a-emporter', categorie: 'Vêtements', fait: true, faitLe: '2027-03-01' }),
+    tache('4', { liste: 'a-emporter', categorie: 'Documents' }),
+    tache('5', { liste: 'a-emporter', categorie: 'Vêtements' }),
+  ];
+  const r = grouperParRubrique(l);
+  assert.deepEqual(r.map((x) => x.nom), ['Documents', 'Vêtements', 'Autres affaires']);
+  assert.deepEqual(r[0]?.taches.map((t) => t.id), ['1', '4']);
+  assert.equal(r[1]?.faites, 1, 'une affaire cochée reste dans sa rubrique et compte comme faite');
+  assert.equal(r[1]?.taches.length, 2);
+});
+
+test('sans aucune rubrique, la liste garde son affichage par urgence', () => {
+  assert.equal(aDesRubriques([tache('1'), tache('2')]), false);
+  assert.equal(aDesRubriques([tache('1'), tache('2', { categorie: '  ' })]), false, 'une rubrique faite d\'espaces ne compte pas');
+  assert.equal(aDesRubriques([tache('1'), tache('2', { categorie: 'Santé' })]), true);
+});
+
+test('les rubriques déjà utilisées sont proposées une seule fois chacune', () => {
+  assert.deepEqual(rubriquesUtilisees([tache('1', { categorie: 'Santé' }), tache('2', { categorie: 'Santé' }), tache('3'), tache('4', { categorie: 'Documents' })]), ['Santé', 'Documents']);
 });

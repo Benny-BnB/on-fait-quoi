@@ -129,3 +129,35 @@ export function descriptionDates(t: Tache, aujourdhui: string): { lignes: string
   }
   return { lignes, retard };
 }
+
+// ---------- Liste « À emporter » : rangée par rubrique (Documents, Vêtements…) ----------
+
+export const RUBRIQUE_SANS_NOM = 'Autres affaires';
+
+export type RubriqueValise = { nom: string; taches: Tache[]; faites: number };
+
+// Les affaires par rubrique, dans l'ordre où les rubriques apparaissent dans la liste ; sans rubrique = « Autres affaires » en dernier.
+// Contrairement aux tâches à faire, une affaire cochée reste à sa place (on voit d'un coup d'œil ce qui est déjà dans la valise).
+export function grouperParRubrique(taches: Tache[]): RubriqueValise[] {
+  const parNom = new Map<string, Tache[]>();
+  for (const t of taches) {
+    const nom = (t.categorie ?? '').trim() || RUBRIQUE_SANS_NOM;
+    parNom.set(nom, [...(parNom.get(nom) ?? []), t]);
+  }
+  const noms = [...parNom.keys()].filter((n) => n !== RUBRIQUE_SANS_NOM);
+  if (parNom.has(RUBRIQUE_SANS_NOM)) noms.push(RUBRIQUE_SANS_NOM);
+  return noms.map((nom) => {
+    const liste = parNom.get(nom) ?? [];
+    return { nom, taches: liste, faites: liste.filter((t) => t.fait).length };
+  });
+}
+
+// Y a-t-il au moins une rubrique nommée ? Sinon on garde l'affichage par urgence.
+export function aDesRubriques(taches: Tache[]): boolean {
+  return taches.some((t) => (t.categorie ?? '').trim() !== '');
+}
+
+// Les rubriques déjà utilisées, pour proposer de les réutiliser dans le formulaire
+export function rubriquesUtilisees(taches: Tache[]): string[] {
+  return [...new Set(taches.map((t) => (t.categorie ?? '').trim()).filter((c) => c !== ''))];
+}

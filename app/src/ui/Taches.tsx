@@ -1,6 +1,6 @@
 import { basculerTache, useStore } from '../data/store.ts';
 import type { ListeTache, Tache } from '../data/types.ts';
-import { descriptionDates, debutVoyage, grouperTaches, LIBELLES_GROUPE, progression, tachesFaites } from '../lib/taches.ts';
+import { aDesRubriques, descriptionDates, debutVoyage, grouperParRubrique, grouperTaches, LIBELLES_GROUPE, progression, tachesFaites } from '../lib/taches.ts';
 import { aujourdhuiIso } from '../lib/temps.ts';
 import { Page } from './commun.tsx';
 import { lienNouvelleTache, lienTache } from './routeur.ts';
@@ -19,9 +19,9 @@ function SegmentsListes(props: { actif: ListeTache }) {
   );
 }
 
-function LigneTache(props: { tache: Tache; aujourdhui: string }) {
+function LigneTache(props: { tache: Tache; aujourdhui: string; sansDates?: boolean }) {
   const t = props.tache;
-  const d = descriptionDates(t, props.aujourdhui);
+  const d = props.sansDates ? { lignes: [], retard: null } : descriptionDates(t, props.aujourdhui);
   return (
     <div class={`tache${t.fait ? ' faite' : ''}`}>
       <button
@@ -58,6 +58,9 @@ export function Taches(props: { liste: ListeTache }) {
   const faites = tachesFaites(toutes);
   const pourcentage = p.total === 0 ? 0 : Math.round((p.faites / p.total) * 100);
   const aEmporter = props.liste === 'a-emporter';
+  // La valise est rangée par rubrique quand les affaires en ont (sinon, par urgence comme les autres tâches)
+  const parRubriques = aEmporter && aDesRubriques(toutes);
+  const rubriques = parRubriques ? grouperParRubrique(toutes) : [];
 
   return (
     <Page titre="Check-lists">
@@ -77,8 +80,8 @@ export function Taches(props: { liste: ListeTache }) {
         {p.enRetard > 0 && <p class="alerte-texte">{p.enRetard} en retard</p>}
       </section>
 
-      <a class="bouton" href={lienNouvelleTache(props.liste)}>
-        Ajouter une tâche
+      <a class={parRubriques ? 'bouton secondaire' : 'bouton'} href={lienNouvelleTache(props.liste)}>
+        {aEmporter ? 'Ajouter une affaire' : 'Ajouter une tâche'}
       </a>
 
       {p.total === 0 && (
@@ -94,7 +97,22 @@ export function Taches(props: { liste: ListeTache }) {
         </section>
       )}
 
-      {groupes.map((g) => (
+      {parRubriques &&
+        rubriques.map((r) => (
+          <details class="carte rubrique" key={r.nom}>
+            <summary>
+              <span class="rubrique-nom">{r.nom}</span>
+              <span class={`rubrique-compte${r.faites === r.taches.length ? ' complete' : ''}`}>
+                {r.faites}/{r.taches.length}
+              </span>
+            </summary>
+            {r.taches.map((t) => (
+              <LigneTache key={t.id} tache={t} aujourdhui={aujourdhui} sansDates />
+            ))}
+          </details>
+        ))}
+
+      {!parRubriques && groupes.map((g) => (
         <section class="carte" key={g.groupe}>
           <h2 class={g.groupe === 'en-retard' ? 'titre-retard' : ''}>
             {LIBELLES_GROUPE[g.groupe]} ({g.taches.length})
@@ -106,7 +124,7 @@ export function Taches(props: { liste: ListeTache }) {
         </section>
       ))}
 
-      {faites.length > 0 && (
+      {!parRubriques && faites.length > 0 && (
         <details class="carte details-faites">
           <summary>Fait ({faites.length})</summary>
           {faites.map((t) => (

@@ -192,6 +192,7 @@ export type Tache = {
   faitLe: string; // AAAA-MM-JJ, '' tant que la tâche n'est pas faite
   note: string;
   lien: string; // lien utile (http ou https), vide si aucun
+  categorie?: string; // rubrique de la liste « À emporter » (Documents, Vêtements…), vide ou absente si aucune
 };
 
 export const REGIMES = ['vegetarien', 'vegan', 'halal', 'sans-gluten', 'sans-lactose', 'allergie'] as const;

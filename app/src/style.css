@@ -2,9 +2,12 @@
 :root {
   --fond: #f2f5f5;
   --carte: #ffffff;
-  --texte: #12181b;
-  --texte-doux: #4a5a60;
-  --bord: #d3dcdf;
+  --texte: #182126;
+  --texte-doux: #52626a;
+  --bord: #e2e8ea;
+  --accent-pale: #e4f2f3; /* fond des boutons secondaires et des éléments choisis */
+  --ombre: 0 1px 2px rgba(16, 40, 45, 0.05), 0 6px 18px rgba(16, 40, 45, 0.05);
+  --segment-actif: #ffffff;
   --accent: #0e7c86; /* identique à vite.config.ts */
   --accent-texte: #0b6169; /* accent utilisé comme couleur de texte (contraste suffisant) */
   --sur-accent: #ffffff;
@@ -17,10 +20,13 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --fond: #0f1417; /* identique à vite.config.ts */
-    --carte: #182025;
+    --carte: #172026;
     --texte: #eef3f4;
-    --texte-doux: #a9b8bd;
-    --bord: #2a363c;
+    --texte-doux: #a3b3b9;
+    --bord: #26323a;
+    --accent-pale: #14323a;
+    --ombre: none;
+    --segment-actif: #24464f;
     --accent-texte: #5ad2da;
     --ok: #5fd38a;
     --attention: #f0b252;
@@ -42,8 +48,8 @@ body {
   background: var(--fond);
   color: var(--texte);
   font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif;
-  font-size: 17px;
-  line-height: 1.4;
+  font-size: 16px;
+  line-height: 1.45;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
@@ -55,27 +61,34 @@ p {
   margin: 0;
 }
 
+a {
+  color: var(--accent-texte);
+  text-underline-offset: 3px;
+}
+
 /* ---------- Bandeau du haut ---------- */
 /* Il passe sous l'heure de l'iPhone ; le texte blanc reste lisible en clair et en sombre */
 .entete {
   background: var(--accent);
   color: var(--sur-accent);
-  padding: calc(env(safe-area-inset-top) + 18px) max(16px, env(safe-area-inset-right)) 18px max(16px, env(safe-area-inset-left));
+  padding: calc(env(safe-area-inset-top) + 10px) max(16px, env(safe-area-inset-right)) 14px max(16px, env(safe-area-inset-left));
 }
 
 .entete h1 {
-  font-size: 28px;
-  line-height: 1.15;
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
 }
 
 .retour {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  margin-top: -8px;
+  min-height: 40px;
+  margin-top: -6px;
   color: var(--sur-accent);
   text-decoration: none;
-  font-size: 17px;
+  font-size: 16px;
+  opacity: 0.9;
 }
 
 /* ---------- Contenu ---------- */
@@ -84,25 +97,29 @@ p {
   margin: 0 auto;
   padding: 16px max(16px, env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 96px) max(16px, env(safe-area-inset-left));
   display: grid;
-  gap: 16px;
+  gap: 14px;
 }
 
 .carte {
   background: var(--carte);
   border: 1px solid var(--bord);
-  border-radius: 16px;
+  border-radius: 18px;
+  box-shadow: var(--ombre);
   padding: 16px;
   display: grid;
-  gap: 12px;
+  gap: 10px;
 }
 
 .carte h2 {
-  font-size: 19px;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.005em;
 }
 
 .carte h3,
 .formulaire h3 {
-  font-size: 16px;
+  font-size: 15px;
+  font-weight: 650;
   margin-top: 8px;
 }
 
@@ -134,7 +151,9 @@ p {
   z-index: 10;
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  background: var(--carte);
+  background: color-mix(in srgb, var(--carte) 86%, transparent);
+  -webkit-backdrop-filter: saturate(1.5) blur(16px);
+  backdrop-filter: saturate(1.5) blur(16px);
   border-top: 1px solid var(--bord);
   padding-bottom: env(safe-area-inset-bottom);
 }
@@ -145,17 +164,22 @@ p {
   align-items: center;
   justify-content: center;
   gap: 2px;
-  min-height: 60px;
+  min-height: 58px;
   padding: 6px 2px;
   color: var(--texte-doux);
   text-decoration: none;
-  font-size: 10px;
+  font-size: 10.5px;
+  letter-spacing: -0.01em;
   white-space: nowrap;
 }
 
 .navigation a.actif {
   color: var(--accent-texte);
-  font-weight: 700;
+  font-weight: 650;
+}
+
+.navigation a.actif svg {
+  stroke-width: 2.4;
 }
 
 /* ---------- Boutons ---------- */
@@ -164,14 +188,14 @@ p {
   align-items: center;
   justify-content: center;
   width: 100%;
-  min-height: 52px;
+  min-height: 50px;
   padding: 10px 16px;
-  border: 2px solid var(--accent);
+  border: 1px solid var(--accent);
   border-radius: 14px;
   background: var(--accent);
   color: var(--sur-accent);
   font: inherit;
-  font-weight: 700;
+  font-weight: 600;
   text-align: center;
   text-decoration: none;
   cursor: pointer;
@@ -187,15 +211,15 @@ p {
 }
 
 .bouton.secondaire {
-  background: transparent;
+  background: var(--accent-pale);
   color: var(--accent-texte);
-  border-color: var(--accent-texte);
+  border-color: transparent;
 }
 
 .bouton.danger {
-  background: transparent;
+  background: color-mix(in srgb, var(--alerte) 9%, transparent);
   color: var(--alerte);
-  border-color: var(--alerte);
+  border-color: transparent;
 }
 
 .bouton.petit {
@@ -227,7 +251,9 @@ p {
 
 /* ---------- Compteur ---------- */
 .compteur-titre {
-  font-size: 18px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--texte-doux);
 }
 
 .chiffres {
@@ -243,8 +269,8 @@ p {
 }
 
 .chiffre-valeur {
-  font-size: 34px;
-  font-weight: 700;
+  font-size: 36px;
+  font-weight: 650;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
@@ -255,8 +281,8 @@ p {
 }
 
 .compteur-etat {
-  font-size: 20px;
-  font-weight: 700;
+  font-size: 19px;
+  font-weight: 650;
 }
 
 .compteur-etat.attention {
@@ -287,8 +313,8 @@ p {
 }
 
 .vol-trajet {
-  font-size: 26px;
-  font-weight: 700;
+  font-size: 24px;
+  font-weight: 650;
   letter-spacing: 0.02em;
 }
 
@@ -387,7 +413,7 @@ fieldset.groupe {
 
 fieldset.groupe legend {
   padding: 0 6px;
-  font-weight: 700;
+  font-weight: 650;
 }
 
 .interrupteur,
@@ -411,10 +437,10 @@ fieldset.groupe legend {
   display: grid;
   gap: 8px;
   padding: 12px 14px;
-  border: 1px solid var(--bord);
-  border-radius: 12px;
+  border: 1px solid transparent;
+  border-radius: 14px;
   background: var(--carte);
-  font-size: 16px;
+  font-size: 15px;
 }
 
 .message ul {
@@ -423,19 +449,22 @@ fieldset.groupe legend {
 }
 
 .message.erreur {
-  border-color: var(--alerte);
+  background: color-mix(in srgb, var(--alerte) 9%, var(--carte));
+  border-color: color-mix(in srgb, var(--alerte) 35%, transparent);
 }
 
 .message.ok {
-  border-color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 9%, var(--carte));
+  border-color: color-mix(in srgb, var(--ok) 35%, transparent);
 }
 
 .message.info {
-  border-color: var(--accent-texte);
+  background: var(--accent-pale);
 }
 
 .message.attention {
-  border-color: var(--attention);
+  background: color-mix(in srgb, var(--attention) 10%, var(--carte));
+  border-color: color-mix(in srgb, var(--attention) 35%, transparent);
 }
 
 .attention-texte {
@@ -447,24 +476,26 @@ fieldset.groupe legend {
 .segments {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  border: 2px solid var(--accent-texte);
+  gap: 4px;
+  padding: 4px;
+  background: var(--accent-pale);
   border-radius: 14px;
-  overflow: hidden;
 }
 
 .segments a {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
+  min-height: 44px;
+  border-radius: 11px;
   color: var(--accent-texte);
   text-decoration: none;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .segments a.actif {
-  background: var(--accent);
-  color: var(--sur-accent);
+  background: var(--segment-actif);
+  box-shadow: 0 1px 3px rgba(16, 40, 45, 0.15);
 }
 
 /* Planning complet : créneaux libres, jour, participants */
@@ -480,7 +511,7 @@ fieldset.groupe legend {
   gap: 8px;
   min-height: 44px;
   padding: 6px 14px;
-  border: 2px solid var(--bord);
+  border: 1px solid var(--bord);
   border-radius: 999px;
   cursor: pointer;
 }
@@ -493,6 +524,7 @@ fieldset.groupe legend {
 
 .chip.choisi {
   border-color: var(--accent-texte);
+  background: var(--accent-pale);
   font-weight: 600;
 }
 
@@ -586,7 +618,7 @@ fieldset.groupe legend {
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 2px solid var(--accent-texte);
+  border: 2px solid color-mix(in srgb, var(--accent-texte) 50%, transparent);
   border-radius: 12px;
   background: transparent;
   color: var(--sur-accent);
@@ -651,8 +683,8 @@ fieldset.groupe legend {
   display: flex;
   align-items: center;
   min-height: 44px;
-  font-size: 19px;
-  font-weight: 700;
+  font-size: 17px;
+  font-weight: 650;
   cursor: pointer;
 }
 
@@ -706,10 +738,10 @@ fieldset.groupe legend {
   gap: 4px;
   padding: 12px;
   border: 1px solid var(--bord);
-  border-radius: 12px;
+  border-radius: 14px;
   color: inherit;
   text-decoration: none;
-  font-size: 16px;
+  font-size: 15px;
 }
 
 .confirmation {
@@ -934,4 +966,121 @@ fieldset.groupe legend {
 
 .evenement-recu .discret {
   grid-column: 2;
+}
+
+/* ---------- Valise : rubriques repliables ---------- */
+.rubrique {
+  gap: 0;
+  padding: 0 16px;
+}
+
+.rubrique summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 54px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.rubrique summary::-webkit-details-marker {
+  display: none;
+}
+
+.rubrique summary::after {
+  content: '›';
+  flex: none;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--texte-doux);
+  transition: transform 0.15s;
+}
+
+.rubrique[open] summary::after {
+  transform: rotate(90deg);
+}
+
+.rubrique-nom {
+  flex: 1;
+  font-weight: 650;
+}
+
+.rubrique-compte {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--accent-pale);
+  color: var(--accent-texte);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rubrique-compte.complete {
+  background: color-mix(in srgb, var(--ok) 14%, transparent);
+  color: var(--ok);
+}
+
+.rubrique[open] {
+  padding-bottom: 6px;
+}
+
+.rubrique .tache:first-of-type {
+  border-top: 1px solid var(--bord);
+}
+
+/* ---------- Accueil : raccourcis en tuiles ---------- */
+.tuiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.tuile {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  min-height: 84px;
+  padding: 14px;
+  border: 1px solid var(--bord);
+  border-radius: 18px;
+  background: var(--carte);
+  box-shadow: var(--ombre);
+  color: inherit;
+  text-decoration: none;
+}
+
+.tuile strong {
+  font-weight: 650;
+}
+
+.tuile .discret {
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.tuile.alerte strong,
+.alerte-texte {
+  color: var(--alerte);
+}
+
+.lien-discret {
+  justify-self: start;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--accent-texte);
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.bouton-texte {
+  justify-self: start;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--texte-doux);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
 }

@@ -280,3 +280,14 @@ test('un « toute la journée » le 31 décembre finit le 1er janvier', () => {
   assert.ok(lignes.includes('DTSTART;VALUE=DATE:20271231'));
   assert.ok(lignes.includes('DTEND;VALUE=DATE:20280101'));
 });
+
+test('une valise de plus de 5 affaires avec la même échéance donne un seul événement qui les résume', () => {
+  const affaires = ['a', 'b', 'c', 'd', 'e', 'f'].map((x) => tache({ id: `v-${x}`, liste: 'a-emporter', titre: `Affaire ${x}`, echeance: '2027-05-01' }));
+  const d = donnees({ taches: [...affaires, tache({ id: 'autre', titre: 'Autre chose', echeance: '2027-05-01' })] });
+  const r = evenementsAgenda(d, { ...CONTENU_PAR_DEFAUT, vols: false, trajets: false, logements: false, planning: false }, []);
+  assert.equal(r.evenements.length, 2, 'la valise (1 événement) + la tâche ordinaire');
+  const valise = r.evenements.find((e) => e.uid === 'valise-2027-05-01');
+  assert.ok(valise);
+  assert.match(valise.titre, /valise \(6 affaires\)/);
+  assert.ok(valise.details.some((l) => l.includes('Affaire c')));
+});

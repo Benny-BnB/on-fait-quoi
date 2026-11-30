@@ -3,6 +3,7 @@ import { annulerDernierImport, exporterJson, importerDonnees, noterSauvegarde, t
 import type { Donnees } from '../data/types.ts';
 import { lireTexteImport } from '../data/validation.ts';
 import { comparerAvecTelephone, contenuDuTelephone } from '../lib/comparaison.ts';
+import { comparerFusion, fusionner, problemesApresFusion } from '../lib/fusion.ts';
 import { donneesVidesQ, etatSauvegarde } from '../lib/sauvegarde.ts';
 import { debutVoyage } from '../lib/taches.ts';
 import { aujourdhuiIso, formatDateHeureDansFuseau, fuseauTelephone } from '../lib/temps.ts';
@@ -10,7 +11,7 @@ import { BoutonConfirme } from './commun.tsx';
 import { Ligne } from './EtatApp.tsx';
 import { dateDuJour, enregistrerFichier } from './fichier.ts';
 
-type Apercu = { donnees: Partial<Donnees>; avertissements: string[] };
+type Apercu = { donnees: Partial<Donnees>; avertissements: string[]; fusion: boolean };
 
 function resume(d: Partial<Donnees>): string {
   const parties: string[] = [];
@@ -49,6 +50,55 @@ function remplacees(d: Partial<Donnees>, actuel: Donnees): string {
   if (d.compteurs) parties.push(`compteurs (aujourd'hui ${actuel.compteurs.length})`);
   if (d.reglages) parties.push('réglages');
   return parties.join(', ');
+}
+
+// Import par fusion : ce qui sera ajouté ou mis à jour, rien n'est supprimé
+function ComparaisonFusion(props: { fichier: Partial<Donnees>; telephone: Donnees }) {
+  const lignes = comparerFusion(props.telephone, props.fichier);
+  const problemes = problemesApresFusion(fusionner(props.telephone, props.fichier), props.fichier);
+  const rien = lignes.every((l) => l.nouveaux.length === 0 && l.modifies.length === 0);
+  const liste = (noms: string[]) => (noms.length > 12 ? `${noms.slice(0, 12).join(' · ')} … (+${noms.length - 12})` : noms.join(' · '));
+  return (
+    <>
+      <p>
+        <strong>Import par fusion : on ajoute et on met à jour, on ne supprime rien.</strong> Tes tâches déjà cochées restent cochées et tes autres données ne sont pas touchées.
+      </p>
+      {rien && problemes.length === 0 && (
+        <p>
+          <strong>✓ Ce fichier est déjà entièrement dans ton téléphone.</strong> Tu n'as rien à faire : touche « Annuler ».
+        </p>
+      )}
+      {problemes.length > 0 && (
+        <div class="message erreur" role="alert">
+          <strong>Ce fichier ne peut pas être fusionné avec ce qu'il y a dans ton téléphone.</strong>
+          <ul>
+            {problemes.map((p) => (
+              <li key={p}>{p}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <ul class="lignes">
+        {lignes.map((l) => (
+          <li key={l.cle}>
+            <strong>{l.libelle}</strong>
+            {l.nouveaux.length > 0 && (
+              <div>
+                {l.nouveaux.length} à ajouter : <span class="discret">{liste(l.nouveaux)}</span>
+              </div>
+            )}
+            {l.modifies.length > 0 && (
+              <div>
+                {l.modifies.length} à mettre à jour : <span class="discret">{liste(l.modifies)}</span>
+              </div>
+            )}
+            {l.inchanges > 0 && <div class="discret">{l.inchanges} déjà à jour</div>}
+          </li>
+        ))}
+      </ul>
+      <p class="discret">Pour seulement vérifier, touche « Annuler » : rien n'est modifié.</p>
+    </>
+  );
 }
 
 // « Ai-je déjà importé ce fichier ? » : pour chaque section, le téléphone contient-il exactement la même chose ?
@@ -96,7 +146,7 @@ export function ImportExport() {
     definirMessage(null);
     const r = lireTexteImport(contenu);
     if (r.ok) {
-      definirApercu({ donnees: r.donnees, avertissements: r.avertissements });
+      definirApercu({ donnees: r.donnees, avertissements: r.avertissements, fusion: r.fusion });
       definirErreurs([]);
     } else {
       definirApercu(null);
@@ -112,9 +162,12 @@ export function ImportExport() {
     entree.value = '';
   }
 
+  // En fusion, on ne laisse pas importer un fichier dont les renvois (étape, personne…) ne mènent nulle part
+  const bloque = apercu !== null && apercu.fusion && problemesApresFusion(fusionner(donnees, apercu.donnees), apercu.donnees).length > 0;
+
   async function importer() {
     if (!apercu) return;
-    await importerDonnees(apercu.donnees);
+    await importerDonnees(apercu.donnees, apercu.fusion);
     definirMessage(`Import terminé : ${resume(apercu.donnees)}. Si ce n'est pas ce que tu voulais, « Annuler le dernier import » remet tes données d'avant.`);
     definirApercu(null);
     definirTexte(''); // on ne laisse pas les données collées à l'écran
@@ -210,8 +263,14 @@ export function ImportExport() {
           <p>
             <strong>Fichier valide.</strong> Il contient : {resume(apercu.donnees)}.
           </p>
-          <Comparaison fichier={apercu.donnees} telephone={donnees} />
-          <p>Si tu importes, ces sections seront remplacées par celles du fichier : {remplacees(apercu.donnees, donnees)}. Le reste de tes données n'est pas touché.</p>
+          {apercu.fusion ? (
+            <ComparaisonFusion fichier={apercu.donnees} telephone={donnees} />
+          ) : (
+            <>
+              <Comparaison fichier={apercu.donnees} telephone={donnees} />
+              <p>Si tu importes, ces sections seront remplacées par celles du fichier : {remplacees(apercu.donnees, donnees)}. Le reste de tes données n'est pas touché.</p>
+            </>
+          )}
           {apercu.avertissements.length > 0 && (
             <ul>
               {apercu.avertissements.map((a) => (
@@ -220,7 +279,7 @@ export function ImportExport() {
             </ul>
           )}
           <div class="rangee">
-            <button type="button" class="bouton" onClick={() => void importer()}>
+            <button type="button" class="bouton" disabled={bloque} onClick={() => void importer()}>
               Importer
             </button>
             <button type="button" class="bouton secondaire" onClick={() => definirApercu(null)}>

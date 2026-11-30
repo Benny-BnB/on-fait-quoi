@@ -98,57 +98,6 @@ export function Accueil() {
         </a>
       )}
 
-      <section class="carte">
-        <h2>Quoi faire ?</h2>
-        {envies.length > 0 && (
-          <>
-            <p class="discret">Tes envies prioritaires :</p>
-            <ul class="vol-lignes">
-              {envies.map((l) => (
-                <li key={l.id}>
-                  <a href={lienLieu(l.id)}>★ {l.nom}</a>
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
-        <a class="bouton secondaire" href={lienQuoiFaire()}>
-          Quoi faire, quand ?
-        </a>
-      </section>
-
-      <section class="carte">
-        <h2>Pratique</h2>
-        <p class="discret">Formalités, argent, téléphone, numéros utiles et transports, par étape, chacun avec sa source.</p>
-        <a class="bouton secondaire" href={lienPratique()}>
-          Ouvrir la rubrique Pratique
-        </a>
-      </section>
-
-      <section class="carte">
-        <h2>Partager et avant le départ</h2>
-        <p class="discret">Fichier d'agenda avec rappels, lien ou code à scanner pour tes proches, et dernière vérification avant de partir.</p>
-        <div class="pile">
-          <a class="bouton secondaire" href={lienPartage()}>
-            Partager et agenda (.ics)
-          </a>
-          <a class="bouton secondaire" href={lienControle()}>
-            Avant le départ
-          </a>
-        </div>
-      </section>
-
-      {aCompleter.length > 0 && (
-        <a class="carte carte-lien" href={lienACompleter()}>
-          <h2>À compléter</h2>
-          <strong>
-            {aCompleter.length} chose{aCompleter.length > 1 ? 's' : ''} à renseigner
-          </strong>
-          <div class="discret">Logements, heures, durées, fiches à vérifier…</div>
-          <span class="discret">Voir la liste ›</span>
-        </a>
-      )}
-
       {donnees.taches.length > 0 && (
         <a class="carte carte-lien" href="#/taches">
           <h2>Check-lists</h2>
@@ -160,13 +109,56 @@ export function Accueil() {
             {aFaire.aujourdhui > 0 && ` · ${aFaire.aujourdhui} pour aujourd'hui`}
           </div>
           {valise.total > 0 && (
-            <div class="discret">
-              Valise : {valise.faites} sur {valise.total}
-            </div>
+            <>
+              <div class="barre" role="progressbar" aria-valuemin={0} aria-valuemax={valise.total} aria-valuenow={valise.faites} aria-label="Valise">
+                <span style={{ width: `${Math.round((valise.faites / valise.total) * 100)}%` }} />
+              </div>
+              <div class="discret">
+                Valise : {valise.faites} sur {valise.total}
+              </div>
+            </>
           )}
-          <span class="discret">Voir les check-lists ›</span>
         </a>
       )}
+
+      <section class="carte">
+        <h2>Quoi faire ?</h2>
+        {envies.length > 0 && (
+          <ul class="vol-lignes">
+            {envies.map((l) => (
+              <li key={l.id}>
+                <a href={lienLieu(l.id)}>★ {l.nom}</a>
+              </li>
+            ))}
+          </ul>
+        )}
+        <a class="bouton secondaire" href={lienQuoiFaire()}>
+          Quoi faire, quand ?
+        </a>
+      </section>
+
+      <div class="tuiles">
+        {aCompleter.length > 0 && (
+          <a class="tuile" href={lienACompleter()}>
+            <strong>À compléter</strong>
+            <span class="discret">
+              {aCompleter.length} chose{aCompleter.length > 1 ? 's' : ''} à renseigner
+            </span>
+          </a>
+        )}
+        <a class="tuile" href={lienPratique()}>
+          <strong>Pratique</strong>
+          <span class="discret">Formalités, argent, numéros utiles</span>
+        </a>
+        <a class="tuile" href={lienPartage()}>
+          <strong>Partager et agenda</strong>
+          <span class="discret">Fichier .ics, lien, code à scanner</span>
+        </a>
+        <a class="tuile" href={lienControle()}>
+          <strong>Avant le départ</strong>
+          <span class="discret">Dernière vérification</span>
+        </a>
+      </div>
 
       {visibles.length === 0 && donnees.vols.length > 0 && (
         <section class="carte">
@@ -174,7 +166,7 @@ export function Accueil() {
         </section>
       )}
 
-      <a class="bouton secondaire" href="#/compteurs">
+      <a class="lien-discret" href="#/compteurs">
         Choisir les compteurs affichés
       </a>
     </Page>
