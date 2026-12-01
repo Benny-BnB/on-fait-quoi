@@ -89,3 +89,29 @@ export function BoutonConfirme(props: { libelle: string; question: string; oui: 
     </div>
   );
 }
+
+// Une carte repliée : on ne voit que son titre (et un petit détail), le reste s'ouvre d'une touche
+export function Repli(props: { titre: string; detail?: string; ouvert?: boolean; children: ComponentChildren }) {
+  return (
+    <details class="carte repli" open={props.ouvert}>
+      <summary>
+        <span class="repli-titre">{props.titre}</span>
+        {props.detail !== undefined && props.detail !== '' && <span class="repli-detail">{props.detail}</span>}
+      </summary>
+      <div class="repli-corps">{props.children}</div>
+    </details>
+  );
+}
+
+// Une ligne de liste groupée : un titre, un petit texte gris, une valeur à droite, une flèche
+export function Rang(props: { href: string; titre: string; detail?: string; valeur?: string | number; alerte?: boolean; principal?: boolean }) {
+  return (
+    <a class={`rang${props.alerte ? ' alerte' : ''}${props.principal ? ' rang-principal' : ''}`} href={props.href}>
+      <span class="rang-texte">
+        <span class="rang-titre">{props.titre}</span>
+        {props.detail !== undefined && props.detail !== '' && <span class="rang-detail">{props.detail}</span>}
+      </span>
+      {props.valeur !== undefined && props.valeur !== '' && <span class="rang-valeur">{props.valeur}</span>}
+    </a>
+  );
+}

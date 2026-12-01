@@ -1,7 +1,7 @@
 import { basculerTache, useStore } from '../data/store.ts';
 import type { ListeTache, Tache } from '../data/types.ts';
 import { aDesRubriques, descriptionDates, debutVoyage, grouperParRubrique, grouperTaches, LIBELLES_GROUPE, progression, tachesFaites } from '../lib/taches.ts';
-import { aujourdhuiIso } from '../lib/temps.ts';
+import { aujourdhuiIso, formatDateIso } from '../lib/temps.ts';
 import { Page } from './commun.tsx';
 import { lienNouvelleTache, lienTache } from './routeur.ts';
 
@@ -37,12 +37,7 @@ function LigneTache(props: { tache: Tache; aujourdhui: string; sansDates?: boole
       <a class="tache-corps" href={lienTache(t.id)}>
         <strong>{t.titre}</strong>
         {d.retard && <span class="etiquette alerte">{d.retard}</span>}
-        {d.lignes.map((l) => (
-          <span class="discret" key={l}>
-            {l}
-          </span>
-        ))}
-        {t.note !== '' && <span class="discret apercu-note">{t.note}</span>}
+        {!props.sansDates && !t.fait && t.echeance !== '' && !d.retard && <span class="discret">Avant le {formatDateIso(t.echeance)}</span>}
       </a>
     </div>
   );
@@ -63,20 +58,19 @@ export function Taches(props: { liste: ListeTache }) {
   const rubriques = parRubriques ? grouperParRubrique(toutes) : [];
 
   return (
-    <Page titre="Check-lists">
+    <Page titre="Check-lists" retour={{ href: '#/reglages', libelle: 'Plus' }}>
       <SegmentsListes actif={props.liste} />
 
       <section class="carte">
-        <h2>{aEmporter ? 'Valise' : 'Progression'}</h2>
+        <div class="carte-entete">
+          <h2>{aEmporter ? 'Valise' : 'Progression'}</h2>
+          <span class="discret">
+            {p.faites}/{p.total}
+          </span>
+        </div>
         <div class="barre" role="progressbar" aria-valuemin={0} aria-valuemax={p.total} aria-valuenow={p.faites} aria-label="Progression">
           <span style={{ width: `${pourcentage}%` }} />
         </div>
-        <p>
-          <strong>
-            {p.faites} faite{p.faites > 1 ? 's' : ''} sur {p.total}
-          </strong>{' '}
-          · {p.restantes} restante{p.restantes > 1 ? 's' : ''}
-        </p>
         {p.enRetard > 0 && <p class="alerte-texte">{p.enRetard} en retard</p>}
       </section>
 
@@ -86,7 +80,7 @@ export function Taches(props: { liste: ListeTache }) {
 
       {p.total === 0 && (
         <section class="carte">
-          <p>Aucune tâche dans cette liste. Ajoute-en une, ou importe ton fichier de voyage dans Réglages.</p>
+          <p>Aucune tâche dans cette liste. Ajoute-en une, ou importe ton fichier de voyage (Plus, puis « Sauvegarde et import »).</p>
         </section>
       )}
       {p.total > 0 && p.restantes === 0 && (

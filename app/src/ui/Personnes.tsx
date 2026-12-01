@@ -131,9 +131,9 @@ export function Personnes() {
   const enCours = edition === null || edition === 'nouveau' ? undefined : donnees.personnes.find((p) => p.id === edition);
 
   return (
-    <Page titre="Personnes" retour={{ href: '#/reglages', libelle: 'Réglages' }}>
+    <Page titre="Personnes" retour={{ href: '#/reglages', libelle: 'Plus' }}>
       <p class="discret">
-        Les personnes du voyage servent à choisir qui participe à chaque créneau. Leur âge, leur alimentation, leur mobilité et leur confort servent à signaler, dans « Quoi faire, quand ? », ce qui ne leur convient pas : ce sont des signalements, pas des interdits.
+        Les personnes du voyage servent à choisir qui participe à chaque créneau. Leur âge, leur alimentation, leur mobilité et leur confort servent à signaler, dans « Idées », ce qui ne leur convient pas : ce sont des signalements, pas des interdits.
       </p>
 
       {edition === 'nouveau' && <Edition key="nouveau" initial={personneVide(nouvelId('personne'))} nouveau onFini={() => definirEdition(null)} />}
@@ -150,7 +150,7 @@ export function Personnes() {
 
       {donnees.personnes.length === 0 && edition === null && (
         <section class="carte">
-          <p>Aucune personne. Ajoute-en une, ou importe ton fichier de voyage dans Réglages.</p>
+          <p>Aucune personne. Ajoute-en une, ou importe ton fichier de voyage (Plus, puis « Sauvegarde et import »).</p>
         </section>
       )}
 
@@ -180,7 +180,7 @@ export function Personnes() {
             )}
             {p.notes !== '' && <p class="discret">{p.notes}</p>}
             {edition === null && (
-              <button type="button" class="bouton secondaire petit" onClick={() => definirEdition(p.id)}>
+              <button type="button" class="bouton lien" onClick={() => definirEdition(p.id)}>
                 Modifier
               </button>
             )}

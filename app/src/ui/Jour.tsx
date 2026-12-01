@@ -6,14 +6,13 @@ import type { Creneau, Periode } from '../data/types.ts';
 import { LIBELLES_PERIODE } from '../data/types.ts';
 import type { ElementJour } from '../lib/creneaux.ts';
 import { deviseDuJour, elementsDuJour, estPrincipal, HEURE_PERIODE, idsParticipantsJour, periodeEffective, totauxJour, zoneDuJour } from '../lib/creneaux.ts';
-import { useMaintenant } from '../lib/horloge.ts';
 import type { Alerte } from '../lib/planning.ts';
 import { creneauxImposes, etapesDuJour } from '../lib/planning.ts';
 import { toutesLesAlertes } from '../lib/alertes.ts';
 import { ajouterJours, jourSemaine } from '../lib/sejour.ts';
-import { aujourdhuiIso, dateValide, formatDateHeureDansFuseau, formatDateIso, fuseauTelephone, instantLocal } from '../lib/temps.ts';
+import { dateValide, formatDateIso, fuseauTelephone, instantLocal } from '../lib/temps.ts';
 import { ChoixParticipants } from './ChoixParticipants.tsx';
-import { Page } from './commun.tsx';
+import { Page, Repli } from './commun.tsx';
 import { LigneImpose, LigneLibre, ResumeTotaux } from './LignesPlanning.tsx';
 import { lienJour, lienNouveauCreneau, lienQuoiFaire, lienSource } from './routeur.ts';
 
@@ -87,7 +86,6 @@ type Ligne = ElementJour | { cle: string; tri: number; vide: Periode };
 
 export function Jour(props: { jour: string }) {
   const { donnees } = useStore();
-  const maintenant = useMaintenant();
   const [ouvert, definirOuvert] = useState<Periode | null>(null);
   const jour = props.jour;
   const imposes = useMemo(() => creneauxImposes(donnees), [donnees]);
@@ -95,7 +93,7 @@ export function Jour(props: { jour: string }) {
 
   if (!dateValide(jour)) {
     return (
-      <Page titre="Jour introuvable" retour={{ href: '#/planning', libelle: 'Planning' }}>
+      <Page titre="Jour introuvable" retour={{ href: '#/planning', libelle: 'Programme' }}>
         <section class="carte">
           <p>Ce jour n'existe pas.</p>
         </section>
@@ -106,7 +104,6 @@ export function Jour(props: { jour: string }) {
   const zone = zoneDuJour(jour, donnees.etapes, fuseauTelephone());
   const devise = deviseDuJour(donnees, jour);
   const etapes = etapesDuJour(jour, donnees.etapes);
-  const aujourdhui = aujourdhuiIso();
 
   const elements = elementsDuJour(donnees, jour, imposes);
   const actifs = elements.filter((e) => !('libre' in e) || e.libre.statut !== 'fait');
@@ -123,42 +120,19 @@ export function Jour(props: { jour: string }) {
   const clesImposesDuJour = new Set(imposes.filter((s) => s.jour === jour).map((s) => `${s.genre}:${s.id}`));
   const alertesJour = alertes.filter((a) => a.jour === jour || (a.genre !== undefined && a.id !== undefined && clesImposesDuJour.has(`${a.genre}:${a.id}`)));
 
-  const prochain = jour === aujourdhui ? actifs.find((e) => ('impose' in e ? e.impose.debutMs !== null && e.impose.debutMs > maintenant : e.tri > maintenant && e.tri !== Infinity)) : undefined;
   const totaux = totauxJour(donnees, jour, imposes);
   const idsJour = idsParticipantsJour(donnees, jour);
+  const nomsJour = donnees.personnes.filter((p) => idsJour.includes(p.id)).map((p) => p.prenom);
 
   return (
-    <Page titre={`${jourSemaine(jour)} ${formatDateIso(jour)}`} retour={{ href: '#/planning', libelle: 'Planning' }}>
-      <div class="rangee">
-        <a class="bouton secondaire petit" href={lienJour(ajouterJours(jour, -1))}>
-          ‹ Veille
-        </a>
-        <a class="bouton secondaire petit" href={lienJour(ajouterJours(jour, 1))}>
-          Lendemain ›
-        </a>
-      </div>
+    <Page titre={`${jourSemaine(jour)} ${formatDateIso(jour)}`} retour={{ href: '#/planning', libelle: 'Programme' }}>
       {etapes.length > 0 && <p class="discret">{etapes.map((e) => e.nom).join(' → ')}</p>}
 
-      {prochain && (
-        <section class="carte">
-          <h2>Prochaine chose</h2>
-          {'impose' in prochain ? (
-            <>
-              <strong>{prochain.impose.titre}</strong>
-              <span>{prochain.impose.debutMs !== null ? formatDateHeureDansFuseau(prochain.impose.debutMs, prochain.impose.fuseau) : ''}</span>
-            </>
-          ) : (
-            <>
-              <strong>{prochain.libre.titre}</strong>
-              <span>{formatDateHeureDansFuseau(prochain.tri, prochain.libre.fuseau)}</span>
-            </>
-          )}
-        </section>
-      )}
-
       {alertesJour.length > 0 && (
-        <section class="message attention" role="status" aria-label="À surveiller ce jour">
-          <strong>À surveiller ({alertesJour.length})</strong>
+        <details class="message attention" aria-label="À surveiller ce jour">
+          <summary>
+            <strong>À surveiller ({alertesJour.length})</strong>
+          </summary>
           <ul>
             {alertesJour.map((a) => (
               <li key={a.cle}>
@@ -172,17 +146,47 @@ export function Jour(props: { jour: string }) {
               </li>
             ))}
           </ul>
-        </section>
+        </details>
       )}
 
-      <section class="carte">
-        <h2>Cette journée</h2>
-        <ResumeTotaux totaux={totaux} />
+      <section class="carte jour">
+        {lignes.filter((l) => !('vide' in l)).length === 0 && <p class="discret">Rien de prévu ce jour.</p>}
+        {lignes.map((l) => {
+          if ('vide' in l) return null;
+          if ('impose' in l) return <LigneImpose key={l.cle} c={l.impose} />;
+          return <LigneLibre key={l.cle} c={l.libre} alternatif={l.alternatif} donnees={donnees} onFait={() => void basculerCreneauFait(l.libre.id)} />;
+        })}
+        {ouvert !== null ? (
+          <AjoutRapide jour={jour} periode={ouvert} zone={zone} devise={devise} onFini={() => definirOuvert(null)} />
+        ) : (
+          <div class="ajout-moments">
+            <span class="discret">Ajouter :</span>
+            {lignes.map((l) =>
+              'vide' in l ? (
+                <button type="button" class="chip" key={l.cle} onClick={() => definirOuvert(l.vide)}>
+                  {LIBELLES_PERIODE[l.vide]}
+                </button>
+              ) : null,
+            )}
+          </div>
+        )}
       </section>
 
+      <a class="lien-discret" href={lienNouveauCreneau(jour)}>
+        Ajouter avec une heure précise ›
+      </a>
+
+      <div class="rangee">
+        <a class="bouton secondaire petit" href={lienJour(ajouterJours(jour, -1))}>
+          ‹ Veille
+        </a>
+        <a class="bouton secondaire petit" href={lienJour(ajouterJours(jour, 1))}>
+          Lendemain ›
+        </a>
+      </div>
+
       {donnees.personnes.length > 0 && (
-        <section class="carte">
-          <h2>Qui est là ?</h2>
+        <Repli titre="Qui est là ?" detail={nomsJour.length > 3 ? `${nomsJour.length} personnes` : nomsJour.join(', ')}>
           <ChoixParticipants
             personnes={donnees.personnes}
             valeur={idsJour}
@@ -193,29 +197,12 @@ export function Jour(props: { jour: string }) {
               Tout le monde
             </button>
           )}
-        </section>
+        </Repli>
       )}
 
-      <section class="carte jour">
-        {lignes.map((l) => {
-          if ('vide' in l) {
-            return ouvert === l.vide ? (
-              <AjoutRapide key={l.cle} jour={jour} periode={l.vide} zone={zone} devise={devise} onFini={() => definirOuvert(null)} />
-            ) : (
-              <button type="button" class="creneau-vide" key={l.cle} onClick={() => definirOuvert(l.vide)}>
-                <strong>{LIBELLES_PERIODE[l.vide]}</strong>
-                <span class="discret">Rien de prévu · toucher pour ajouter</span>
-              </button>
-            );
-          }
-          if ('impose' in l) return <LigneImpose key={l.cle} c={l.impose} />;
-          return <LigneLibre key={l.cle} c={l.libre} alternatif={l.alternatif} donnees={donnees} onFait={() => void basculerCreneauFait(l.libre.id)} />;
-        })}
-      </section>
-
-      <a class="bouton" href={lienNouveauCreneau(jour)}>
-        Ajouter un créneau précis
-      </a>
+      <Repli titre="Résumé de la journée">
+        <ResumeTotaux totaux={totaux} />
+      </Repli>
 
       {faits.length > 0 && (
         <details class="carte details-faites">

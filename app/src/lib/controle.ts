@@ -68,7 +68,7 @@ export function pointsControle(d: Donnees, lieux: Lieu[], pratique: FichePratiqu
     niveau: sauvegarde.niveau === 'ok' ? 'ok' : sauvegarde.niveau === 'vide' ? 'info' : 'attention',
     titre: sauvegarde.titre,
     detail: sauvegarde.detail,
-    lien: '#/reglages',
+    lien: '#/reglages/donnees',
     libelleLien: 'Sauvegarder',
   });
 

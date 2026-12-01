@@ -105,7 +105,7 @@ function Editeur(props: { initial: Logement; nouveau: boolean; etapes: Etape[] }
   const lienOuvrable = lienSur(saisie.lien);
 
   return (
-    <Page titre={props.nouveau ? 'Nouveau logement' : 'Modifier le logement'} retour={{ href: '#/sejour', libelle: 'Séjour' }}>
+    <Page titre={props.nouveau ? 'Nouveau logement' : 'Modifier le logement'} retour={{ href: '#/sejour', libelle: 'Logements' }}>
       <form class="formulaire" onSubmit={enregistrer} noValidate>
         <ListeErreurs erreurs={tentative && 'erreurs' in resultat ? resultat.erreurs : []} />
 
@@ -203,7 +203,7 @@ export function FormulaireLogement(props: { id: string; etapeId?: string }) {
   const existant = nouveau ? undefined : donnees.logements.find((l) => l.id === props.id);
   if (!nouveau && !existant) {
     return (
-      <Page titre="Logement introuvable" retour={{ href: '#/sejour', libelle: 'Séjour' }}>
+      <Page titre="Logement introuvable" retour={{ href: '#/sejour', libelle: 'Logements' }}>
         <section class="carte">
           <p>Ce logement n'existe pas (ou a été supprimé).</p>
         </section>
@@ -213,7 +213,7 @@ export function FormulaireLogement(props: { id: string; etapeId?: string }) {
   const etapes = etapesTriees(donnees.etapes);
   if (nouveau && etapes.length === 0) {
     return (
-      <Page titre="Nouveau logement" retour={{ href: '#/sejour', libelle: 'Séjour' }}>
+      <Page titre="Nouveau logement" retour={{ href: '#/sejour', libelle: 'Logements' }}>
         <section class="carte">
           <p>Un logement appartient à une étape. Crée d'abord une étape.</p>
           <a class="bouton" href="#/sejour/etape/nouveau">

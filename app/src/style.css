@@ -1,36 +1,55 @@
-/* Couleurs : clair par défaut, sombre automatique selon le réglage de l'iPhone */
+/* ==========================================================================
+   « On fait quoi ? » : feuille de style unique.
+   Esprit : iOS. Titres larges, listes groupées, barre du bas flottante et translucide,
+   couleurs douces, texte aéré. Clair par défaut, sombre automatique (réglage de l'iPhone).
+   ========================================================================== */
+
 :root {
-  --fond: #f2f5f5;
-  --carte: #ffffff;
-  --texte: #182126;
-  --texte-doux: #52626a;
-  --bord: #e2e8ea;
-  --accent-pale: #e4f2f3; /* fond des boutons secondaires et des éléments choisis */
-  --ombre: 0 1px 2px rgba(16, 40, 45, 0.05), 0 6px 18px rgba(16, 40, 45, 0.05);
-  --segment-actif: #ffffff;
-  --accent: #0e7c86; /* identique à vite.config.ts */
-  --accent-texte: #0b6169; /* accent utilisé comme couleur de texte (contraste suffisant) */
-  --sur-accent: #ffffff;
-  --ok: #17692f;
-  --attention: #8a4f00;
-  --alerte: #b42318;
   color-scheme: light dark;
+
+  --fond: #f2f4f5;
+  --carte: #ffffff;
+  --carte-2: #f6f7f8; /* fond d'une sous-carte */
+  --texte: #1c1c1e;
+  --texte-doux: #636366;
+  --texte-faible: #8e8e93; /* chevrons, cases vides */
+  --sep: rgba(60, 60, 67, 0.16); /* filets fins entre deux lignes */
+  --bord: var(--sep);
+  --remplissage: rgba(118, 118, 128, 0.12); /* fond des champs et des puces */
+  --accent: #0e7c86; /* identique à vite.config.ts */
+  --accent-texte: #0b6169; /* l'accent quand il sert de couleur de texte (contraste suffisant) */
+  --accent-pale: rgba(14, 124, 134, 0.1);
+  --sur-accent: #ffffff;
+  --ok: #1f7a35;
+  --attention: #98590a;
+  --alerte: #c9261a;
+  --segment-actif: #ffffff;
+  --verre: rgba(255, 255, 255, 0.74);
+  --ombre-flottante: 0 10px 32px rgba(20, 40, 45, 0.14), 0 0 0 0.5px rgba(20, 40, 45, 0.08);
+
+  --rayon: 20px;
+  --rayon-moyen: 14px;
+  --police: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --fond: #0f1417; /* identique à vite.config.ts */
-    --carte: #172026;
-    --texte: #eef3f4;
-    --texte-doux: #a3b3b9;
-    --bord: #26323a;
-    --accent-pale: #14323a;
-    --ombre: none;
-    --segment-actif: #24464f;
+    --carte: #182126;
+    --carte-2: #1e2a30;
+    --texte: #f2f4f5;
+    --texte-doux: #a5b2b8;
+    --texte-faible: #6f7f86;
+    --sep: rgba(235, 242, 245, 0.13);
+    --remplissage: rgba(130, 150, 160, 0.2);
     --accent-texte: #5ad2da;
+    --accent-pale: rgba(90, 210, 218, 0.14);
     --ok: #5fd38a;
     --attention: #f0b252;
     --alerte: #ff8a7a;
+    --segment-actif: #33444c;
+    --verre: rgba(24, 33, 38, 0.74);
+    --ombre-flottante: 0 10px 32px rgba(0, 0, 0, 0.5), 0 0 0 0.5px rgba(255, 255, 255, 0.1);
   }
 }
 
@@ -47,11 +66,33 @@ body {
   min-height: 100dvh;
   background: var(--fond);
   color: var(--texte);
-  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif;
-  font-size: 16px;
-  line-height: 1.45;
+  font-family: var(--police);
+  font-size: 17px;
+  line-height: 1.42;
+  letter-spacing: -0.005em;
+  -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
+}
+
+/* Sous l'heure et la batterie de l'iPhone (appli installée) : une bande pleine, pour que l'heure reste lisible
+   quand la page défile dessous. Elle n'existe pas (hauteur 0) quand le système réserve déjà cette zone. */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: env(safe-area-inset-top);
+  background: var(--accent);
+  z-index: 60;
+  pointer-events: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  body::before {
+    background: var(--fond);
+  }
 }
 
 h1,
@@ -66,61 +107,79 @@ a {
   text-underline-offset: 3px;
 }
 
-/* ---------- Bandeau du haut ---------- */
-/* Il passe sous l'heure de l'iPhone ; le texte blanc reste lisible en clair et en sombre */
+a,
+button,
+summary {
+  transition: opacity 0.15s ease;
+}
+
+a:active,
+button:active,
+summary:active {
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+/* ---------- Titre de la page ---------- */
 .entete {
-  background: var(--accent);
-  color: var(--sur-accent);
-  padding: calc(env(safe-area-inset-top) + 10px) max(16px, env(safe-area-inset-right)) 14px max(16px, env(safe-area-inset-left));
+  max-width: 560px;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 8px) max(20px, env(safe-area-inset-right)) 4px max(20px, env(safe-area-inset-left));
 }
 
 .entete h1 {
-  font-size: 24px;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  margin: 4px 0 2px;
+  font-size: 34px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.024em;
 }
 
 .retour {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
-  margin-top: -6px;
-  color: var(--sur-accent);
+  min-height: 44px;
+  margin-left: -4px;
+  color: var(--accent-texte);
   text-decoration: none;
-  font-size: 16px;
-  opacity: 0.9;
+  font-size: 17px;
 }
 
 /* ---------- Contenu ---------- */
 .contenu {
   max-width: 560px;
   margin: 0 auto;
-  padding: 16px max(16px, env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 96px) max(16px, env(safe-area-inset-left));
+  padding: 10px max(16px, env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 120px) max(16px, env(safe-area-inset-left));
   display: grid;
-  gap: 14px;
+  gap: 16px;
 }
 
 .carte {
-  background: var(--carte);
-  border: 1px solid var(--bord);
-  border-radius: 18px;
-  box-shadow: var(--ombre);
-  padding: 16px;
   display: grid;
-  gap: 10px;
+  gap: 12px;
+  padding: 18px;
+  border-radius: var(--rayon);
+  background: var(--carte);
 }
 
 .carte h2 {
-  font-size: 17px;
-  font-weight: 650;
-  letter-spacing: -0.005em;
+  font-size: 20px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.014em;
 }
 
 .carte h3,
 .formulaire h3 {
+  margin-top: 6px;
   font-size: 15px;
-  font-weight: 650;
-  margin-top: 8px;
+  font-weight: 600;
+  color: var(--texte-doux);
 }
 
 .carte-lien {
@@ -129,33 +188,41 @@ a {
 }
 
 .estompee {
-  opacity: 0.6;
+  opacity: 0.55;
 }
 
 .discret {
   color: var(--texte-doux);
   font-size: 15px;
+  overflow-wrap: anywhere;
 }
 
 .note {
+  padding: 0 6px;
   color: var(--texte-doux);
-  font-size: 15px;
+  font-size: 13px;
+  line-height: 1.4;
 }
 
-/* ---------- Barre de navigation du bas ---------- */
+/* ---------- Barre du bas : flottante et translucide ---------- */
 .navigation {
   position: fixed;
   left: 0;
   right: 0;
-  bottom: 0;
-  z-index: 10;
+  bottom: calc(env(safe-area-inset-bottom) + 8px);
+  z-index: 40;
+  width: calc(100% - 32px);
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 5px;
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  background: color-mix(in srgb, var(--carte) 86%, transparent);
-  -webkit-backdrop-filter: saturate(1.5) blur(16px);
-  backdrop-filter: saturate(1.5) blur(16px);
-  border-top: 1px solid var(--bord);
-  padding-bottom: env(safe-area-inset-bottom);
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  border-radius: 32px;
+  background: var(--verre);
+  -webkit-backdrop-filter: saturate(1.8) blur(26px);
+  backdrop-filter: saturate(1.8) blur(26px);
+  box-shadow: var(--ombre-flottante);
 }
 
 .navigation a {
@@ -164,73 +231,90 @@ a {
   align-items: center;
   justify-content: center;
   gap: 2px;
-  min-height: 58px;
-  padding: 6px 2px;
+  min-height: 52px;
+  padding: 5px 0 4px;
+  border-radius: 26px;
   color: var(--texte-doux);
   text-decoration: none;
-  font-size: 10.5px;
-  letter-spacing: -0.01em;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0;
   white-space: nowrap;
 }
 
+.navigation svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 1.7;
+}
+
 .navigation a.actif {
+  background: var(--accent-pale);
   color: var(--accent-texte);
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .navigation a.actif svg {
-  stroke-width: 2.4;
+  stroke-width: 2.1;
 }
 
-/* ---------- Boutons ---------- */
+/* ---------- Boutons : un seul bouton plein par écran, les autres en teinte pâle ---------- */
 .bouton {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
   min-height: 50px;
-  padding: 10px 16px;
-  border: 1px solid var(--accent);
-  border-radius: 14px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 16px;
   background: var(--accent);
   color: var(--sur-accent);
   font: inherit;
   font-weight: 600;
+  line-height: 1.25;
   text-align: center;
   text-decoration: none;
   cursor: pointer;
 }
 
-.bouton:active {
-  filter: brightness(0.9);
-}
-
 .bouton:disabled {
-  opacity: 0.45;
+  opacity: 0.4;
   cursor: default;
 }
 
 .bouton.secondaire {
   background: var(--accent-pale);
   color: var(--accent-texte);
-  border-color: transparent;
 }
 
 .bouton.danger {
-  background: color-mix(in srgb, var(--alerte) 9%, transparent);
+  background: color-mix(in srgb, var(--alerte) 10%, transparent);
   color: var(--alerte);
-  border-color: transparent;
 }
 
 .bouton.petit {
   min-height: 44px;
-  font-size: 15px;
+  padding: 8px 16px;
+  font-size: 16px;
+}
+
+/* Action discrète dans une carte : du texte teinté, sans fond (« Modifier », « Ouvrir la journée ») */
+.bouton.lien {
+  justify-content: flex-start;
+  width: auto;
+  justify-self: start;
+  min-height: 44px;
+  padding: 0 4px;
+  background: none;
+  color: var(--accent-texte);
+  font-weight: 500;
 }
 
 .rangee {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: 10px;
 }
 
 .rangee-boutons {
@@ -246,43 +330,157 @@ a {
 
 .pile {
   display: grid;
+  gap: 10px;
+}
+
+.lien-discret {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 44px;
+  padding: 0 6px;
+  color: var(--accent-texte);
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.bouton-texte {
+  justify-self: start;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--texte-doux);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* ---------- Listes groupées (comme les Réglages d'iOS) ---------- */
+.liste {
+  display: grid;
+  border-radius: var(--rayon);
+  background: var(--carte);
+  overflow: hidden;
+}
+
+.rang {
+  position: relative;
+  display: flex;
+  align-items: center;
   gap: 12px;
+  min-height: 54px;
+  padding: 10px 16px;
+  color: var(--texte);
+  text-decoration: none;
+}
+
+.rang + .rang::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 0;
+  height: 0.5px;
+  background: var(--sep);
+}
+
+a.rang::after {
+  content: '›';
+  flex: none;
+  margin-left: 2px;
+  color: var(--texte-faible);
+  font-size: 24px;
+  line-height: 1;
+}
+
+.rang-texte {
+  display: grid;
+  gap: 1px;
+  flex: 1;
+  min-width: 0;
+}
+
+.rang-titre {
+  font-weight: 500;
+}
+
+.rang-detail {
+  color: var(--texte-doux);
+  font-size: 14px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.rang-valeur {
+  flex: none;
+  color: var(--texte-doux);
+  font-size: 16px;
+}
+
+.rang.alerte .rang-titre,
+.rang.alerte .rang-valeur {
+  color: var(--alerte);
+}
+
+.rang-principal .rang-titre {
+  color: var(--accent-texte);
+  font-weight: 600;
+}
+
+/* Liste posée à l'intérieur d'une carte */
+.liste.interne {
+  background: var(--carte-2);
+  border-radius: var(--rayon-moyen);
+}
+
+/* En-tête de section, au-dessus d'une liste */
+.section-titre {
+  padding: 8px 8px 0;
+  color: var(--texte-doux);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
 }
 
 /* ---------- Compteur ---------- */
 .compteur-titre {
+  color: var(--texte-doux);
   font-size: 15px;
   font-weight: 600;
-  color: var(--texte-doux);
+  letter-spacing: 0;
 }
 
 .chiffres {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 8px;
+  padding: 6px 0 2px;
   text-align: center;
 }
 
 .chiffre {
   display: grid;
-  gap: 2px;
+  gap: 0;
 }
 
 .chiffre-valeur {
-  font-size: 36px;
-  font-weight: 650;
-  line-height: 1.1;
+  font-size: 44px;
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
 }
 
 .chiffre-unite {
-  font-size: 12px;
   color: var(--texte-doux);
+  font-size: 12px;
 }
 
 .compteur-etat {
-  font-size: 19px;
-  font-weight: 650;
+  font-size: 20px;
+  font-weight: 600;
 }
 
 .compteur-etat.attention {
@@ -297,7 +495,7 @@ a {
   padding: 0;
   display: grid;
   gap: 4px;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .compteur-details li:first-child {
@@ -315,7 +513,7 @@ a {
 .vol-trajet {
   font-size: 24px;
   font-weight: 650;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
 }
 
 .etiquettes {
@@ -327,22 +525,35 @@ a {
 
 .etiquette {
   display: inline-block;
+  justify-self: start;
   padding: 2px 10px;
-  border: 1px solid var(--bord);
   border-radius: 999px;
-  font-size: 13px;
+  background: var(--remplissage);
   color: var(--texte-doux);
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .etiquette.attention {
-  border-color: var(--attention);
+  background: color-mix(in srgb, var(--attention) 14%, transparent);
   color: var(--attention);
+}
+
+.etiquette.ok {
+  background: color-mix(in srgb, var(--ok) 14%, transparent);
+  color: var(--ok);
+}
+
+.etiquette.alerte {
+  justify-self: start;
+  background: color-mix(in srgb, var(--alerte) 12%, transparent);
+  color: var(--alerte);
 }
 
 /* ---------- Formulaires ---------- */
 .formulaire {
   display: grid;
-  gap: 16px;
+  gap: 18px;
 }
 
 .champ {
@@ -352,17 +563,18 @@ a {
 }
 
 .champ-etiquette {
-  font-size: 14px;
-  font-weight: 600;
   color: var(--texte-doux);
+  font-size: 14px;
+  font-weight: 500;
 }
 
 .champ-aide {
-  font-size: 14px;
   color: var(--texte-doux);
+  font-size: 13px;
 }
 
 input[type='text'],
+input[type='search'],
 input[type='url'],
 input[type='number'],
 input[type='date'],
@@ -373,13 +585,18 @@ textarea {
   width: 100%;
   min-width: 0;
   min-height: 48px;
-  padding: 10px 12px;
-  border: 1px solid var(--bord);
+  padding: 11px 14px;
+  border: 0;
   border-radius: 12px;
-  background: var(--fond);
+  background: var(--remplissage);
   color: var(--texte);
   font: inherit;
   font-size: 17px; /* 16 px minimum : évite le zoom automatique d'iOS */
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--texte-faible);
 }
 
 textarea {
@@ -390,8 +607,9 @@ input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 .bouton:focus-visible,
-a:focus-visible {
-  outline: 3px solid var(--accent-texte);
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -406,14 +624,15 @@ fieldset.groupe {
   gap: 12px;
   margin: 0;
   min-width: 0;
-  padding: 12px;
-  border: 1px solid var(--bord);
-  border-radius: 14px;
+  padding: 14px;
+  border: 1px solid var(--sep);
+  border-radius: var(--rayon-moyen);
+  background: none;
 }
 
 fieldset.groupe legend {
-  padding: 0 6px;
-  font-weight: 650;
+  padding: 0 4px;
+  font-weight: 600;
 }
 
 .interrupteur,
@@ -421,14 +640,14 @@ fieldset.groupe legend {
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: 52px;
+  min-height: 50px;
 }
 
 .interrupteur input,
 .choix input {
   flex: none;
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   accent-color: var(--accent);
 }
 
@@ -436,9 +655,8 @@ fieldset.groupe legend {
 .message {
   display: grid;
   gap: 8px;
-  padding: 12px 14px;
-  border: 1px solid transparent;
-  border-radius: 14px;
+  padding: 14px 16px;
+  border-radius: 16px;
   background: var(--carte);
   font-size: 15px;
 }
@@ -449,13 +667,11 @@ fieldset.groupe legend {
 }
 
 .message.erreur {
-  background: color-mix(in srgb, var(--alerte) 9%, var(--carte));
-  border-color: color-mix(in srgb, var(--alerte) 35%, transparent);
+  background: color-mix(in srgb, var(--alerte) 10%, var(--carte));
 }
 
 .message.ok {
-  background: color-mix(in srgb, var(--ok) 9%, var(--carte));
-  border-color: color-mix(in srgb, var(--ok) 35%, transparent);
+  background: color-mix(in srgb, var(--ok) 10%, var(--carte));
 }
 
 .message.info {
@@ -463,8 +679,7 @@ fieldset.groupe legend {
 }
 
 .message.attention {
-  background: color-mix(in srgb, var(--attention) 10%, var(--carte));
-  border-color: color-mix(in srgb, var(--attention) 35%, transparent);
+  background: color-mix(in srgb, var(--attention) 11%, var(--carte));
 }
 
 .attention-texte {
@@ -472,33 +687,40 @@ fieldset.groupe legend {
   font-weight: 600;
 }
 
-/* Bascule Vols / Trajets */
+.alerte-texte {
+  color: var(--alerte);
+  font-weight: 600;
+}
+
+/* Bascule à deux volets, comme un contrôle segmenté d'iOS */
 .segments {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 4px;
-  padding: 4px;
-  background: var(--accent-pale);
-  border-radius: 14px;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 13px;
+  background: var(--remplissage);
 }
 
 .segments a {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  border-radius: 11px;
-  color: var(--accent-texte);
+  min-height: 40px;
+  border-radius: 10px;
+  color: var(--texte);
   text-decoration: none;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 500;
 }
 
 .segments a.actif {
   background: var(--segment-actif);
-  box-shadow: 0 1px 3px rgba(16, 40, 45, 0.15);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
+  font-weight: 600;
 }
 
-/* Planning complet : créneaux libres, jour, participants */
+/* ---------- Puces (participants, filtres) ---------- */
 .chips {
   display: flex;
   flex-wrap: wrap;
@@ -509,25 +731,43 @@ fieldset.groupe legend {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 44px;
+  min-height: 42px;
   padding: 6px 14px;
-  border: 1px solid var(--bord);
   border-radius: 999px;
+  background: var(--remplissage);
   cursor: pointer;
 }
 
 .chip input {
-  width: 22px;
-  height: 22px;
-  accent-color: var(--accent);
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.chip {
+  position: relative;
 }
 
 .chip.choisi {
-  border-color: var(--accent-texte);
   background: var(--accent-pale);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+  color: var(--accent-texte);
   font-weight: 600;
 }
 
+.chip.choisi::before {
+  content: '✓';
+  font-weight: 700;
+}
+
+.chip:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Planning, créneaux ---------- */
 .creneau-libre.avec-case {
   grid-template-columns: 48px 72px 1fr;
   align-items: start;
@@ -549,8 +789,8 @@ fieldset.groupe legend {
 }
 
 .plan-b {
-  font-size: 14px;
   color: var(--accent-texte);
+  font-size: 14px;
 }
 
 .creneau-vide {
@@ -562,7 +802,7 @@ fieldset.groupe legend {
   min-height: 52px;
   padding: 8px 0;
   border: 0;
-  border-top: 1px dashed var(--bord);
+  border-top: 0.5px dashed var(--texte-faible);
   background: none;
   color: inherit;
   font: inherit;
@@ -574,14 +814,15 @@ fieldset.groupe legend {
   display: grid;
   gap: 12px;
   padding: 12px 0;
-  border-top: 1px solid var(--bord);
+  border-top: 0.5px solid var(--sep);
 }
 
 .plus-options summary {
   display: flex;
   align-items: center;
   min-height: 44px;
-  font-weight: 600;
+  color: var(--accent-texte);
+  font-weight: 500;
   cursor: pointer;
 }
 
@@ -597,39 +838,102 @@ fieldset.groupe legend {
   text-decoration: none;
 }
 
-/* Check-lists */
+.creneau {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 0.5px solid var(--sep);
+  color: inherit;
+  text-decoration: none;
+}
+
+.creneau-heure {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.creneau-heure strong {
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.creneau-heure .discret {
+  font-size: 13px;
+}
+
+.creneau-corps {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.creneau-corps .discret,
+.creneau-corps .attention-texte {
+  font-size: 14px;
+}
+
+.vol-lignes li {
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Check-lists : cases rondes, comme les Rappels d'iOS ---------- */
 .tache {
   display: grid;
-  grid-template-columns: 48px 1fr;
-  gap: 8px;
+  grid-template-columns: 44px 1fr;
+  gap: 6px;
   align-items: start;
-  padding: 10px 0;
-  border-top: 1px solid var(--bord);
+  padding: 8px 0;
+  border-top: 0.5px solid var(--sep);
+}
+
+.tache:first-of-type {
+  border-top: 0;
 }
 
 .tache.faite .tache-corps strong {
-  text-decoration: line-through;
   color: var(--texte-doux);
+  text-decoration: line-through;
 }
 
 .case {
-  display: grid;
-  place-items: center;
+  position: relative;
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 2px solid color-mix(in srgb, var(--accent-texte) 50%, transparent);
-  border-radius: 12px;
-  background: transparent;
-  color: var(--sur-accent);
-  font-size: 24px;
-  font-weight: 700;
+  border: 0;
+  background: none;
+  font-size: 0;
   cursor: pointer;
 }
 
-.case[aria-checked='true'] {
+.case::before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  border: 1.75px solid var(--texte-faible);
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.case[aria-checked='true']::before {
   background: var(--accent);
   border-color: var(--accent);
+}
+
+.case[aria-checked='true']::after {
+  content: '';
+  position: absolute;
+  left: 16px;
+  top: 14px;
+  width: 7px;
+  height: 12px;
+  border: solid var(--sur-accent);
+  border-width: 0 2.2px 2.2px 0;
+  transform: rotate(45deg);
 }
 
 .tache-corps {
@@ -637,9 +941,14 @@ fieldset.groupe legend {
   gap: 2px;
   min-width: 0;
   min-height: 44px;
+  padding-top: 8px;
   color: inherit;
   text-decoration: none;
   overflow-wrap: anywhere;
+}
+
+.tache-corps strong {
+  font-weight: 500;
 }
 
 .apercu-note {
@@ -649,26 +958,14 @@ fieldset.groupe legend {
   overflow: hidden;
 }
 
-.etiquette.alerte {
-  justify-self: start;
-  border-color: var(--alerte);
-  color: var(--alerte);
-  font-weight: 600;
-}
-
-.alerte-texte {
-  color: var(--alerte);
-  font-weight: 700;
-}
-
 .titre-retard {
   color: var(--alerte);
 }
 
 .barre {
-  height: 14px;
+  height: 6px;
   border-radius: 999px;
-  background: var(--bord);
+  background: var(--remplissage);
   overflow: hidden;
 }
 
@@ -684,72 +981,88 @@ fieldset.groupe legend {
   align-items: center;
   min-height: 44px;
   font-size: 17px;
-  font-weight: 650;
+  font-weight: 600;
   cursor: pointer;
 }
 
-/* Planning : un jour et ses créneaux imposés */
-.creneau {
-  display: grid;
-  grid-template-columns: 72px 1fr;
-  gap: 12px;
-  padding: 10px 0;
-  border-top: 1px solid var(--bord);
-  color: inherit;
-  text-decoration: none;
+/* Valise : rubriques repliables */
+.rubrique {
+  gap: 0;
+  padding: 0 18px;
 }
 
-.creneau-heure {
-  display: grid;
-  align-content: start;
-  gap: 2px;
+.rubrique summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.rubrique summary::-webkit-details-marker {
+  display: none;
+}
+
+.rubrique summary::after {
+  content: '›';
+  flex: none;
+  color: var(--texte-faible);
+  font-size: 24px;
+  line-height: 1;
+  transition: transform 0.18s ease;
+}
+
+.rubrique[open] summary::after {
+  transform: rotate(90deg);
+}
+
+.rubrique-nom {
+  flex: 1;
+  font-weight: 600;
+}
+
+.rubrique-compte {
+  color: var(--texte-doux);
+  font-size: 15px;
   font-variant-numeric: tabular-nums;
 }
 
-.creneau-heure strong {
-  font-size: 19px;
+.rubrique-compte.complete {
+  color: var(--ok);
 }
 
-.creneau-heure .discret {
-  font-size: 13px;
+.rubrique[open] {
+  padding-bottom: 6px;
 }
 
-.creneau-corps {
-  display: grid;
-  gap: 2px;
-  font-size: 16px;
-  min-width: 0;
-  overflow-wrap: anywhere;
+.rubrique[open] summary {
+  border-bottom: 0.5px solid var(--sep);
 }
 
-.creneau-corps .discret,
-.creneau-corps .attention-texte {
-  font-size: 14px;
+.rubrique .tache:first-of-type {
+  border-top: 0;
 }
 
-.vol-lignes li,
-.discret {
-  overflow-wrap: anywhere;
-}
-
-/* Un logement affiché à l'intérieur d'une étape */
+/* ---------- Sous-cartes, confirmation, mise à jour ---------- */
 .sous-carte {
   display: grid;
   gap: 4px;
-  padding: 12px;
-  border: 1px solid var(--bord);
-  border-radius: 14px;
+  padding: 14px;
+  border-radius: var(--rayon-moyen);
+  background: var(--carte-2);
   color: inherit;
   text-decoration: none;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .confirmation {
   display: grid;
   gap: 12px;
-  padding: 12px;
-  border: 1px solid var(--alerte);
-  border-radius: 14px;
+  padding: 14px;
+  border-radius: var(--rayon-moyen);
+  background: color-mix(in srgb, var(--alerte) 9%, var(--carte));
 }
 
 .maj p {
@@ -767,7 +1080,7 @@ fieldset.groupe legend {
   display: flex;
   gap: 12px;
   padding: 12px 0;
-  border-top: 1px solid var(--bord);
+  border-top: 0.5px solid var(--sep);
 }
 
 .ligne:first-child {
@@ -775,14 +1088,15 @@ fieldset.groupe legend {
 }
 
 .symbole {
-  flex: none;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
   display: grid;
+  flex: none;
   place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1.75px solid currentColor;
+  font-size: 14px;
   font-weight: 700;
-  border: 2px solid currentColor;
 }
 
 .ligne.ok .symbole {
@@ -794,30 +1108,30 @@ fieldset.groupe legend {
 }
 
 .ligne.neutre .symbole {
-  color: var(--texte-doux);
+  color: var(--texte-faible);
 }
 
 .ligne-titre {
-  font-size: 14px;
   color: var(--texte-doux);
+  font-size: 15px;
 }
 
 .ligne-valeur {
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .ligne-aide {
   margin-top: 4px;
-  font-size: 15px;
   color: var(--texte-doux);
+  font-size: 15px;
 }
 
 /* ---------- Fiches de lieux ---------- */
 .fait {
   display: grid;
   gap: 4px;
-  padding: 10px 0;
-  border-top: 1px solid var(--bord);
+  padding: 12px 0;
+  border-top: 0.5px solid var(--sep);
 }
 
 .fait:first-of-type {
@@ -825,11 +1139,11 @@ fieldset.groupe legend {
 }
 
 .fait-titre {
-  font-size: 13px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   color: var(--texte-doux);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
 }
 
 .fait-valeur {
@@ -840,8 +1154,8 @@ fieldset.groupe legend {
 }
 
 .source {
-  font-size: 13px;
   color: var(--texte-doux);
+  font-size: 13px;
 }
 
 .source a {
@@ -854,11 +1168,11 @@ fieldset.groupe legend {
 }
 
 .horaires th {
-  text-align: left;
-  font-weight: 600;
-  text-transform: capitalize;
-  padding: 3px 12px 3px 0;
   width: 1%;
+  padding: 3px 12px 3px 0;
+  text-align: left;
+  font-weight: 500;
+  text-transform: capitalize;
   white-space: nowrap;
 }
 
@@ -868,16 +1182,6 @@ fieldset.groupe legend {
 
 .horaires tr.jour-choisi {
   font-weight: 700;
-}
-
-.etiquette.ok {
-  border-color: var(--ok);
-  color: var(--ok);
-}
-
-.etiquette.alerte {
-  border-color: var(--alerte);
-  color: var(--alerte);
 }
 
 .ouverture {
@@ -894,7 +1198,9 @@ fieldset.groupe legend {
 
 .proposition h3 {
   margin: 0;
+  color: var(--texte);
   font-size: 18px;
+  font-weight: 650;
 }
 
 .proposition .titre-ligne {
@@ -909,25 +1215,24 @@ fieldset.groupe legend {
   font-weight: 700;
 }
 
-/* Étape 9 : prix pour un groupe, tarifs selon l'âge, rubrique Pratique */
 .prix-groupe {
   display: grid;
   gap: 2px;
 }
 
 .liste-simple {
-  margin: 4px 0 0;
-  padding-left: 18px;
   display: grid;
   gap: 2px;
+  margin: 4px 0 0;
+  padding-left: 18px;
 }
 
 .carte-interne {
   display: grid;
   gap: 12px;
-  padding: 12px;
-  border: 1px solid var(--bord);
-  border-radius: 12px;
+  padding: 14px;
+  border-radius: var(--rayon-moyen);
+  background: var(--carte-2);
 }
 
 /* ---------- Partage, agenda, planning reçu, contrôle avant le départ ---------- */
@@ -936,14 +1241,14 @@ fieldset.groupe legend {
   width: min(100%, 360px);
   height: auto;
   margin: 8px auto;
-  border-radius: 8px;
+  border-radius: 12px;
 }
 
 .etapes-liste {
-  margin: 8px 0;
-  padding-left: 22px;
   display: grid;
   gap: 8px;
+  margin: 8px 0;
+  padding-left: 22px;
 }
 
 .jour-recu {
@@ -955,12 +1260,12 @@ fieldset.groupe legend {
   display: grid;
   grid-template-columns: 72px 1fr;
   gap: 4px 12px;
-  padding: 10px 0;
-  border-top: 1px solid var(--bord);
+  padding: 12px 0;
+  border-top: 0.5px solid var(--sep);
 }
 
 .evenement-recu .heure {
-  font-weight: 700;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
@@ -968,67 +1273,7 @@ fieldset.groupe legend {
   grid-column: 2;
 }
 
-/* ---------- Valise : rubriques repliables ---------- */
-.rubrique {
-  gap: 0;
-  padding: 0 16px;
-}
-
-.rubrique summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 54px;
-  list-style: none;
-  cursor: pointer;
-}
-
-.rubrique summary::-webkit-details-marker {
-  display: none;
-}
-
-.rubrique summary::after {
-  content: '›';
-  flex: none;
-  font-size: 22px;
-  line-height: 1;
-  color: var(--texte-doux);
-  transition: transform 0.15s;
-}
-
-.rubrique[open] summary::after {
-  transform: rotate(90deg);
-}
-
-.rubrique-nom {
-  flex: 1;
-  font-weight: 650;
-}
-
-.rubrique-compte {
-  padding: 2px 10px;
-  border-radius: 999px;
-  background: var(--accent-pale);
-  color: var(--accent-texte);
-  font-size: 14px;
-  font-variant-numeric: tabular-nums;
-}
-
-.rubrique-compte.complete {
-  background: color-mix(in srgb, var(--ok) 14%, transparent);
-  color: var(--ok);
-}
-
-.rubrique[open] {
-  padding-bottom: 6px;
-}
-
-.rubrique .tache:first-of-type {
-  border-top: 1px solid var(--bord);
-}
-
-/* ---------- Accueil : raccourcis en tuiles ---------- */
+/* ---------- Accueil : raccourcis ---------- */
 .tuiles {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1038,19 +1283,17 @@ fieldset.groupe legend {
 .tuile {
   display: grid;
   align-content: start;
-  gap: 4px;
-  min-height: 84px;
-  padding: 14px;
-  border: 1px solid var(--bord);
-  border-radius: 18px;
+  gap: 6px;
+  min-height: 104px;
+  padding: 16px;
+  border-radius: var(--rayon);
   background: var(--carte);
-  box-shadow: var(--ombre);
   color: inherit;
   text-decoration: none;
 }
 
 .tuile strong {
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .tuile .discret {
@@ -1058,29 +1301,309 @@ fieldset.groupe legend {
   line-height: 1.3;
 }
 
-.tuile.alerte strong,
-.alerte-texte {
+.tuile.alerte strong {
   color: var(--alerte);
 }
 
-.lien-discret {
-  justify-self: start;
-  min-height: 44px;
-  display: inline-flex;
+/* ---------- Pastilles de statut (ex. 12 / 68) ---------- */
+.pastille {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--accent-pale);
+  color: var(--accent-texte);
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Carte repliée ---------- */
+.repli {
+  gap: 0;
+  padding: 0 18px;
+}
+
+.repli summary {
+  display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.repli summary::-webkit-details-marker {
+  display: none;
+}
+
+.repli summary::after {
+  content: '›';
+  flex: none;
+  color: var(--texte-faible);
+  font-size: 24px;
+  line-height: 1;
+  transition: transform 0.18s ease;
+}
+
+.repli[open] summary::after {
+  transform: rotate(90deg);
+}
+
+.repli-titre {
+  flex: 1;
+  font-weight: 600;
+}
+
+.repli-detail {
+  color: var(--texte-doux);
+  font-size: 15px;
+}
+
+.repli-corps {
+  display: grid;
+  gap: 12px;
+  padding: 4px 0 18px;
+}
+
+/* ---------- Accueil : l'essentiel ---------- */
+.carte-entete {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.compteur-ligne {
+  font-weight: 600;
+}
+
+.apercu {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.apercu li {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.apercu-heure {
+  color: var(--texte-doux);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.apercu-titre {
+  overflow-wrap: anywhere;
+}
+
+.lien-carte {
   color: var(--accent-texte);
   font-size: 15px;
+  font-weight: 500;
+}
+
+.tuile-titre {
+  color: var(--texte-doux);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.tuile-valeur {
+  font-size: 34px;
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.tuile-valeur small {
+  color: var(--texte-doux);
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.tuile-note {
+  color: var(--texte-doux);
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.tuile.alerte .tuile-note {
+  color: var(--alerte);
+  font-weight: 600;
+}
+
+/* ---------- Programme : une ligne par jour ---------- */
+.jour-ligne {
+  min-height: 64px;
+}
+
+.date-bloc {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  line-height: 1.1;
+}
+
+.date-bloc small {
+  color: var(--texte-doux);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.date-bloc strong {
+  font-size: 22px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.jour-ligne.aujourdhui .date-bloc small,
+.jour-ligne.aujourdhui .date-bloc strong {
+  color: var(--accent-texte);
+}
+
+.une-ligne {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.sr-seulement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+details.message > summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+details.message > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.message > summary::after {
+  content: ' ›';
+  color: var(--texte-doux);
+}
+
+details.message[open] > summary::after {
+  content: ' ⌄';
+}
+
+details.message[open] > summary {
+  margin-bottom: 8px;
+}
+
+/* ---------- Idées : recherche, puces, résultats compacts ---------- */
+.recherche-bloc {
+  display: grid;
+  gap: 12px;
+}
+
+input.recherche {
+  min-height: 52px;
+  padding-left: 16px;
+  border-radius: 16px;
+  background: var(--carte);
+}
+
+.chips.defilant {
+  flex-wrap: nowrap;
+  gap: 8px;
+  margin: 0 -16px;
+  padding: 0 16px 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.chips.defilant::-webkit-scrollbar {
+  display: none;
+}
+
+.chips.defilant .chip {
+  flex: none;
+  white-space: nowrap;
+}
+
+button.chip {
+  border: 0;
+  color: inherit;
+  font: inherit;
+}
+
+.proposition {
+  gap: 10px;
+}
+
+.proposition-lien {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: inherit;
   text-decoration: none;
 }
 
-.bouton-texte {
-  justify-self: start;
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--texte-doux);
-  font: inherit;
+.proposition-lien .etiquettes-ligne {
+  flex: none;
+  justify-content: flex-end;
+}
+
+.plus-detail summary,
+.a-savoir summary {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  color: var(--accent-texte);
   font-size: 15px;
+  font-weight: 500;
   cursor: pointer;
+}
+
+.plus-detail-corps {
+  display: grid;
+  gap: 8px;
+  padding: 4px 0 8px;
+  font-size: 15px;
+}
+
+.a-savoir {
+  padding: 0 6px;
+}
+
+.section-entete {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.section-entete .section-titre {
+  padding-bottom: 0;
+}
+
+.vol-carte .vol-trajet {
+  font-size: 22px;
+}
+
+.ajout-moments {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 0.5px solid var(--sep);
 }

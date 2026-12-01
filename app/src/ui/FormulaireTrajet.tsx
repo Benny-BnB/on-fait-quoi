@@ -139,7 +139,7 @@ function Editeur(props: { initial: Trajet; nouveau: boolean }) {
   }
 
   return (
-    <Page titre={props.nouveau ? 'Nouveau trajet' : 'Modifier le trajet'} retour={{ href: '#/trajets', libelle: 'Trajets' }}>
+    <Page titre={props.nouveau ? 'Nouveau trajet' : 'Modifier le trajet'} retour={{ href: '#/trajets', libelle: 'Vols et trajets' }}>
       <form class="formulaire" onSubmit={enregistrer} noValidate>
         <ListeErreurs erreurs={tentative ? problemes : []} />
 
@@ -296,7 +296,7 @@ export function FormulaireTrajet(props: { id: string; volId?: string }) {
   const existant = nouveau ? undefined : donnees.trajets.find((t) => t.id === props.id);
   if (!nouveau && !existant) {
     return (
-      <Page titre="Trajet introuvable" retour={{ href: '#/trajets', libelle: 'Trajets' }}>
+      <Page titre="Trajet introuvable" retour={{ href: '#/trajets', libelle: 'Vols et trajets' }}>
         <section class="carte">
           <p>Ce trajet n'existe pas (ou a été supprimé).</p>
         </section>

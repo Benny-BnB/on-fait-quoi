@@ -14,7 +14,7 @@ import { creneauDepuisLieu, demandeVide, fenetresVols, filtrerLieux, formatDista
 import { dateValide, formatDateIso, heureValide } from '../lib/temps.ts';
 import { BadgeOuverture, libelleDuree, libellePrix, PrixGroupe, resumeSources } from './AffichageLieu.tsx';
 import { ChoixListe } from './ChoixListe.tsx';
-import { Champ, Page } from './commun.tsx';
+import { Champ, Page, Repli } from './commun.tsx';
 import { aller, lienJour, lienLieu, lienNouveauLieu } from './routeur.ts';
 
 const TRIS: { cle: Tri; libelle: string }[] = [
@@ -36,58 +36,70 @@ function CartePropositon(props: { p: Proposition; taux: TauxChange[]; personnes:
   const { p } = props;
   const l = p.lieu;
   const sources = resumeSources(l);
+  const fort = p.avertissements.length > 0 || p.signalements.some((x) => x.fort);
+  const ouvert = p.ouvert.etat === 'oui' ? { texte: 'Ouvert', classe: 'ok' } : p.ouvert.etat === 'non' ? { texte: 'Fermé', classe: 'alerte' } : null;
   return (
     <article class="carte proposition">
       {props.surprise && <span class="etiquette">Idée tirée au hasard</span>}
-      <div class="titre-ligne">
-        <h3>{l.nom}</h3>
-        {p.souhait === 'prioritaire' && <span class="souhait-etoile">★ Prioritaire</span>}
-        {p.souhait === 'souhait' && <span class="souhait-etoile">Envie</span>}
-        {p.favori && <span class="souhait-etoile">♥ Favori</span>}
-        {p.fait && <span class="etiquette">Déjà fait</span>}
-      </div>
-      <span class="discret">
-        {[...l.categories.map((c) => LIBELLES_CATEGORIE[c]), l.quartier].filter((x) => x !== '').join(' · ')}
-      </span>
-      <span>
-        {l.duree ? `Durée : ${libelleDuree(l.duree)}` : 'Durée : '}
-        {!l.duree && <span class="attention-texte">à vérifier</span>}
-        {' · '}
-        {l.prix ? libellePrix(l.prix) : 'Prix : '}
-        {l.prix && libelleEuro(l.prix.min, l.prix.devise, props.taux) && ` (${libelleEuro(l.prix.min, l.prix.devise, props.taux)}${l.prix.max !== l.prix.min ? ` à ${libelleEuro(l.prix.max, l.prix.devise, props.taux)}` : ''})`}
-        {!l.prix && <span class="attention-texte">à vérifier</span>}
-        {l.prix && !l.prix.source.officielle && <span class="attention-texte"> (à vérifier)</span>}
-      </span>
-      {l.prix && props.personnes.length > 0 && <PrixGroupe prix={l.prix} personnes={props.personnes} taux={props.taux} />}
-      <div>
-        <span class="discret">Ouvert à ce moment ? </span>
-        <BadgeOuverture o={p.ouvert} />
-      </div>
-      {p.distanceKm !== null && <span class="discret">À {formatDistance(p.distanceKm)} du logement (à vol d'oiseau)</span>}
-      {l.incontournable && <span class="discret">Incontournable selon {l.incontournable.source.libelle}</span>}
-      {l.public && <span class="discret">Pour qui : {l.public.texte}</span>}
-      {p.affinites.length > 0 && <span class="discret">Mis en avant pour les {p.affinites.map((t) => LIBELLES_PLURIEL[t]).join(', ')} (priorités par catégorie, pas un avis sur le lieu).</span>}
-      {p.pourTous && <span class="discret">Convient à un groupe mélangé (selon la catégorie du lieu).</span>}
-      {p.avertissements.map((a) => (
-        <span class="attention-texte" key={a}>
-          {a}
+      <a class="proposition-lien" href={lienLieu(l.id)}>
+        <span class="rang-texte">
+          <span class="rang-titre">
+            {l.nom}
+            {p.souhait === 'prioritaire' && <span class="souhait-etoile"> ★</span>}
+            {p.favori && <span class="souhait-etoile"> ♥</span>}
+          </span>
+          <span class="rang-detail">{[...l.categories.slice(0, 2).map((c) => LIBELLES_CATEGORIE[c]), l.quartier].filter((x) => x !== '').join(' · ')}</span>
         </span>
-      ))}
-      {p.signalements.map((x) => (
-        <span class={x.fort ? 'attention-texte' : 'discret'} key={x.cle}>
-          {x.fort ? '⚠ ' : 'ℹ '}
-          {x.texte}
+        <span class="etiquettes-ligne">
+          {fort && <span class="etiquette attention">Attention</span>}
+          {p.fait && <span class="etiquette">Déjà fait</span>}
+          {ouvert && <span class={`etiquette ${ouvert.classe}`}>{ouvert.texte}</span>}
         </span>
-      ))}
-      {sources.length > 0 && <span class="source">Sources : {sources.join(' · ')}</span>}
-      <div class="rangee">
-        <a class="bouton secondaire petit" href={lienLieu(l.id)}>
-          Voir la fiche
-        </a>
-        <button type="button" class="bouton petit" disabled={!props.actionActive} onClick={props.onAction}>
+      </a>
+      {props.actionActive && (
+        <button type="button" class="bouton secondaire petit" onClick={props.onAction}>
           {props.action}
         </button>
-      </div>
+      )}
+      <details class="plus-detail">
+        <summary>Détails</summary>
+        <div class="plus-detail-corps">
+          <span>
+            {l.duree ? `Durée : ${libelleDuree(l.duree)}` : 'Durée : '}
+            {!l.duree && <span class="attention-texte">à vérifier</span>}
+            {' · '}
+            {l.prix ? libellePrix(l.prix) : 'Prix : '}
+            {l.prix && libelleEuro(l.prix.min, l.prix.devise, props.taux) && ` (${libelleEuro(l.prix.min, l.prix.devise, props.taux)}${l.prix.max !== l.prix.min ? ` à ${libelleEuro(l.prix.max, l.prix.devise, props.taux)}` : ''})`}
+            {!l.prix && <span class="attention-texte">à vérifier</span>}
+            {l.prix && !l.prix.source.officielle && <span class="attention-texte"> (à vérifier)</span>}
+          </span>
+          {l.prix && props.personnes.length > 0 && <PrixGroupe prix={l.prix} personnes={props.personnes} taux={props.taux} />}
+          <div>
+            <span class="discret">Ouvert à ce moment ? </span>
+            <BadgeOuverture o={p.ouvert} />
+          </div>
+          {p.distanceKm !== null && <span class="discret">À {formatDistance(p.distanceKm)} du logement (à vol d'oiseau)</span>}
+          {l.incontournable && <span class="discret">Incontournable selon {l.incontournable.source.libelle}</span>}
+          {l.public && <span class="discret">Pour qui : {l.public.texte}</span>}
+          {p.affinites.length > 0 && <span class="discret">Mis en avant pour les {p.affinites.map((t) => LIBELLES_PLURIEL[t]).join(', ')} (priorités par catégorie, pas un avis sur le lieu).</span>}
+          {p.pourTous && <span class="discret">Convient à un groupe mélangé (selon la catégorie du lieu).</span>}
+          {p.avertissements.map((a) => (
+            <span class="attention-texte" key={a}>
+              {a}
+            </span>
+          ))}
+          {p.signalements.map((x) => (
+            <span class={x.fort ? 'attention-texte' : 'discret'} key={x.cle}>
+              {x.fort ? '⚠ ' : 'ℹ '}
+              {x.texte}
+            </span>
+          ))}
+          {sources.length > 0 && <span class="source">Sources : {sources.join(' · ')}</span>}
+          <a class="lien-discret" href={lienLieu(l.id)}>
+            Voir la fiche complète ›
+          </a>
+        </div>
+      </details>
     </article>
   );
 }
@@ -121,8 +133,10 @@ export function QuoiFaire(props: { jour?: string; periode?: string; planbDe?: st
   const [aEviter, definirAEviter] = useState<AEviter[]>(donnees.reglages.aEviter);
   const [transports, definirTransports] = useState<ModeTrajet[]>(donnees.reglages.transports);
   const [masquer, definirMasquer] = useState(false);
+  const [limite, definirLimite] = useState(15); // nombre de lieux affichés ; « Voir plus » en ajoute 15
   const maj = (partiel: Partial<Demande>) => {
     definirSurprise(null);
+    definirLimite(15);
     definirDemande((d) => ({ ...d, ...partiel }));
   };
 
@@ -149,7 +163,7 @@ export function QuoiFaire(props: { jour?: string; periode?: string; planbDe?: st
   );
   const propositions = toutes.filter((p) => (vue === 'envies' ? p.souhait !== '' : vue === 'favoris' ? p.favori : true)).filter((p) => !(cacherFaits && p.fait));
   const tirage = surprise !== null ? propositions.find((p) => p.lieu.id === surprise) : undefined;
-  const affichees = tirage ? [tirage] : propositions;
+  const affichees = tirage ? [tirage] : propositions.slice(0, limite);
 
   function tirerAuHasard() {
     const candidats = propositions.filter((p) => !p.fait && p.ouvert.etat !== 'non');
@@ -182,12 +196,12 @@ export function QuoiFaire(props: { jour?: string; periode?: string; planbDe?: st
     aller(lienJour(demande.jour));
   }
 
-  const actionLibelle = principal ? 'Choisir comme plan B' : jourOk ? `Ajouter au ${formatDateIso(demande.jour)}` : 'Choisis un jour pour ajouter';
+  const actionLibelle = principal ? 'Choisir comme plan B' : jourOk ? `Ajouter au ${formatDateIso(demande.jour)}` : '';
   const actionActive = principal !== undefined || jourOk;
-  const retour = principal ? { href: lienJour(principal.jour), libelle: 'Journée' } : { href: '#/planning', libelle: 'Planning' };
+  const retour = principal ? { href: lienJour(principal.jour), libelle: 'Journée' } : undefined;
 
   return (
-    <Page titre={principal ? 'Autre idée' : 'Quoi faire, quand ?'} retour={retour}>
+    <Page titre={principal ? 'Autre idée' : 'Idées'} retour={retour}>
       {ERREURS_BASE_LIEUX.length > 0 && (
         <div class="message erreur" role="alert">
           <strong>Certaines fiches de la base sont refusées par le contrôle des sources :</strong>
@@ -210,176 +224,172 @@ export function QuoiFaire(props: { jour?: string; periode?: string; planbDe?: st
         </div>
       )}
 
-      <form class="carte formulaire" onSubmit={(e) => e.preventDefault()} noValidate>
-        <h2>Ma demande</h2>
-        <Champ etiquette="Où ?" aide="Les lieux de la base pour cette zone. Les étapes sans fiche n'apparaissent pas.">
-          <select value={demande.zone} onChange={(e) => maj({ zone: e.currentTarget.value })}>
-            <option value="">Partout</option>
-            {zones.map((z) => (
-              <option key={z} value={z}>
-                {z}
-              </option>
-            ))}
-          </select>
-        </Champ>
+      <div class="recherche-bloc">
+        <input
+          type="search"
+          class="recherche"
+          value={demande.mots}
+          placeholder="Chercher un lieu, un plat, un quartier…"
+          autocomplete="off"
+          aria-label="Chercher"
+          onInput={(e) => maj({ mots: e.currentTarget.value })}
+        />
+        <div class="chips defilant" role="group" aria-label="Où ?">
+          <button type="button" class={`chip${demande.zone === '' ? ' choisi' : ''}`} onClick={() => maj({ zone: '' })}>
+            Partout
+          </button>
+          {zones.map((z) => (
+            <button type="button" key={z} class={`chip${demande.zone === z ? ' choisi' : ''}`} onClick={() => maj({ zone: z })}>
+              {z}
+            </button>
+          ))}
+        </div>
+        <div class="chips defilant" role="group" aria-label="Quoi ?">
+          {CATEGORIES.map((c: Categorie) => {
+            const actif = demande.categories.includes(c);
+            return (
+              <label key={c} class={`chip${actif ? ' choisi' : ''}`}>
+                <input type="checkbox" checked={actif} onChange={() => maj({ categories: actif ? demande.categories.filter((x) => x !== c) : [...demande.categories, c] })} />
+                {LIBELLES_CATEGORIE[c]}
+              </label>
+            );
+          })}
+        </div>
+      </div>
 
-        {!principal && (
-          <>
-            <Champ etiquette="Quel jour ?">
-              <input type="date" value={demande.jour} onInput={(e) => maj({ jour: e.currentTarget.value })} />
-            </Champ>
-            <div class="rangee-champs">
-              <Champ etiquette="Moment">
-                <select value={demande.periode} onChange={(e) => maj({ periode: e.currentTarget.value as Periode | '' })}>
-                  <option value="">Pas de moment</option>
-                  {PERIODES.map((p) => (
-                    <option key={p} value={p}>
-                      {LIBELLES_PERIODE[p]}
-                    </option>
-                  ))}
-                </select>
-              </Champ>
-              <Champ etiquette="Heure (facultatif)">
-                <input type="time" value={demande.debut} onInput={(e) => maj({ debut: e.currentTarget.value })} />
-              </Champ>
-            </div>
-          </>
-        )}
-
-        <fieldset class="groupe">
-          <legend>Qui ?</legend>
-          {donnees.personnes.length === 0 ? (
-            <p class="discret">
-              Aucune personne enregistrée : <a href="#/personnes">ajoute les personnes du voyage</a> pour voir ce qui convient à chacun.
-            </p>
-          ) : (
+      <Repli titre="Filtres" detail={jourOk ? `Pour le ${formatDateIso(demande.jour)}` : 'Jour, qui, budget, tri…'}>
+        <form class="formulaire" onSubmit={(e) => e.preventDefault()} noValidate>
+          {!principal && (
             <>
-              {donnees.groupes.length > 0 && (
-                <div class="chips" role="group" aria-label="Groupes">
-                  {donnees.groupes.map((g) => {
-                    const choisi = groupeComplet(g, idsQui);
+              <Champ etiquette="Quel jour ?">
+                <input type="date" value={demande.jour} onInput={(e) => maj({ jour: e.currentTarget.value })} />
+              </Champ>
+              <div class="rangee-champs">
+                <Champ etiquette="Moment">
+                  <select value={demande.periode} onChange={(e) => maj({ periode: e.currentTarget.value as Periode | '' })}>
+                    <option value="">Pas de moment</option>
+                    {PERIODES.map((p) => (
+                      <option key={p} value={p}>
+                        {LIBELLES_PERIODE[p]}
+                      </option>
+                    ))}
+                  </select>
+                </Champ>
+                <Champ etiquette="Heure (facultatif)">
+                  <input type="time" value={demande.debut} onInput={(e) => maj({ debut: e.currentTarget.value })} />
+                </Champ>
+              </div>
+            </>
+          )}
+
+          <fieldset class="groupe">
+            <legend>Qui ?</legend>
+            {donnees.personnes.length === 0 ? (
+              <p class="discret">
+                Aucune personne enregistrée : <a href="#/personnes">ajoute les personnes du voyage</a> pour voir ce qui convient à chacun.
+              </p>
+            ) : (
+              <>
+                {donnees.groupes.length > 0 && (
+                  <div class="chips" role="group" aria-label="Groupes">
+                    {donnees.groupes.map((g) => {
+                      const choisi = groupeComplet(g, idsQui);
+                      return (
+                        <label key={g.id} class={`chip${choisi ? ' choisi' : ''}`}>
+                          <input
+                            type="checkbox"
+                            checked={choisi}
+                            onChange={() => {
+                              definirSurprise(null);
+                              definirQui(choisi ? idsQui.filter((id) => !g.personneIds.includes(id)) : [...new Set([...idsQui, ...g.personneIds])]);
+                            }}
+                          />
+                          <span>{g.nom}</span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                )}
+                <div class="chips" role="group" aria-label="Personnes">
+                  {donnees.personnes.map((p) => {
+                    const choisi = idsQui.includes(p.id);
                     return (
-                      <label key={g.id} class={`chip${choisi ? ' choisi' : ''}`}>
+                      <label key={p.id} class={`chip${choisi ? ' choisi' : ''}`}>
                         <input
                           type="checkbox"
                           checked={choisi}
                           onChange={() => {
                             definirSurprise(null);
-                            definirQui(choisi ? idsQui.filter((id) => !g.personneIds.includes(id)) : [...new Set([...idsQui, ...g.personneIds])]);
+                            definirQui(choisi ? idsQui.filter((id) => id !== p.id) : [...idsQui, p.id]);
                           }}
                         />
-                        <span>{g.nom}</span>
+                        <span>{p.prenom}</span>
                       </label>
                     );
                   })}
                 </div>
-              )}
-              <div class="chips" role="group" aria-label="Personnes">
-                {donnees.personnes.map((p) => {
-                  const choisi = idsQui.includes(p.id);
-                  return (
-                    <label key={p.id} class={`chip${choisi ? ' choisi' : ''}`}>
-                      <input
-                        type="checkbox"
-                        checked={choisi}
-                        onChange={() => {
-                          definirSurprise(null);
-                          definirQui(choisi ? idsQui.filter((id) => id !== p.id) : [...idsQui, p.id]);
-                        }}
-                      />
-                      <span>{p.prenom}</span>
-                    </label>
-                  );
-                })}
-              </div>
-              <p class="champ-aide">
-                {quiChoisi === null ? (jourOk || principal ? 'Par défaut : les personnes présentes ce jour-là.' : 'Choisis un jour, ou les personnes concernées, pour voir leurs contraintes.') : 'Choix manuel.'}{' '}
-                {quiChoisi !== null && (
-                  <button type="button" class="bouton secondaire petit" onClick={() => definirQui(null)}>
-                    Revenir au choix automatique
-                  </button>
-                )}
-              </p>
-            </>
-          )}
-        </fieldset>
+                <p class="champ-aide">
+                  {quiChoisi === null ? (jourOk || principal ? 'Par défaut : les personnes présentes ce jour-là.' : 'Choisis un jour, ou les personnes concernées, pour voir leurs contraintes.') : 'Choix manuel.'}{' '}
+                  {quiChoisi !== null && (
+                    <button type="button" class="bouton secondaire petit" onClick={() => definirQui(null)}>
+                      Revenir au choix automatique
+                    </button>
+                  )}
+                </p>
+              </>
+            )}
+          </fieldset>
 
-        <Champ etiquette="Mots-clés" aide="Sans accent ni majuscule : « vue wat arun », « marché », « rooftop »…">
-          <input type="search" value={demande.mots} autocomplete="off" onInput={(e) => maj({ mots: e.currentTarget.value })} />
-        </Champ>
-
-        <details class="plus-options">
-          <summary>Affiner : catégories, budget, durée, tri…</summary>
-        <fieldset class="groupe">
-          <legend>Quoi ? (sans choix : tout est proposé)</legend>
-          <div class="chips">
-            {CATEGORIES.map((c: Categorie) => {
-              const actif = demande.categories.includes(c);
-              return (
-                <label key={c} class={`chip${actif ? ' choisi' : ''}`}>
-                  <input
-                    type="checkbox"
-                    checked={actif}
-                    onChange={() => maj({ categories: actif ? demande.categories.filter((x) => x !== c) : [...demande.categories, c] })}
-                  />
-                  {LIBELLES_CATEGORIE[c]}
-                </label>
-              );
-            })}
+          <div class="rangee-champs">
+            <Champ etiquette="Budget max par personne" aide="Monnaie du lieu (THB)">
+              <input type="text" inputMode="decimal" value={budgetTxt} onInput={(e) => { definirSurprise(null); definirBudget(e.currentTarget.value); }} />
+            </Champ>
+            <Champ etiquette="Durée max (minutes)">
+              <input type="text" inputMode="numeric" value={dureeTxt} onInput={(e) => { definirSurprise(null); definirDuree(e.currentTarget.value); }} />
+            </Champ>
           </div>
-        </fieldset>
 
+          <fieldset class="groupe">
+            <legend>À éviter ce jour</legend>
+            <ChoixListe options={A_EVITER} libelles={LIBELLES_A_EVITER} valeur={aEviter} onChange={(v) => { definirSurprise(null); definirAEviter(v); }} legende="À éviter ce jour" />
+            <p class="champ-aide">Réglage de base dans <a href="#/rythme">Rythme et préférences</a>. Seuls les lieux dont une source en parle sont signalés.</p>
+          </fieldset>
+          <fieldset class="groupe">
+            <legend>Transport</legend>
+            <ChoixListe options={MODES_TRAJET} libelles={LIBELLES_MODE} valeur={transports} onChange={(v) => { definirSurprise(null); definirTransports(v); }} legende="Transports acceptés" />
+            <p class="champ-aide">Sans choix, tous. Seuls les lieux dont une source donne l'accès sont concernés.</p>
+          </fieldset>
+          <label class="interrupteur">
+            <input type="checkbox" checked={masquer} onChange={(e) => { definirSurprise(null); definirMasquer(e.currentTarget.checked); }} />
+            <span>Masquer les lieux qui contredisent clairement une contrainte (sinon : signalés avec la raison)</span>
+          </label>
+          <label class="interrupteur">
+            <input type="checkbox" checked={demande.seulementOuverts} onChange={(e) => maj({ seulementOuverts: e.currentTarget.checked })} />
+            <span>Seulement ce qui est ouvert à ce moment (« à vérifier » est gardé)</span>
+          </label>
+          <label class="interrupteur">
+            <input type="checkbox" checked={cacherFaits} onChange={(e) => { definirSurprise(null); definirCacherFaits(e.currentTarget.checked); }} />
+            <span>Cacher ce que j'ai déjà fait</span>
+          </label>
 
-        <div class="rangee-champs">
-          <Champ etiquette="Budget max par personne" aide="Monnaie du lieu (THB)">
-            <input type="text" inputMode="decimal" value={budgetTxt} onInput={(e) => { definirSurprise(null); definirBudget(e.currentTarget.value); }} />
+          <Champ etiquette="Parmi">
+            <select value={vue} onChange={(e) => { definirSurprise(null); definirVue(e.currentTarget.value as typeof vue); }}>
+              <option value="tous">Tous les lieux</option>
+              <option value="envies">Mes envies seulement</option>
+              <option value="favoris">Mes favoris seulement</option>
+            </select>
           </Champ>
-          <Champ etiquette="Durée max (minutes)">
-            <input type="text" inputMode="numeric" value={dureeTxt} onInput={(e) => { definirSurprise(null); definirDuree(e.currentTarget.value); }} />
+          <Champ etiquette="Trier par" aide="Des critères visibles, jamais une opinion.">
+            <select value={demande.tri} onChange={(e) => maj({ tri: e.currentTarget.value as Tri })}>
+              {TRIS.map((t) => (
+                <option key={t.cle} value={t.cle}>
+                  {t.libelle}
+                </option>
+              ))}
+            </select>
           </Champ>
-        </div>
-
-        <fieldset class="groupe">
-          <legend>À éviter ce jour</legend>
-          <ChoixListe options={A_EVITER} libelles={LIBELLES_A_EVITER} valeur={aEviter} onChange={(v) => { definirSurprise(null); definirAEviter(v); }} legende="À éviter ce jour" />
-          <p class="champ-aide">Réglage de base dans <a href="#/rythme">Rythme et préférences</a>. Seuls les lieux dont une source en parle sont signalés.</p>
-        </fieldset>
-        <fieldset class="groupe">
-          <legend>Transport</legend>
-          <ChoixListe options={MODES_TRAJET} libelles={LIBELLES_MODE} valeur={transports} onChange={(v) => { definirSurprise(null); definirTransports(v); }} legende="Transports acceptés" />
-          <p class="champ-aide">Sans choix, tous. Seuls les lieux dont une source donne l'accès sont concernés.</p>
-        </fieldset>
-        <label class="interrupteur">
-          <input type="checkbox" checked={masquer} onChange={(e) => { definirSurprise(null); definirMasquer(e.currentTarget.checked); }} />
-          <span>Masquer les lieux qui contredisent clairement une contrainte (sinon : signalés avec la raison)</span>
-        </label>
-        <label class="interrupteur">
-          <input type="checkbox" checked={demande.seulementOuverts} onChange={(e) => maj({ seulementOuverts: e.currentTarget.checked })} />
-          <span>Seulement ce qui est ouvert à ce moment (« à vérifier » est gardé)</span>
-        </label>
-        <label class="interrupteur">
-          <input type="checkbox" checked={cacherFaits} onChange={(e) => { definirSurprise(null); definirCacherFaits(e.currentTarget.checked); }} />
-          <span>Cacher ce que j'ai déjà fait</span>
-        </label>
-
-        <Champ etiquette="Parmi">
-          <select value={vue} onChange={(e) => { definirSurprise(null); definirVue(e.currentTarget.value as typeof vue); }}>
-            <option value="tous">Tous les lieux</option>
-            <option value="envies">Mes envies seulement</option>
-            <option value="favoris">Mes favoris seulement</option>
-          </select>
-        </Champ>
-        <Champ etiquette="Trier par" aide="Des critères visibles, jamais une opinion.">
-          <select value={demande.tri} onChange={(e) => maj({ tri: e.currentTarget.value as Tri })}>
-            {TRIS.map((t) => (
-              <option key={t.cle} value={t.cle}>
-                {t.libelle}
-              </option>
-            ))}
-          </select>
-        </Champ>
-        </details>
-      </form>
+        </form>
+      </Repli>
 
       <section aria-label="Résultats" class="pile">
         <div class="rangee">
@@ -395,24 +405,29 @@ export function QuoiFaire(props: { jour?: string; periode?: string; planbDe?: st
             </button>
           )}
         </div>
-        {jourOk && !principal && (
-          <p class="discret">
-            Ce jour : {activitesDuJour(donnees, demande.jour)} activité{activitesDuJour(donnees, demande.jour) > 1 ? 's' : ''} déjà prévue{activitesDuJour(donnees, demande.jour) > 1 ? 's' : ''}
-            {reglages.rythme.activitesMax !== null ? ` sur ${reglages.rythme.activitesMax} souhaitée${reglages.rythme.activitesMax > 1 ? 's' : ''} (rythme réglé).` : '. Aucune limite réglée.'}
-          </p>
-        )}
-        {depart ? (
-          <p class="discret">Distances calculées depuis « {depart.nom} », à vol d'oiseau.</p>
-        ) : (
-          <p class="discret">{jourOk ? 'Aucun logement avec des coordonnées ce jour-là : les distances ne sont pas affichées.' : 'Choisis un jour pour voir les distances depuis ton logement.'}</p>
-        )}
         {filtreVols && masquesVol > 0 && (
           <p class="attention-texte">
             {masquesVol} lieu{masquesVol > 1 ? 'x sont masqués' : ' est masqué'} : {masquesVol > 1 ? 'ils' : 'il'} t'empêcher{masquesVol > 1 ? 'aient' : 'ait'} d'attraper un de tes vols (trajet vers l'aéroport compris). Change l'heure ou le jour pour les revoir.
           </p>
         )}
-        {filtreVols && masquesVol === 0 && <p class="discret">Les lieux qui t'empêcheraient d'attraper un de tes vols sont masqués ; aucun ne l'est pour ce moment.</p>}
-        <p class="discret">Prix en monnaie locale, par personne ; pour le groupe choisi dans « Qui ? », chacun paie le tarif de son âge quand la source en donne un. L'équivalent en euros s'affiche quand un taux de change est enregistré (Réglages).</p>
+        <details class="a-savoir">
+          <summary>À savoir sur ces résultats</summary>
+          <div class="plus-detail-corps">
+            {jourOk && !principal && (
+              <p class="discret">
+                Ce jour : {activitesDuJour(donnees, demande.jour)} activité{activitesDuJour(donnees, demande.jour) > 1 ? 's' : ''} déjà prévue{activitesDuJour(donnees, demande.jour) > 1 ? 's' : ''}
+                {reglages.rythme.activitesMax !== null ? ` sur ${reglages.rythme.activitesMax} souhaitée${reglages.rythme.activitesMax > 1 ? 's' : ''} (rythme réglé).` : '. Aucune limite réglée.'}
+              </p>
+            )}
+            {depart ? (
+              <p class="discret">Distances calculées depuis « {depart.nom} », à vol d'oiseau.</p>
+            ) : (
+              <p class="discret">{jourOk ? 'Aucun logement avec des coordonnées ce jour-là : les distances ne sont pas affichées.' : 'Choisis un jour pour voir les distances depuis ton logement.'}</p>
+            )}
+            {filtreVols && masquesVol === 0 && <p class="discret">Les lieux qui t'empêcheraient d'attraper un de tes vols sont masqués ; aucun ne l'est pour ce moment.</p>}
+            <p class="discret">Prix en monnaie locale, par personne ; pour le groupe choisi dans « Qui ? », chacun paie le tarif de son âge quand la source en donne un. L'équivalent en euros s'affiche quand un taux de change est enregistré (Plus, puis Taux de change).</p>
+          </div>
+        </details>
 
         {affichees.length === 0 && (
           <section class="carte">
@@ -423,6 +438,12 @@ export function QuoiFaire(props: { jour?: string; periode?: string; planbDe?: st
           <CartePropositon key={p.lieu.id} p={p} taux={reglages.tauxChange} personnes={personnesQui} action={actionLibelle} actionActive={actionActive} surprise={tirage !== undefined} onAction={() => void choisir(p)} />
         ))}
       </section>
+
+      {!tirage && propositions.length > limite && (
+        <button type="button" class="bouton secondaire" onClick={() => definirLimite(limite + 15)}>
+          Voir plus de lieux ({propositions.length - limite} restants)
+        </button>
+      )}
 
       <a class="bouton secondaire" href={lienNouveauLieu()}>
         Ajouter un lieu à ma base

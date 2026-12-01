@@ -105,7 +105,7 @@ export function Partage() {
   const nbLien = partageables.e.length;
 
   return (
-    <Page titre="Partager et agenda" retour={{ href: '#/planning', libelle: 'Planning' }}>
+    <Page titre="Partager et agenda" retour={{ href: '#/planning', libelle: 'Programme' }}>
       <section class="carte">
         <h2>Que mettre dans l'export ?</h2>
         <Interrupteur libelle="Mes vols" valeur={contenu.vols} onChange={(v) => maj({ vols: v })} />

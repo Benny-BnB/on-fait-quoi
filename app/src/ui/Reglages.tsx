@@ -1,12 +1,16 @@
+import { tousLesLieux } from '../data/lieux-publics.ts';
 import { enregistrerReglages, useStore } from '../data/store.ts';
+import { elementsACompleter } from '../lib/completer.ts';
 import { formatHeureSecondes, formatHeureUtcSecondes } from '../lib/format.ts';
 import { useMaintenant } from '../lib/horloge.ts';
-import { formatDateIso, formatDureeMin, formatUtc, fuseauTelephone } from '../lib/temps.ts';
+import { debutVoyage, progression } from '../lib/taches.ts';
+import { aujourdhuiIso, formatDateIso, formatDureeMin, formatUtc, fuseauTelephone } from '../lib/temps.ts';
 import { LIBELLES_A_EVITER } from '../data/types.ts';
 import { instantDepart, prochainVol } from '../lib/vols.ts';
-import { Champ, Page } from './commun.tsx';
+import { Champ, Page, Rang } from './commun.tsx';
 import { EtatApp } from './EtatApp.tsx';
 import { ImportExport } from './ImportExport.tsx';
+import { lienACompleter, lienPratique } from './routeur.ts';
 
 function DelaisAeroport() {
   const { donnees } = useStore();
@@ -62,67 +66,100 @@ function Verification() {
 
 export function Reglages() {
   const { donnees } = useStore();
+  const aujourdhui = aujourdhuiIso();
+  const debut = debutVoyage(donnees);
+  const aFaire = progression(donnees.taches.filter((t) => t.liste === 'reste-a-faire'), aujourdhui, debut);
+  const valise = progression(donnees.taches.filter((t) => t.liste === 'a-emporter'), aujourdhui, debut);
+  const aCompleter = elementsACompleter(donnees, tousLesLieux(donnees), aujourdhui).length;
+  const r = donnees.reglages;
+
   return (
-    <Page titre="Réglages">
-      <section class="carte">
-        <h2>Personnes et groupes</h2>
-        <p class="discret">
-          {donnees.personnes.length} personne{donnees.personnes.length > 1 ? 's' : ''}, {donnees.groupes.length} groupe{donnees.groupes.length > 1 ? 's' : ''}. Âge, alimentation, mobilité, confort et présence servent à signaler ce qui ne convient pas, et à choisir qui participe à chaque créneau.
-        </p>
-        <div class="pile">
-          <a class="bouton secondaire" href="#/personnes">
-            Gérer les personnes
-          </a>
-          <a class="bouton secondaire" href="#/groupes">
-            Gérer les groupes
-          </a>
-        </div>
-      </section>
-      <section class="carte">
-        <h2>Argent, rythme et préférences</h2>
-        <ul class="vol-lignes">
-          <li>
-            Taux de change :{' '}
-            {donnees.reglages.tauxChange.length > 0 ? donnees.reglages.tauxChange.map((t) => `${t.devise} (${formatDateIso(t.date)})`).join(', ') : 'aucun saisi'}
-          </li>
-          <li>Budgets : {donnees.reglages.budget.length > 0 ? donnees.reglages.budget.length : 'aucun'}</li>
-          <li>
-            Rythme : {donnees.reglages.rythme.activitesMax !== null ? `${donnees.reglages.rythme.activitesMax} activités au plus par jour` : 'pas de limite'}
-            {donnees.reglages.rythme.heureLever !== '' ? `, lever à ${donnees.reglages.rythme.heureLever}` : ''}
-          </li>
-          <li>À éviter : {donnees.reglages.aEviter.length > 0 ? donnees.reglages.aEviter.map((a) => LIBELLES_A_EVITER[a].toLowerCase()).join(', ') : 'rien de particulier'}</li>
-        </ul>
-        <div class="pile">
-          <a class="bouton secondaire" href="#/taux">
-            Taux de change
-          </a>
-          <a class="bouton secondaire" href="#/budget">
-            Budget
-          </a>
-          <a class="bouton secondaire" href="#/rythme">
-            Rythme, à éviter, transports
-          </a>
-        </div>
-      </section>
-      <DelaisAeroport />
-      <section class="carte">
-        <h2>Partager et avant le départ</h2>
-        <p class="discret">Exporter le planning dans ton agenda (avec rappels), le partager par lien ou code à scanner, contrôler tout avant de partir.</p>
-        <div class="pile">
-          <a class="bouton secondaire" href="#/partage">
-            Partager et agenda (.ics)
-          </a>
-          <a class="bouton secondaire" href="#/controle">
-            Avant le départ
-          </a>
-        </div>
-      </section>
-      <ImportExport />
-      <Verification />
-      <EtatApp />
-      <p class="note">
-        Cette version contient les vols, les compteurs, les étapes, les logements, les trajets, le planning, les check-lists, les fiches de lieux avec « Quoi faire, quand ? » (Bangkok, Pattaya, Krabi, Railay et Dubaï), la rubrique Pratique, les profils, les groupes, le budget, le rythme et le taux de change, ainsi que le partage, l'export d'agenda et le contrôle avant le départ.
-      </p>
+    <Page titre="Plus">
+      <p class="section-titre">Mon voyage</p>
+      <div class="liste">
+        <Rang href="#/vols" titre="Vols et trajets" valeur={donnees.vols.length} />
+        <Rang href="#/sejour" titre="Logements et étapes" valeur={donnees.logements.length} />
+        <Rang href={lienPratique()} titre="Infos pratiques" detail="Papiers, argent, numéros utiles" />
+        {aCompleter > 0 && <Rang href={lienACompleter()} titre="À compléter" valeur={aCompleter} />}
+      </div>
+
+      <p class="section-titre">Listes</p>
+      <div class="liste">
+        <Rang href="#/taches" titre="À faire" valeur={aFaire.enRetard > 0 ? `${aFaire.enRetard} en retard` : aFaire.restantes} alerte={aFaire.enRetard > 0} />
+        <Rang href="#/taches/emporter" titre="Valise" valeur={valise.total > 0 ? `${valise.faites}/${valise.total}` : ''} />
+      </div>
+
+      <p class="section-titre">Voyageurs</p>
+      <div class="liste">
+        <Rang href="#/personnes" titre="Personnes" valeur={donnees.personnes.length} />
+        <Rang href="#/groupes" titre="Groupes" valeur={donnees.groupes.length} />
+      </div>
+
+      <p class="section-titre">Partager</p>
+      <div class="liste">
+        <Rang href="#/partage" titre="Partager et agenda" detail="Fichier .ics, lien ou code à scanner" />
+        <Rang href="#/controle" titre="Avant le départ" detail="Dernière vérification" />
+      </div>
+
+      <p class="section-titre">Réglages</p>
+      <div class="liste">
+        <Rang href="#/taux" titre="Taux de change" valeur={r.tauxChange.length > 0 ? r.tauxChange.map((t) => t.devise).join(', ') : 'aucun'} />
+        <Rang href="#/budget" titre="Budget" valeur={r.budget.length > 0 ? r.budget.length : 'aucun'} />
+        <Rang
+          href="#/rythme"
+          titre="Rythme, à éviter, transports"
+          detail={`${r.rythme.activitesMax !== null ? `${r.rythme.activitesMax} activités au plus par jour` : 'Pas de limite'} · À éviter : ${r.aEviter.length > 0 ? r.aEviter.map((a) => LIBELLES_A_EVITER[a].toLowerCase()).join(', ') : 'rien de particulier'}`}
+        />
+        <Rang href="#/reglages/aeroport" titre="Arrivée à l'aéroport" valeur={`${formatDureeMin(r.delaiAeroportMin.international)}`} />
+        <Rang href="#/compteurs" titre="Compteurs de l'accueil" />
+      </div>
+      {r.tauxChange.length > 0 && <p class="note">Taux : {r.tauxChange.map((t) => `${t.devise} (${formatDateIso(t.date)})`).join(', ')}.</p>}
+
+      <p class="section-titre">Données</p>
+      <div class="liste">
+        <Rang href="#/reglages/donnees" titre="Sauvegarde et import" detail="Garder une copie, restaurer, importer un fichier" />
+        <Rang href="#/reglages/heures" titre="Vérifier les heures" />
+        <Rang href="#/reglages/etat" titre="État de l'app" detail="Hors ligne, version" />
+      </div>
     </Page>
   );
+}
+
+// Les écrans « techniques » des réglages, un clic plus loin
+export function SousReglage(props: { id: string }) {
+  const retour = { href: '#/reglages', libelle: 'Plus' };
+  switch (props.id) {
+    case 'donnees':
+      return (
+        <Page titre="Sauvegarde et import" retour={retour}>
+          <ImportExport />
+        </Page>
+      );
+    case 'aeroport':
+      return (
+        <Page titre="Arrivée à l'aéroport" retour={retour}>
+          <DelaisAeroport />
+        </Page>
+      );
+    case 'heures':
+      return (
+        <Page titre="Vérifier les heures" retour={retour}>
+          <Verification />
+        </Page>
+      );
+    case 'etat':
+      return (
+        <Page titre="État de l'app" retour={retour}>
+          <EtatApp />
+        </Page>
+      );
+    default:
+      return (
+        <Page titre="Page introuvable" retour={retour}>
+          <section class="carte">
+            <p>Cette page n'existe pas.</p>
+          </section>
+        </Page>
+      );
+  }
 }

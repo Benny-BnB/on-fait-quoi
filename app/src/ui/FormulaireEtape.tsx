@@ -45,7 +45,7 @@ function Editeur(props: { initial: Etape; nouveau: boolean; nbLogements: number 
   const nuits = dateValide(propre.debut) && dateValide(propre.fin) && propre.fin >= propre.debut ? nbNuits(propre.debut, propre.fin) : null;
 
   return (
-    <Page titre={props.nouveau ? 'Nouvelle étape' : "Modifier l'étape"} retour={{ href: '#/sejour', libelle: 'Séjour' }}>
+    <Page titre={props.nouveau ? 'Nouvelle étape' : "Modifier l'étape"} retour={{ href: '#/sejour', libelle: 'Logements' }}>
       <form class="formulaire" onSubmit={enregistrer} noValidate>
         <ListeErreurs erreurs={tentative ? problemes : []} />
         <Champ etiquette="Nom de l'étape">
@@ -115,7 +115,7 @@ export function FormulaireEtape(props: { id: string }) {
   const existante = nouveau ? undefined : donnees.etapes.find((e) => e.id === props.id);
   if (!nouveau && !existante) {
     return (
-      <Page titre="Étape introuvable" retour={{ href: '#/sejour', libelle: 'Séjour' }}>
+      <Page titre="Étape introuvable" retour={{ href: '#/sejour', libelle: 'Logements' }}>
         <section class="carte">
           <p>Cette étape n'existe pas (ou a été supprimée).</p>
         </section>

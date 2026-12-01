@@ -97,8 +97,8 @@ export function Controle() {
           <a class="bouton secondaire" href={lienPartage()}>
             Partager et agenda
           </a>
-          <a class="bouton secondaire" href="#/reglages">
-            Sauvegarde (Réglages)
+          <a class="bouton secondaire" href="#/reglages/donnees">
+            Sauvegarde et import
           </a>
         </div>
       </section>

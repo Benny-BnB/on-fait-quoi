@@ -40,7 +40,7 @@ export function Compteurs() {
             <input type="checkbox" checked={c.visible} onChange={() => void basculerCompteur(c.id)} />
             <span>Afficher sur l'accueil</span>
           </label>
-          <a class="bouton secondaire" href={lienCompteur(c.id)}>
+          <a class="bouton lien" href={lienCompteur(c.id)}>
             Modifier
           </a>
         </section>

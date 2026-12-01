@@ -11,7 +11,7 @@ import { creneauDepuisLieu, faitsAVerifier, fraicheurLieu, lieuxDeLaZone, ouvert
 import { liensCartes, lienSur } from '../lib/sejour.ts';
 import { aujourdhuiIso, dateValide, formatDateIso, heureValide } from '../lib/temps.ts';
 import { BadgeOuverture, Fait, libelleDuree, libellePrix, PrixGroupe, TableauHoraires } from './AffichageLieu.tsx';
-import { BoutonConfirme, Champ, Page } from './commun.tsx';
+import { BoutonConfirme, Champ, Page, Repli } from './commun.tsx';
 import { aller, lienJour, lienModifierLieu, lienQuoiFaire } from './routeur.ts';
 
 // Jour proposé pour ajouter le lieu au planning : aujourd'hui s'il est dans une étape de la zone du lieu, sinon le début de la prochaine
@@ -28,8 +28,8 @@ function MesEnvies(props: { lieuId: string }) {
   const souhait: SouhaitLieu = suivi?.souhait ?? '';
   const [note, definirNote] = useState(suivi?.note ?? '');
   return (
-    <section class="carte formulaire">
-      <h2>Mes envies</h2>
+    <Repli titre="Mes envies et notes" detail={suivi?.favori ? '♥ Favori' : souhait === 'prioritaire' ? '★ Prioritaire' : souhait === 'souhait' ? 'Envie' : ''}>
+      <div class="formulaire">
       <p class="discret">Reste sur ton téléphone : rien de tout ça n'est publié.</p>
       <Champ etiquette="Envie">
         <select value={souhait} onChange={(e) => void modifierSuiviLieu(props.lieuId, { souhait: e.currentTarget.value as SouhaitLieu })}>
@@ -49,7 +49,8 @@ function MesEnvies(props: { lieuId: string }) {
       <Champ etiquette="Ma note (facultatif)" aide="Par exemple : y aller en fin d'après-midi, tenue à prévoir.">
         <textarea rows={3} value={note} onInput={(e) => definirNote(e.currentTarget.value)} onBlur={() => void modifierSuiviLieu(props.lieuId, { note })} />
       </Champ>
-    </section>
+      </div>
+    </Repli>
   );
 }
 
@@ -60,8 +61,8 @@ function PrixDuGroupe(props: { lieu: Lieu }) {
   if (!props.lieu.prix || donnees.personnes.length === 0) return null;
   const personnes = choix === 'tous' ? donnees.personnes : personnesDe(donnees, [choix], []);
   return (
-    <section class="carte formulaire">
-      <h2>Prix pour mon groupe</h2>
+    <Repli titre="Prix pour mon groupe">
+      <div class="formulaire">
       <Champ etiquette="Qui ?" aide="Chacun paie le tarif de son âge quand la source en donne un, sinon le prix standard.">
         <select value={choix} onChange={(e) => definirChoix(e.currentTarget.value)}>
           <option value="tous">Toutes les personnes ({donnees.personnes.length})</option>
@@ -73,7 +74,8 @@ function PrixDuGroupe(props: { lieu: Lieu }) {
         </select>
       </Champ>
       <PrixGroupe prix={props.lieu.prix} personnes={personnes} taux={donnees.reglages.tauxChange} detail />
-    </section>
+      </div>
+    </Repli>
   );
 }
 
@@ -98,8 +100,8 @@ function AjouterAuPlanning(props: { lieu: Lieu }) {
   }
 
   return (
-    <form class="carte formulaire" onSubmit={ajouter} noValidate>
-      <h2>Ajouter au planning</h2>
+    <Repli titre="Ajouter au programme" detail={jourOk ? formatDateIso(jour) : ''}>
+    <form class="formulaire" onSubmit={ajouter} noValidate>
       <p class="discret">Le créneau est créé comme une idée : tu pourras le modifier, le confirmer ou lui donner un plan B.</p>
       <Champ etiquette="Jour">
         <input type="date" value={jour} onInput={(e) => definirJour(e.currentTarget.value)} />
@@ -126,9 +128,10 @@ function AjouterAuPlanning(props: { lieu: Lieu }) {
         </div>
       )}
       <button type="submit" class="bouton" disabled={!jourOk || !heureOk}>
-        Ajouter au {jourOk ? formatDateIso(jour) : 'planning'}
+        Ajouter au {jourOk ? formatDateIso(jour) : 'programme'}
       </button>
     </form>
+    </Repli>
   );
 }
 
@@ -137,7 +140,7 @@ export function FicheLieu(props: { id: string }) {
   const l = trouverLieu(donnees, props.id);
   if (!l) {
     return (
-      <Page titre="Fiche introuvable" retour={{ href: lienQuoiFaire(), libelle: 'Quoi faire ?' }}>
+      <Page titre="Fiche introuvable" retour={{ href: lienQuoiFaire(), libelle: 'Idées' }}>
         <section class="carte">
           <p>Cette fiche n'existe pas (ou a été supprimée).</p>
         </section>
@@ -157,7 +160,7 @@ export function FicheLieu(props: { id: string }) {
   const lienReservation = reservation ? lienSur(reservation.lien) : null;
 
   return (
-    <Page titre={l.nom} retour={{ href: lienQuoiFaire(), libelle: 'Quoi faire ?' }}>
+    <Page titre={l.nom} retour={{ href: lienQuoiFaire(), libelle: 'Idées' }}>
       <section class="carte">
         <p class="discret">
           {[l.zone, l.quartier].filter((x) => x !== '').join(' · ')}
@@ -171,11 +174,6 @@ export function FicheLieu(props: { id: string }) {
           {l.interieur !== '' && <span class="etiquette">{l.interieur === 'interieur' ? 'À l’intérieur' : l.interieur === 'exterieur' ? 'En extérieur' : 'Intérieur et extérieur'}</span>}
         </span>
         {l.description !== '' && <p>{l.description}</p>}
-        <p class="discret">
-          {fraicheurLieu(l, aujourdhuiIso())}
-          {l.verifieLe !== '' && ` (${formatDateIso(l.verifieLe)})`}
-          {perso && ' · fiche ajoutée ou corrigée par toi'}
-        </p>
         {aVerifier.length > 0 && (
           <div class="message attention" role="status">
             <strong>À vérifier : {aVerifier.join(', ')}.</strong>
@@ -184,18 +182,27 @@ export function FicheLieu(props: { id: string }) {
         )}
       </section>
 
-      <MesEnvies key={l.id} lieuId={l.id} />
-      <AjouterAuPlanning key={`plan-${l.id}`} lieu={l} />
-      <PrixDuGroupe key={`prix-${l.id}`} lieu={l} />
 
       <section class="carte">
-        <h2>Les informations</h2>
-        {l.incontournable && <Fait titre="Incontournable" valeur={l.incontournable.raison} source={l.incontournable.source} confirme etiquetteNonConfirme="" />}
-        <Fait titre="Horaires" valeur={l.horaires ? <TableauHoraires h={l.horaires} /> : null} source={l.horaires?.source} etiquetteNonConfirme="À confirmer (source secondaire)" />
+        <h2>L'essentiel</h2>
+        <Fait
+          titre="Horaires"
+          valeur={
+            l.horaires ? (
+              <>
+                <span class="discret">Aujourd'hui : </span>
+                <BadgeOuverture o={ouvertLe(l, aujourdhuiIso())} />
+                <details class="plus-detail">
+                  <summary>Tous les horaires</summary>
+                  <TableauHoraires h={l.horaires} />
+                </details>
+              </>
+            ) : null
+          } source={l.horaires?.source} etiquetteNonConfirme="À confirmer (source secondaire)" />
         <Fait
           titre="Prix"
           valeur={l.prix ? `${libellePrix(l.prix)}${euro ? ` (${euro}${euroMax && l.prix.max !== l.prix.min ? ` à ${euroMax}` : ''})` : ''}` : null}
-          note={[l.prix?.note, euro && tauxPrix ? `Équivalent en euros d'après ton taux du ${formatDateIso(tauxPrix.date)} (${tauxPrix.source}).` : l.prix && l.prix.devise !== 'EUR' ? 'Équivalent en euros : saisis le taux de change dans les Réglages.' : ''].filter((x) => x && x !== '').join(' ') || undefined}
+          note={[l.prix?.note, euro && tauxPrix ? `Équivalent en euros d'après ton taux du ${formatDateIso(tauxPrix.date)} (${tauxPrix.source}).` : l.prix && l.prix.devise !== 'EUR' ? 'Équivalent en euros : saisis le taux de change (Plus, puis Taux de change).' : ''].filter((x) => x && x !== '').join(' ') || undefined}
           source={l.prix?.source}
           etiquetteNonConfirme="À vérifier (source secondaire)"
         />
@@ -219,16 +226,6 @@ export function FicheLieu(props: { id: string }) {
           note={reservation?.note}
           source={reservation?.source}
         />
-        <Fait titre="Tenue" valeur={l.tenue ? l.tenue.texte : null} source={l.tenue?.source} />
-        {l.attention.map((a) => (
-          <Fait key={`${a.genre}:${a.texte}`} titre={a.genre === 'foule' ? 'Foule' : a.genre === 'chaleur' ? 'Chaleur' : 'Activité extrême'} valeur={a.texte} source={a.source} />
-        ))}
-        {l.acces.map((a) => (
-          <Fait key={`acces:${a.texte}`} titre={`Accès : ${a.modes.map((m) => LIBELLES_MODE[m].toLowerCase()).join(', ')}`} valeur={a.texte} source={a.source} />
-        ))}
-        {l.public && <Fait titre="Pour qui" valeur={l.public.texte} source={l.public.source} />}
-        <Fait titre="Adresse" valeur={l.adresse !== '' ? l.adresse : null} />
-        <Fait titre="Emplacement GPS" valeur={l.gps ? `${l.gps.lat}, ${l.gps.lng}` : null} source={l.gps?.source} />
         {cartes && (
           <div class="rangee">
             <a class="bouton secondaire petit" href={cartes.plans} target="_blank" rel="noopener noreferrer">
@@ -239,6 +236,22 @@ export function FicheLieu(props: { id: string }) {
             </a>
           </div>
         )}
+      </section>
+
+      <AjouterAuPlanning key={`plan-${l.id}`} lieu={l} />
+
+      <Repli titre="Plus d'informations" detail="Tenue, accès, adresse, sources">
+        {l.incontournable && <Fait titre="Incontournable" valeur={l.incontournable.raison} source={l.incontournable.source} confirme etiquetteNonConfirme="" />}
+        <Fait titre="Tenue" valeur={l.tenue ? l.tenue.texte : null} source={l.tenue?.source} />
+        {l.attention.map((a) => (
+          <Fait key={`${a.genre}:${a.texte}`} titre={a.genre === 'foule' ? 'Foule' : a.genre === 'chaleur' ? 'Chaleur' : 'Activité extrême'} valeur={a.texte} source={a.source} />
+        ))}
+        {l.acces.map((a) => (
+          <Fait key={`acces:${a.texte}`} titre={`Accès : ${a.modes.map((m) => LIBELLES_MODE[m].toLowerCase()).join(', ')}`} valeur={a.texte} source={a.source} />
+        ))}
+        {l.public && <Fait titre="Pour qui" valeur={l.public.texte} source={l.public.source} />}
+        <Fait titre="Adresse" valeur={l.adresse !== '' ? l.adresse : null} />
+        <Fait titre="Emplacement GPS" valeur={l.gps ? `${l.gps.lat}, ${l.gps.lng}` : null} source={l.gps?.source} />
         {l.notes !== '' && (
           <div class="fait">
             <span class="fait-titre">Notes</span>
@@ -255,10 +268,17 @@ export function FicheLieu(props: { id: string }) {
             <span class="attention-texte">Aucun site officiel trouvé : à vérifier</span>
           )}
         </div>
-      </section>
+        <p class="discret">
+          {fraicheurLieu(l, aujourdhuiIso())}
+          {l.verifieLe !== '' && ` (${formatDateIso(l.verifieLe)})`}
+          {perso && ' · fiche ajoutée ou corrigée par toi'}
+        </p>
+      </Repli>
 
-      <section class="carte formulaire">
-        <h2>Cette fiche</h2>
+      <MesEnvies key={l.id} lieuId={l.id} />
+      <PrixDuGroupe key={`prix-${l.id}`} lieu={l} />
+
+      <Repli titre="Corriger cette fiche">
         <a class="bouton secondaire" href={lienModifierLieu(l.id)}>
           {perso ? 'Modifier ma fiche' : 'Corriger cette fiche (ma version)'}
         </a>
@@ -277,7 +297,7 @@ export function FicheLieu(props: { id: string }) {
             }}
           />
         )}
-      </section>
+      </Repli>
     </Page>
   );
 }

@@ -96,7 +96,7 @@ export function Budget() {
   const etats = etatBudgets(donnees);
 
   return (
-    <Page titre="Budget" retour={{ href: '#/reglages', libelle: 'Réglages' }}>
+    <Page titre="Budget" retour={{ href: '#/reglages', libelle: 'Plus' }}>
       <p class="discret">
         Fixe un budget par jour et par personne, par pays, ou pour tout le groupe. L'app compare ensuite ce que tu prévois dans le planning (budget des créneaux) et te prévient en cas de dépassement. Le budget d'un créneau est le total pour ses participants. Des monnaies différentes ne s'additionnent que si leur taux de change est saisi.
       </p>
@@ -131,7 +131,7 @@ export function Budget() {
               </ul>
             )}
             {edition === null && (
-              <button type="button" class="bouton secondaire petit" onClick={() => definirEdition(b.id)}>
+              <button type="button" class="bouton lien" onClick={() => definirEdition(b.id)}>
                 Modifier
               </button>
             )}

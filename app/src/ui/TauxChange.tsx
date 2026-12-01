@@ -103,7 +103,7 @@ export function TauxChange() {
   }
 
   return (
-    <Page titre="Taux de change" retour={{ href: '#/reglages', libelle: 'Réglages' }}>
+    <Page titre="Taux de change" retour={{ href: '#/reglages', libelle: 'Plus' }}>
       <p class="discret">
         Le taux sert à afficher les prix en euros à côté de la monnaie locale. Il est toujours daté et sourcé, et l'app ne le devine jamais : sans taux, seul le prix local s'affiche.
       </p>
@@ -134,7 +134,7 @@ export function TauxChange() {
               )}
             </p>
             {edition === 'aucune' && (
-              <button type="button" class="bouton secondaire petit" onClick={() => definirEdition(t.devise)}>
+              <button type="button" class="bouton lien" onClick={() => definirEdition(t.devise)}>
                 Modifier
               </button>
             )}

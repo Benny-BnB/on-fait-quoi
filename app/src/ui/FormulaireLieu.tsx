@@ -209,7 +209,7 @@ function Editeur(props: { initial: Lieu | undefined; id: string }) {
   );
 
   return (
-    <Page titre={nouveau ? 'Nouveau lieu' : copie ? 'Ma version de la fiche' : 'Modifier ma fiche'} retour={nouveau ? { href: lienQuoiFaire(), libelle: 'Quoi faire ?' } : { href: lienLieu(props.id), libelle: 'Fiche' }}>
+    <Page titre={nouveau ? 'Nouveau lieu' : copie ? 'Ma version de la fiche' : 'Modifier ma fiche'} retour={nouveau ? { href: lienQuoiFaire(), libelle: 'Idées' } : { href: lienLieu(props.id), libelle: 'Fiche' }}>
       <form class="formulaire" onSubmit={enregistrer} noValidate>
         <ListeErreurs erreurs={tentative ? erreurs : []} />
         {copie && <div class="message info">Tu corriges ta propre version de cette fiche publique. Elle reste sur ton téléphone et remplace la fiche de base pour toi.</div>}
@@ -369,7 +369,7 @@ export function FormulaireLieu(props: { id: string }) {
   const l = trouverLieu(donnees, props.id);
   if (!l) {
     return (
-      <Page titre="Fiche introuvable" retour={{ href: lienQuoiFaire(), libelle: 'Quoi faire ?' }}>
+      <Page titre="Fiche introuvable" retour={{ href: lienQuoiFaire(), libelle: 'Idées' }}>
         <section class="carte">
           <p>Cette fiche n'existe pas (ou a été supprimée).</p>
         </section>

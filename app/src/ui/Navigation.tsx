@@ -1,7 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import type { Route } from './routeur.ts';
 
-type Onglet = 'accueil' | 'planning' | 'sejour' | 'transports' | 'taches' | 'reglages';
+type Onglet = 'accueil' | 'programme' | 'idees' | 'plus';
 
 function Icone(props: { children: ComponentChildren }) {
   return (
@@ -19,9 +19,9 @@ const ONGLETS: { cle: Onglet; href: string; libelle: string; icone: ComponentChi
     icone: <path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />,
   },
   {
-    cle: 'planning',
+    cle: 'programme',
     href: '#/planning',
-    libelle: 'Planning',
+    libelle: 'Programme',
     icone: (
       <>
         <rect x="3" y="4" width="18" height="18" rx="2" />
@@ -32,68 +32,36 @@ const ONGLETS: { cle: Onglet; href: string; libelle: string; icone: ComponentChi
     ),
   },
   {
-    cle: 'sejour',
-    href: '#/sejour',
-    libelle: 'Séjour',
+    cle: 'idees',
+    href: '#/quoi-faire',
+    libelle: 'Idées',
     icone: (
       <>
-        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-        <circle cx="12" cy="10" r="3" />
+        <path d="M9 18h6" />
+        <path d="M10 22h4" />
+        <path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z" />
       </>
     ),
   },
   {
-    cle: 'transports',
-    href: '#/vols',
-    libelle: 'Transports',
-    icone: (
-      <>
-        <line x1="22" y1="2" x2="11" y2="13" />
-        <polygon points="22 2 15 22 11 13 2 9 22 2" />
-      </>
-    ),
-  },
-  {
-    cle: 'taches',
-    href: '#/taches',
-    libelle: 'Check-lists',
-    icone: (
-      <>
-        <polyline points="9 11 12 14 22 4" />
-        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
-      </>
-    ),
-  },
-  {
-    cle: 'reglages',
+    cle: 'plus',
     href: '#/reglages',
-    libelle: 'Réglages',
+    libelle: 'Plus',
     icone: (
       <>
-        <line x1="4" y1="21" x2="4" y2="14" />
-        <line x1="4" y1="10" x2="4" y2="3" />
-        <line x1="12" y1="21" x2="12" y2="12" />
-        <line x1="12" y1="8" x2="12" y2="3" />
-        <line x1="20" y1="21" x2="20" y2="16" />
-        <line x1="20" y1="12" x2="20" y2="3" />
-        <line x1="1" y1="14" x2="7" y2="14" />
-        <line x1="9" y1="8" x2="15" y2="8" />
-        <line x1="17" y1="16" x2="23" y2="16" />
+        <circle cx="5" cy="12" r="1.4" />
+        <circle cx="12" cy="12" r="1.4" />
+        <circle cx="19" cy="12" r="1.4" />
       </>
     ),
   },
 ];
 
 function ongletActif(route: Route): Onglet {
-  if (route.nom === 'vols' || route.nom === 'vol' || route.nom === 'trajets' || route.nom === 'trajet') return 'transports';
-  if (route.nom === 'etape' || route.nom === 'logement' || route.nom === 'pratique' || route.nom === 'pratique-fiche' || route.nom === 'pratique-form') return 'sejour';
-  if (route.nom === 'jour' || route.nom === 'creneau' || route.nom === 'quoi-faire' || route.nom === 'lieu' || route.nom === 'lieu-form') return 'planning';
-  if (route.nom === 'a-completer' || route.nom === 'controle') return 'accueil';
-  if (route.nom === 'partage' || route.nom === 'recu') return 'planning';
-  if (route.nom === 'personnes' || route.nom === 'groupes' || route.nom === 'taux' || route.nom === 'budget' || route.nom === 'rythme') return 'reglages';
-  if (route.nom === 'taches' || route.nom === 'emporter' || route.nom === 'tache') return 'taches';
-  if (route.nom === 'compteurs' || route.nom === 'compteur') return 'accueil'; // les compteurs se règlent depuis l'accueil
-  return route.nom;
+  if (route.nom === 'accueil' || route.nom === 'compteurs' || route.nom === 'compteur' || route.nom === 'a-completer') return 'accueil';
+  if (route.nom === 'planning' || route.nom === 'jour' || route.nom === 'creneau') return 'programme';
+  if (route.nom === 'quoi-faire' || route.nom === 'lieu' || route.nom === 'lieu-form') return 'idees';
+  return 'plus';
 }
 
 export function Navigation(props: { route: Route }) {

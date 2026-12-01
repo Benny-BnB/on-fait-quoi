@@ -28,7 +28,7 @@ import { FormulaireVol } from './ui/FormulaireVol.tsx';
 import { Navigation } from './ui/Navigation.tsx';
 import { Planning } from './ui/Planning.tsx';
 import { QuoiFaire } from './ui/QuoiFaire.tsx';
-import { Reglages } from './ui/Reglages.tsx';
+import { Reglages, SousReglage } from './ui/Reglages.tsx';
 import { useRoute } from './ui/routeur.ts';
 import { Sejour } from './ui/Sejour.tsx';
 import { Taches } from './ui/Taches.tsx';
@@ -145,6 +145,9 @@ export function App() {
         break;
       case 'reglages':
         page = <Reglages />;
+        break;
+      case 'reglage':
+        page = <SousReglage id={route.id} />;
         break;
       default:
         page = <Accueil />;

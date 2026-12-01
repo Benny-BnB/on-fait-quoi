@@ -43,7 +43,7 @@ export function Pratique(props: { etapeId?: string }) {
   const visibles = groupes.filter((g) => etapeChoisie === '' || g.etapeId === etapeChoisie);
 
   return (
-    <Page titre="Pratique" retour={{ href: '#/sejour', libelle: 'Séjour' }}>
+    <Page titre="Pratique" retour={{ href: '#/reglages', libelle: 'Plus' }}>
       {ERREURS_BASE_PRATIQUE.length > 0 && (
         <div class="message erreur" role="alert">
           <strong>Certaines fiches Pratique sont refusées par le contrôle des sources :</strong>
@@ -54,9 +54,9 @@ export function Pratique(props: { etapeId?: string }) {
           </ul>
         </div>
       )}
-      <div class="message info">
+      <p class="note">
         Chaque information a sa source et sa date de consultation. Ce qui n'a pas pu être lu est marqué « à vérifier ». L'app ne donne pas de conseil juridique ou médical : les sites officiels font foi.
-      </div>
+      </p>
 
       {etapes.length > 0 && (
         <Champ etiquette="Étape">

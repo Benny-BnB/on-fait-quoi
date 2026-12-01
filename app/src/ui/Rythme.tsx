@@ -40,7 +40,7 @@ export function Rythme() {
   const majPause = (i: number, partiel: Partial<PauseRythme>) => definirPauses((l) => l.map((p, k) => (k === i ? { ...p, ...partiel } : p)));
 
   return (
-    <Page titre="Rythme et préférences" retour={{ href: '#/reglages', libelle: 'Réglages' }}>
+    <Page titre="Rythme et préférences" retour={{ href: '#/reglages', libelle: 'Plus' }}>
       <form class="formulaire" onSubmit={enregistrer} noValidate>
         <ListeErreurs erreurs={tentative ? problemes : []} />
         {enregistre && (
@@ -87,7 +87,7 @@ export function Rythme() {
         <section class="carte formulaire">
           <h2>À éviter</h2>
           <p class="discret">
-            Réglage de base, que tu peux changer le jour même dans « Quoi faire, quand ? ». La foule et la chaleur ne sont signalées que pour les lieux dont une source en parle : sans information, rien n'est signalé.
+            Réglage de base, que tu peux changer le jour même dans « Idées ». La foule et la chaleur ne sont signalées que pour les lieux dont une source en parle : sans information, rien n'est signalé.
           </p>
           <ChoixListe options={A_EVITER} libelles={LIBELLES_A_EVITER} valeur={aEviter} onChange={definirAEviter} legende="À éviter" />
           <Champ etiquette="Un long trajet, c'est plus de… (km à vol d'oiseau)" aide="Valeur de départ proposée : à régler selon toi.">

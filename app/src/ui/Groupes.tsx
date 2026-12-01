@@ -88,7 +88,7 @@ export function Groupes() {
       )}
       {donnees.groupes.length === 0 && donnees.personnes.length > 0 && edition === null && (
         <section class="carte">
-          <p>Aucun groupe. Ajoute-en un, ou importe ton fichier de voyage dans Réglages.</p>
+          <p>Aucun groupe. Ajoute-en un, ou importe ton fichier de voyage (Plus, puis « Sauvegarde et import »).</p>
         </section>
       )}
 
@@ -100,7 +100,7 @@ export function Groupes() {
             <h2>{g.nom}</h2>
             <p class="discret">{g.personneIds.map((id) => donnees.personnes.find((p) => p.id === id)?.prenom).filter((x) => x !== undefined).join(', ') || 'Personne'}</p>
             {edition === null && (
-              <button type="button" class="bouton secondaire petit" onClick={() => definirEdition(g.id)}>
+              <button type="button" class="bouton lien" onClick={() => definirEdition(g.id)}>
                 Modifier
               </button>
             )}

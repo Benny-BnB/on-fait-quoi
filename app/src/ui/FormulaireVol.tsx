@@ -179,7 +179,7 @@ function Editeur(props: { initial: Vol; nouveau: boolean }) {
   }
 
   return (
-    <Page titre={props.nouveau ? 'Nouveau vol' : `Vol ${props.initial.numero}`} retour={{ href: '#/vols', libelle: 'Transports' }}>
+    <Page titre={props.nouveau ? 'Nouveau vol' : `Vol ${props.initial.numero}`} retour={{ href: '#/vols', libelle: 'Vols et trajets' }}>
       <form class="formulaire" onSubmit={enregistrer} noValidate>
         <ListeErreurs erreurs={tentative ? tousProblemes : []} />
 
@@ -214,7 +214,7 @@ function Editeur(props: { initial: Vol; nouveau: boolean }) {
             <span>Je confirme que les heures de ce vol ont changé (retard, changement d'heure). Le planning et les compteurs suivront.</span>
           </label>
         )}
-        <Champ etiquette="Type de vol" aide="Sert à choisir le délai d'arrivée à l'aéroport (Réglages).">
+        <Champ etiquette="Type de vol" aide="Sert à choisir le délai d'arrivée à l'aéroport (Plus, puis Arrivée à l'aéroport).">
           <select value={vol.portee} onChange={(e) => maj({ portee: e.currentTarget.value as Vol['portee'] })}>
             {PORTEES.map((p) => (
               <option key={p} value={p}>
@@ -272,7 +272,7 @@ export function FormulaireVol(props: { id: string }) {
   const existant = nouveau ? undefined : donnees.vols.find((v) => v.id === props.id);
   if (!nouveau && !existant) {
     return (
-      <Page titre="Vol introuvable" retour={{ href: '#/vols', libelle: 'Vols' }}>
+      <Page titre="Vol introuvable" retour={{ href: '#/vols', libelle: 'Vols et trajets' }}>
         <section class="carte">
           <p>Ce vol n'existe pas (ou a été supprimé).</p>
         </section>

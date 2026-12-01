@@ -386,7 +386,7 @@ export function FormulaireCreneau(props: { id: string; mode?: 'jour' | 'planb' |
   const { donnees } = useStore();
   const nouveau = props.id === 'nouveau';
   const introuvable = (
-    <Page titre="Créneau introuvable" retour={{ href: '#/planning', libelle: 'Planning' }}>
+    <Page titre="Créneau introuvable" retour={{ href: '#/planning', libelle: 'Programme' }}>
       <section class="carte">
         <p>Ce créneau n'existe pas (ou a été supprimé).</p>
       </section>

@@ -49,11 +49,33 @@ function lignesDetail(c: Compteur, r: CompteurResolu, donnees: Donnees, imposes:
   return lignes;
 }
 
-export function CarteCompteur(props: { compteur: Compteur; donnees: Donnees; maintenant: number; imposes?: CreneauImpose[]; onMasquer?: () => void }) {
+export function CarteCompteur(props: { compteur: Compteur; donnees: Donnees; maintenant: number; imposes?: CreneauImpose[]; onMasquer?: () => void; compact?: { href: string } }) {
   const { compteur, donnees, maintenant } = props;
   const r = resoudreCompteurComplet(compteur, donnees, maintenant, props.imposes);
   const d = r.etat === 'actif' ? decomposer(r.cibleMs - maintenant) : null;
   const lignes = lignesDetail(compteur, r, donnees, props.imposes);
+
+  if (props.compact) {
+    // Accueil : le compte à rebours et une ligne, le reste est un clic plus loin
+    return (
+      <a class="carte carte-lien compteur" href={props.compact.href} aria-label={compteur.libelle}>
+        <h2 class="compteur-titre">{compteur.libelle}</h2>
+        {d && (
+          <div class="chiffres" role="timer" aria-label={`${d.jours} jours, ${d.heures} heures, ${d.minutes} minutes`}>
+            <Chiffre valeur={String(d.jours)} unite="jours" />
+            <Chiffre valeur={deux(d.heures)} unite="heures" />
+            <Chiffre valeur={deux(d.minutes)} unite="minutes" />
+            <Chiffre valeur={deux(d.secondes)} unite="secondes" />
+          </div>
+        )}
+        {r.etat === 'passe' && <p class="compteur-etat">Heure atteinte</p>}
+        {r.etat === 'aucun-vol' && <p class="compteur-etat">Aucun vol à venir.</p>}
+        {r.etat === 'invalide' && <p class="compteur-etat attention">{r.raison}</p>}
+        {lignes[0] && <p class="compteur-ligne">{lignes[0]}</p>}
+        {lignes[1] && <p class="discret">{lignes[1]}</p>}
+      </a>
+    );
+  }
 
   return (
     <section class="carte compteur" aria-label={compteur.libelle}>

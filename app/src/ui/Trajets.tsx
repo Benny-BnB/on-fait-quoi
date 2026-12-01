@@ -39,13 +39,7 @@ function trajetsTries(donnees: Donnees): Trajet[] {
 
 function CarteTrajet(props: { trajet: Trajet; donnees: Donnees }) {
   const t = props.trajet;
-  const d = props.donnees;
-  const c = calculerTrajet(t, d);
-  const volTrouve = c.vol;
-  const logement = t.logementId !== '' ? d.logements.find((l) => l.id === t.logementId) : undefined;
-  const prix = textePrix(t);
-  const aUneInfo = t.dureeMin !== null || prix !== null;
-
+  const c = calculerTrajet(t, props.donnees);
   const heure =
     c.origine === 'saisie' || c.origine === 'conseillee'
       ? c.debutMs !== null && fuseauValide(c.fuseau)
@@ -63,36 +57,11 @@ function CarteTrajet(props: { trajet: Trajet; donnees: Donnees }) {
           {t.mode !== '' ? <span class="etiquette">{LIBELLES_MODE[t.mode]}</span> : <span class="etiquette attention">Mode à choisir</span>}
         </span>
       </div>
-      <ul class="vol-lignes">
-        <li>
-          {heure}
-          {c.origine === 'conseillee' && ' · départ conseillé'}
-        </li>
-        {t.volId !== '' && (
-          <li>{volTrouve ? `${t.lienVol === 'vers' ? 'Pour prendre le vol' : "Après l'atterrissage du vol"} ${volTrouve.numero}` : 'Vol lié introuvable'}</li>
-        )}
-        {logement && <li>Logement : {logement.nom}</li>}
-        {c.origine === 'saisie' && c.aeroportAvantMs !== null && volTrouve && fuseauValide(volTrouve.depart.fuseau) && (
-          <li>Être à l'aéroport avant {heureAvecJour(c.aeroportAvantMs, volTrouve.depart.fuseau, jourDans(c.aeroportAvantMs, volTrouve.depart.fuseau))}</li>
-        )}
-        {t.dureeMin !== null ? (
-          <li>
-            Durée {formatDureeMin(t.dureeMin)}
-            {t.dureeEstimee && ' (estimée)'}
-          </li>
-        ) : (
-          <li class="discret">Durée à renseigner</li>
-        )}
-        {prix && <li>Prix par personne : {prix}</li>}
-        {t.source !== '' ? (
-          <li class="discret">
-            Source : {t.source}
-            {t.consulteLe !== '' && ` · consultée le ${formatDateIso(t.consulteLe)} (${ancienneteTexte(t.consulteLe)})`}
-          </li>
-        ) : (
-          aUneInfo && <li class="attention-texte">Source : à vérifier</li>
-        )}
-      </ul>
+      <div class="discret">
+        {heure}
+        {c.origine === 'conseillee' && ' · départ conseillé'}
+        {t.dureeMin !== null && ` · ${formatDureeMin(t.dureeMin)}${t.dureeEstimee ? ' (estimée)' : ''}`}
+      </div>
     </a>
   );
 }
@@ -101,14 +70,14 @@ export function Trajets() {
   const { donnees } = useStore();
   const trajets = trajetsTries(donnees);
   return (
-    <Page titre="Transports">
+    <Page titre="Vols et trajets" retour={{ href: '#/reglages', libelle: 'Plus' }}>
       <SousOnglets actif="trajets" />
       <a class="bouton" href="#/trajets/nouveau">
         Ajouter un trajet
       </a>
       {trajets.length === 0 && (
         <section class="carte">
-          <p>Aucun trajet. Ajoute-en un, ou importe ton fichier de voyage dans Réglages.</p>
+          <p>Aucun trajet. Ajoute-en un, ou importe ton fichier de voyage (Plus, puis « Sauvegarde et import »).</p>
         </section>
       )}
       {trajets.map((t) => (

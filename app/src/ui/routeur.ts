@@ -33,7 +33,8 @@ export type Route =
   | { nom: 'partage' }
   | { nom: 'recu'; code: string }
   | { nom: 'controle' }
-  | { nom: 'reglages' };
+  | { nom: 'reglages' }
+  | { nom: 'reglage'; id: string };
 
 function decoder(morceau: string): string {
   try {
@@ -84,7 +85,7 @@ export function lireRoute(hash: string): Route {
   if (a === 'partage') return { nom: 'partage' };
   if (a === 'recu') return b ? { nom: 'recu', code: b } : { nom: 'partage' };
   if (a === 'controle') return { nom: 'controle' };
-  if (a === 'reglages') return { nom: 'reglages' };
+  if (a === 'reglages') return b ? { nom: 'reglage', id: b } : { nom: 'reglages' };
   return { nom: 'accueil' };
 }
 
@@ -143,3 +144,5 @@ export const lienModifierFichePratique = (id: string): string => `#/pratique/mod
 // Partage et agenda (.ics), planning reçu par un lien, contrôle avant le départ
 export const lienPartage = (): string => '#/partage';
 export const lienControle = (): string => '#/controle';
+
+export const lienReglage = (id: string): string => `#/reglages/${id}`;
