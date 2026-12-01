@@ -2,11 +2,12 @@
 // est refusé avec un message clair, il n'abîme jamais les données déjà enregistrées.
 
 import type { Aeroport, BudgetLigne, Compteur, CibleCompteur, Coordonnees, Creneau, Donnees, Etape, Groupe, JourPlan, Logement, ModeTrajet, MomentLogement, Personne, PlagePresence, Reglages, TauxChange, Tache, Trajet, Vol } from './types.ts';
-import { A_EVITER, CONFORTS, HUMEURS, LISTES_TACHE, MOBILITES, MODES_TRAJET, PERIMETRES_BUDGET, PERIODES, PORTEES, REGIMES, STATUTS_CRENEAU, STATUTS_LOGEMENT, STATUTS_VOL, TRANCHES_AGE, TYPES_EVENEMENT } from './types.ts';
+import { A_EVITER, CONFORTS, HUMEURS, LISTES_TACHE, MOBILITES, MODES_TRAJET, PERIMETRES_BUDGET, PERIODES, PORTEES, PREPARATION_PAR_DEFAUT, REGIMES, STATUTS_CRENEAU, STATUTS_LOGEMENT, STATUTS_VOL, TRANCHES_AGE, TYPES_EVENEMENT } from './types.ts';
 import { dateValide, fuseauValide, heureValide, instantLocal } from '../lib/temps.ts';
 import { lienSur } from '../lib/sejour.ts';
 import { lireLieux, lireSuivis } from '../lib/lieux.ts';
 import { lireFichesPratique } from '../lib/pratique.ts';
+import { normaliserPreparation } from '../lib/profils.ts';
 import type { Retouche, SectionRetouchable } from '../lib/retouches.ts';
 import { lireRetouches } from '../lib/retouches.ts';
 
@@ -614,7 +615,7 @@ function lireReglages(brut: unknown, erreurs: string[]): Reglages | null {
     }
   }
 
-  let rythme: Reglages['rythme'] = { activitesMax: null, heureLever: '', pauses: [] };
+  let rythme: Reglages['rythme'] = { activitesMax: null, heureLever: '', pauses: [], joursChill: [], preparation: { ...PREPARATION_PAR_DEFAUT } };
   if (r.rythme !== undefined) {
     const y = r.rythme;
     if (!estObjet(y)) erreurs.push('« reglages » : « rythme » invalide.');
@@ -633,7 +634,18 @@ function lireReglages(brut: unknown, erreurs: string[]): Reglages | null {
           }
         }
       }
-      rythme = { activitesMax: typeof max === 'number' ? max : null, heureLever: lever, pauses };
+      // Jours « chill » et temps de préparation : facultatifs (un ancien fichier reste valide)
+      const joursChill: string[] = [];
+      if (y.joursChill !== undefined) {
+        if (!Array.isArray(y.joursChill) || !y.joursChill.every((j) => typeof j === 'string' && dateValide(j))) erreurs.push('« reglages » : « joursChill » doit être une liste de dates (AAAA-MM-JJ).');
+        else joursChill.push(...(y.joursChill as string[]));
+      }
+      let preparation = { ...PREPARATION_PAR_DEFAUT };
+      if (y.preparation !== undefined) {
+        if (!estObjet(y.preparation)) erreurs.push('« reglages » : « preparation » invalide.');
+        else preparation = normaliserPreparation(y.preparation as Partial<typeof preparation>);
+      }
+      rythme = { activitesMax: typeof max === 'number' ? max : null, heureLever: lever, pauses, joursChill, preparation };
     }
   }
 

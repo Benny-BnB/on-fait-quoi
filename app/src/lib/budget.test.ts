@@ -88,7 +88,7 @@ test('budget pour un pays et pour le groupe : estimé, dépensé, reste, dépass
 // ---------- Rythme ----------
 
 test('rythme : trop d\'activités un jour, lever, pauses — les événements imposés ne comptent pas', () => {
-  const r = { activitesMax: 2, heureLever: '08:30', pauses: [{ libelle: 'Sieste', debut: '13:00', fin: '15:00' }] };
+  const r = { activitesMax: 2, heureLever: '08:30', pauses: [{ libelle: 'Sieste', debut: '13:00', fin: '15:00' }], joursChill: [], preparation: { douche: 15, petitDejeuner: 30, habillage: 15 } };
   const creneaux = [
     creneau('a', '2026-12-08', null, '', { debut: '07:45', dureeMin: 60 }),
     creneau('b', '2026-12-08', null, '', { debut: '13:30', dureeMin: 60 }),

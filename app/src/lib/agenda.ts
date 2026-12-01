@@ -4,12 +4,13 @@
 
 import type { Creneau, Donnees, Lieu, Logement, Tache, Vol } from '../data/types.ts';
 import { LIBELLES_PERIODE, LIBELLES_STATUT_CRENEAU, LIBELLES_TYPE_EVENEMENT } from '../data/types.ts';
-import { dureeCreneauMin, instantDebut, participantsEffectifs } from './creneaux.ts';
-import { heureAvecJour, creneauxImposes } from './planning.ts';
+import { dureeCreneauMin, instantDebut, participantsEffectifs, zoneDuJour } from './creneaux.ts';
+import { heureAvecJour, creneauxImposes, plageJours } from './planning.ts';
+import { detailDuJour } from './detail.ts';
 import { dateValide, formatDateIso, formatDureeMin, formatHeureDansFuseau, fuseauValide, instantLocal, nomFuseau } from './temps.ts';
 import { dureeVolMin, instantArrivee, instantDepart } from './vols.ts';
 
-export type GenreEvenement = 'vol' | 'trajet' | 'logement' | 'planning' | 'tache';
+export type GenreEvenement = 'vol' | 'trajet' | 'logement' | 'planning' | 'tache' | 'rappel';
 
 export type EvenementAgenda = {
   uid: string; // identifiant stable : réimporter le fichier met l'événement à jour au lieu de le dupliquer
@@ -32,6 +33,7 @@ export type ContenuAgenda = {
   planning: boolean; // créneaux libres et événements fixes
   idees: boolean; // créneaux encore au statut « Idée »
   taches: boolean; // échéances des check-lists (jamais dans le lien de partage)
+  alarmes: boolean; // réveil et heures de départ calculés dans la vue Détail, avec une alarme (fichier d'agenda seulement)
   du: string; // '' = pas de limite
   au: string;
 };
@@ -44,6 +46,7 @@ export const CONTENU_PAR_DEFAUT: ContenuAgenda = {
   planning: true,
   idees: false,
   taches: true,
+  alarmes: true,
   du: '',
   au: '',
 };
@@ -166,6 +169,22 @@ function evenementTache(t: Tache): EvenementAgenda | null {
 export function evenementsAgenda(d: Donnees, contenu: ContenuAgenda, lieux: Lieu[]): ResultatAgenda {
   const evenements: EvenementAgenda[] = [];
   const ignores: string[] = [];
+
+  // Alarmes du matin et des départs : « Réveil » et « Partir pour… » de la vue Détail, une alarme à l'heure dite
+  if (contenu.alarmes) {
+    const imposes = creneauxImposes(d);
+    const jours = plageJours(d, imposes);
+    for (const jour of jours) {
+      if ((contenu.du !== '' && jour < contenu.du) || (contenu.au !== '' && jour > contenu.au)) continue;
+      const zone = zoneDuJour(jour, d.etapes, '');
+      if (zone === '') continue;
+      for (const l of detailDuJour(d, jour, imposes, lieux, jours)) {
+        if ((l.type !== 'reveil' && l.type !== 'trajet') || !Number.isFinite(l.instant)) continue;
+        const debut = l.instant;
+        evenements.push({ uid: `alarme:${jour}:${l.cle}`, genre: 'rappel', titre: l.type === 'reveil' ? 'Réveil' : l.titre, details: [l.detail], lieu: '', fuseau: zone, debutMs: debut, finMs: debut + 15 * MS_MINUTE, jour });
+      }
+    }
+  }
 
   for (const v of d.vols) {
     if (v.statut === 'annule') continue;

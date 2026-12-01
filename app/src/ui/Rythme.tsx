@@ -11,6 +11,7 @@ export function Rythme() {
   const r = donnees.reglages;
   const [activitesTxt, definirActivites] = useState(r.rythme.activitesMax === null ? '' : String(r.rythme.activitesMax));
   const [lever, definirLever] = useState(r.rythme.heureLever);
+  const [prepTxt, definirPrep] = useState({ douche: String(r.rythme.preparation.douche), habillage: String(r.rythme.preparation.habillage), petitDejeuner: String(r.rythme.preparation.petitDejeuner) });
   const [pauses, definirPauses] = useState<PauseRythme[]>(r.rythme.pauses);
   const [aEviter, definirAEviter] = useState<AEviter[]>(r.aEviter);
   const [kmTxt, definirKm] = useState(String(r.trajetLongKm));
@@ -26,6 +27,10 @@ export function Rythme() {
     if (!heureValide(p.debut) || !heureValide(p.fin)) problemes.push(`Pause n°${i + 1} : indique le début et la fin.`);
     else if (p.fin <= p.debut) problemes.push(`Pause n°${i + 1} : la fin doit être après le début.`);
   });
+  const prep = { douche: Number(prepTxt.douche), habillage: Number(prepTxt.habillage), petitDejeuner: Number(prepTxt.petitDejeuner) };
+  for (const [nom, v] of [['Douche', prep.douche], ['Habillage', prep.habillage], ['Petit-déjeuner', prep.petitDejeuner]] as const) {
+    if (!(Number.isInteger(v) && v >= 0 && v <= 240)) problemes.push(`${nom} : un nombre de minutes entre 0 et 240.`);
+  }
   const km = Number(kmTxt.trim().replace(',', '.'));
   if (!(Number.isFinite(km) && km > 0 && km <= 2000)) problemes.push('Le seuil de long trajet est un nombre de kilomètres plus grand que zéro.');
 
@@ -34,7 +39,7 @@ export function Rythme() {
     definirTentative(true);
     definirEnregistre(false);
     if (problemes.length > 0) return;
-    await enregistrerReglages({ ...r, rythme: { activitesMax: max, heureLever: lever, pauses: pauses.map((p) => ({ ...p, libelle: p.libelle.trim() })) }, aEviter, trajetLongKm: km, transports });
+    await enregistrerReglages({ ...r, rythme: { ...r.rythme, preparation: prep, activitesMax: max, heureLever: lever, pauses: pauses.map((p) => ({ ...p, libelle: p.libelle.trim() })) }, aEviter, trajetLongKm: km, transports });
     definirEnregistre(true);
   }
   const majPause = (i: number, partiel: Partial<PauseRythme>) => definirPauses((l) => l.map((p, k) => (k === i ? { ...p, ...partiel } : p)));
@@ -57,6 +62,15 @@ export function Rythme() {
           </Champ>
           <Champ etiquette="Heure de lever" aide="Un créneau qui commence avant est signalé.">
             <input type="time" value={lever} onInput={(e) => definirLever(e.currentTarget.value)} />
+          </Champ>
+          <Champ etiquette="Douche (minutes)" aide="Sert à calculer l'heure de réveil dans le Détail du programme.">
+            <input type="text" inputMode="numeric" value={prepTxt.douche} onInput={(e) => definirPrep({ ...prepTxt, douche: e.currentTarget.value })} />
+          </Champ>
+          <Champ etiquette="Habillage (minutes)">
+            <input type="text" inputMode="numeric" value={prepTxt.habillage} onInput={(e) => definirPrep({ ...prepTxt, habillage: e.currentTarget.value })} />
+          </Champ>
+          <Champ etiquette="Petit-déjeuner (minutes)">
+            <input type="text" inputMode="numeric" value={prepTxt.petitDejeuner} onInput={(e) => definirPrep({ ...prepTxt, petitDejeuner: e.currentTarget.value })} />
           </Champ>
           <fieldset class="groupe">
             <legend>Pauses</legend>

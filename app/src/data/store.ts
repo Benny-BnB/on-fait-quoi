@@ -177,6 +177,15 @@ export function enregistrerReglages(reglages: Reglages): Promise<void> {
   return modifier((d) => ({ ...d, reglages }));
 }
 
+// Journée « chill » : on la met ou on la retire d'une touche
+export function basculerJourChill(jour: string): Promise<void> {
+  return modifier((d) => {
+    const jours = d.reglages.rythme.joursChill;
+    const joursChill = jours.includes(jour) ? jours.filter((j) => j !== jour) : [...jours, jour].sort();
+    return { ...d, reglages: { ...d.reglages, rythme: { ...d.reglages.rythme, joursChill } } };
+  });
+}
+
 // ---------- Étapes et logements ----------
 
 export function enregistrerEtape(etape: Etape): Promise<void> {

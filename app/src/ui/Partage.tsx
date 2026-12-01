@@ -115,6 +115,7 @@ export function Partage() {
         <Interrupteur libelle="Le planning" aide="(créneaux et événements fixes)" valeur={contenu.planning} onChange={(v) => maj({ planning: v })} />
         <Interrupteur libelle="Les idées pas encore décidées" valeur={contenu.idees} onChange={(v) => maj({ idees: v })} />
         <Interrupteur libelle="Les échéances des check-lists" aide="(fichier d'agenda seulement, jamais dans le lien)" valeur={contenu.taches} onChange={(v) => maj({ taches: v })} />
+        <Interrupteur libelle="Réveil et heures de départ" aide="(alarmes calculées dans le Détail du programme ; fichier d'agenda seulement)" valeur={contenu.alarmes} onChange={(v) => maj({ alarmes: v })} />
         <div class="rangee-champs">
           <Champ etiquette="Du" aide="Vide = depuis le début">
             <input type="date" value={contenu.du} onInput={(e) => maj({ du: e.currentTarget.value })} />

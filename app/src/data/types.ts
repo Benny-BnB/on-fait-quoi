@@ -76,10 +76,16 @@ export const LIBELLES_A_EVITER: Record<AEviter, string> = {
 };
 
 export type PauseRythme = { libelle: string; debut: string; fin: string }; // HH:MM
+// Temps de préparation du matin, en minutes : sert à calculer l'heure de réveil dans la vue « Détail » du programme
+export type Preparation = { douche: number; petitDejeuner: number; habillage: number };
+export const PREPARATION_PAR_DEFAUT: Preparation = { douche: 15, petitDejeuner: 30, habillage: 15 };
+
 export type Rythme = {
   activitesMax: number | null; // nombre d'activités souhaité par jour, null = pas de limite
   heureLever: string; // HH:MM, '' = pas réglée
   pauses: PauseRythme[];
+  joursChill: string[]; // jours AAAA-MM-JJ « chill » : programme allégé, idées calmes et proches, réveil plus tard
+  preparation: Preparation;
 };
 
 export type Reglages = {

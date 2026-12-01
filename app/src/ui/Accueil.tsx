@@ -3,12 +3,15 @@ import { basculerCompteur, useStore } from '../data/store.ts';
 import { apercuJour } from '../lib/apercu.ts';
 import { useMaintenant } from '../lib/horloge.ts';
 import { creneauxImposes, etapesDuJour, plageJours } from '../lib/planning.ts';
+import { zoneDuJour } from '../lib/creneaux.ts';
 import { donneesVidesQ, etatSauvegarde } from '../lib/sauvegarde.ts';
 import { jourSemaine } from '../lib/sejour.ts';
 import { debutVoyage, progression } from '../lib/taches.ts';
+import { logementDuJour } from '../lib/rentrer.ts';
 import { langueDuJour, urlTraduction } from '../lib/traduction.ts';
 import { aujourdhuiIso, formatDateIso } from '../lib/temps.ts';
 import { CarteCompteur } from './CarteCompteur.tsx';
+import { EtMaintenant } from './EtMaintenant.tsx';
 import { Page, Rang } from './commun.tsx';
 import { HorlogesRapides } from './Outils.tsx';
 import { lienJour, lienPratique } from './routeur.ts';
@@ -53,6 +56,8 @@ export function Accueil() {
 
   return (
     <Page titre="On fait quoi ?">
+      <EtMaintenant donnees={donnees} maintenant={maintenant} imposes={imposes} jours={jours} zone={zoneDuJour(jourCible ?? aujourdhui, donnees.etapes, '')} />
+
       {visibles.map((c) => (
         <CarteCompteur
           key={c.id}
@@ -123,6 +128,7 @@ export function Accueil() {
       </div>
 
       <div class="liste">
+        {logementDuJour(donnees, aujourdhui) && <Rang href="#/rentrer" titre="Rentrer au logement" detail="Nom et adresse à montrer au chauffeur" />}
         <Rang href={lienPratique()} titre="Infos pratiques" detail="Papiers, argent, urgences" />
       </div>
 

@@ -36,7 +36,11 @@ test('des réglages anciens (seulement les délais d\'aéroport) sont complété
   assert.equal(r.delaiAeroportMin.international, 200);
   assert.deepEqual(r.tauxChange, []);
   assert.deepEqual(r.budget, []);
-  assert.deepEqual(r.rythme, { activitesMax: null, heureLever: '', pauses: [] });
+  assert.deepEqual(r.rythme, { activitesMax: null, heureLever: '', pauses: [], joursChill: [], preparation: { douche: 15, petitDejeuner: 30, habillage: 15 } });
+  // jours chill et temps de préparation : une valeur absurde reprend la valeur de départ
+  const r2 = normaliserReglages({ rythme: { activitesMax: null, heureLever: '', pauses: [], joursChill: ['2027-01-02', 'pas une date', 5], preparation: { douche: 20, petitDejeuner: -3, habillage: 'x' } } } as never);
+  assert.deepEqual(r2.rythme.joursChill, ['2027-01-02']);
+  assert.deepEqual(r2.rythme.preparation, { douche: 20, petitDejeuner: 30, habillage: 15 });
   assert.deepEqual(r.aEviter, []);
   assert.deepEqual(r.transports, []);
   assert.equal(r.trajetLongKm, REGLAGES_PAR_DEFAUT.trajetLongKm);

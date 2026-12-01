@@ -1,17 +1,23 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { basculerCreneauFait, useStore } from '../data/store.ts';
+import { basculerCreneauFait, basculerJourChill, useStore } from '../data/store.ts';
 import { tousLesLieux } from '../data/lieux-publics.ts';
 import type { Donnees, Periode } from '../data/types.ts';
 import { LIBELLES_PERIODE } from '../data/types.ts';
+import { HEURE_PERIODE } from '../lib/periodes.ts';
+import { momentsVides, prochainMomentVide } from '../lib/suggestion.ts';
+import { aPrendreLe } from '../lib/apprendre.ts';
+import { planDuJourTexte } from '../lib/planTexte.ts';
+import { detailDuJour, type LigneDetail } from '../lib/detail.ts';
 import { historique, totauxSejour } from '../lib/creneaux.ts';
 import type { ElementJour } from '../lib/creneaux.ts';
 import { deviseDuJour, elementsDuJour, periodeEffective, zoneDuJour } from '../lib/creneaux.ts';
 import { toutesLesAlertes } from '../lib/alertes.ts';
 import { creneauxImposes, etapesDuJour, plageJours } from '../lib/planning.ts';
 import { etapesTriees, jourSemaine } from '../lib/sejour.ts';
-import { aujourdhuiIso, formatDateIso, fuseauTelephone } from '../lib/temps.ts';
+import { aujourdhuiIso, formatDateIso, fuseauTelephone, instantLocal } from '../lib/temps.ts';
 import { AjoutRapide } from './AjoutRapide.tsx';
 import { Page, Repli } from './commun.tsx';
+import { Proposer } from './Proposer.tsx';
 import { ResumeTotaux, montant } from './LignesPlanning.tsx';
 import { lienCreneau, lienJour, lienNouveauCreneau, lienProgramme, lienSource } from './routeur.ts';
 
@@ -19,7 +25,7 @@ import { lienCreneau, lienJour, lienNouveauCreneau, lienProgramme, lienSource } 
 const COULEURS = ['#0e7c86', '#d9822b', '#7a5ac8', '#d6516b', '#3f8f4f', '#3b73c9'];
 const LETTRES = ['D', 'L', 'M', 'M', 'J', 'V', 'S'];
 const lettreJour = (jour: string): string => LETTRES[new Date(`${jour}T12:00:00Z`).getUTCDay()] ?? '';
-const PERIODES_AJOUT: Periode[] = ['matin', 'midi', 'apres-midi', 'soir'];
+type Ligne = ElementJour | { cle: string; tri: number; vide: Periode };
 
 // Un moment de la journée : une carte avec l'heure à gauche, qu'on touche pour l'ouvrir
 function Moment(props: { e: ElementJour; donnees: Donnees }) {
@@ -59,10 +65,71 @@ function Moment(props: { e: ElementJour; donnees: Donnees }) {
   );
 }
 
+const CLE_VUE = 'vue-programme';
+function vueMemorisee(): 'lignes' | 'detail' {
+  try {
+    return window.localStorage.getItem(CLE_VUE) === 'detail' ? 'detail' : 'lignes';
+  } catch {
+    return 'lignes';
+  }
+}
+
+// Une ligne de la vue Détail : l'heure, ce qu'il faut faire, et (en plus clair) ce qui est calculé plutôt que saisi
+function LigneDuDetail(props: { l: LigneDetail; onProposer?: () => void }) {
+  const { l } = props;
+  const contenu = (
+    <>
+      <span class="detail-heure">
+        {l.estime && l.type !== 'moment' && l.type !== 'repas' ? '≈ ' : ''}
+        {l.heure}
+      </span>
+      <span class="detail-corps">
+        <strong>{l.titre}</strong>
+        {l.detail !== '' && <span class="discret">{l.detail}</span>}
+      </span>
+    </>
+  );
+  return (
+    <div class={`detail-ligne detail-${l.type}${l.estime ? ' calcule' : ''}`}>
+      {l.href !== '' ? (
+        <a class="detail-lien" href={l.href}>
+          {contenu}
+        </a>
+      ) : (
+        <div class="detail-lien">{contenu}</div>
+      )}
+      {props.onProposer && (
+        <button type="button" class="bouton petit" onClick={props.onProposer}>
+          Proposer
+        </button>
+      )}
+    </div>
+  );
+}
+
+// Un moment de la journée sans rien de prévu : une idée en une touche, ou on écrit soi-même
+function MomentVide(props: { periode: Periode; onProposer: () => void; onEcrire: () => void }) {
+  return (
+    <div class="moment moment-vide">
+      <span class="moment-heure">{LIBELLES_PERIODE[props.periode]}</span>
+      <span class="moment-corps">
+        <span class="discret">Libre</span>
+      </span>
+      <button type="button" class="bouton petit" onClick={props.onProposer}>
+        Proposer
+      </button>
+      <button type="button" class="bouton lien petit" onClick={props.onEcrire}>
+        Écrire
+      </button>
+    </div>
+  );
+}
+
 export function Planning(props: { jourInitial?: string }) {
   const { donnees } = useStore();
   const imposes = useMemo(() => creneauxImposes(donnees), [donnees]);
-  const alertes = useMemo(() => toutesLesAlertes(donnees, tousLesLieux(donnees)), [donnees]);
+  const lieuxTous = useMemo(() => tousLesLieux(donnees), [donnees.lieuxPerso]);
+  const alertes = useMemo(() => toutesLesAlertes(donnees, lieuxTous), [donnees]);
   const jours = plageJours(donnees, imposes);
   const aujourdhui = aujourdhuiIso();
   const etapes = etapesTriees(donnees.etapes);
@@ -76,10 +143,20 @@ export function Planning(props: { jourInitial?: string }) {
     return jours.find((j) => j > aujourdhui) ?? jours[0] ?? '';
   });
   const [sens, definirSens] = useState<'suivant' | 'precedent'>('suivant');
-  const [ajout, definirAjout] = useState<Periode | null>(null);
+  const [ouvert, definirOuvert] = useState<{ periode: Periode; mode: 'proposer' | 'ecrire' } | null>(null);
+  const [vue, definirVue] = useState<'lignes' | 'detail'>(vueMemorisee);
+  const changerVue = (v: 'lignes' | 'detail') => {
+    definirVue(v);
+    try {
+      window.localStorage.setItem(CLE_VUE, v);
+    } catch {
+      // sans importance : la vue n'est simplement pas retenue
+    }
+  };
   const bandeau = useRef<HTMLDivElement>(null);
   const bandeauEtapes = useRef<HTMLDivElement>(null);
   const toucher = useRef<{ x: number; y: number } | null>(null);
+  const [messagePlan, definirMessagePlan] = useState('');
 
   const index = jours.indexOf(choisi);
   // L'étape d'un jour : celle où l'on dort ce soir-là ; le dernier jour du voyage, celle que l'on quitte
@@ -93,12 +170,31 @@ export function Planning(props: { jourInitial?: string }) {
   function choisir(jour: string) {
     if (jour === choisi) return;
     definirSens(jour > choisi ? 'suivant' : 'precedent');
-    definirAjout(null);
+    definirOuvert(null);
     definirChoisi(jour);
     try {
       window.history.replaceState(null, '', lienProgramme(jour)); // le bouton « retour » ramène à ce jour
     } catch {
       // adresse non modifiable : sans importance
+    }
+  }
+  // Envoyer le plan du jour : la feuille de partage de l'iPhone, ou à défaut une copie à coller dans un message
+  async function envoyerPlan() {
+    const texte = planDuJourTexte(donnees, choisi, imposes, lieuxTous, jours, fuseauTelephone());
+    definirMessagePlan('');
+    try {
+      if (typeof navigator.share === 'function') {
+        await navigator.share({ text: texte });
+        return;
+      }
+    } catch (e) {
+      if (e instanceof DOMException && e.name === 'AbortError') return; // l'utilisateur a refermé la feuille
+    }
+    try {
+      await navigator.clipboard.writeText(texte);
+      definirMessagePlan('Plan copié : colle-le dans un message.');
+    } catch {
+      definirMessagePlan("Impossible de partager ou de copier le plan ici.");
     }
   }
   const aller = (decalage: number) => {
@@ -140,6 +236,21 @@ export function Planning(props: { jourInitial?: string }) {
   const zone = zoneDuJour(choisi, donnees.etapes, fuseauTelephone());
   const devise = deviseDuJour(donnees, choisi);
   const alertesJour = alertes.filter((a) => a.jour === choisi);
+  const chill = donnees.reglages.rythme.joursChill.includes(choisi);
+  // Les moments libres se rangent avec le reste de la journée, dans l'ordre des heures
+  const lignes: Ligne[] = [
+    ...elements,
+    ...momentsVides(donnees, choisi).map((p) => {
+      const t = instantLocal(choisi, HEURE_PERIODE[p], zone);
+      return { cle: `vide:${p}`, tri: Number.isNaN(t) ? Infinity : t, vide: p };
+    }),
+  ].sort((a, b) => (a.tri === b.tri ? a.cle.localeCompare(b.cle) : a.tri < b.tri ? -1 : 1));
+  // Grandes lignes : sans les petits trajets (taxi, voiture, à pied…) ; Détail : toute la journée, heure par heure
+  const grandesLignes = lignes.filter((l) => 'vide' in l || !('impose' in l) || l.impose.genre !== 'trajet' || /train|bateau/i.test(l.impose.details[0] ?? ''));
+  const detail = vue === 'detail' ? detailDuJour(donnees, choisi, imposes, lieuxTous, jours, fuseauTelephone()) : [];
+  const aPrendre = aPrendreLe(donnees, choisi, imposes, lieuxTous);
+  // « Proposer » en tête : le prochain moment libre (aujourd'hui, à partir de maintenant)
+  const prochainVide = ouvert === null ? prochainMomentVide(donnees, Date.now(), [choisi]) : null;
 
   return (
     <Page titre="Programme">
@@ -214,6 +325,23 @@ export function Planning(props: { jourInitial?: string }) {
           )}
         </header>
 
+        {prochainVide && (
+          <button type="button" class="bouton proposer-rapide" onClick={() => definirOuvert({ periode: prochainVide.periode, mode: 'proposer' })}>
+            Proposer une idée · {LIBELLES_PERIODE[prochainVide.periode].toLowerCase()}
+          </button>
+        )}
+        <button type="button" class={`chip chip-chill${chill ? ' choisi' : ''}`} aria-pressed={chill} onClick={() => void basculerJourChill(choisi)}>
+          Journée chill
+        </button>
+        <div class="segments segments-vue" role="tablist" aria-label="Affichage de la journée">
+          <button type="button" role="tab" aria-selected={vue === 'lignes'} class={vue === 'lignes' ? 'actif' : ''} onClick={() => changerVue('lignes')}>
+            Grandes lignes
+          </button>
+          <button type="button" role="tab" aria-selected={vue === 'detail'} class={vue === 'detail' ? 'actif' : ''} onClick={() => changerVue('detail')}>
+            Détail
+          </button>
+        </div>
+
         {alertesJour.length > 0 && (
           <details class="message attention">
             <summary>
@@ -227,25 +355,54 @@ export function Planning(props: { jourInitial?: string }) {
           </details>
         )}
 
-        {elements.length === 0 && <p class="vide-jour">Rien de prévu ce jour. Touche un moment pour ajouter une idée.</p>}
-        <div class="moments">
-          {elements.map((e) => (
-            <Moment key={e.cle} e={e} donnees={donnees} />
-          ))}
-        </div>
-
-        {ajout !== null ? (
-          <AjoutRapide jour={choisi} periode={ajout} zone={zone} devise={devise} onFini={() => definirAjout(null)} />
+        {vue === 'lignes' ? (
+          <div class="moments">
+            {grandesLignes.map((l) => {
+              if (!('vide' in l)) return <Moment key={l.cle} e={l} donnees={donnees} />;
+              if (ouvert?.periode === l.vide) {
+                return ouvert.mode === 'proposer' ? (
+                  <Proposer key={l.cle} jour={choisi} periode={l.vide} onFini={() => definirOuvert(null)} onEcrire={() => definirOuvert({ periode: l.vide, mode: 'ecrire' })} />
+                ) : (
+                  <AjoutRapide key={l.cle} jour={choisi} periode={l.vide} zone={zone} devise={devise} onFini={() => definirOuvert(null)} />
+                );
+              }
+              return <MomentVide key={l.cle} periode={l.vide} onProposer={() => definirOuvert({ periode: l.vide, mode: 'proposer' })} onEcrire={() => definirOuvert({ periode: l.vide, mode: 'ecrire' })} />;
+            })}
+          </div>
         ) : (
-          <div class="ajout-moments">
-            <span class="discret">Ajouter :</span>
-            {PERIODES_AJOUT.map((p) => (
-              <button type="button" class="chip" key={p} onClick={() => definirAjout(p)}>
-                {LIBELLES_PERIODE[p]}
-              </button>
+          <div class="detail-jour">
+            {detail.map((l) => (
+              <div key={l.cle}>
+                <LigneDuDetail l={l} onProposer={l.vide && ouvert?.periode !== l.vide ? () => definirOuvert({ periode: l.vide as Periode, mode: 'proposer' }) : undefined} />
+                {l.vide && ouvert?.periode === l.vide && (
+                  <Proposer jour={choisi} periode={l.vide} onFini={() => definirOuvert(null)} />
+                )}
+              </div>
             ))}
+            <p class="discret detail-note">
+              Les heures marquées ≈ sont calculées : réveil, douche et petit-déjeuner d'après ton rythme, trajets estimés (jamais une certitude), soleil à quelques minutes près. <a href="#/rythme">Régler mon rythme</a>
+            </p>
           </div>
         )}
+
+        {aPrendre.length > 0 && (
+          <details class="plus-detail">
+            <summary>À prendre aujourd'hui ({aPrendre.length})</summary>
+            <ul class="raisons">
+              {aPrendre.map((x) => (
+                <li key={x.cle}>{x.texte}</li>
+              ))}
+            </ul>
+          </details>
+        )}
+
+        <a class="bouton lien" href={lienNouveauCreneau(choisi)}>
+          Ajouter avec une heure précise ›
+        </a>
+        <button type="button" class="bouton lien" onClick={() => void envoyerPlan()}>
+          Envoyer le plan du jour ›
+        </button>
+        {messagePlan !== '' && <p class="discret">{messagePlan}</p>}
 
         <a class="bouton lien" href={lienJour(choisi)}>
           Détails de la journée (qui est là, budget…) ›

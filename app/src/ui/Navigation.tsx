@@ -58,7 +58,7 @@ const ONGLETS: { cle: Onglet; href: string; libelle: string; icone: ComponentChi
 ];
 
 function ongletActif(route: Route): Onglet {
-  if (route.nom === 'accueil' || route.nom === 'compteurs' || route.nom === 'compteur' || route.nom === 'a-completer') return 'accueil';
+  if (route.nom === 'accueil' || route.nom === 'rentrer' || route.nom === 'compteurs' || route.nom === 'compteur' || route.nom === 'a-completer') return 'accueil';
   if (route.nom === 'planning' || route.nom === 'jour' || route.nom === 'creneau') return 'programme';
   if (route.nom === 'quoi-faire' || route.nom === 'lieu' || route.nom === 'lieu-form') return 'idees';
   return 'plus';

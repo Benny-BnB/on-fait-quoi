@@ -5,6 +5,7 @@ import { test } from 'node:test';
 import { donneesVides, personneVide } from '../data/defauts.ts';
 import type { Creneau, Donnees, Etape, Lieu, Logement, Tache, Trajet, Vol } from '../data/types.ts';
 import { CONTENU_PAR_DEFAUT, evenementsAgenda, type ContenuAgenda } from './agenda.ts';
+import { planningDepuisEvenements } from './partage.ts';
 import { construireIcs, declencheurAvant, echapperTexteIcs, formatInstantIcs, plierLigne, type OptionsIcs } from './ics.ts';
 
 // XX100 : Bruxelles 08:00 -> Dubaï 17:30 le même jour = 07:00Z -> 13:30Z, vol international (3 h d'avance)
@@ -109,7 +110,7 @@ const OPTIONS: OptionsIcs = {
   nomCalendrier: 'Voyage fictif',
 };
 
-const sans = (extra: Partial<ContenuAgenda> = {}): ContenuAgenda => ({ ...CONTENU_PAR_DEFAUT, ...extra });
+const sans = (extra: Partial<ContenuAgenda> = {}): ContenuAgenda => ({ ...CONTENU_PAR_DEFAUT, alarmes: false, ...extra });
 
 // Remet les lignes pliées bout à bout, comme le fait un agenda en lisant le fichier
 const deplier = (ics: string): string[] => ics.replace(/\r\n /g, '').split('\r\n').filter((l) => l !== '');
@@ -290,4 +291,17 @@ test('une valise de plus de 5 affaires avec la même échéance donne un seul é
   assert.ok(valise);
   assert.match(valise.titre, /valise \(6 affaires\)/);
   assert.ok(valise.details.some((l) => l.includes('Affaire c')));
+});
+
+test('alarmes : un réveil par jour du voyage, avec une alarme à l\'heure dite et une 10 minutes avant', () => {
+  const d = donnees({ etapes: [etape], logements: [logement()] });
+  const e = evenementsAgenda(d, sans({ alarmes: true, logements: false }), []).evenements.filter((x) => x.genre === 'rappel');
+  assert.equal(e.length, 5); // du 16 au 20 janvier
+  assert.equal(e[0].titre, 'Réveil');
+  assert.equal(e[0].debutMs, Date.UTC(2027, 0, 16, 1, 0)); // 08:00 à Bangkok (UTC+7)
+  const ics = deplier(construireIcs(e, OPTIONS));
+  assert.equal(ics.filter((l) => l === 'TRIGGER:PT0S').length, 5);
+  assert.equal(ics.filter((l) => l === 'TRIGGER:-PT10M').length, 5);
+  // jamais dans le lien de partage
+  assert.equal(planningDepuisEvenements(e).e.length, 0);
 });

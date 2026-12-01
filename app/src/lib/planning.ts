@@ -7,6 +7,7 @@ import { LIBELLES_MODE, LIBELLES_STATUT_LOGEMENT } from '../data/types.ts';
 import { etapesTriees, listeJours } from './sejour.ts';
 import { dateValide, formatDateIso, formatDureeMin, formatHeureDansFuseau, fuseauValide, instantLocal, nomFuseau, partiesDansFuseau } from './temps.ts';
 import { dureeVolMin, instantArrivee, instantDepart } from './vols.ts';
+import { estimationDuTrajet, libelleEstimation, type Estimation } from './estimation.ts';
 
 const deux = (n: number): string => String(n).padStart(2, '0');
 const nombreOuNull = (x: number): number | null => (Number.isNaN(x) ? null : x);
@@ -37,11 +38,13 @@ export type CalculTrajet = {
   vol: Vol | undefined;
   aeroportAvantMs: number | null; // trajet "vers" un vol : heure limite d'arrivée à l'aéroport
   conseilleMs: number | null; // heure de départ conseillée = limite d'arrivée - durée du trajet
+  estimation: Estimation | null; // durée estimée (fourchette) quand aucune durée n'est connue : on prend le haut de la fourchette, par prudence
 };
 
 export function calculerTrajet(t: Trajet, d: Donnees): CalculTrajet {
   const vol = t.volId !== '' ? d.vols.find((v) => v.id === t.volId) : undefined;
-  const dureeMs = t.dureeMin === null ? null : t.dureeMin * 60000;
+  const estimation = estimationDuTrajet(t, d);
+  const dureeMs = t.dureeMin !== null ? t.dureeMin * 60000 : estimation ? estimation.maxMin * 60000 : null;
   let fuseau = t.fuseau;
   let aeroportAvantMs: number | null = null;
   let conseilleMs: number | null = null;
@@ -75,7 +78,7 @@ export function calculerTrajet(t: Trajet, d: Donnees): CalculTrajet {
     }
   }
   const finMs = debutMs !== null && dureeMs !== null ? debutMs + dureeMs : null;
-  return { debutMs, finMs, origine, fuseau, vol, aeroportAvantMs, conseilleMs };
+  return { debutMs, finMs, origine, fuseau, vol, aeroportAvantMs, conseilleMs, estimation };
 }
 
 // ---------- Créneaux imposés ----------
@@ -163,15 +166,16 @@ export function creneauxImposes(d: Donnees): CreneauImpose[] {
     const connu = c.debutMs !== null && fuseauOk;
     const details: string[] = [t.mode !== '' ? LIBELLES_MODE[t.mode] : 'Mode à choisir'];
     if (t.dureeMin !== null) details.push(`Durée ${formatDureeMin(t.dureeMin)}${t.dureeEstimee ? ' (estimée)' : ''}`);
+    else if (c.estimation) details.push(`Durée ${libelleEstimation(c.estimation).replace('≈ ', '≈ ')}`);
 
     if (c.vol && t.lienVol === 'vers' && c.aeroportAvantMs !== null && fuseauOk) {
       details.push(`Être à l'aéroport avant ${heureAvecJour(c.aeroportAvantMs, c.vol.depart.fuseau, jourDans(c.aeroportAvantMs, c.vol.depart.fuseau))}`);
     }
     if (c.origine === 'conseillee' && c.vol) {
-      details.push(`Départ conseillé : arrivée à l'aéroport ${formatDureeMin(d.reglages.delaiAeroportMin[c.vol.portee])} avant le décollage`);
+      details.push(`Départ conseillé${t.dureeMin === null && c.estimation ? ' (durée estimée, côté prudent)' : ''} : arrivée à l'aéroport ${formatDureeMin(d.reglages.delaiAeroportMin[c.vol.portee])} avant le décollage`);
     } else if (c.origine === 'arrivee-vol' && c.vol) {
       details.push(`À partir de l'atterrissage du vol ${c.vol.numero} (formalités et bagages en plus)`);
-    } else if (c.origine === 'inconnue' && c.vol && t.lienVol === 'vers' && t.dureeMin === null) {
+    } else if (c.origine === 'inconnue' && c.vol && t.lienVol === 'vers' && t.dureeMin === null && !c.estimation) {
       details.push('Heure de départ à définir : durée du trajet inconnue');
     }
 

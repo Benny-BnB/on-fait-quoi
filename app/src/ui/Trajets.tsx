@@ -2,6 +2,7 @@ import { useStore } from '../data/store.ts';
 import type { Donnees, Trajet } from '../data/types.ts';
 import { LIBELLES_MODE } from '../data/types.ts';
 import { formatMontant, formatNombre } from '../lib/format.ts';
+import { libelleEstimation } from '../lib/estimation.ts';
 import { calculerTrajet, heureAvecJour, jourDans } from '../lib/planning.ts';
 import { joursEntre } from '../lib/sejour.ts';
 import { aujourdhuiIso, formatDateIso, formatDureeMin, fuseauValide } from '../lib/temps.ts';
@@ -61,6 +62,7 @@ function CarteTrajet(props: { trajet: Trajet; donnees: Donnees }) {
         {heure}
         {c.origine === 'conseillee' && ' · départ conseillé'}
         {t.dureeMin !== null && ` · ${formatDureeMin(t.dureeMin)}${t.dureeEstimee ? ' (estimée)' : ''}`}
+        {t.dureeMin === null && c.estimation && ` · ${libelleEstimation(c.estimation)}`}
       </div>
     </a>
   );

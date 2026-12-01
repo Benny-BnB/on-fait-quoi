@@ -1,0 +1,102 @@
+// Tests des suggestions pour un moment libre. Données FICTIVES (lieux et villes inventés).
+
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import type { Categorie, Creneau, Donnees, Etape, Lieu } from '../data/types.ts';
+import { donneesVides } from '../data/defauts.ts';
+import { categoriesPour, choisirProposition, classerSuggestions, momentsVides, periodeDeLHeure, prochainMomentVide } from './suggestion.ts';
+
+const etape: Etape = { id: 'e1', nom: 'Ville A', pays: 'Pays', devise: 'XXX', fuseau: 'Asia/Bangkok', debut: '2027-03-01', fin: '2027-03-05' };
+const source = { lien: 'https://exemple.test', libelle: 'Source test', consulteLe: '2026-12-01', officielle: true };
+const tousLesJours = (h: string[]) => Object.fromEntries(['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'].map((j) => [j, h.length === 0 ? 'ferme' : [{ ouvre: h[0], ferme: h[1] }]]));
+const lieu = (id: string, categories: Categorie[], extra: Partial<Lieu> = {}): Lieu => ({
+  id, nom: `Lieu ${id}`, zone: 'Ville A', fuseau: 'Asia/Bangkok', quartier: '', adresse: '', gps: null, categories, etiquettes: [], incontournable: null, description: '', duree: null, prix: null,
+  horaires: { nature: 'ouverture', jours: tousLesJours(['08:00', '22:00']) as never, fermetures: [], derniereEntree: '', note: '', source }, reservation: null, tenue: null, interieur: '', public: null, attention: [], acces: [], lienOfficiel: '', verifieLe: '2026-12-01', notes: '', ...extra,
+});
+const creneau = (id: string, extra: Partial<Creneau> = {}): Creneau => ({
+  id, jour: '2027-03-02', periode: 'matin', debut: '', fin: '', fuseau: 'Asia/Bangkok', titre: 'Un créneau', note: '', statut: 'prevu', humeur: '', participants: [], budgetEstime: null, budgetReel: null, devise: '', dureeMin: null, planBDe: '', lieuId: '', fixe: false, typeEvenement: '', ...extra,
+});
+const voyage = (extra: Partial<Donnees> = {}): Donnees => ({ ...donneesVides(), etapes: [etape], ...extra });
+const ids = (l: { lieu: Lieu }[]) => l.map((x) => x.lieu.id);
+
+test('un moment libre = ni matin, ni midi, ni après-midi, ni soir déjà rempli par un créneau prévu', () => {
+  const d = voyage({ creneaux: [creneau('c1', { periode: 'matin' }), creneau('c2', { periode: 'soir', statut: 'annule' })] });
+  assert.deepEqual(momentsVides(d, '2027-03-02'), ['midi', 'apres-midi', 'soir']);
+  assert.deepEqual(momentsVides(d, '2027-03-03'), ['matin', 'midi', 'apres-midi', 'soir']);
+});
+
+test('à midi et le soir on propose un repas, ailleurs une activité', () => {
+  const lieux = [lieu('musee', ['culture']), lieu('resto', ['nourriture']), lieu('bar', ['nocturne'])];
+  const d = voyage();
+  assert.deepEqual(ids(classerSuggestions(d, lieux, '2027-03-02', 'matin')), ['musee']);
+  assert.deepEqual(ids(classerSuggestions(d, lieux, '2027-03-02', 'midi')), ['resto']);
+  assert.deepEqual(ids(classerSuggestions(d, lieux, '2027-03-02', 'soir')).sort(), ['bar', 'resto']);
+});
+
+test('jamais un lieu fermé à ce moment, déjà prévu un autre jour, ou déjà fait', () => {
+  const lieux = [lieu('ouvert', ['culture']), lieu('ferme-le-matin', ['culture'], { horaires: { nature: 'ouverture', jours: tousLesJours(['14:00', '18:00']) as never, fermetures: [], derniereEntree: '', note: '', source } }), lieu('prevu', ['culture']), lieu('fait', ['culture'])];
+  const d = voyage({ creneaux: [creneau('c1', { jour: '2027-03-04', lieuId: 'prevu' })], suiviLieux: [{ lieuId: 'fait', souhait: '', favori: false, fait: true, note: '' }] });
+  assert.deepEqual(ids(classerSuggestions(d, lieux, '2027-03-02', 'matin')), ['ouvert']);
+});
+
+test('les envies du groupe passent en premier, et l\'envie du moment réoriente la liste', () => {
+  const lieux = [lieu('a', ['culture']), lieu('b', ['sport']), lieu('c', ['nature'])];
+  const d = voyage({ suiviLieux: [{ lieuId: 'c', souhait: 'prioritaire', favori: false, fait: false, note: '' }] });
+  assert.equal(ids(classerSuggestions(d, lieux, '2027-03-02', 'matin'))[0], 'c');
+  assert.deepEqual(ids(classerSuggestions(d, lieux, '2027-03-02', 'matin', { envie: 'actif' })).sort(), ['b', 'c']);
+  assert.deepEqual(ids(classerSuggestions(d, lieux, '2027-03-02', 'matin', { envie: 'calme' })).sort(), ['a', 'c']);
+});
+
+test('une journée chill ne propose que du calme et du court', () => {
+  const lieux = [lieu('calme', ['nature'], { duree: { minMin: 60, maxMin: 90, estimee: false, base: 'x', source } }), lieu('sport', ['sport']), lieu('long', ['nature'], { duree: { minMin: 240, maxMin: 300, estimee: false, base: 'x', source } })];
+  assert.deepEqual(ids(classerSuggestions(voyage(), lieux, '2027-03-02', 'apres-midi', { chill: true })), ['calme']);
+  assert.deepEqual(categoriesPour('matin', 'festif', true), ['nature', 'promenades', 'bien-etre', 'culture', 'plages']);
+});
+
+test('Autre idée : on passe à la suivante, et quand tout est refusé la liste recommence', () => {
+  const lieux = [lieu('a', ['culture']), lieu('b', ['culture']), lieu('c', ['culture'])];
+  const classees = classerSuggestions(voyage(), lieux, '2027-03-02', 'matin');
+  const premier = choisirProposition(classees, []);
+  assert.equal(premier.proposition?.lieu.id, ids(classees)[0]);
+  assert.equal(premier.recommence, false);
+  const deuxieme = choisirProposition(classees, [ids(classees)[0] ?? '']);
+  assert.equal(deuxieme.proposition?.lieu.id, ids(classees)[1]);
+  const tour = choisirProposition(classees, ids(classees));
+  assert.equal(tour.recommence, true);
+  assert.equal(tour.proposition?.lieu.id, ids(classees)[0]); // les refusés reviennent
+});
+
+test('Surprends-moi : tirage au hasard parmi ce qui n\'a pas été refusé', () => {
+  const lieux = [lieu('a', ['culture']), lieu('b', ['culture']), lieu('c', ['culture'])];
+  const classees = classerSuggestions(voyage(), lieux, '2027-03-02', 'matin');
+  assert.equal(choisirProposition(classees, [], true, () => 0.99).proposition?.lieu.id, ids(classees)[2]);
+  assert.equal(choisirProposition(classees, [ids(classees)[2] ?? ''], true, () => 0.99).proposition?.lieu.id, ids(classees)[1]);
+  assert.equal(choisirProposition([], [], true).proposition, null);
+});
+
+test('l\'heure donne le moment de la journée', () => {
+  assert.equal(periodeDeLHeure('08:10'), 'matin');
+  assert.equal(periodeDeLHeure('12:30'), 'midi');
+  assert.equal(periodeDeLHeure('16:00'), 'apres-midi');
+  assert.equal(periodeDeLHeure('20:00'), 'soir');
+});
+
+test('le prochain moment libre : aujourd\'hui à partir de maintenant, sinon le jour suivant', () => {
+  const d = voyage({ creneaux: [creneau('c1', { jour: '2027-03-02', periode: 'apres-midi' })] });
+  const jours = ['2027-03-01', '2027-03-02', '2027-03-03'];
+  // 2027-03-02 à 13:00 à Bangkok (UTC+7) = 06:00 UTC : on est à midi, le midi est libre
+  assert.deepEqual(prochainMomentVide(d, Date.UTC(2027, 2, 2, 6, 0), jours), { jour: '2027-03-02', periode: 'midi' });
+  // à 19:00 : l'après-midi est pris et passé, il reste le soir
+  assert.deepEqual(prochainMomentVide(d, Date.UTC(2027, 2, 2, 12, 0), jours), { jour: '2027-03-02', periode: 'soir' });
+  // tout est passé aujourd'hui (23:00) : premier moment libre du lendemain
+  assert.deepEqual(prochainMomentVide(d, Date.UTC(2027, 2, 2, 16, 30), jours), { jour: '2027-03-03', periode: 'matin' });
+  // avant le voyage : le premier jour
+  assert.deepEqual(prochainMomentVide(d, Date.UTC(2027, 1, 20, 12, 0), jours), { jour: '2027-03-01', periode: 'matin' });
+});
+
+test('un moment pendant un de mes vols n\'est pas libre ; après l\'atterrissage, il l\'est de nouveau', () => {
+  const vol = { id: 'v1', compagnie: '', numero: 'XX1', reference: '', depart: { code: 'BKK', ville: 'A', date: '2027-03-03', heure: '09:00', fuseau: 'Asia/Bangkok', terminal: '' }, arrivee: { code: 'BRU', ville: 'B', date: '2027-03-03', heure: '11:00', fuseau: 'Europe/Brussels', terminal: '' }, portee: 'international' as const, passagers: '', pourMoi: true, statut: 'confirme' as const, notes: '' };
+  const d = voyage({ vols: [vol] });
+  // décollage 09:00 à Bangkok, arrivée à l'aéroport dès 06:00 ; atterrissage 11:00 à Bruxelles = 17:00 à Bangkok
+  assert.deepEqual(momentsVides(d, '2027-03-03'), ['soir']);
+});

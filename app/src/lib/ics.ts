@@ -97,6 +97,12 @@ function lignesEvenement(e: EvenementAgenda, o: OptionsIcs): string[] {
   if (toutelaJournee) {
     if (e.genre === 'tache' && o.rappelTaches) lignes.push(...rappel('-PT15H', e.titre)); // la veille à 9 h
   } else {
+    if (e.genre === 'rappel') {
+      // Une alarme à l'heure dite, et un avertissement 10 minutes avant
+      lignes.push(...rappel('PT0S', e.titre), ...rappel('-PT10M', `Dans 10 minutes : ${e.titre}`));
+      lignes.push('END:VEVENT');
+      return lignes;
+    }
     const minutes = e.genre === 'vol' || e.genre === 'trajet' ? o.rappelsDeplacementsMin : o.rappelsAutresMin;
     for (const m of [...new Set(minutes)].filter((x) => Number.isInteger(x) && x > 0).sort((a, b) => b - a)) {
       lignes.push(...rappel(declencheurAvant(m), e.titre));

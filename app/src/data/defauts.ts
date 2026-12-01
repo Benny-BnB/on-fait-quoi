@@ -1,12 +1,12 @@
 import type { Compteur, Donnees, Personne, Reglages, Vol } from './types.ts';
-import { ID_PROCHAIN_VOL } from './types.ts';
+import { ID_PROCHAIN_VOL, PREPARATION_PAR_DEFAUT } from './types.ts';
 
 // Valeurs de départ, toutes modifiables dans l'app (Réglages)
 export const REGLAGES_PAR_DEFAUT: Reglages = {
   delaiAeroportMin: { international: 180, interieur: 120 },
   tauxChange: [], // à saisir avec sa date : jamais deviné
   budget: [],
-  rythme: { activitesMax: null, heureLever: '', pauses: [] },
+  rythme: { activitesMax: null, heureLever: '', pauses: [], joursChill: [], preparation: { ...PREPARATION_PAR_DEFAUT } },
   aEviter: [],
   trajetLongKm: 15, // valeur de départ proposée, à régler
   transports: [], // tous
