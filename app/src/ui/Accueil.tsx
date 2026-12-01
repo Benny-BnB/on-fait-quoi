@@ -6,10 +6,12 @@ import { creneauxImposes, etapesDuJour, plageJours } from '../lib/planning.ts';
 import { donneesVidesQ, etatSauvegarde } from '../lib/sauvegarde.ts';
 import { jourSemaine } from '../lib/sejour.ts';
 import { debutVoyage, progression } from '../lib/taches.ts';
+import { langueDuJour, urlTraduction } from '../lib/traduction.ts';
 import { aujourdhuiIso, formatDateIso } from '../lib/temps.ts';
 import { CarteCompteur } from './CarteCompteur.tsx';
-import { Page } from './commun.tsx';
-import { lienJour, lienPratique, lienQuoiFaire } from './routeur.ts';
+import { Page, Rang } from './commun.tsx';
+import { HorlogesRapides } from './Outils.tsx';
+import { lienJour, lienPratique } from './routeur.ts';
 
 const MAX_LIGNES = 4;
 
@@ -29,6 +31,7 @@ export function Accueil() {
 
   const aFaire = progression(donnees.taches.filter((t) => t.liste === 'reste-a-faire'), aujourdhui, debut);
   const valise = progression(donnees.taches.filter((t) => t.liste === 'a-emporter'), aujourdhui, debut);
+  const langue = langueDuJour(donnees, jourCible ?? aujourdhui);
   const sauvegarde = etatSauvegarde(meta, donneesVidesQ(donnees), aujourdhui, debut);
 
   if (donnees.vols.length === 0 && donnees.etapes.length === 0) {
@@ -87,6 +90,8 @@ export function Accueil() {
         </a>
       )}
 
+      <HorlogesRapides donnees={donnees} maintenant={maintenant} />
+
       <div class="tuiles">
         {donnees.taches.some((t) => t.liste === 'a-emporter') && (
           <a class="tuile" href="#/taches/emporter">
@@ -107,14 +112,18 @@ export function Accueil() {
             {aFaire.enRetard > 0 && <span class="tuile-note">{aFaire.enRetard} en retard</span>}
           </a>
         )}
-        <a class="tuile" href={lienQuoiFaire()}>
-          <span class="tuile-titre">Idées</span>
-          <span class="tuile-note">Où aller, quoi voir et manger</span>
+        <a class="tuile" href="#/outils">
+          <span class="tuile-titre">Change</span>
+          <span class="tuile-note">€ ⇄ monnaie locale</span>
         </a>
-        <a class="tuile" href={lienPratique()}>
-          <span class="tuile-titre">Infos pratiques</span>
-          <span class="tuile-note">Papiers, argent, urgences</span>
+        <a class="tuile" href={urlTraduction(langue.code)} target="_blank" rel="noopener noreferrer">
+          <span class="tuile-titre">Traduire</span>
+          <span class="tuile-note">{langue.nom}</span>
         </a>
+      </div>
+
+      <div class="liste">
+        <Rang href={lienPratique()} titre="Infos pratiques" detail="Papiers, argent, urgences" />
       </div>
 
       {(sauvegarde.niveau === 'rappel' || sauvegarde.niveau === 'urgent') && (

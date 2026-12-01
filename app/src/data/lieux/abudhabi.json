@@ -1,0 +1,201 @@
+{
+  "format": "on-fait-quoi-lieux",
+  "version": 1,
+  "lieux": [
+    {
+      "id": "auh-grande-mosquee-sheikh-zayed",
+      "nom": "Grande Mosquée Sheikh Zayed (Abou Dabi)",
+      "zone": "Abou Dabi",
+      "fuseau": "Asia/Dubai",
+      "quartier": "",
+      "adresse": "Entre les ponts Maqta, Mussafah et Sheikh Zayed, entrée par la porte 6 (Al Salam)",
+      "gps": {
+        "lat": 24.409819,
+        "lng": 54.476814,
+        "source": {
+          "lien": "https://szgmc.gov.ae/en/worshippers/en-w-getting-to-the-mosque",
+          "libelle": "Grande Mosquée Sheikh Zayed : comment s'y rendre (site officiel)",
+          "consulteLe": "2026-12-01",
+          "officielle": true
+        }
+      },
+      "categories": [
+        "culture",
+        "spots"
+      ],
+      "etiquettes": [
+        "mosquée",
+        "visite guidée",
+        "abou dabi"
+      ],
+      "incontournable": null,
+      "description": "Grande mosquée d'Abou Dabi, ouverte aux visiteurs sur réservation en ligne ; visites culturelles guidées gratuites d'environ 45 minutes.",
+      "duree": {
+        "minMin": 45,
+        "maxMin": 45,
+        "estimee": false,
+        "base": "visite culturelle guidée annoncée « d'environ 45 minutes »",
+        "source": {
+          "lien": "https://www.szgmc.gov.ae/",
+          "libelle": "Grande Mosquée Sheikh Zayed : page d'accueil (site officiel)",
+          "consulteLe": "2026-12-01",
+          "officielle": true
+        }
+      },
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "20:30"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "20:30"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "20:30"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "20:30"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "20:30"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "09:00",
+              "ferme": "20:30"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "11:30"
+            },
+            {
+              "ouvre": "14:30",
+              "ferme": "20:30"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "20:00",
+        "note": "Dernière entrée à 20:00 (le vendredi : 11:00 le matin, 20:00 le soir). Aucune fermeture ni horaire d'hiver indiqués. Les pages officielles affichaient un message d'erreur système lors de la lecture : à confirmer avant d'y aller.",
+        "source": {
+          "lien": "https://szgmc.gov.ae/en/worshippers/en-v-visiting-hours",
+          "libelle": "Grande Mosquée Sheikh Zayed : horaires de visite (site officiel)",
+          "consulteLe": "2026-12-01",
+          "officielle": true
+        }
+      },
+      "reservation": {
+        "necessaire": true,
+        "lien": "https://szgmc.gov.ae/en/individual-booking",
+        "note": "Les visiteurs doivent réserver et obtenir un accès en ligne ; sans réservation, la visite n'est pas confirmée. Les fidèles entrent sans billet.",
+        "source": {
+          "lien": "https://szgmc.gov.ae/en/visiting-the-mosque/visitors",
+          "libelle": "Grande Mosquée Sheikh Zayed : informations visiteurs (site officiel)",
+          "consulteLe": "2026-12-01",
+          "officielle": true
+        }
+      },
+      "tenue": {
+        "texte": "Femmes : vêtements amples jusqu'aux chevilles, manches jusqu'aux poignets, cheveux couverts. Hommes : jambes entièrement couvertes de préférence ; pas de vêtement transparent, moulant ou sans manches. Ni nourriture ni boisson à l'intérieur.",
+        "source": {
+          "lien": "https://szgmc.gov.ae/en/worshippers/en-v-mosque-manners-details",
+          "libelle": "Grande Mosquée Sheikh Zayed : règles de conduite et tenue (site officiel)",
+          "consulteLe": "2026-12-01",
+          "officielle": true
+        }
+      },
+      "interieur": "mixte",
+      "public": {
+        "texte": "Les parents sont responsables des enfants et des personnes en situation de handicap de leur groupe ; sol en marbre glissant. Accès en fauteuil, poussette et distances à pied : non indiqués (à vérifier).",
+        "source": {
+          "lien": "https://szgmc.gov.ae/en/worshippers/en-v-mosque-manners-details",
+          "libelle": "Grande Mosquée Sheikh Zayed : règles de conduite et tenue (site officiel)",
+          "consulteLe": "2026-12-01",
+          "officielle": true
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://www.szgmc.gov.ae/",
+      "verifieLe": "2026-12-01",
+      "notes": "Prix : non indiqué sur les pages lues (à vérifier lors de la réservation). Abou Dabi se rejoint depuis Dubaï par le train Etihad Rail (fiche Pratique « Train Abou Dabi – Dubaï »)."
+    },
+    {
+      "id": "auh-qasr-al-watan",
+      "nom": "Qasr Al Watan (palais présidentiel, Abou Dabi)",
+      "zone": "Abou Dabi",
+      "fuseau": "Asia/Dubai",
+      "quartier": "Al Ras Al Akhdar",
+      "adresse": "Al Ras Al Akhdar, près de la Corniche d'Abou Dabi",
+      "gps": null,
+      "categories": [
+        "culture",
+        "famille"
+      ],
+      "etiquettes": [
+        "palais",
+        "spectacle de lumière",
+        "abou dabi"
+      ],
+      "incontournable": null,
+      "description": "Palais présidentiel d'Abou Dabi ouvert à la visite, avec le spectacle « Palace in Motion » compris dans le billet.",
+      "duree": null,
+      "prix": null,
+      "horaires": null,
+      "reservation": {
+        "necessaire": null,
+        "lien": "https://www.qasralwatan.ae/en/tickets/qasr-al-watan-ticket",
+        "note": "Billets en ligne sur le site officiel ; le site ne dit pas si la réservation est obligatoire. Dernière entrée à l'heure de fermeture (30 minutes avant le début pour le spectacle).",
+        "source": {
+          "lien": "https://www.qasralwatan.ae/en/plan-your-visit/opening-hours",
+          "libelle": "Qasr Al Watan : préparer sa visite (site officiel)",
+          "consulteLe": "2026-12-01",
+          "officielle": true
+        }
+      },
+      "tenue": {
+        "texte": "Genoux et épaules couverts, chaussures confortables, pas de tongs. Pas de nouvelle entrée après être sorti. Nourriture et boissons interdites (sauf eau en bouteille). Sacs de plus de 500 x 350 mm refusés, pas de consigne.",
+        "source": {
+          "lien": "https://www.qasralwatan.ae/",
+          "libelle": "Qasr Al Watan : page d'accueil (site officiel)",
+          "consulteLe": "2026-12-01",
+          "officielle": true
+        }
+      },
+      "interieur": "interieur",
+      "public": {
+        "texte": "Fauteuils roulants gratuits (location), poussettes à 20 AED, navette gratuite entre le centre visiteurs et l'entrée du palais, parking gratuit au centre visiteurs. Distances à pied et parcours sans marches : non indiqués (à vérifier).",
+        "source": {
+          "lien": "https://www.qasralwatan.ae/en/tickets/qasr-al-watan-ticket",
+          "libelle": "Qasr Al Watan : billets (site officiel)",
+          "consulteLe": "2026-12-01",
+          "officielle": true
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://www.qasralwatan.ae/",
+      "verifieLe": "2026-12-01",
+      "notes": "Horaires par jour et prix : non indiqués sur les pages lues (à vérifier sur le site ou au +971 600 544 442, numéro du centre de contact donné par le site)."
+    }
+  ]
+}

@@ -13,7 +13,7 @@ export type Route =
   | { nom: 'taches' }
   | { nom: 'emporter' }
   | { nom: 'tache'; id: string; liste?: string }
-  | { nom: 'planning' }
+  | { nom: 'planning'; jour?: string }
   | { nom: 'trajets' }
   | { nom: 'trajet'; id: string; volId?: string }
   | { nom: 'sejour' }
@@ -33,6 +33,7 @@ export type Route =
   | { nom: 'partage' }
   | { nom: 'recu'; code: string }
   | { nom: 'controle' }
+  | { nom: 'outils' }
   | { nom: 'reglages' }
   | { nom: 'reglage'; id: string };
 
@@ -54,7 +55,7 @@ export function lireRoute(hash: string): Route {
   }
   if (a === 'taches') return b === 'emporter' ? { nom: 'emporter' } : { nom: 'taches' };
   if (a === 'tache' && b) return { nom: 'tache', id: b, liste: c };
-  if (a === 'planning') return { nom: 'planning' };
+  if (a === 'planning') return { nom: 'planning', jour: b };
   if (a === 'trajets') return b ? { nom: 'trajet', id: b, volId: c } : { nom: 'trajets' };
   if (a === 'vols') return b ? { nom: 'vol', id: b } : { nom: 'vols' };
   if (a === 'compteurs') return b ? { nom: 'compteur', id: b, cle: c } : { nom: 'compteurs' };
@@ -85,6 +86,7 @@ export function lireRoute(hash: string): Route {
   if (a === 'partage') return { nom: 'partage' };
   if (a === 'recu') return b ? { nom: 'recu', code: b } : { nom: 'partage' };
   if (a === 'controle') return { nom: 'controle' };
+  if (a === 'outils') return { nom: 'outils' };
   if (a === 'reglages') return b ? { nom: 'reglage', id: b } : { nom: 'reglages' };
   return { nom: 'accueil' };
 }
@@ -118,6 +120,8 @@ export const lienNouveauTrajet = (volId?: string): string => `#/trajets/nouveau$
 export const lienSource = (genre: 'vol' | 'trajet' | 'logement' | 'creneau', id: string): string =>
   genre === 'vol' ? lienVol(id) : genre === 'trajet' ? lienTrajet(id) : genre === 'creneau' ? lienCreneau(id) : lienLogement(id);
 export const lienJour = (jour: string): string => `#/jour/${jour}`;
+// Le Programme ouvert sur un jour précis (le bouton « retour » d'un jour y ramène)
+export const lienProgramme = (jour?: string): string => `#/planning${jour ? `/${jour}` : ''}`;
 export const lienCreneau = (id: string): string => `#/creneau/${encodeURIComponent(id)}`;
 export const lienNouveauCreneau = (jour: string, periode?: string): string => `#/creneau/nouveau/${jour}${periode ? `/${periode}` : ''}`;
 export const lienPlanB = (id: string): string => `#/creneau/nouveau/planb/${encodeURIComponent(id)}`;

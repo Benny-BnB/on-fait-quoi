@@ -37,15 +37,16 @@ test('la base Pratique est valide, sans doublon ; chaque fait a un lien https, u
       assert.match(s.consulteLe, /^\d{4}-\d{2}-\d{2}$/);
       assert.equal(typeof s.officielle, 'boolean');
     }
-    assert.match(f.verifieLe, /^2026-11-1\d$/, `${f.titre} : date de vérification`);
+    assert.match(f.verifieLe, /^2026-1(1-1\d|2-01)$/, `${f.titre} : date de vérification`);
   }
 });
 
-test("un prix, un horaire ou une durée ne vient jamais d'une source secondaire seule : le train Abou Dabi – Dubaï n'a ni prix ni durée, seulement « à vérifier »", () => {
+test("un prix, un horaire ou une durée ne vient jamais d'une source secondaire seule : le train Abou Dabi – Dubaï n'a en fait que la durée de l'office du tourisme ; prix et horaires de la presse restent « à vérifier »", () => {
   const train = fiche('ae-train');
-  assert.ok(train.faits.every((x) => !/AED|minutes?|prix|tarif/i.test(`${x.libelle} ${x.valeur}`) || /réservation/i.test(x.libelle)), 'aucun chiffre de prix ni de durée dans les faits');
-  assert.ok(train.faits.every((x) => x.source.officielle === false), 'la presse est marquée source secondaire');
+  assert.ok(train.faits.every((x) => x.source.officielle === true), 'tout fait du train vient d\'une source officielle');
+  assert.ok(train.faits.every((x) => !/AED|\b\d{1,2}:\d{2}\b/.test(x.valeur)), 'aucun prix ni horaire de la presse dans les faits');
   assert.ok(train.aVerifier.some((x) => /Prix et durée/.test(x)));
+  assert.ok(train.aVerifier.some((x) => /Horaires donnés par la presse/.test(x)), 'les horaires de la presse sont dits non officiels');
   // tout fait de prix chiffré vient d'une source officielle
   for (const f of base) for (const x of f.faits) if (/\b\d+(,\d+)? ?(AED|THB)\b/.test(x.valeur)) assert.equal(x.source.officielle, true, `${f.titre} : ${x.libelle}`);
 });
@@ -172,7 +173,7 @@ test("la base publique couvre des étapes par le nom ou le pays : Thaïlande, vi
   const groupes = grouperPratique(base, nomsEtapes);
   assert.deepEqual(groupes.map((g) => g.titre), ['Dubaï', 'Krabi', 'Bangkok', 'Railay', 'Pattaya']);
   // les fiches « Thaïlande » (6) sont sous la première étape du pays, ici Krabi ; chaque ville a sa fiche de transfert
-  assert.deepEqual(groupes.map((g) => g.fiches.length), [7, 7, 1, 1, 1]);
+  assert.deepEqual(groupes.map((g) => g.fiches.length), [8, 7, 1, 1, 1]);
 });
 
 // ---------- Transferts thaïlandais (étape 10) ----------

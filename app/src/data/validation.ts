@@ -7,15 +7,17 @@ import { dateValide, fuseauValide, heureValide, instantLocal } from '../lib/temp
 import { lienSur } from '../lib/sejour.ts';
 import { lireLieux, lireSuivis } from '../lib/lieux.ts';
 import { lireFichesPratique } from '../lib/pratique.ts';
+import type { Retouche, SectionRetouchable } from '../lib/retouches.ts';
+import { lireRetouches } from '../lib/retouches.ts';
 
 export const FORMAT_FICHIER = 'on-fait-quoi';
 // Les sections ajoutées plus tard sont facultatives : un ancien fichier reste valide, la version ne change pas
 export const VERSION_FORMAT = 1;
 
-const CLES_CONNUES = ['format', 'version', 'exporteLe', 'vols', 'compteurs', 'reglages', 'etapes', 'logements', 'trajets', 'taches', 'personnes', 'creneaux', 'joursPlan', 'lieuxPerso', 'suiviLieux', 'groupes', 'pratiquePerso', 'mode'];
+const CLES_CONNUES = ['format', 'version', 'exporteLe', 'vols', 'compteurs', 'reglages', 'etapes', 'logements', 'trajets', 'taches', 'personnes', 'creneaux', 'joursPlan', 'lieuxPerso', 'suiviLieux', 'groupes', 'pratiquePerso', 'mode', 'retouches'];
 
 export type ResultatImport =
-  | { ok: true; donnees: Partial<Donnees>; avertissements: string[]; fusion: boolean }
+  | { ok: true; donnees: Partial<Donnees>; avertissements: string[]; fusion: boolean; retouches: Retouche[] }
   | { ok: false; erreurs: string[] };
 
 type Objet = Record<string, unknown>;
@@ -675,6 +677,13 @@ export function validerImport(brut: unknown): ResultatImport {
     if (!CLES_CONNUES.includes(cle)) avertissements.push(`Section « ${cle} » ignorée (pas encore gérée par cette version).`);
   }
 
+  // Retouches : corrections d'éléments retrouvés par leur nom, seulement avec la fusion (voir lib/retouches.ts)
+  let retouches: Retouche[] = [];
+  if (brut.retouches !== undefined) {
+    if (!fusion) erreurs.push('Les « retouches » ne marchent qu\'avec le mode « fusion ».');
+    else retouches = lireRetouches(brut.retouches, erreurs);
+  }
+
   let idsVols: Set<string> | null = null;
   if (brut.vols !== undefined) {
     if (!Array.isArray(brut.vols)) {
@@ -825,10 +834,20 @@ export function validerImport(brut: unknown): ResultatImport {
   }
 
   if (erreurs.length > 0) return { ok: false, erreurs };
-  if (!donnees.vols && !donnees.compteurs && !donnees.reglages && !donnees.etapes && !donnees.logements && !donnees.trajets && !donnees.taches && !donnees.personnes && !donnees.groupes && !donnees.creneaux && !donnees.joursPlan && !donnees.lieuxPerso && !donnees.suiviLieux && !donnees.pratiquePerso) {
+  if (retouches.length === 0 && !donnees.vols && !donnees.compteurs && !donnees.reglages && !donnees.etapes && !donnees.logements && !donnees.trajets && !donnees.taches && !donnees.personnes && !donnees.groupes && !donnees.creneaux && !donnees.joursPlan && !donnees.lieuxPerso && !donnees.suiviLieux && !donnees.pratiquePerso) {
     return { ok: false, erreurs: ['Le fichier ne contient ni vols, ni compteurs, ni réglages, ni étapes, ni logements, ni trajets, ni tâches, ni personnes, ni groupes, ni créneaux, ni lieux, ni fiches Pratique.'] };
   }
-  return { ok: true, donnees, avertissements, fusion };
+  return { ok: true, donnees, avertissements, fusion, retouches };
+}
+
+// Contrôle d'UN élément déjà modifié par une retouche : il doit rester aussi valide qu'un élément d'un fichier
+export function verifierElement(section: SectionRetouchable, element: unknown): { ok: true; element: unknown } | { ok: false; erreurs: string[] } {
+  // Les vols n'ont pas de renvoi à vérifier : on les contrôle comme dans un import normal (la fusion refuse la section « vols »)
+  const r = validerImport({ format: FORMAT_FICHIER, version: VERSION_FORMAT, ...(section === 'vols' ? {} : { mode: 'fusion' }), [section]: [element] });
+  if (!r.ok) return { ok: false, erreurs: r.erreurs };
+  const lus = r.donnees[section] as unknown[] | undefined;
+  if (!lus || lus.length !== 1) return { ok: false, erreurs: ['élément illisible après la modification.'] };
+  return { ok: true, element: lus[0] };
 }
 
 // Point d'entrée pour du texte collé ou lu dans un fichier

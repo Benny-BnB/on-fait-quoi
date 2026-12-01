@@ -1607,3 +1607,275 @@ button.chip {
   padding-top: 8px;
   border-top: 0.5px solid var(--sep);
 }
+
+/* ---------- Programme interactif : étapes, bande des jours, journée détaillée ---------- */
+.pastille-etape {
+  --etape: var(--accent);
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--remplissage);
+  color: var(--texte);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.pastille-etape i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--etape);
+}
+.pastille-etape.actif {
+  background: color-mix(in srgb, var(--etape) 16%, transparent);
+  box-shadow: inset 0 0 0 1.5px var(--etape);
+}
+.jours-bandeau {
+  display: flex;
+  gap: 8px;
+  margin: 0 -16px;
+  padding: 4px 16px 10px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+.jours-bandeau::-webkit-scrollbar {
+  display: none;
+}
+.jour-puce {
+  --etape: var(--texte-faible);
+  flex: none;
+  scroll-snap-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  width: 54px;
+  padding: 8px 0 8px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--carte);
+  color: var(--texte);
+  font: inherit;
+  cursor: pointer;
+  box-shadow: inset 0 -3px 0 var(--etape);
+}
+.jour-puce small {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--texte-doux);
+}
+.jour-puce strong {
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.jour-puce .point {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: transparent;
+}
+.jour-puce .point.plein {
+  background: var(--etape);
+}
+.jour-puce.aujourdhui strong {
+  color: var(--accent-texte);
+}
+.jour-puce.actif {
+  background: var(--etape);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--etape) 35%, transparent);
+}
+.jour-puce.actif small,
+.jour-puce.actif strong {
+  color: #fff;
+}
+.jour-puce.actif .point.plein {
+  background: #fff;
+}
+.panneau-jour {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--rayon);
+  background: var(--carte);
+  touch-action: pan-y;
+  animation: glisse-suivant 0.22s ease-out;
+}
+.panneau-jour.sens-precedent {
+  animation-name: glisse-precedent;
+}
+@keyframes glisse-suivant {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes glisse-precedent {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panneau-jour {
+    animation: none;
+  }
+}
+.panneau-entete {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.panneau-entete h2 {
+  margin: 0;
+  font-size: 20px;
+  text-transform: capitalize;
+}
+.panneau-entete p {
+  margin: 2px 0 0;
+}
+.moments {
+  display: grid;
+  gap: 8px;
+}
+.moment {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 10px 12px;
+  border-left: 4px solid var(--accent);
+  border-radius: var(--rayon-moyen);
+  background: var(--remplissage);
+  color: inherit;
+  text-decoration: none;
+}
+.moment-vol {
+  border-left-color: #3b73c9;
+}
+.moment-trajet {
+  border-left-color: var(--texte-faible);
+}
+.moment-logement {
+  border-left-color: #7a5ac8;
+}
+.moment-libre {
+  padding: 0 4px 0 0;
+}
+.moment-lien {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 10px 0 10px 12px;
+  color: inherit;
+  text-decoration: none;
+}
+.moment-heure {
+  flex: none;
+  min-width: 52px;
+  font-size: 15px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.moment-corps {
+  display: grid;
+  flex: 1;
+  gap: 1px;
+  min-width: 0;
+}
+.moment-corps strong {
+  font-weight: 600;
+}
+.moment-fait .moment-corps strong {
+  color: var(--texte-doux);
+  text-decoration: line-through;
+}
+.vide-jour {
+  margin: 0;
+  color: var(--texte-doux);
+}
+
+/* ---------- Outils : change, heures ---------- */
+.change-champs {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 8px;
+}
+.change-egal {
+  padding-bottom: 12px;
+  color: var(--texte-faible);
+  font-size: 22px;
+}
+.change-champs input {
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+.horloges {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.horloges li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  border-top: 0.5px solid var(--sep);
+}
+.horloges li:first-child {
+  border-top: 0;
+}
+.horloge-nom {
+  display: grid;
+  gap: 1px;
+  font-weight: 600;
+}
+.horloge-nom small {
+  font-weight: 400;
+}
+.horloge-heure {
+  display: grid;
+  justify-items: end;
+}
+.horloge-heure strong {
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+}
+.horloges-rapides {
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 8px;
+  padding: 12px 16px;
+  text-align: center;
+}
+.horloge-rapide {
+  display: grid;
+  gap: 2px;
+}
+.horloge-rapide strong {
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}

@@ -1,45 +1,25 @@
 import { useMemo } from 'preact/hooks';
-import { tousLesLieux } from '../data/lieux-publics.ts';
 import { useStore } from '../data/store.ts';
 import type { ElementACompleter, GenreACompleter } from '../lib/completer.ts';
 import { elementsACompleter } from '../lib/completer.ts';
-import { aujourdhuiIso } from '../lib/temps.ts';
 import { Page } from './commun.tsx';
-import { lienCreneau, lienEtape, lienLieu, lienLogement, lienTrajet, lienVol } from './routeur.ts';
+import { lienEtape, lienLogement, lienVol } from './routeur.ts';
 
 export function lienACompleterElement(genre: GenreACompleter, id: string): string {
   switch (genre) {
     case 'vol':
       return lienVol(id);
-    case 'trajet':
-      return lienTrajet(id);
     case 'logement':
       return lienLogement(id);
     case 'etape':
       return lienEtape(id);
-    case 'creneau':
-      return lienCreneau(id);
-    case 'lieu':
-      return lienLieu(id);
-    case 'taches':
-      return '#/taches';
-    case 'personnes':
-      return '#/personnes';
-    case 'groupes':
-      return '#/groupes';
-    case 'taux':
-      return '#/taux';
-    case 'budget':
-      return '#/budget';
-    case 'rythme':
-      return '#/rythme';
   }
 }
 
 // Tout ce qui manque encore, avec un lien direct vers l'écran où le renseigner
 export function ACompleter() {
   const { donnees } = useStore();
-  const elements = useMemo(() => elementsACompleter(donnees, tousLesLieux(donnees), aujourdhuiIso()), [donnees]);
+  const elements = useMemo(() => elementsACompleter(donnees), [donnees]);
   const groupes = [...new Set(elements.map((e) => e.groupe))];
 
   return (
@@ -47,7 +27,7 @@ export function ACompleter() {
       {elements.length === 0 ? (
         <section class="carte">
           <h2>Rien à compléter</h2>
-          <p>Tout ce que l'app sait contrôler est renseigné. Les informations sans source restent « à vérifier » sur les fiches de lieux.</p>
+          <p>Tout est en ordre : l'app ne te demande rien d'autre.</p>
         </section>
       ) : (
         <p class="discret">

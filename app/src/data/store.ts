@@ -10,7 +10,8 @@ import { normaliserPersonne, normaliserReglages } from '../lib/profils.ts';
 import { compteurPourVol, compteurProchainVol, donneesVides, idCompteurVol } from './defauts.ts';
 import { CLE_AVANT_IMPORT, CLE_META, ecrireCle, ecrirePrincipal, effacerTout, lireCle, lirePrincipal, supprimerCle } from './stockage.ts';
 import { META_VIDE, donneesVidesQ, type MetaSauvegarde } from '../lib/sauvegarde.ts';
-import { FORMAT_FICHIER, VERSION_FORMAT } from './validation.ts';
+import { FORMAT_FICHIER, VERSION_FORMAT, verifierElement } from './validation.ts';
+import { appliquerRetouches, type Retouche } from '../lib/retouches.ts';
 import { libelleVol } from '../lib/vols.ts';
 import { mettreAJourSuivi } from '../lib/lieux.ts';
 import { fusionner } from '../lib/fusion.ts';
@@ -402,7 +403,7 @@ export function supprimerPratiquePerso(id: string): Promise<void> {
   return modifier((d) => ({ ...d, pratiquePerso: d.pratiquePerso.filter((f) => f.id !== id) }));
 }
 
-export async function importerDonnees(partiel: Partial<Donnees>, fusion = false): Promise<void> {
+export async function importerDonnees(partiel: Partial<Donnees>, fusion = false, retouches: Retouche[] = []): Promise<void> {
   // Avant de remplacer quoi que ce soit, on garde une copie de ce qu'il y a dans le téléphone :
   // « Annuler le dernier import » la remet. (Rien à garder si le téléphone est vide.)
   if (!donneesVidesQ(etat.donnees)) {
@@ -416,7 +417,8 @@ export async function importerDonnees(partiel: Partial<Donnees>, fusion = false)
   }
   if (fusion) {
     // Fusion : on ajoute et on met à jour élément par élément, sans rien supprimer (voir lib/fusion.ts)
-    await modifier((d) => normaliser(fusionner(normaliser(d), partiel)));
+    // puis les retouches (corrections retrouvées par le nom), une fois les ajouts faits
+    await modifier((d) => normaliser(appliquerRetouches(fusionner(normaliser(d), partiel), retouches, verifierElement).donnees));
     return;
   }
   await modifier((d) => {

@@ -1,338 +1,420 @@
 {
- "format": "on-fait-quoi-pratique",
- "version": 1,
- "fiches": [
-  {
-   "id": "ae-securite",
-   "zone": "Émirats arabes unis",
-   "rubrique": "formalites",
-   "titre": "Avis du SPF pour les Émirats : à lire avant de partir",
-   "resume": "Résumé de la page « Dernière mise à jour aux Émirats arabes unis » du SPF Affaires étrangères, datée du 05/08/2026.",
-   "faits": [
+  "format": "on-fait-quoi-pratique",
+  "version": 1,
+  "fiches": [
     {
-     "libelle": "Consigne de voyage",
-     "valeur": "Le SPF déconseille, pour le moment, tous les voyages non essentiels vers les Émirats arabes unis.",
-     "source": {
-      "lien": "https://diplomatie.belgium.be/fr/pays/emirats-arabes-unis/voyager-aux-emirats-arabes-unis-conseils-aux-voyageurs/derniere-mise-jour-aux-emirats-arabes-unis",
-      "libelle": "SPF Affaires étrangères (Belgique) : « Dernière mise à jour aux Émirats arabes unis », 05/08/2026",
-      "consulteLe": "2026-11-12",
-      "officielle": true
-     }
+      "id": "ae-securite",
+      "zone": "Émirats arabes unis",
+      "rubrique": "formalites",
+      "titre": "Avis du SPF pour les Émirats : à lire avant de partir",
+      "resume": "Résumé de la page « Dernière mise à jour aux Émirats arabes unis » du SPF Affaires étrangères, datée du 05/08/2026.",
+      "faits": [
+        {
+          "libelle": "Consigne de voyage",
+          "valeur": "Le SPF déconseille, pour le moment, tous les voyages non essentiels vers les Émirats arabes unis.",
+          "source": {
+            "lien": "https://diplomatie.belgium.be/fr/pays/emirats-arabes-unis/voyager-aux-emirats-arabes-unis-conseils-aux-voyageurs/derniere-mise-jour-aux-emirats-arabes-unis",
+            "libelle": "SPF Affaires étrangères (Belgique) : « Dernière mise à jour aux Émirats arabes unis », 05/08/2026",
+            "consulteLe": "2026-11-12",
+            "officielle": true
+          }
+        },
+        {
+          "libelle": "Situation",
+          "valeur": "Le SPF décrit les Émirats comme situés dans une région particulièrement instable : l'évolution reste incertaine et de nouvelles attaques ponctuelles sont possibles.",
+          "source": {
+            "lien": "https://diplomatie.belgium.be/fr/pays/emirats-arabes-unis/voyager-aux-emirats-arabes-unis-conseils-aux-voyageurs/derniere-mise-jour-aux-emirats-arabes-unis",
+            "libelle": "SPF Affaires étrangères (Belgique) : « Dernière mise à jour aux Émirats arabes unis », 05/08/2026",
+            "consulteLe": "2026-11-12",
+            "officielle": true
+          }
+        },
+        {
+          "libelle": "Recommandations",
+          "valeur": "Suivre strictement les instructions des autorités locales. S'informer activement par des médias fiables. Éviter strictement les abords des installations et zones militaires et des installations énergétiques. Être préparé à une situation d'urgence.",
+          "source": {
+            "lien": "https://diplomatie.belgium.be/fr/pays/emirats-arabes-unis/voyager-aux-emirats-arabes-unis-conseils-aux-voyageurs/derniere-mise-jour-aux-emirats-arabes-unis",
+            "libelle": "SPF Affaires étrangères (Belgique) : « Dernière mise à jour aux Émirats arabes unis », 05/08/2026",
+            "consulteLe": "2026-11-12",
+            "officielle": true
+          }
+        },
+        {
+          "libelle": "Images",
+          "valeur": "Prendre et diffuser des images relatives à la situation sécuritaire est une infraction pénale qui donne lieu à des poursuites judiciaires.",
+          "source": {
+            "lien": "https://diplomatie.belgium.be/fr/pays/emirats-arabes-unis/voyager-aux-emirats-arabes-unis-conseils-aux-voyageurs/derniere-mise-jour-aux-emirats-arabes-unis",
+            "libelle": "SPF Affaires étrangères (Belgique) : « Dernière mise à jour aux Émirats arabes unis », 05/08/2026",
+            "consulteLe": "2026-11-12",
+            "officielle": true
+          }
+        },
+        {
+          "libelle": "Assurance",
+          "valeur": "Une assurance voyage adaptée, avec une limite de couverture suffisante, est nécessaire. L'assurance de la mutualité expire après 3 mois de séjour.",
+          "source": {
+            "lien": "https://diplomatie.belgium.be/fr/pays/emirats-arabes-unis/voyager-aux-emirats-arabes-unis-conseils-aux-voyageurs/informations-pratiques-pour-voyager-aux-emirats-arabes-unis",
+            "libelle": "SPF Affaires étrangères (Belgique) : « Informations pratiques pour voyager aux Émirats arabes unis », mise à jour du 05/08/2026",
+            "consulteLe": "2026-11-12",
+            "officielle": true
+          }
+        }
+      ],
+      "aVerifier": [
+        "Page datée du 05/08/2026 : relire la version à jour juste avant le départ."
+      ],
+      "liens": [
+        {
+          "lien": "https://diplomatie.belgium.be/fr/pays/emirats-arabes-unis/voyager-aux-emirats-arabes-unis-conseils-aux-voyageurs/derniere-mise-jour-aux-emirats-arabes-unis",
+          "libelle": "SPF Affaires étrangères (Belgique) : « Dernière mise à jour aux Émirats arabes unis », 05/08/2026",
+          "consulteLe": "2026-11-12",
+          "officielle": true
+        },
+        {
+          "lien": "https://diplomatie.belgium.be/fr/pays/emirats-arabes-unis/voyager-aux-emirats-arabes-unis-conseils-aux-voyageurs/informations-pratiques-pour-voyager-aux-emirats-arabes-unis",
+          "libelle": "SPF Affaires étrangères (Belgique) : « Informations pratiques pour voyager aux Émirats arabes unis », mise à jour du 05/08/2026",
+          "consulteLe": "2026-11-12",
+          "officielle": true
+        }
+      ],
+      "verifieLe": "2026-11-12",
+      "notes": "L'app ne donne pas de conseil de voyage : la décision se prend avec la source officielle."
     },
     {
-     "libelle": "Situation",
-     "valeur": "Le SPF décrit les Émirats comme situés dans une région particulièrement instable : l'évolution reste incertaine et de nouvelles attaques ponctuelles sont possibles.",
-     "source": {
-      "lien": "https://diplomatie.belgium.be/fr/pays/emirats-arabes-unis/voyager-aux-emirats-arabes-unis-conseils-aux-voyageurs/derniere-mise-jour-aux-emirats-arabes-unis",
-      "libelle": "SPF Affaires étrangères (Belgique) : « Dernière mise à jour aux Émirats arabes unis », 05/08/2026",
-      "consulteLe": "2026-11-12",
-      "officielle": true
-     }
+      "id": "ae-formalites",
+      "zone": "Émirats arabes unis",
+      "rubrique": "formalites",
+      "titre": "Entrer aux Émirats : durée et passeport",
+      "resume": "Ce que dit l'ambassade des Émirats à Paris sur son site (lu le 12/11/2026).",
+      "faits": [
+        {
+          "libelle": "Durée maximale de séjour",
+          "valeur": "90 jours sur toute période de 180 jours.",
+          "source": {
+            "lien": "https://www.mofa.gov.ae/fr-FR/Missions/paris/UAE-Relationships/Visit-Country",
+            "libelle": "Ambassade des Émirats arabes unis à Paris : « Visiter le pays »",
+            "consulteLe": "2026-11-12",
+            "officielle": true
+          }
+        },
+        {
+          "libelle": "Passeport",
+          "valeur": "Valable au moins six mois à compter de la date d'entrée, sous peine de refus d'entrée (trois mois pour un titulaire d'un permis de résidence).",
+          "source": {
+            "lien": "https://www.mofa.gov.ae/fr-FR/Missions/paris/UAE-Relationships/Visit-Country",
+            "libelle": "Ambassade des Émirats arabes unis à Paris : « Visiter le pays »",
+            "consulteLe": "2026-11-12",
+            "officielle": true
+          }
+        }
+      ],
+      "aVerifier": [
+        "Visa pour les citoyens belges : la page lue ne le dit pas. Voir la page « Documents de voyage » du SPF Affaires étrangères (renvoyée par sa page pratique).",
+        "Relire ces conditions juste avant le départ."
+      ],
+      "liens": [
+        {
+          "lien": "https://www.mofa.gov.ae/fr-FR/Missions/paris/UAE-Relationships/Visit-Country",
+          "libelle": "Ambassade des Émirats arabes unis à Paris : « Visiter le pays »",
+          "consulteLe": "2026-11-12",
+          "officielle": true
+        },
+        {
+          "lien": "https://diplomatie.belgium.be/fr/pays/emirats-arabes-unis/voyager-aux-emirats-arabes-unis-conseils-aux-voyageurs/informations-pratiques-pour-voyager-aux-emirats-arabes-unis",
+          "libelle": "SPF Affaires étrangères (Belgique) : « Informations pratiques pour voyager aux Émirats arabes unis », mise à jour du 05/08/2026",
+          "consulteLe": "2026-11-12",
+          "officielle": true
+        }
+      ],
+      "verifieLe": "2026-11-12",
+      "notes": "L'app ne donne pas de conseil juridique : les sources officielles font foi."
     },
     {
-     "libelle": "Recommandations",
-     "valeur": "Suivre strictement les instructions des autorités locales. S'informer activement par des médias fiables. Éviter strictement les abords des installations et zones militaires et des installations énergétiques. Être préparé à une situation d'urgence.",
-     "source": {
-      "lien": "https://diplomatie.belgium.be/fr/pays/emirats-arabes-unis/voyager-aux-emirats-arabes-unis-conseils-aux-voyageurs/derniere-mise-jour-aux-emirats-arabes-unis",
-      "libelle": "SPF Affaires étrangères (Belgique) : « Dernière mise à jour aux Émirats arabes unis », 05/08/2026",
-      "consulteLe": "2026-11-12",
-      "officielle": true
-     }
+      "id": "ae-urgences",
+      "zone": "Émirats arabes unis",
+      "rubrique": "urgences",
+      "titre": "Numéros utiles aux Émirats",
+      "resume": "Ce que donne le SPF Affaires étrangères sur sa page pratique (05/08/2026).",
+      "faits": [
+        {
+          "libelle": "Numéros d'urgence",
+          "valeur": "Police : 999. Pompiers : 997. Ambulance : 998.",
+          "source": {
+            "lien": "https://diplomatie.belgium.be/fr/pays/emirats-arabes-unis/voyager-aux-emirats-arabes-unis-conseils-aux-voyageurs/informations-pratiques-pour-voyager-aux-emirats-arabes-unis",
+            "libelle": "SPF Affaires étrangères (Belgique) : « Informations pratiques pour voyager aux Émirats arabes unis », mise à jour du 05/08/2026",
+            "consulteLe": "2026-11-12",
+            "officielle": true
+          }
+        },
+        {
+          "libelle": "Ambassade de Belgique",
+          "valeur": "Établie à Abou Dabi (coordonnées : voir la page du SPF). Il n'y a pas de consulat honoraire belge aux Émirats.",
+          "source": {
+            "lien": "https://diplomatie.belgium.be/fr/pays/emirats-arabes-unis/voyager-aux-emirats-arabes-unis-conseils-aux-voyageurs/informations-pratiques-pour-voyager-aux-emirats-arabes-unis",
+            "libelle": "SPF Affaires étrangères (Belgique) : « Informations pratiques pour voyager aux Émirats arabes unis », mise à jour du 05/08/2026",
+            "consulteLe": "2026-11-12",
+            "officielle": true
+          }
+        }
+      ],
+      "aVerifier": [],
+      "liens": [
+        {
+          "lien": "https://diplomatie.belgium.be/fr/pays/emirats-arabes-unis/voyager-aux-emirats-arabes-unis-conseils-aux-voyageurs/informations-pratiques-pour-voyager-aux-emirats-arabes-unis",
+          "libelle": "SPF Affaires étrangères (Belgique) : « Informations pratiques pour voyager aux Émirats arabes unis », mise à jour du 05/08/2026",
+          "consulteLe": "2026-11-12",
+          "officielle": true
+        }
+      ],
+      "verifieLe": "2026-11-12",
+      "notes": ""
     },
     {
-     "libelle": "Images",
-     "valeur": "Prendre et diffuser des images relatives à la situation sécuritaire est une infraction pénale qui donne lieu à des poursuites judiciaires.",
-     "source": {
-      "lien": "https://diplomatie.belgium.be/fr/pays/emirats-arabes-unis/voyager-aux-emirats-arabes-unis-conseils-aux-voyageurs/derniere-mise-jour-aux-emirats-arabes-unis",
-      "libelle": "SPF Affaires étrangères (Belgique) : « Dernière mise à jour aux Émirats arabes unis », 05/08/2026",
-      "consulteLe": "2026-11-12",
-      "officielle": true
-     }
+      "id": "dxb-metro",
+      "zone": "Dubaï",
+      "rubrique": "transport-local",
+      "titre": "Métro et bus de Dubaï : tarifs Nol",
+      "resume": "Tarif d'un trajet selon le nombre de zones traversées, lu sur la page de la RTA (autorité des transports de Dubaï).",
+      "faits": [
+        {
+          "libelle": "Prix d'un trajet",
+          "valeur": "Carte Silver : 3 AED (1 zone), 5 AED (2 zones voisines), 7,50 AED (plus de 2 zones). Ticket Red (régulier) : 4 / 6 / 8,50 AED. Carte Gold : 6 / 10 / 15 AED.",
+          "source": {
+            "lien": "https://rta.ae/wps/portal/rta/ae/public-transport/Nol-Fares",
+            "libelle": "RTA Dubaï : tarifs Nol (métro et bus)",
+            "consulteLe": "2026-11-12",
+            "officielle": true
+          }
+        }
+      ],
+      "aVerifier": [
+        "Prix de la carte et recharge minimale : non indiqués sur la page lue.",
+        "Nombre de zones de ton trajet : à lire sur le plan de la RTA."
+      ],
+      "liens": [
+        {
+          "lien": "https://rta.ae/wps/portal/rta/ae/public-transport/Nol-Fares",
+          "libelle": "RTA Dubaï : tarifs Nol (métro et bus)",
+          "consulteLe": "2026-11-12",
+          "officielle": true
+        }
+      ],
+      "verifieLe": "2026-11-12",
+      "notes": ""
     },
     {
-     "libelle": "Assurance",
-     "valeur": "Une assurance voyage adaptée, avec une limite de couverture suffisante, est nécessaire. L'assurance de la mutualité expire après 3 mois de séjour.",
-     "source": {
-      "lien": "https://diplomatie.belgium.be/fr/pays/emirats-arabes-unis/voyager-aux-emirats-arabes-unis-conseils-aux-voyageurs/informations-pratiques-pour-voyager-aux-emirats-arabes-unis",
-      "libelle": "SPF Affaires étrangères (Belgique) : « Informations pratiques pour voyager aux Émirats arabes unis », mise à jour du 05/08/2026",
-      "consulteLe": "2026-11-12",
-      "officielle": true
-     }
-    }
-   ],
-   "aVerifier": [
-    "Page datée du 05/08/2026 : relire la version à jour juste avant le départ."
-   ],
-   "liens": [
-    {
-     "lien": "https://diplomatie.belgium.be/fr/pays/emirats-arabes-unis/voyager-aux-emirats-arabes-unis-conseils-aux-voyageurs/derniere-mise-jour-aux-emirats-arabes-unis",
-     "libelle": "SPF Affaires étrangères (Belgique) : « Dernière mise à jour aux Émirats arabes unis », 05/08/2026",
-     "consulteLe": "2026-11-12",
-     "officielle": true
+      "id": "dxb-abra",
+      "zone": "Dubaï",
+      "rubrique": "transport-local",
+      "titre": "Traversée de la crique de Dubaï en abra",
+      "resume": "Ce que la page des lignes maritimes de la RTA indique pour les abras (bateaux traditionnels).",
+      "faits": [
+        {
+          "libelle": "Ligne CR1",
+          "valeur": "Bur Dubai Marine Station – Deira Old Souq Marine Station, indiquée « On Demand » (à la demande).",
+          "source": {
+            "lien": "https://rta.ae/links/timetables/en/timetables.html",
+            "libelle": "RTA Dubaï : lignes et horaires maritimes (abras)",
+            "consulteLe": "2026-11-12",
+            "officielle": true
+          }
+        },
+        {
+          "libelle": "Abra en location",
+          "valeur": "La page indique une location de 300 AED ou de 580 AED par heure (sans préciser à quels bateaux ces deux tarifs s'appliquent).",
+          "source": {
+            "lien": "https://rta.ae/links/timetables/en/timetables.html",
+            "libelle": "RTA Dubaï : lignes et horaires maritimes (abras)",
+            "consulteLe": "2026-11-12",
+            "officielle": true
+          }
+        }
+      ],
+      "aVerifier": [
+        "Tarif et horaires de la traversée régulière : ils sont dans un document « Timing and Fare » de la RTA, non lu. Des guides donnent 1 ou 2 AED et se contredisent."
+      ],
+      "liens": [
+        {
+          "lien": "https://rta.ae/links/timetables/en/timetables.html",
+          "libelle": "RTA Dubaï : lignes et horaires maritimes (abras)",
+          "consulteLe": "2026-11-12",
+          "officielle": true
+        }
+      ],
+      "verifieLe": "2026-11-12",
+      "notes": ""
     },
     {
-     "lien": "https://diplomatie.belgium.be/fr/pays/emirats-arabes-unis/voyager-aux-emirats-arabes-unis-conseils-aux-voyageurs/informations-pratiques-pour-voyager-aux-emirats-arabes-unis",
-     "libelle": "SPF Affaires étrangères (Belgique) : « Informations pratiques pour voyager aux Émirats arabes unis », mise à jour du 05/08/2026",
-     "consulteLe": "2026-11-12",
-     "officielle": true
-    }
-   ],
-   "verifieLe": "2026-11-12",
-   "notes": "L'app ne donne pas de conseil de voyage : la décision se prend avec la source officielle."
-  },
-  {
-   "id": "ae-formalites",
-   "zone": "Émirats arabes unis",
-   "rubrique": "formalites",
-   "titre": "Entrer aux Émirats : durée et passeport",
-   "resume": "Ce que dit l'ambassade des Émirats à Paris sur son site (lu le 12/11/2026).",
-   "faits": [
-    {
-     "libelle": "Durée maximale de séjour",
-     "valeur": "90 jours sur toute période de 180 jours.",
-     "source": {
-      "lien": "https://www.mofa.gov.ae/fr-FR/Missions/paris/UAE-Relationships/Visit-Country",
-      "libelle": "Ambassade des Émirats arabes unis à Paris : « Visiter le pays »",
-      "consulteLe": "2026-11-12",
-      "officielle": true
-     }
+      "id": "ae-train",
+      "zone": "Dubaï",
+      "rubrique": "trajets",
+      "titre": "Train Abou Dabi – Dubaï (Etihad Rail)",
+      "resume": "Train direct entre Abou Dabi et Dubaï depuis le 30/09/2026, environ 57 minutes (office du tourisme d'Abou Dabi). Les horaires et les prix viennent seulement de la presse : ils sont dans « à vérifier », à confirmer sur « Live Schedule » d'Etihad Rail.",
+      "faits": [
+        {
+          "libelle": "Durée",
+          "valeur": "57 minutes entre Abou Dabi et Dubaï (« peut varier »).",
+          "source": {
+            "lien": "https://visitabudhabi.ae/en/plan-your-trip/etihad-rail",
+            "libelle": "Visit Abu Dhabi : Etihad Rail (organisme officiel du tourisme)",
+            "consulteLe": "2026-12-01",
+            "officielle": true
+          }
+        },
+        {
+          "libelle": "Gares",
+          "valeur": "Mohammed Bin Zayed City (Abou Dabi, en face de Dalma Mall) et Al Yalayis (Dubaï).",
+          "source": {
+            "lien": "https://visitabudhabi.ae/en/plan-your-trip/etihad-rail",
+            "libelle": "Visit Abu Dhabi : Etihad Rail (organisme officiel du tourisme)",
+            "consulteLe": "2026-12-01",
+            "officielle": true
+          }
+        },
+        {
+          "libelle": "Réserver",
+          "valeur": "Sur le site, l'appli ou le centre de contact d'Etihad Rail, jusqu'à quatre semaines avant. Le tarif « Saver » ne se réserve que par l'appli, le site ou le centre de contact.",
+          "source": {
+            "lien": "https://visitabudhabi.ae/en/plan-your-trip/etihad-rail",
+            "libelle": "Visit Abu Dhabi : Etihad Rail (organisme officiel du tourisme)",
+            "consulteLe": "2026-12-01",
+            "officielle": true
+          }
+        }
+      ],
+      "aVerifier": [
+        "Prix et durée : la durée de 57 minutes vient de l'office du tourisme d'Abou Dabi ; les prix (à partir de 39 AED en Comfort selon Khaleej Times, 03/10/2026) sont à lire sur le site ou l'appli d'Etihad Rail.",
+        "Horaires donnés par la presse (Khaleej Times, 03/10/2026), non officiels. Abou Dabi vers Dubaï, semaine : 06:43, 07:43, 12:43, 16:43, 17:43 ; week-end : 07:43, 08:43, 12:14, 12:43, 16:43, 17:43, 18:43. Dubaï vers Abou Dabi, semaine : 06:14, 07:14, 13:14, 17:14, 18:14 ; week-end : 07:14, 08:14, 13:14, 13:43, 17:14, 18:14. Le dernier train part vers 18:14 ou 18:43 : ne pas le manquer.",
+        "Parkings des gares selon la même source : 15 premières minutes gratuites, puis 5 AED par heure ; nuit à Dubaï (01:00 à 05:00) : 40 AED.",
+        "Depuis la gare de Dubaï : passerelle à pied ou navette vers la station de métro Jumeirah Golf Estates, VTC et location de voiture aux gares (même source).",
+        "Aéroport d'Abou Dabi vers la gare : pas de navette directe à ce jour d'après la presse ; taxi ou VTC (environ 20 minutes, d'après un guide de presse non relu).",
+        "Bagages autorisés et prix pour les enfants : non indiqués sur les pages lues."
+      ],
+      "liens": [
+        {
+          "lien": "https://www.etihadrail.ae/live-schedule",
+          "libelle": "Etihad Rail : Live Schedule (horaires du jour)",
+          "consulteLe": "2026-12-01",
+          "officielle": true
+        },
+        {
+          "lien": "https://www.etihadrail.ae/bookings",
+          "libelle": "Etihad Rail : réservation",
+          "consulteLe": "2026-12-01",
+          "officielle": true
+        },
+        {
+          "lien": "https://www.khaleejtimes.com/uae/transport/etihad-rail-train-timings-parking-travel-guide",
+          "libelle": "Khaleej Times : horaires, parkings et correspondances d'Etihad Rail (3 octobre 2026)",
+          "consulteLe": "2026-12-01",
+          "officielle": false
+        },
+        {
+          "lien": "https://visitabudhabi.ae/en/plan-your-trip/etihad-rail",
+          "libelle": "Visit Abu Dhabi : Etihad Rail (organisme officiel du tourisme)",
+          "consulteLe": "2026-12-01",
+          "officielle": true
+        }
+      ],
+      "verifieLe": "2026-12-01",
+      "notes": ""
     },
     {
-     "libelle": "Passeport",
-     "valeur": "Valable au moins six mois à compter de la date d'entrée, sous peine de refus d'entrée (trois mois pour un titulaire d'un permis de résidence).",
-     "source": {
-      "lien": "https://www.mofa.gov.ae/fr-FR/Missions/paris/UAE-Relationships/Visit-Country",
-      "libelle": "Ambassade des Émirats arabes unis à Paris : « Visiter le pays »",
-      "consulteLe": "2026-11-12",
-      "officielle": true
-     }
-    }
-   ],
-   "aVerifier": [
-    "Visa pour les citoyens belges : la page lue ne le dit pas. Voir la page « Documents de voyage » du SPF Affaires étrangères (renvoyée par sa page pratique).",
-    "Relire ces conditions juste avant le départ."
-   ],
-   "liens": [
-    {
-     "lien": "https://www.mofa.gov.ae/fr-FR/Missions/paris/UAE-Relationships/Visit-Country",
-     "libelle": "Ambassade des Émirats arabes unis à Paris : « Visiter le pays »",
-     "consulteLe": "2026-11-12",
-     "officielle": true
+      "id": "ae-esim",
+      "zone": "Émirats arabes unis",
+      "rubrique": "telephone",
+      "titre": "Carte SIM ou eSIM pour visiteurs aux Émirats",
+      "resume": "Aucun fait lu : les pages des opérateurs n'étaient pas exploitables à la consultation.",
+      "faits": [],
+      "aVerifier": [
+        "Offres pour visiteurs des opérateurs du pays (par exemple du et e&) : prix, quantité de données et durée à lire sur leurs sites officiels."
+      ],
+      "liens": [
+        {
+          "lien": "https://www.du.ae/touristesim",
+          "libelle": "Opérateur du : page « Tourist eSIM » (non exploitable à la consultation)",
+          "consulteLe": "2026-11-12",
+          "officielle": true
+        }
+      ],
+      "verifieLe": "2026-11-12",
+      "notes": ""
     },
     {
-     "lien": "https://diplomatie.belgium.be/fr/pays/emirats-arabes-unis/voyager-aux-emirats-arabes-unis-conseils-aux-voyageurs/informations-pratiques-pour-voyager-aux-emirats-arabes-unis",
-     "libelle": "SPF Affaires étrangères (Belgique) : « Informations pratiques pour voyager aux Émirats arabes unis », mise à jour du 05/08/2026",
-     "consulteLe": "2026-11-12",
-     "officielle": true
+      "id": "ae-location-voiture",
+      "zone": "Dubaï",
+      "rubrique": "transport-local",
+      "titre": "Louer une voiture à Dubaï : permis, caution, assurance",
+      "resume": "Sources de presse (secondaires) : à confirmer auprès du loueur choisi. Les règles sur le permis international se contredisent.",
+      "faits": [
+        {
+          "libelle": "Âge minimum",
+          "valeur": "21 ans ; certains loueurs de voitures de luxe demandent 25 ans.",
+          "source": {
+            "lien": "https://gulfnews.com/living-in-uae/transport/how-can-tourists-rent-a-car-in-the-uae-a-complete-guide-1.500043122",
+            "libelle": "Gulf News : louer une voiture en tant que touriste aux Émirats (mis à jour le 22/02/2025)",
+            "consulteLe": "2026-12-01",
+            "officielle": false
+          }
+        },
+        {
+          "libelle": "Documents",
+          "valeur": "Passeport, visa touristique valide, et permis de conduire de ton pays ou permis international selon ton cas.",
+          "source": {
+            "lien": "https://gulfnews.com/living-in-uae/transport/how-can-tourists-rent-a-car-in-the-uae-a-complete-guide-1.500043122",
+            "libelle": "Gulf News : louer une voiture en tant que touriste aux Émirats (mis à jour le 22/02/2025)",
+            "consulteLe": "2026-12-01",
+            "officielle": false
+          }
+        },
+        {
+          "libelle": "Caution",
+          "valeur": "Carte bancaire exigée par la plupart des loueurs : la somme est bloquée, pas débitée, et libérée au plus tard 30 jours après le retour s'il n'y a ni dommage ni infraction. Elle couvre dommages, amendes et péages Salik.",
+          "source": {
+            "lien": "https://gulfnews.com/ask-gulf-news/ask-gulf-news-driving-in-the-uae-as-a-tourist-licence-rules-car-rentals-and-insurance-1.500388132",
+            "libelle": "Gulf News : conduire aux Émirats en touriste, permis, location et assurance (mis à jour le 23/12/2025)",
+            "consulteLe": "2026-12-01",
+            "officielle": false
+          }
+        },
+        {
+          "libelle": "Assurance",
+          "valeur": "La responsabilité civile est incluse par la loi ; l'assurance collision ou « zéro franchise » est en option payante.",
+          "source": {
+            "lien": "https://gulfnews.com/ask-gulf-news/ask-gulf-news-driving-in-the-uae-as-a-tourist-licence-rules-car-rentals-and-insurance-1.500388132",
+            "libelle": "Gulf News : conduire aux Émirats en touriste, permis, location et assurance (mis à jour le 23/12/2025)",
+            "consulteLe": "2026-12-01",
+            "officielle": false
+          }
+        }
+      ],
+      "aVerifier": [
+        "Permis belge : Gulf News dit qu'un permis international n'est nécessaire que si le pays n'est pas sur la liste officielle des pays reconnus (liste du ministère de l'Intérieur, non lue) ; Khaleej Times (contenu partenaire) le dit obligatoire pour tous les touristes. Demande au loueur avant de réserver.",
+        "Voiture de 7 places ou monospace : aucune société n'est citée par ces pages ; comparer les loueurs.",
+        "Rouler d'Abou Dabi à Dubaï avec la voiture de location, et fonctionnement des péages Salik pour un touriste : non indiqués."
+      ],
+      "liens": [
+        {
+          "lien": "https://gulfnews.com/living-in-uae/transport/how-can-tourists-rent-a-car-in-the-uae-a-complete-guide-1.500043122",
+          "libelle": "Gulf News : louer une voiture en tant que touriste aux Émirats (mis à jour le 22/02/2025)",
+          "consulteLe": "2026-12-01",
+          "officielle": false
+        },
+        {
+          "lien": "https://gulfnews.com/ask-gulf-news/ask-gulf-news-driving-in-the-uae-as-a-tourist-licence-rules-car-rentals-and-insurance-1.500388132",
+          "libelle": "Gulf News : conduire aux Émirats en touriste, permis, location et assurance (mis à jour le 23/12/2025)",
+          "consulteLe": "2026-12-01",
+          "officielle": false
+        },
+        {
+          "lien": "https://www.khaleejtimes.com/business/auto/international-driving-permits-in-the-uae-what-tourists-need-to-know",
+          "libelle": "Khaleej Times : permis international aux Émirats (4 juillet 2025, contenu partenaire)",
+          "consulteLe": "2026-12-01",
+          "officielle": false
+        }
+      ],
+      "verifieLe": "2026-12-01",
+      "notes": ""
     }
-   ],
-   "verifieLe": "2026-11-12",
-   "notes": "L'app ne donne pas de conseil juridique : les sources officielles font foi."
-  },
-  {
-   "id": "ae-urgences",
-   "zone": "Émirats arabes unis",
-   "rubrique": "urgences",
-   "titre": "Numéros utiles aux Émirats",
-   "resume": "Ce que donne le SPF Affaires étrangères sur sa page pratique (05/08/2026).",
-   "faits": [
-    {
-     "libelle": "Numéros d'urgence",
-     "valeur": "Police : 999. Pompiers : 997. Ambulance : 998.",
-     "source": {
-      "lien": "https://diplomatie.belgium.be/fr/pays/emirats-arabes-unis/voyager-aux-emirats-arabes-unis-conseils-aux-voyageurs/informations-pratiques-pour-voyager-aux-emirats-arabes-unis",
-      "libelle": "SPF Affaires étrangères (Belgique) : « Informations pratiques pour voyager aux Émirats arabes unis », mise à jour du 05/08/2026",
-      "consulteLe": "2026-11-12",
-      "officielle": true
-     }
-    },
-    {
-     "libelle": "Ambassade de Belgique",
-     "valeur": "Établie à Abou Dabi (coordonnées : voir la page du SPF). Il n'y a pas de consulat honoraire belge aux Émirats.",
-     "source": {
-      "lien": "https://diplomatie.belgium.be/fr/pays/emirats-arabes-unis/voyager-aux-emirats-arabes-unis-conseils-aux-voyageurs/informations-pratiques-pour-voyager-aux-emirats-arabes-unis",
-      "libelle": "SPF Affaires étrangères (Belgique) : « Informations pratiques pour voyager aux Émirats arabes unis », mise à jour du 05/08/2026",
-      "consulteLe": "2026-11-12",
-      "officielle": true
-     }
-    }
-   ],
-   "aVerifier": [],
-   "liens": [
-    {
-     "lien": "https://diplomatie.belgium.be/fr/pays/emirats-arabes-unis/voyager-aux-emirats-arabes-unis-conseils-aux-voyageurs/informations-pratiques-pour-voyager-aux-emirats-arabes-unis",
-     "libelle": "SPF Affaires étrangères (Belgique) : « Informations pratiques pour voyager aux Émirats arabes unis », mise à jour du 05/08/2026",
-     "consulteLe": "2026-11-12",
-     "officielle": true
-    }
-   ],
-   "verifieLe": "2026-11-12",
-   "notes": ""
-  },
-  {
-   "id": "dxb-metro",
-   "zone": "Dubaï",
-   "rubrique": "transport-local",
-   "titre": "Métro et bus de Dubaï : tarifs Nol",
-   "resume": "Tarif d'un trajet selon le nombre de zones traversées, lu sur la page de la RTA (autorité des transports de Dubaï).",
-   "faits": [
-    {
-     "libelle": "Prix d'un trajet",
-     "valeur": "Carte Silver : 3 AED (1 zone), 5 AED (2 zones voisines), 7,50 AED (plus de 2 zones). Ticket Red (régulier) : 4 / 6 / 8,50 AED. Carte Gold : 6 / 10 / 15 AED.",
-     "source": {
-      "lien": "https://rta.ae/wps/portal/rta/ae/public-transport/Nol-Fares",
-      "libelle": "RTA Dubaï : tarifs Nol (métro et bus)",
-      "consulteLe": "2026-11-12",
-      "officielle": true
-     }
-    }
-   ],
-   "aVerifier": [
-    "Prix de la carte et recharge minimale : non indiqués sur la page lue.",
-    "Nombre de zones de ton trajet : à lire sur le plan de la RTA."
-   ],
-   "liens": [
-    {
-     "lien": "https://rta.ae/wps/portal/rta/ae/public-transport/Nol-Fares",
-     "libelle": "RTA Dubaï : tarifs Nol (métro et bus)",
-     "consulteLe": "2026-11-12",
-     "officielle": true
-    }
-   ],
-   "verifieLe": "2026-11-12",
-   "notes": ""
-  },
-  {
-   "id": "dxb-abra",
-   "zone": "Dubaï",
-   "rubrique": "transport-local",
-   "titre": "Traversée de la crique de Dubaï en abra",
-   "resume": "Ce que la page des lignes maritimes de la RTA indique pour les abras (bateaux traditionnels).",
-   "faits": [
-    {
-     "libelle": "Ligne CR1",
-     "valeur": "Bur Dubai Marine Station – Deira Old Souq Marine Station, indiquée « On Demand » (à la demande).",
-     "source": {
-      "lien": "https://rta.ae/links/timetables/en/timetables.html",
-      "libelle": "RTA Dubaï : lignes et horaires maritimes (abras)",
-      "consulteLe": "2026-11-12",
-      "officielle": true
-     }
-    },
-    {
-     "libelle": "Abra en location",
-     "valeur": "La page indique une location de 300 AED ou de 580 AED par heure (sans préciser à quels bateaux ces deux tarifs s'appliquent).",
-     "source": {
-      "lien": "https://rta.ae/links/timetables/en/timetables.html",
-      "libelle": "RTA Dubaï : lignes et horaires maritimes (abras)",
-      "consulteLe": "2026-11-12",
-      "officielle": true
-     }
-    }
-   ],
-   "aVerifier": [
-    "Tarif et horaires de la traversée régulière : ils sont dans un document « Timing and Fare » de la RTA, non lu. Des guides donnent 1 ou 2 AED et se contredisent."
-   ],
-   "liens": [
-    {
-     "lien": "https://rta.ae/links/timetables/en/timetables.html",
-     "libelle": "RTA Dubaï : lignes et horaires maritimes (abras)",
-     "consulteLe": "2026-11-12",
-     "officielle": true
-    }
-   ],
-   "verifieLe": "2026-11-12",
-   "notes": ""
-  },
-  {
-   "id": "ae-train",
-   "zone": "Dubaï",
-   "rubrique": "trajets",
-   "titre": "Train Abou Dabi – Dubaï (Etihad Rail)",
-   "resume": "Informations de la presse à la mise en service. Le site officiel n'a pas pu être lu : les prix et la durée restent à vérifier.",
-   "faits": [
-    {
-     "libelle": "Mise en service",
-     "valeur": "Le service voyageurs Abou Dabi–Dubaï a été lancé le 30/09/2026.",
-     "source": {
-      "lien": "https://gulfnews.com/uae/dubai/etihad-rail-officially-launches-passenger-services-between-abu-dhabi-and-dubai-1.500693061",
-      "libelle": "Gulf News : lancement du service voyageurs Abou Dabi–Dubaï, 30/09/2026",
-      "consulteLe": "2026-11-12",
-      "officielle": false
-     }
-    },
-    {
-     "libelle": "Gares",
-     "valeur": "Mohammed Bin Zayed City (Abou Dabi) et Al Yalayis (Dubaï).",
-     "source": {
-      "lien": "https://gulfnews.com/uae/dubai/etihad-rail-officially-launches-passenger-services-between-abu-dhabi-and-dubai-1.500693061",
-      "libelle": "Gulf News : lancement du service voyageurs Abou Dabi–Dubaï, 30/09/2026",
-      "consulteLe": "2026-11-12",
-      "officielle": false
-     }
-    },
-    {
-     "libelle": "Fréquence",
-     "valeur": "Dix services par jour entre Abou Dabi et Dubaï (au lancement).",
-     "source": {
-      "lien": "https://gulfnews.com/uae/dubai/etihad-rail-officially-launches-passenger-services-between-abu-dhabi-and-dubai-1.500693061",
-      "libelle": "Gulf News : lancement du service voyageurs Abou Dabi–Dubaï, 30/09/2026",
-      "consulteLe": "2026-11-12",
-      "officielle": false
-     }
-    },
-    {
-     "libelle": "Réservation",
-     "valeur": "Par l'application ou le site d'Etihad Rail, ou aux distributeurs de billets en gare.",
-     "source": {
-      "lien": "https://gulfnews.com/uae/dubai/etihad-rail-officially-launches-passenger-services-between-abu-dhabi-and-dubai-1.500693061",
-      "libelle": "Gulf News : lancement du service voyageurs Abou Dabi–Dubaï, 30/09/2026",
-      "consulteLe": "2026-11-12",
-      "officielle": false
-     }
-    }
-   ],
-   "aVerifier": [
-    "Prix et durée du trajet : les sources secondaires se contredisent (de 57 à 64 minutes ; prix de départ de 29 ou 39 AED). À lire sur le site ou l'application d'Etihad Rail.",
-    "Horaires du jour de ton trajet, dernier train, lien entre la gare d'Abou Dabi et l'aéroport : à vérifier."
-   ],
-   "liens": [
-    {
-     "lien": "https://www.etihadrail.com/",
-     "libelle": "Site officiel d'Etihad Rail (page non exploitable à la consultation)",
-     "consulteLe": "2026-11-12",
-     "officielle": true
-    },
-    {
-     "lien": "https://gulfnews.com/uae/dubai/etihad-rail-officially-launches-passenger-services-between-abu-dhabi-and-dubai-1.500693061",
-     "libelle": "Gulf News : lancement du service voyageurs Abou Dabi–Dubaï, 30/09/2026",
-     "consulteLe": "2026-11-12",
-     "officielle": false
-    }
-   ],
-   "verifieLe": "2026-11-12",
-   "notes": ""
-  },
-  {
-   "id": "ae-esim",
-   "zone": "Émirats arabes unis",
-   "rubrique": "telephone",
-   "titre": "Carte SIM ou eSIM pour visiteurs aux Émirats",
-   "resume": "Aucun fait lu : les pages des opérateurs n'étaient pas exploitables à la consultation.",
-   "faits": [],
-   "aVerifier": [
-    "Offres pour visiteurs des opérateurs du pays (par exemple du et e&) : prix, quantité de données et durée à lire sur leurs sites officiels."
-   ],
-   "liens": [
-    {
-     "lien": "https://www.du.ae/touristesim",
-     "libelle": "Opérateur du : page « Tourist eSIM » (non exploitable à la consultation)",
-     "consulteLe": "2026-11-12",
-     "officielle": true
-    }
-   ],
-   "verifieLe": "2026-11-12",
-   "notes": ""
-  }
- ]
+  ]
 }

@@ -26,6 +26,7 @@ import { FormulaireTache } from './ui/FormulaireTache.tsx';
 import { FormulaireTrajet } from './ui/FormulaireTrajet.tsx';
 import { FormulaireVol } from './ui/FormulaireVol.tsx';
 import { Navigation } from './ui/Navigation.tsx';
+import { Outils } from './ui/Outils.tsx';
 import { Planning } from './ui/Planning.tsx';
 import { QuoiFaire } from './ui/QuoiFaire.tsx';
 import { Reglages, SousReglage } from './ui/Reglages.tsx';
@@ -75,7 +76,7 @@ export function App() {
         page = <FormulaireTache id={route.id} liste={route.liste} />;
         break;
       case 'planning':
-        page = <Planning />;
+        page = <Planning jourInitial={route.jour} />;
         break;
       case 'jour':
         page = <Jour jour={route.jour} />;
@@ -142,6 +143,9 @@ export function App() {
         break;
       case 'controle':
         page = <Controle />;
+        break;
+      case 'outils':
+        page = <Outils />;
         break;
       case 'reglages':
         page = <Reglages />;

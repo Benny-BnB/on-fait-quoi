@@ -1,4 +1,3 @@
-import { tousLesLieux } from '../data/lieux-publics.ts';
 import { enregistrerReglages, useStore } from '../data/store.ts';
 import { elementsACompleter } from '../lib/completer.ts';
 import { formatHeureSecondes, formatHeureUtcSecondes } from '../lib/format.ts';
@@ -70,7 +69,7 @@ export function Reglages() {
   const debut = debutVoyage(donnees);
   const aFaire = progression(donnees.taches.filter((t) => t.liste === 'reste-a-faire'), aujourdhui, debut);
   const valise = progression(donnees.taches.filter((t) => t.liste === 'a-emporter'), aujourdhui, debut);
-  const aCompleter = elementsACompleter(donnees, tousLesLieux(donnees), aujourdhui).length;
+  const aCompleter = elementsACompleter(donnees).length;
   const r = donnees.reglages;
 
   return (
@@ -79,8 +78,9 @@ export function Reglages() {
       <div class="liste">
         <Rang href="#/vols" titre="Vols et trajets" valeur={donnees.vols.length} />
         <Rang href="#/sejour" titre="Logements et étapes" valeur={donnees.logements.length} />
+        <Rang href="#/outils" titre="Outils" detail="Change, heures, traduction" />
         <Rang href={lienPratique()} titre="Infos pratiques" detail="Papiers, argent, numéros utiles" />
-        {aCompleter > 0 && <Rang href={lienACompleter()} titre="À compléter" valeur={aCompleter} />}
+        {aCompleter > 0 && <Rang href={lienACompleter()} titre="À trouver" valeur={aCompleter} />}
       </div>
 
       <p class="section-titre">Listes</p>

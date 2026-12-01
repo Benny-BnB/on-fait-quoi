@@ -72,12 +72,12 @@ export function pointsControle(d: Donnees, lieux: Lieu[], pratique: FichePratiqu
     libelleLien: 'Sauvegarder',
   });
 
-  const manques = elementsACompleter(d, lieux, aujourdhui);
+  const manques = elementsACompleter(d);
   points.push({
     cle: 'completer',
     niveau: manques.length === 0 ? 'ok' : 'attention',
-    titre: manques.length === 0 ? 'Rien à compléter' : `${pluriel(manques.length, 'chose')} à compléter`,
-    detail: manques.length === 0 ? 'Logements, heures, durées et fiches : tout est renseigné.' : 'Logements, heures, durées de trajets, vols ou fiches à vérifier.',
+    titre: manques.length === 0 ? 'Rien à trouver' : `${pluriel(manques.length, 'chose')} à trouver`,
+    detail: manques.length === 0 ? 'Logements et réservations : tout est en place.' : 'Un logement à trouver, une nuit sans toit ou une réservation à confirmer.',
     lien: '#/a-completer',
     libelleLien: 'Voir la liste',
   });

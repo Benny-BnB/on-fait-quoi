@@ -1,9 +1,11 @@
 import { useState } from 'preact/hooks';
 import { annulerDernierImport, exporterJson, importerDonnees, noterSauvegarde, toutSupprimer, useStore } from '../data/store.ts';
 import type { Donnees } from '../data/types.ts';
-import { lireTexteImport } from '../data/validation.ts';
+import { lireTexteImport, verifierElement } from '../data/validation.ts';
 import { comparerAvecTelephone, contenuDuTelephone } from '../lib/comparaison.ts';
 import { comparerFusion, fusionner, problemesApresFusion } from '../lib/fusion.ts';
+import type { Retouche } from '../lib/retouches.ts';
+import { appliquerRetouches } from '../lib/retouches.ts';
 import { donneesVidesQ, etatSauvegarde } from '../lib/sauvegarde.ts';
 import { debutVoyage } from '../lib/taches.ts';
 import { aujourdhuiIso, formatDateHeureDansFuseau, fuseauTelephone } from '../lib/temps.ts';
@@ -11,7 +13,11 @@ import { BoutonConfirme } from './commun.tsx';
 import { Ligne } from './EtatApp.tsx';
 import { dateDuJour, enregistrerFichier } from './fichier.ts';
 
-type Apercu = { donnees: Partial<Donnees>; avertissements: string[]; fusion: boolean };
+type Apercu = { donnees: Partial<Donnees>; avertissements: string[]; fusion: boolean; retouches: Retouche[] };
+
+// Les retouches appliquées sur un téléphone d'essai : ce qui sera changé, ce qui est introuvable, ce qui est refusé
+const rapportRetouches = (telephone: Donnees, fichier: Partial<Donnees>, retouches: Retouche[]) =>
+  appliquerRetouches(fusionner(telephone, fichier), retouches, verifierElement).rapports;
 
 function resume(d: Partial<Donnees>): string {
   const parties: string[] = [];
@@ -53,10 +59,12 @@ function remplacees(d: Partial<Donnees>, actuel: Donnees): string {
 }
 
 // Import par fusion : ce qui sera ajouté ou mis à jour, rien n'est supprimé
-function ComparaisonFusion(props: { fichier: Partial<Donnees>; telephone: Donnees }) {
+function ComparaisonFusion(props: { fichier: Partial<Donnees>; telephone: Donnees; retouches: Retouche[] }) {
   const lignes = comparerFusion(props.telephone, props.fichier);
   const problemes = problemesApresFusion(fusionner(props.telephone, props.fichier), props.fichier);
-  const rien = lignes.every((l) => l.nouveaux.length === 0 && l.modifies.length === 0);
+  const rapports = rapportRetouches(props.telephone, props.fichier, props.retouches);
+  const changements = rapports.filter((r) => r.ton === 'ok' && !r.texte.endsWith('déjà à jour.'));
+  const rien = lignes.every((l) => l.nouveaux.length === 0 && l.modifies.length === 0) && changements.length === 0;
   const liste = (noms: string[]) => (noms.length > 12 ? `${noms.slice(0, 12).join(' · ')} … (+${noms.length - 12})` : noms.join(' · '));
   return (
     <>
@@ -75,6 +83,32 @@ function ComparaisonFusion(props: { fichier: Partial<Donnees>; telephone: Donnee
             {problemes.map((p) => (
               <li key={p}>{p}</li>
             ))}
+          </ul>
+        </div>
+      )}
+      {rapports.some((r) => r.ton === 'erreur') && (
+        <div class="message erreur" role="alert">
+          <strong>Une correction du fichier est refusée : rien ne sera importé.</strong>
+          <ul>
+            {rapports
+              .filter((r) => r.ton === 'erreur')
+              .map((r) => (
+                <li key={r.texte}>{r.texte}</li>
+              ))}
+          </ul>
+        </div>
+      )}
+      {rapports.length > 0 && (
+        <div>
+          <strong>Corrections</strong>
+          <ul class="lignes">
+            {rapports
+              .filter((r) => r.ton !== 'erreur')
+              .map((r) => (
+                <li key={r.texte} class={r.ton === 'introuvable' ? 'discret' : ''}>
+                  {r.texte}
+                </li>
+              ))}
           </ul>
         </div>
       )}
@@ -146,7 +180,7 @@ export function ImportExport() {
     definirMessage(null);
     const r = lireTexteImport(contenu);
     if (r.ok) {
-      definirApercu({ donnees: r.donnees, avertissements: r.avertissements, fusion: r.fusion });
+      definirApercu({ donnees: r.donnees, avertissements: r.avertissements, fusion: r.fusion, retouches: r.retouches });
       definirErreurs([]);
     } else {
       definirApercu(null);
@@ -163,12 +197,16 @@ export function ImportExport() {
   }
 
   // En fusion, on ne laisse pas importer un fichier dont les renvois (étape, personne…) ne mènent nulle part
-  const bloque = apercu !== null && apercu.fusion && problemesApresFusion(fusionner(donnees, apercu.donnees), apercu.donnees).length > 0;
+  const bloque =
+    apercu !== null &&
+    apercu.fusion &&
+    (problemesApresFusion(fusionner(donnees, apercu.donnees), apercu.donnees).length > 0 || rapportRetouches(donnees, apercu.donnees, apercu.retouches).some((r) => r.ton === 'erreur'));
 
   async function importer() {
     if (!apercu) return;
-    await importerDonnees(apercu.donnees, apercu.fusion);
-    definirMessage(`Import terminé : ${resume(apercu.donnees)}. Si ce n'est pas ce que tu voulais, « Annuler le dernier import » remet tes données d'avant.`);
+    await importerDonnees(apercu.donnees, apercu.fusion, apercu.retouches);
+    const corrections = apercu.retouches.length > 0 ? `${apercu.retouches.length} correction${apercu.retouches.length > 1 ? 's' : ''}` : '';
+    definirMessage(`Import terminé : ${[resume(apercu.donnees), corrections].filter((x) => x !== '').join(', ')}. Si ce n'est pas ce que tu voulais, « Annuler le dernier import » remet tes données d'avant.`);
     definirApercu(null);
     definirTexte(''); // on ne laisse pas les données collées à l'écran
   }
@@ -261,10 +299,10 @@ export function ImportExport() {
       {apercu && (
         <div class="message info" role="status">
           <p>
-            <strong>Fichier valide.</strong> Il contient : {resume(apercu.donnees)}.
+            <strong>Fichier valide.</strong> Il contient : {resume(apercu.donnees) || 'des corrections'}.
           </p>
           {apercu.fusion ? (
-            <ComparaisonFusion fichier={apercu.donnees} telephone={donnees} />
+            <ComparaisonFusion fichier={apercu.donnees} telephone={donnees} retouches={apercu.retouches} />
           ) : (
             <>
               <Comparaison fichier={apercu.donnees} telephone={donnees} />

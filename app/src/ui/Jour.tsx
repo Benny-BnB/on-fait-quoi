@@ -1,8 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { nouvelId } from '../data/defauts.ts';
+import { useMemo, useState } from 'preact/hooks';
 import { tousLesLieux } from '../data/lieux-publics.ts';
-import { basculerCreneauFait, definirParticipantsJour, enregistrerCreneau, useStore } from '../data/store.ts';
-import type { Creneau, Periode } from '../data/types.ts';
+import { basculerCreneauFait, definirParticipantsJour, useStore } from '../data/store.ts';
+import type { Periode } from '../data/types.ts';
 import { LIBELLES_PERIODE } from '../data/types.ts';
 import type { ElementJour } from '../lib/creneaux.ts';
 import { deviseDuJour, elementsDuJour, estPrincipal, HEURE_PERIODE, idsParticipantsJour, periodeEffective, totauxJour, zoneDuJour } from '../lib/creneaux.ts';
@@ -11,76 +10,13 @@ import { creneauxImposes, etapesDuJour } from '../lib/planning.ts';
 import { toutesLesAlertes } from '../lib/alertes.ts';
 import { ajouterJours, jourSemaine } from '../lib/sejour.ts';
 import { dateValide, formatDateIso, fuseauTelephone, instantLocal } from '../lib/temps.ts';
+import { AjoutRapide } from './AjoutRapide.tsx';
 import { ChoixParticipants } from './ChoixParticipants.tsx';
 import { Page, Repli } from './commun.tsx';
 import { LigneImpose, LigneLibre, ResumeTotaux } from './LignesPlanning.tsx';
-import { lienJour, lienNouveauCreneau, lienQuoiFaire, lienSource } from './routeur.ts';
+import { lienJour, lienNouveauCreneau, lienProgramme, lienSource } from './routeur.ts';
 
 const PERIODES_RAPIDES: Periode[] = ['matin', 'midi', 'apres-midi', 'soir'];
-const IDEES = ['Petit-déjeuner', 'Déjeuner', 'Dîner', 'Plage', 'Piscine', 'Marché', 'Visite', 'Balade', 'Shopping', 'Spa', 'Repos', 'Soirée'];
-
-// Ajout en quelques secondes : on tape (ou on touche une idée), on valide
-function AjoutRapide(props: { jour: string; periode: Periode; zone: string; devise: string; onFini: () => void }) {
-  const [titre, definirTitre] = useState('');
-  const champ = useRef<HTMLInputElement>(null);
-  useEffect(() => champ.current?.focus(), []);
-
-  async function ajouter(ev: Event) {
-    ev.preventDefault();
-    const t = titre.trim();
-    if (t === '') return;
-    const creneau: Creneau = {
-      id: nouvelId('creneau'),
-      jour: props.jour,
-      periode: props.periode,
-      debut: '',
-      fin: '',
-      fuseau: props.zone,
-      titre: t,
-      note: '',
-      statut: 'prevu',
-      humeur: '',
-      participants: [],
-      budgetEstime: null,
-      budgetReel: null,
-      devise: props.devise,
-      dureeMin: null,
-      planBDe: '',
-      fixe: false,
-      typeEvenement: '',
-      lieuId: '',
-    };
-    await enregistrerCreneau(creneau);
-    props.onFini();
-  }
-
-  return (
-    <form class="ajout-rapide" onSubmit={ajouter}>
-      <input ref={champ} type="text" value={titre} placeholder={`${LIBELLES_PERIODE[props.periode]} : quoi ?`} autocomplete="off" onInput={(e) => definirTitre(e.currentTarget.value)} />
-      <div class="rangee-boutons">
-        {IDEES.map((i) => (
-          <button type="button" class="bouton secondaire petit" key={i} onClick={() => definirTitre(i)}>
-            {i}
-          </button>
-        ))}
-      </div>
-      <div class="rangee">
-        <button type="submit" class="bouton" disabled={titre.trim() === ''}>
-          Ajouter
-        </button>
-        <button type="button" class="bouton secondaire" onClick={props.onFini}>
-          Annuler
-        </button>
-      </div>
-      <a class="bouton secondaire petit" href={lienQuoiFaire(props.jour, props.periode)}>
-        Que faire ? Des idées de lieux ›
-      </a>
-      <a class="discret" href={lienNouveauCreneau(props.jour, props.periode)}>
-        Plus de détails (heure, participants, budget…) ›
-      </a>
-    </form>
-  );
-}
 
 type Ligne = ElementJour | { cle: string; tri: number; vide: Periode };
 
@@ -125,7 +61,7 @@ export function Jour(props: { jour: string }) {
   const nomsJour = donnees.personnes.filter((p) => idsJour.includes(p.id)).map((p) => p.prenom);
 
   return (
-    <Page titre={`${jourSemaine(jour)} ${formatDateIso(jour)}`} retour={{ href: '#/planning', libelle: 'Programme' }}>
+    <Page titre={`${jourSemaine(jour)} ${formatDateIso(jour)}`} retour={{ href: lienProgramme(jour), libelle: 'Programme' }}>
       {etapes.length > 0 && <p class="discret">{etapes.map((e) => e.nom).join(' → ')}</p>}
 
       {alertesJour.length > 0 && (

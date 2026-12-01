@@ -68,7 +68,7 @@ test('chaque fait de la base a un lien https, une date de consultation et un sta
       assert.match(s.consulteLe, /^\d{4}-\d{2}-\d{2}$/);
       assert.equal(typeof s.officielle, 'boolean');
     }
-    assert.match(l.verifieLe, /^2026-11-(1[123]|22)$/, `${l.nom} : date de vérification`);
+    assert.match(l.verifieLe, /^2026-1(1-(1[123]|22)|2-01)$/, `${l.nom} : date de vérification`);
   }
 });
 
@@ -413,9 +413,9 @@ test("Pattaya : le parc aquatique de Na Chom Thian porte son nom actuel (Google 
   assert.ok(base.filter((l) => l.zone === 'Pattaya').length >= 19);
 });
 
-test('chaque lieu de la base a une position sauf trois, et jamais une adresse de revendeur comme site officiel', () => {
+test('chaque lieu de la base a une position sauf quatre, et jamais une adresse de revendeur comme site officiel', () => {
   const sans = base.filter((l) => l.gps === null).map((l) => l.id);
-  assert.deepEqual(sans.sort(), ['bkk-supanniga-tha-tien', 'krb-quatre-iles', 'krb-railay-lagoon-viewpoint']);
+  assert.deepEqual(sans.sort(), ['auh-qasr-al-watan', 'bkk-supanniga-tha-tien', 'krb-quatre-iles', 'krb-railay-lagoon-viewpoint']);
   for (const l of base) {
     assert.ok(!/klook|getyourguide|viator|bit\.ly|ticket-advance|tripadvisor/i.test(l.lienOfficiel), `${l.nom} : lien officiel`);
     assert.ok(!/[?&](utm_|igsh|mibextid|fbclid|gclid)/i.test(l.lienOfficiel), `${l.nom} : paramètre de suivi`);
@@ -864,4 +864,19 @@ test('zones proposées : seulement les étapes dont la base connaît le lieu', (
   };
   assert.deepEqual(zonesProposees(d, base, ''), ['Bangkok (centre)']);
   assert.deepEqual(zonesProposees(d, base, '2026-12-20'), []);
+});
+
+test("Abou Dabi : la mosquée a les horaires, la réservation et la tenue du site officiel ; Qasr Al Watan n'a ni horaire ni prix inventés", () => {
+  const mosquee = base.find((l) => l.id === 'auh-grande-mosquee-sheikh-zayed');
+  assert.ok(mosquee);
+  assert.equal(mosquee.horaires?.source.officielle, true);
+  assert.deepEqual(mosquee.horaires?.jours.vendredi, [{ ouvre: '09:00', ferme: '11:30' }, { ouvre: '14:30', ferme: '20:30' }]);
+  assert.equal(mosquee.horaires?.derniereEntree, '20:00');
+  assert.equal(mosquee.reservation?.necessaire, true);
+  assert.equal(mosquee.prix, null); // aucun prix lu : jamais inventé
+  const qasr = base.find((l) => l.id === 'auh-qasr-al-watan');
+  assert.ok(qasr);
+  assert.equal(qasr.horaires, null);
+  assert.equal(qasr.prix, null);
+  assert.equal(qasr.gps, null);
 });
