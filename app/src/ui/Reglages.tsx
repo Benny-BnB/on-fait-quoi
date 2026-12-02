@@ -78,6 +78,7 @@ export function Reglages() {
       <div class="liste">
         <Rang href="#/vols" titre="Vols et trajets" valeur={donnees.vols.length} />
         <Rang href="#/sejour" titre="Logements et étapes" valeur={donnees.logements.length} />
+        <Rang href="#/boite" titre="Ajouter une info" detail="Photo, lien, texte ou demande" />
         <Rang href="#/outils" titre="Outils" detail="Change, heures, traduction" />
         <Rang href={lienPratique()} titre="Infos pratiques" detail="Papiers, argent, numéros utiles" />
         {aCompleter > 0 && <Rang href={lienACompleter()} titre="À trouver" valeur={aCompleter} />}

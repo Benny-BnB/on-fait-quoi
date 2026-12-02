@@ -13,6 +13,8 @@ import { aujourdhuiIso, formatDateIso } from '../lib/temps.ts';
 import { CarteCompteur } from './CarteCompteur.tsx';
 import { EtMaintenant } from './EtMaintenant.tsx';
 import { Page, Rang } from './commun.tsx';
+import { useBoite } from '../data/boite.ts';
+import { aEnvoyer } from '../lib/boite.ts';
 import { HorlogesRapides } from './Outils.tsx';
 import { lienJour, lienPratique } from './routeur.ts';
 
@@ -25,6 +27,7 @@ export function Accueil() {
   const debut = debutVoyage(donnees);
   const imposes = useMemo(() => creneauxImposes(donnees), [donnees]);
   const visibles = donnees.compteurs.filter((c) => c.visible);
+  const dansLaBoite = aEnvoyer(useBoite()).length;
 
   // Le jour à montrer : aujourd'hui si le voyage le couvre, sinon le prochain jour du programme
   const jours = plageJours(donnees, imposes);
@@ -128,6 +131,7 @@ export function Accueil() {
       </div>
 
       <div class="liste">
+        <Rang href="#/boite" titre="Ajouter une info" detail="Photo, lien, texte ou demande : gardé tout de suite, envoyé en Wi-Fi" valeur={dansLaBoite > 0 ? `${dansLaBoite} à envoyer` : ''} principal />
         {logementDuJour(donnees, aujourdhui) && <Rang href="#/rentrer" titre="Rentrer au logement" detail="Nom et adresse à montrer au chauffeur" />}
         <Rang href={lienPratique()} titre="Infos pratiques" detail="Papiers, argent, urgences" />
       </div>

@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import type { Categorie, Creneau, Donnees, Etape, Lieu } from '../data/types.ts';
 import { donneesVides } from '../data/defauts.ts';
-import { categoriesPour, choisirProposition, classerSuggestions, momentsVides, periodeDeLHeure, prochainMomentVide } from './suggestion.ts';
+import { aleatoireAvecGraine, categoriesPour, choisirProposition, classerSuggestions, correspondAuType, humeurDesTypes, melanger, momentsVides, periodeDeLHeure, prochainMomentVide, TYPES_ENVIE } from './suggestion.ts';
 
 const etape: Etape = { id: 'e1', nom: 'Ville A', pays: 'Pays', devise: 'XXX', fuseau: 'Asia/Bangkok', debut: '2027-03-01', fin: '2027-03-05' };
 const source = { lien: 'https://exemple.test', libelle: 'Source test', consulteLe: '2026-12-01', officielle: true };
@@ -99,4 +99,70 @@ test('un moment pendant un de mes vols n\'est pas libre ; après l\'atterrissage
   const d = voyage({ vols: [vol] });
   // décollage 09:00 à Bangkok, arrivée à l'aéroport dès 06:00 ; atterrissage 11:00 à Bruxelles = 17:00 à Bangkok
   assert.deepEqual(momentsVides(d, '2027-03-03'), ['soir']);
+});
+
+test('envies précises : un type remplace les catégories du moment, et un parc aquatique n\'est pas une plage', () => {
+  const lieux = [
+    lieu('plage', ['plages'], { etiquettes: ['plage'] }),
+    lieu('parc-eau', ['plages', 'famille'], { etiquettes: ['plage', 'parc aquatique', 'toboggans'] }),
+    lieu('bar-toit', ['nocturne'], { etiquettes: ['Rooftop', 'bar'] }),
+    lieu('resto', ['nourriture'], { etiquettes: ['restaurant'] }),
+    lieu('temple', ['culture'], { etiquettes: ['temple'] }),
+  ];
+  const d = voyage();
+  assert.deepEqual(ids(classerSuggestions(d, lieux, '2027-03-02', 'matin', { types: ['plage'] })), ['plage']);
+  // un bar à midi : le type choisi prime sur « à midi, un repas » (l'ouverture reste vérifiée)
+  assert.deepEqual(ids(classerSuggestions(d, lieux, '2027-03-02', 'midi', { types: ['bar'] })), ['bar-toit']);
+  assert.deepEqual(ids(classerSuggestions(d, lieux, '2027-03-02', 'soir', { types: ['rooftop'] })), ['bar-toit']);
+  // plusieurs types : l'un ou l'autre
+  assert.deepEqual(ids(classerSuggestions(d, lieux, '2027-03-02', 'matin', { types: ['temple', 'plage'] })).sort(), ['plage', 'temple']);
+  // sans type : les catégories du moment, comme avant
+  assert.deepEqual(ids(classerSuggestions(d, lieux, '2027-03-02', 'midi')), ['resto']);
+  assert.ok(TYPES_ENVIE.every((t) => t.libelle !== ''), 'chaque type a un nom lisible');
+  assert.equal(correspondAuType(lieux[1] as Lieu, 'plage'), false);
+  assert.equal(correspondAuType(lieux[1] as Lieu, 'enfants'), true);
+});
+
+test('filtres intérieur / extérieur / gratuit : un lieu « mixte » ou sans réponse n\'est jamais écarté à tort', () => {
+  const lieux = [
+    lieu('dedans', ['culture'], { interieur: 'interieur' }),
+    lieu('dehors', ['culture'], { interieur: 'exterieur' }),
+    lieu('mixte', ['culture'], { interieur: 'mixte' }),
+    lieu('inconnu', ['culture'], { interieur: '' }),
+    lieu('gratuit', ['culture'], { prix: { min: 0, max: 0, devise: 'THB', note: '', source } }),
+    lieu('payant', ['culture'], { prix: { min: 100, max: 100, devise: 'THB', note: '', source } }),
+  ];
+  const d = voyage();
+  const a = (o: Parameters<typeof classerSuggestions>[4]) => ids(classerSuggestions(d, lieux, '2027-03-02', 'matin', o)).sort();
+  assert.deepEqual(a({ interieur: 'interieur' }), ['dedans', 'gratuit', 'inconnu', 'mixte', 'payant']);
+  assert.deepEqual(a({ interieur: 'exterieur' }), ['dehors', 'gratuit', 'inconnu', 'mixte', 'payant']);
+  // « gratuit » : seulement ce que la fiche dit gratuit, jamais un prix inconnu
+  assert.deepEqual(a({ gratuit: true }), ['gratuit']);
+});
+
+test('à moins de N km du logement : seulement les lieux dont la position est connue et assez proche', () => {
+  const logement = { id: 'l1', nom: 'Logement', adresse: '', gps: { lat: 13.75, lng: 100.5 }, arrivee: { date: '2027-03-01', heure: '' }, depart: { date: '2027-03-05', heure: '' }, statut: 'confirme', notes: '' };
+  const proche = lieu('proche', ['culture'], { gps: { lat: 13.76, lng: 100.5, source } });
+  const loin = lieu('loin', ['culture'], { gps: { lat: 13.95, lng: 100.5, source } });
+  const sans = lieu('sans', ['culture']);
+  const d = voyage({ logements: [logement as never] });
+  assert.deepEqual(ids(classerSuggestions(d, [proche, loin, sans], '2027-03-02', 'matin', { procheKm: 3 })), ['proche']);
+  assert.deepEqual(ids(classerSuggestions(d, [proche, loin, sans], '2027-03-02', 'matin')).sort(), ['loin', 'proche', 'sans']);
+});
+
+test('« Au hasard » : un mélange reproductible qui ne perd aucune idée', () => {
+  const liste = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
+  const un = melanger(liste, aleatoireAvecGraine(2));
+  assert.deepEqual([...un].sort(), liste);
+  assert.deepEqual(melanger(liste, aleatoireAvecGraine(2)), un, 'même graine, même ordre');
+  assert.notDeepEqual(melanger(liste, aleatoireAvecGraine(3)), un, 'une autre graine donne un autre ordre');
+  assert.deepEqual(liste, ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'], 'la liste d\'origine ne change pas');
+});
+
+test('l\'humeur gardée sur un créneau vient du premier type choisi', () => {
+  assert.equal(humeurDesTypes([]), '');
+  assert.equal(humeurDesTypes(['plage']), 'calme');
+  assert.equal(humeurDesTypes(['balade', 'bar']), 'actif');
+  assert.equal(humeurDesTypes(['resto']), 'gourmand');
+  assert.equal(humeurDesTypes(['bar']), 'festif');
 });

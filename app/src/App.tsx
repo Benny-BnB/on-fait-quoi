@@ -27,6 +27,7 @@ import { FormulaireTrajet } from './ui/FormulaireTrajet.tsx';
 import { FormulaireVol } from './ui/FormulaireVol.tsx';
 import { Navigation } from './ui/Navigation.tsx';
 import { Outils } from './ui/Outils.tsx';
+import { Boite } from './ui/Boite.tsx';
 import { Rentrer } from './ui/Rentrer.tsx';
 import { Planning } from './ui/Planning.tsx';
 import { QuoiFaire } from './ui/QuoiFaire.tsx';
@@ -150,6 +151,9 @@ export function App() {
         break;
       case 'rentrer':
         page = <Rentrer />;
+        break;
+      case 'boite':
+        page = <Boite />;
         break;
       case 'reglages':
         page = <Reglages />;

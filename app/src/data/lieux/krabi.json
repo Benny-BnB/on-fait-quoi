@@ -2175,6 +2175,145 @@
       "notes": "Équipements, accès et heures de marée : non indiqués, à vérifier.",
       "id": "krb-plage-nopparat-thara",
       "nom": "Plage de Nopparat Thara (banc de sable à marée basse)"
+    },
+    {
+      "zone": "Krabi",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Krabi Town",
+      "adresse": "69 Maharaj 7 Alley, Pak Nam, Mueang Krabi (annonce du guide : peut être le même marché)",
+      "gps": {
+        "lat": 8.066568,
+        "lng": 98.9131581,
+        "source": {
+          "lien": "https://www.openstreetmap.org/way/242999436",
+          "libelle": "OpenStreetMap (Maharaj market)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "marches",
+        "nourriture"
+      ],
+      "etiquettes": [
+        "marché",
+        "street food",
+        "matin"
+      ],
+      "incontournable": null,
+      "description": "Marché couvert du matin, décrit par Wikivoyage comme le plus grand du sud de la Thaïlande (fruits, légumes, cuisine de rue) : « Not to be missed ».",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "05:00",
+              "ferme": "12:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "05:00",
+              "ferme": "12:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "05:00",
+              "ferme": "12:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "05:00",
+              "ferme": "12:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "05:00",
+              "ferme": "12:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "05:00",
+              "ferme": "12:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "05:00",
+              "ferme": "12:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Wikivoyage (annonce d'un marché dont l'adresse peut être la même) : 05:00-12:00 ; le guide dit que l'animation retombe après 08:00.",
+        "source": {
+          "lien": "https://en.wikivoyage.org/wiki/Krabi_Town",
+          "libelle": "Wikivoyage (guide collaboratif, source secondaire) : « Krabi Town »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "mixte",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "À visiter tôt le matin. Source secondaire (guide) : à confirmer.",
+      "id": "krb-marche-maharaj",
+      "nom": "Marché couvert de Maharaj (le matin)"
+    },
+    {
+      "zone": "Krabi",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Ao Nang",
+      "adresse": "Départ depuis Ao Nang (agences locales)",
+      "gps": {
+        "lat": 7.7522403,
+        "lng": 98.7766827,
+        "source": {
+          "lien": "https://www.openstreetmap.org/relation/6099530",
+          "libelle": "OpenStreetMap (Phi Phi Islands)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "plages",
+        "nature"
+      ],
+      "etiquettes": [
+        "île",
+        "bateau",
+        "excursion",
+        "plage",
+        "journée"
+      ],
+      "incontournable": null,
+      "description": "Excursion d'une journée vers les îles Phi Phi, réservée auprès des agences d'Ao Nang ; environ 2 heures en bateau longtail ou 40 à 50 minutes en speedboat (Wikivoyage).",
+      "duree": null,
+      "prix": null,
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Information d'une lecture partielle de la page du guide : à vérifier avant d'y aller. Le guide donne « 900-1,500 baht » (déjeuner, transfert et assurance en général compris). Prix, durée, mer et sécurité : à vérifier auprès de l'agence.",
+      "id": "krb-excursion-iles-phi-phi",
+      "nom": "Excursion aux îles Phi Phi depuis Ao Nang"
     }
   ]
 }

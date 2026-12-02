@@ -1,6 +1,8 @@
-import { basculerTache, useStore } from '../data/store.ts';
+import { useState } from 'preact/hooks';
+import { basculerTache, enregistrerTache, useStore } from '../data/store.ts';
 import type { ListeTache, Tache } from '../data/types.ts';
-import { aDesRubriques, descriptionDates, debutVoyage, grouperParRubrique, grouperTaches, LIBELLES_GROUPE, progression, tachesFaites } from '../lib/taches.ts';
+import { aDesRubriques, descriptionDates, debutVoyage, grouperParRubrique, grouperTaches, LIBELLES_GROUPE, progression, proposerEcheances, tachesFaites } from '../lib/taches.ts';
+import type { PropositionEcheance } from '../lib/taches.ts';
 import { aujourdhuiIso, formatDateIso } from '../lib/temps.ts';
 import { Page } from './commun.tsx';
 import { lienNouvelleTache, lienTache } from './routeur.ts';
@@ -43,6 +45,58 @@ function LigneTache(props: { tache: Tache; aujourdhui: string; sansDates?: boole
   );
 }
 
+// « Proposer des échéances » : les tâches en retard ou sans date reçoivent une date entre aujourd'hui et la veille du départ ; on accepte tout ou on corrige une par une
+function EcheancesProposees(props: { propositions: PropositionEcheance[] }) {
+  const [ouvert, definirOuvert] = useState(false);
+  const [message, definirMessage] = useState('');
+  const n = props.propositions.length;
+  async function accepter(liste: PropositionEcheance[]) {
+    for (const p of liste) await enregistrerTache({ ...p.tache, dateSouhaitee: p.dateSouhaitee, echeance: p.echeance });
+    definirMessage(liste.length === 1 ? 'Échéance enregistrée.' : `${liste.length} échéances enregistrées.`);
+  }
+  if (n === 0 && message === '') return null;
+  return (
+    <section class="carte">
+      <div class="carte-entete">
+        <h2>Échéances</h2>
+        {n > 0 && <span class="discret">{n} à dater</span>}
+      </div>
+      {message !== '' && <p class="message ok">{message}</p>}
+      {n > 0 && !ouvert && (
+        <button type="button" class="bouton secondaire" onClick={() => definirOuvert(true)}>
+          Proposer des échéances
+        </button>
+      )}
+      {n > 0 && ouvert && (
+        <>
+          <p class="discret">Entre aujourd'hui et la veille du départ : les démarches qui prennent du temps (santé, papiers) d'abord.</p>
+          {props.propositions.map((p) => (
+            <div class="tache" key={p.tache.id}>
+              <div class="tache-corps">
+                <strong>{p.tache.titre}</strong>
+                <span class="discret">
+                  Avant le {formatDateIso(p.echeance)} · {p.raison}
+                </span>
+              </div>
+              <button type="button" class="bouton secondaire petit" onClick={() => void accepter([p])}>
+                OK
+              </button>
+            </div>
+          ))}
+          <div class="rangee">
+            <button type="button" class="bouton" onClick={() => void accepter(props.propositions)}>
+              Tout accepter
+            </button>
+            <button type="button" class="bouton secondaire" onClick={() => definirOuvert(false)}>
+              Plus tard
+            </button>
+          </div>
+        </>
+      )}
+    </section>
+  );
+}
+
 export function Taches(props: { liste: ListeTache }) {
   const { donnees } = useStore();
   const aujourdhui = aujourdhuiIso();
@@ -53,6 +107,7 @@ export function Taches(props: { liste: ListeTache }) {
   const faites = tachesFaites(toutes);
   const pourcentage = p.total === 0 ? 0 : Math.round((p.faites / p.total) * 100);
   const aEmporter = props.liste === 'a-emporter';
+  const propositions = aEmporter ? [] : proposerEcheances(toutes, aujourdhui, debut);
   // La valise est rangée par rubrique quand les affaires en ont (sinon, par urgence comme les autres tâches)
   const parRubriques = aEmporter && aDesRubriques(toutes);
   const rubriques = parRubriques ? grouperParRubrique(toutes) : [];
@@ -73,6 +128,8 @@ export function Taches(props: { liste: ListeTache }) {
         </div>
         {p.enRetard > 0 && <p class="alerte-texte">{p.enRetard} en retard</p>}
       </section>
+
+      <EcheancesProposees propositions={propositions} />
 
       <a class={parRubriques ? 'bouton secondaire' : 'bouton'} href={lienNouvelleTache(props.liste)}>
         {aEmporter ? 'Ajouter une affaire' : 'Ajouter une tâche'}

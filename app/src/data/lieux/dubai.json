@@ -6640,8 +6640,7 @@
         }
       },
       "categories": [
-        "culture",
-        "bien-etre"
+        "culture"
       ],
       "etiquettes": [
         "galerie",
@@ -6869,6 +6868,1099 @@
       "notes": "Horaires et entrée : non lus, à vérifier.",
       "id": "dxb-site-archeologique-jumeirah",
       "nom": "Site archéologique de Jumeirah"
+    },
+    {
+      "zone": "Dubaï",
+      "fuseau": "Asia/Dubai",
+      "quartier": "Al Shindagha",
+      "adresse": "Le long de la crique de Dubaï, Al Shindagha",
+      "gps": {
+        "lat": 25.2679474,
+        "lng": 55.2900414,
+        "source": {
+          "lien": "https://www.openstreetmap.org/relation/5755009",
+          "libelle": "OpenStreetMap (Saeed Al Maktoum House)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "culture",
+        "promenades"
+      ],
+      "etiquettes": [
+        "musée",
+        "visite",
+        "histoire",
+        "crique"
+      ],
+      "incontournable": null,
+      "description": "Musée dans la résidence de 1894 de l'ancien souverain, avec objets et images du vieux Dubaï (Wikivoyage). Il fait partie du quartier patrimonial d'Al Shindagha (Heritage and Diving Villages).",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "samedi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "20:30"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "08:00",
+              "ferme": "20:30"
+            }
+          ],
+          "lundi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "20:30"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "20:30"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "20:30"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "20:30"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "15:30",
+              "ferme": "21:30"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Wikivoyage : samedi à jeudi 08:00-20:30, vendredi 15:30-21:30 ; pendant le ramadan : samedi à jeudi 09:00-17:00, vendredi 14:00-17:00.",
+        "source": {
+          "lien": "https://en.wikivoyage.org/wiki/Dubai/Bur_Dubai",
+          "libelle": "Wikivoyage (guide collaboratif, source secondaire) : « Dubai/Bur Dubai »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Source secondaire (guide) : horaires à confirmer ; prix non indiqué.",
+      "id": "dxb-maison-cheikh-saeed",
+      "nom": "Maison de Cheikh Saeed Al Maktoum (Al Shindagha)"
+    },
+    {
+      "zone": "Dubaï",
+      "fuseau": "Asia/Dubai",
+      "quartier": "Al Fahidi (Bur Dubaï)",
+      "adresse": "11c Al Ibn Abi Talib Street / 19 Al Fahidi Street, Bur Dubaï",
+      "gps": {
+        "lat": 25.2635211,
+        "lng": 55.2971826,
+        "source": {
+          "lien": "https://www.openstreetmap.org/node/3717446089",
+          "libelle": "OpenStreetMap (Dubai Museum)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "culture",
+        "incontournables"
+      ],
+      "etiquettes": [
+        "musée",
+        "visite",
+        "histoire",
+        "fort"
+      ],
+      "incontournable": null,
+      "description": "Musée de l'histoire sociale de Dubaï sous le fort Al Fahidi, avec un souk reconstitué du temps des perles (Wikivoyage).",
+      "duree": null,
+      "prix": {
+        "min": 3,
+        "max": 3,
+        "devise": "AED",
+        "note": "« Admission 3 dirham » (Wikivoyage).",
+        "source": {
+          "lien": "https://en.wikivoyage.org/wiki/Dubai/Bur_Dubai",
+          "libelle": "Wikivoyage (guide collaboratif, source secondaire) : « Dubai/Bur Dubai »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "samedi": [
+            {
+              "ouvre": "08:30",
+              "ferme": "20:30"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "08:30",
+              "ferme": "20:30"
+            }
+          ],
+          "lundi": [
+            {
+              "ouvre": "08:30",
+              "ferme": "20:30"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "08:30",
+              "ferme": "20:30"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "08:30",
+              "ferme": "20:30"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "08:30",
+              "ferme": "20:30"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "14:00",
+              "ferme": "20:30"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Wikivoyage : samedi à jeudi 08:30-20:30, vendredi 14:00-20:30.",
+        "source": {
+          "lien": "https://en.wikivoyage.org/wiki/Dubai/Bur_Dubai",
+          "libelle": "Wikivoyage (guide collaboratif, source secondaire) : « Dubai/Bur Dubai »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Source secondaire (guide) dont la date n'est pas donnée : le musée a pu changer (horaires, tarif, travaux). À vérifier avant d'y aller.",
+      "id": "dxb-musee-de-dubai-fort-al-fahidi",
+      "nom": "Musée de Dubaï (fort Al Fahidi)"
+    },
+    {
+      "zone": "Dubaï",
+      "fuseau": "Asia/Dubai",
+      "quartier": "Bastakiya (Al Fahidi)",
+      "adresse": "Al Musalla Road, Bastakiya, Bur Dubaï",
+      "gps": {
+        "lat": 25.2641433,
+        "lng": 55.3007213,
+        "source": {
+          "lien": "https://www.openstreetmap.org/way/524486371",
+          "libelle": "OpenStreetMap (Sheikh Mohammed Centre for Cultural Understanding)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "culture",
+        "promenades"
+      ],
+      "etiquettes": [
+        "visite guidée",
+        "balade",
+        "visite",
+        "histoire",
+        "repas"
+      ],
+      "incontournable": null,
+      "description": "Visites à pied de Bastakiya de 60 minutes (35 AED) ou 90 minutes (55 AED) ; repas culturels à 70-95 AED (Wikivoyage).",
+      "duree": null,
+      "prix": {
+        "min": 35,
+        "max": 55,
+        "devise": "AED",
+        "note": "35 AED (60 min) à 55 AED (90 min) selon le guide ; repas culturels de 70 à 95 AED.",
+        "source": {
+          "lien": "https://en.wikivoyage.org/wiki/Dubai/Bur_Dubai",
+          "libelle": "Wikivoyage (guide collaboratif, source secondaire) : « Dubai/Bur Dubai »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "samedi": [
+            {
+              "ouvre": "09:00",
+              "ferme": ""
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "09:00",
+              "ferme": ""
+            }
+          ],
+          "lundi": [
+            {
+              "ouvre": "09:00",
+              "ferme": ""
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "09:00",
+              "ferme": ""
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "09:00",
+              "ferme": ""
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "09:00",
+              "ferme": ""
+            }
+          ],
+          "vendredi": "ferme"
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Wikivoyage : départs à 9:00 ou 10:30, tous les jours sauf le vendredi. Le guide cite le +971 4 353 6666.",
+        "source": {
+          "lien": "https://en.wikivoyage.org/wiki/Dubai/Bur_Dubai",
+          "libelle": "Wikivoyage (guide collaboratif, source secondaire) : « Dubai/Bur Dubai »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "reservation": {
+        "necessaire": null,
+        "lien": "https://en.wikivoyage.org/wiki/Dubai/Bur_Dubai",
+        "note": "Réservation non précisée par le guide : appeler le centre (numéro du guide : +971 4 353 6666).",
+        "source": {
+          "lien": "https://en.wikivoyage.org/wiki/Dubai/Bur_Dubai",
+          "libelle": "Wikivoyage (guide collaboratif, source secondaire) : « Dubai/Bur Dubai »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Source secondaire (guide) : tarifs et horaires à confirmer.",
+      "id": "dxb-visite-bastakiya-centre-cheikh-mohammed",
+      "nom": "Visite guidée de Bastakiya (Centre Cheikh Mohammed)"
+    },
+    {
+      "zone": "Dubaï",
+      "fuseau": "Asia/Dubai",
+      "quartier": "Crique de Dubaï (Al Seef / Deira Old Souk)",
+      "adresse": "Embarcadères de Bur Dubaï, Dubai Old Souk, Al Sabkha et Deira Old Souk",
+      "gps": {
+        "lat": 25.2646933,
+        "lng": 55.2930443,
+        "source": {
+          "lien": "https://www.openstreetmap.org/node/2941645658",
+          "libelle": "OpenStreetMap (Bur Dubai Abra Station)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "promenades",
+        "famille"
+      ],
+      "etiquettes": [
+        "bateau",
+        "abra",
+        "balade",
+        "crique",
+        "famille"
+      ],
+      "incontournable": null,
+      "description": "Petits bateaux traditionnels qui traversent la crique entre Bur Dubaï et Deira (Wikivoyage).",
+      "duree": null,
+      "prix": {
+        "min": 1,
+        "max": 2,
+        "devise": "AED",
+        "note": "1 AED payé au conducteur après le départ ; le même guide parle ailleurs de 2 AED pour les traversées vers les souks : tarifs qui divergent.",
+        "source": {
+          "lien": "https://en.wikivoyage.org/wiki/Dubai/Bur_Dubai",
+          "libelle": "Wikivoyage (guide collaboratif, source secondaire) : « Dubai/Bur Dubai »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {},
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Wikivoyage : service « round-the-clock » (heures précises non données : à vérifier).",
+        "source": {
+          "lien": "https://en.wikivoyage.org/wiki/Dubai/Bur_Dubai",
+          "libelle": "Wikivoyage (guide collaboratif, source secondaire) : « Dubai/Bur Dubai »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Source secondaire (guide) : prix à confirmer à l'embarcadère.",
+      "id": "dxb-traversee-de-la-crique-en-abra",
+      "nom": "Traversée de la crique en abra (Bur Dubaï - Deira)"
+    },
+    {
+      "zone": "Dubaï",
+      "fuseau": "Asia/Dubai",
+      "quartier": "Al Kefaf",
+      "adresse": "Sheikh Khalifa Bin Zayed Street et Sheikh Rashid Road, Dubaï",
+      "gps": {
+        "lat": 25.2352958,
+        "lng": 55.2979262,
+        "source": {
+          "lien": "https://www.openstreetmap.org/way/242815345",
+          "libelle": "OpenStreetMap (Zabeel Park)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "nature",
+        "promenades",
+        "famille"
+      ],
+      "etiquettes": [
+        "parc",
+        "balade",
+        "enfants"
+      ],
+      "incontournable": null,
+      "description": "Parc que Wikivoyage appelle « the best and most popular park of town ».",
+      "duree": null,
+      "prix": {
+        "min": 5,
+        "max": 5,
+        "devise": "AED",
+        "note": "5 AED (Wikivoyage).",
+        "source": {
+          "lien": "https://en.wikivoyage.org/wiki/Dubai/Bur_Dubai",
+          "libelle": "Wikivoyage (guide collaboratif, source secondaire) : « Dubai/Bur Dubai »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "dimanche": [
+            {
+              "ouvre": "08:00",
+              "ferme": "22:00"
+            }
+          ],
+          "lundi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "22:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "22:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "22:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "23:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "23:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "23:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Wikivoyage : dimanche à mercredi 08:00-22:00, jeudi à samedi 08:00-23:00.",
+        "source": {
+          "lien": "https://en.wikivoyage.org/wiki/Dubai/Bur_Dubai",
+          "libelle": "Wikivoyage (guide collaboratif, source secondaire) : « Dubai/Bur Dubai »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Source secondaire (guide) : à confirmer.",
+      "id": "dxb-parc-zabeel",
+      "nom": "Parc Zabeel"
+    },
+    {
+      "zone": "Dubaï",
+      "fuseau": "Asia/Dubai",
+      "quartier": "Al Mamzar (nord de Deira)",
+      "adresse": "104 Al Khaleej Road, Al Mamzar, Dubaï",
+      "gps": {
+        "lat": 25.3218814,
+        "lng": 55.3499175,
+        "source": {
+          "lien": "https://www.openstreetmap.org/way/24504053",
+          "libelle": "OpenStreetMap (Al Mamzar Park)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "plages",
+        "nature",
+        "famille"
+      ],
+      "etiquettes": [
+        "plage",
+        "parc",
+        "balade",
+        "enfants"
+      ],
+      "incontournable": null,
+      "description": "Parc de la presqu'île d'Al Mamzar, où l'on peut se baigner sur la plage ou se promener (Wikivoyage).",
+      "duree": null,
+      "prix": {
+        "min": 5,
+        "max": 5,
+        "devise": "AED",
+        "note": "5 AED par personne (Wikivoyage).",
+        "source": {
+          "lien": "https://en.wikivoyage.org/wiki/Dubai/Deira",
+          "libelle": "Wikivoyage (guide collaboratif, source secondaire) : « Dubai/Deira »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "dimanche": [
+            {
+              "ouvre": "08:00",
+              "ferme": "22:00"
+            }
+          ],
+          "lundi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "22:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "22:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "22:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "23:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "23:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "23:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Wikivoyage : dimanche à mercredi 08:00-22:00, jeudi à samedi 08:00-23:00.",
+        "source": {
+          "lien": "https://en.wikivoyage.org/wiki/Dubai/Deira",
+          "libelle": "Wikivoyage (guide collaboratif, source secondaire) : « Dubai/Deira »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Le guide écrit « Monday & Wednesday for women only » sans dire si cela concerne le parc ou la plage : à vérifier avant d'y aller. Source secondaire (guide).",
+      "id": "dxb-parc-et-plage-al-mamzar",
+      "nom": "Parc et plage d'Al Mamzar"
+    },
+    {
+      "zone": "Dubaï",
+      "fuseau": "Asia/Dubai",
+      "quartier": "Jumeirah 1",
+      "adresse": "Jumeirah Road, en face de Palm Strip Mall, Dubaï",
+      "gps": {
+        "lat": 25.2340631,
+        "lng": 55.2654821,
+        "source": {
+          "lien": "https://www.openstreetmap.org/way/217936544",
+          "libelle": "OpenStreetMap (Jumeirah Mosque)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "culture",
+        "incontournables"
+      ],
+      "etiquettes": [
+        "mosquée",
+        "temple",
+        "visite guidée",
+        "visite"
+      ],
+      "incontournable": null,
+      "description": "La plus grande mosquée de la ville, ouverte aux non-musulmans ; visites guidées suivies d'un temps de questions (Wikivoyage). Elle est éclairée le soir.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {},
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Wikivoyage : visites guidées le mardi, le jeudi et le dimanche à 10:00. Autres heures et tarif : non indiqués, à vérifier.",
+        "source": {
+          "lien": "https://en.wikivoyage.org/wiki/Dubai/Bur_Dubai",
+          "libelle": "Wikivoyage (guide collaboratif, source secondaire) : « Dubai/Bur Dubai »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "reservation": {
+        "necessaire": null,
+        "lien": "https://en.wikivoyage.org/wiki/Dubai/Bur_Dubai",
+        "note": "Non précisée par le guide ; le numéro cité est +971 4 353 6666.",
+        "source": {
+          "lien": "https://en.wikivoyage.org/wiki/Dubai/Bur_Dubai",
+          "libelle": "Wikivoyage (guide collaboratif, source secondaire) : « Dubai/Bur Dubai »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "tenue": null,
+      "interieur": "mixte",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Source secondaire (guide) : à confirmer. Tenue de mosquée exigée (épaules, genoux et, pour les femmes, cheveux couverts) : à vérifier avant d'y aller.",
+      "id": "dxb-mosquee-de-jumeirah",
+      "nom": "Mosquée de Jumeirah (visite guidée)"
+    },
+    {
+      "zone": "Dubaï",
+      "fuseau": "Asia/Dubai",
+      "quartier": "Jumeirah 2",
+      "adresse": "17th Street (Al Mehemal Street), Jumeirah, Dubaï",
+      "gps": {
+        "lat": 25.1866764,
+        "lng": 55.2308013,
+        "source": {
+          "lien": "https://www.openstreetmap.org/way/490722537",
+          "libelle": "OpenStreetMap (Majlis Ghorfat Umm Al Sheif)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "culture"
+      ],
+      "etiquettes": [
+        "musée",
+        "visite",
+        "histoire",
+        "petit"
+      ],
+      "incontournable": null,
+      "description": "Résidence d'été traditionnelle à deux étages de l'ancien souverain, restaurée (Wikivoyage).",
+      "duree": null,
+      "prix": {
+        "min": 1,
+        "max": 1,
+        "devise": "AED",
+        "note": "« 1 dirham for adults and children over 6 years » (Wikivoyage).",
+        "source": {
+          "lien": "https://en.wikivoyage.org/wiki/Dubai/Jumeirah",
+          "libelle": "Wikivoyage (guide collaboratif, source secondaire) : « Dubai/Jumeirah »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "dimanche": [
+            {
+              "ouvre": "07:30",
+              "ferme": "14:30"
+            }
+          ],
+          "lundi": [
+            {
+              "ouvre": "07:30",
+              "ferme": "14:30"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "07:30",
+              "ferme": "14:30"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "07:30",
+              "ferme": "14:30"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "07:30",
+              "ferme": "14:30"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Wikivoyage : dimanche à jeudi 07:30-14:30 (autres jours non indiqués).",
+        "source": {
+          "lien": "https://en.wikivoyage.org/wiki/Dubai/Jumeirah",
+          "libelle": "Wikivoyage (guide collaboratif, source secondaire) : « Dubai/Jumeirah »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Source secondaire (guide) : à confirmer.",
+      "id": "dxb-majlis-ghorfat-umm-al-sheif",
+      "nom": "Majlis Ghorfat Umm Al Sheif (maison d'été restaurée)"
+    },
+    {
+      "zone": "Dubaï",
+      "fuseau": "Asia/Dubai",
+      "quartier": "Jumeirah",
+      "adresse": "Le long de Jumeirah Beach Road, Jumeirah",
+      "gps": {
+        "lat": 25.1850059,
+        "lng": 55.223492,
+        "source": {
+          "lien": "https://www.openstreetmap.org/way/89654734",
+          "libelle": "OpenStreetMap (Jumeirah Beach)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "plages",
+        "promenades"
+      ],
+      "etiquettes": [
+        "plage",
+        "balade",
+        "promenade",
+        "vélo",
+        "bord de mer"
+      ],
+      "incontournable": null,
+      "description": "Wikivoyage : « the best and busiest beach in the country » ; une piste côtière pour courir ou rouler à vélo longerait la côte d'environ 7 km, de l'embouchure du canal de Dubaï au Burj Al Arab (information d'une lecture partielle).",
+      "duree": null,
+      "prix": null,
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Accès, équipements, baignade et horaires : non lus, à vérifier. Les stations de vélos demandent des données mobiles et une carte bancaire d'après le guide.",
+      "id": "dxb-plage-et-piste-de-jumeirah",
+      "nom": "Plage de Jumeirah et piste du bord de mer"
+    },
+    {
+      "zone": "Dubaï",
+      "fuseau": "Asia/Dubai",
+      "quartier": "Palm Jumeirah",
+      "adresse": "Palm Jumeirah, Dubaï",
+      "gps": {
+        "lat": 25.1139697,
+        "lng": 55.1398328,
+        "source": {
+          "lien": "https://www.openstreetmap.org/node/8886830675",
+          "libelle": "OpenStreetMap (The View at The Palm)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "spots",
+        "incontournables"
+      ],
+      "etiquettes": [
+        "point de vue",
+        "panorama",
+        "belvédère"
+      ],
+      "incontournable": null,
+      "description": "Belvédère avec vue sur Palm Jumeirah (Wikivoyage).",
+      "duree": null,
+      "prix": {
+        "min": 100,
+        "max": 100,
+        "devise": "AED",
+        "note": "« from 100 dirham » (Wikivoyage) : le tarif réel peut être plus élevé.",
+        "source": {
+          "lien": "https://en.wikivoyage.org/wiki/Dubai/Jumeirah",
+          "libelle": "Wikivoyage (guide collaboratif, source secondaire) : « Dubai/Jumeirah »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "22:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "22:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "22:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "22:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "24:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "24:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "09:00",
+              "ferme": "24:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Wikivoyage : lundi à jeudi 09:00-22:00, vendredi à dimanche 09:00-minuit.",
+        "source": {
+          "lien": "https://en.wikivoyage.org/wiki/Dubai/Jumeirah",
+          "libelle": "Wikivoyage (guide collaboratif, source secondaire) : « Dubai/Jumeirah »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "mixte",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Source secondaire (guide) : prix et horaires à confirmer.",
+      "id": "dxb-the-view-at-the-palm",
+      "nom": "The View at The Palm (belvédère)"
+    },
+    {
+      "zone": "Dubaï",
+      "fuseau": "Asia/Dubai",
+      "quartier": "Dubai Marina",
+      "adresse": "Marina Walk, Dubai Marina",
+      "gps": {
+        "lat": 25.0855573,
+        "lng": 55.1476077,
+        "source": {
+          "lien": "https://www.openstreetmap.org/way/498031754",
+          "libelle": "OpenStreetMap (restaurant sur la Marina Walk : position approximative de la promenade)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "promenades",
+        "nocturne"
+      ],
+      "etiquettes": [
+        "promenade",
+        "balade",
+        "port",
+        "soir",
+        "cafés"
+      ],
+      "incontournable": null,
+      "description": "Promenade le long des yachts ; ses bars et cafés sont « popular gathering points for families » d'après Wikivoyage, surtout les vendredis et samedis.",
+      "duree": null,
+      "prix": null,
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Horaires et prix : non indiqués (promenade en plein air). Position approximative (un restaurant de la promenade, OpenStreetMap).",
+      "id": "dxb-marina-walk",
+      "nom": "Marina Walk (promenade du port de plaisance)"
+    },
+    {
+      "zone": "Dubaï",
+      "fuseau": "Asia/Dubai",
+      "quartier": "Corniche de Deira",
+      "adresse": "Al Mina Road / Baniyas Road, Deira",
+      "gps": {
+        "lat": 25.2923588,
+        "lng": 55.3239549,
+        "source": {
+          "lien": "https://www.openstreetmap.org/node/13123414806",
+          "libelle": "OpenStreetMap (Fish market, Corniche de Deira)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "marches",
+        "nourriture"
+      ],
+      "etiquettes": [
+        "marché",
+        "poisson",
+        "souk",
+        "matin"
+      ],
+      "incontournable": null,
+      "description": "Marché couvert de poissons et fruits de mer frais, avec aussi des fruits et légumes ; les pêcheurs vendent et glacent leur prise (Wikivoyage).",
+      "duree": null,
+      "prix": null,
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Horaires et prix : non indiqués par le guide, à vérifier. Source secondaire (guide).",
+      "id": "dxb-marche-aux-poissons-de-deira",
+      "nom": "Marché aux poissons de Deira (Corniche)"
+    },
+    {
+      "zone": "Dubaï",
+      "fuseau": "Asia/Dubai",
+      "quartier": "Naif (Deira)",
+      "adresse": "Naif, Deira (à 10 minutes de la station Baniyas Square)",
+      "gps": {
+        "lat": 25.2715326,
+        "lng": 55.3051052,
+        "source": {
+          "lien": "https://www.openstreetmap.org/node/2501412647",
+          "libelle": "OpenStreetMap (Naif Souq)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "marches"
+      ],
+      "etiquettes": [
+        "marché",
+        "souk",
+        "climatisé",
+        "couvert",
+        "shopping"
+      ],
+      "incontournable": null,
+      "description": "Souk climatisé d'une centaine de boutiques avec un restaurant public au milieu (Wikivoyage).",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "22:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "22:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "22:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "22:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "22:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "22:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "09:00",
+              "ferme": "22:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Wikivoyage : tous les jours de 09:00 à 22:00 ; la plupart des boutiques sont fermées le vendredi matin.",
+        "source": {
+          "lien": "https://en.wikivoyage.org/wiki/Dubai/Deira",
+          "libelle": "Wikivoyage (guide collaboratif, source secondaire) : « Dubai/Deira »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Source secondaire (guide) : à confirmer. Climatisé, donc agréable aux heures chaudes.",
+      "id": "dxb-souk-de-naif",
+      "nom": "Souk de Naif (climatisé)"
     }
   ]
 }

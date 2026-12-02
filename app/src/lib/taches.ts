@@ -161,3 +161,42 @@ export function aDesRubriques(taches: Tache[]): boolean {
 export function rubriquesUtilisees(taches: Tache[]): string[] {
   return [...new Set(taches.map((t) => (t.categorie ?? '').trim()).filter((c) => c !== ''))];
 }
+
+// ---------- Échéances proposées ----------
+
+export type PropositionEcheance = { tache: Tache; dateSouhaitee: string; echeance: string; raison: string };
+
+const sansAccents = (s: string): string => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+// Les thèmes qui prennent du temps passent d'abord : un rendez-vous chez le médecin ou une pharmacie ne se font pas la veille du départ.
+// Ce sont des repères de calendrier, jamais un conseil médical ou juridique : les règles officielles restent à lire.
+const THEMES_ECHEANCE: { motif: RegExp; decalage: number | 'veille'; raison: string }[] = [
+  { motif: /ordonnance|medic|pharmac|traitement|sante|vaccin|certificat/, decalage: 1, raison: "Santé : en premier, un médecin ou une pharmacie peut demander du temps" },
+  { motif: /passeport|identite|visa|permis|formalit|attestation|assurance|document/, decalage: 1, raison: 'Papiers : en premier, ils peuvent demander une démarche' },
+  { motif: /esim|sim\b|argent|carte bancaire|plafond|espece/, decalage: 2, raison: 'Avant le dernier jour, pour avoir le temps de corriger' },
+  { motif: /billet|reserv|train|uber|trajet|logement|voiture/, decalage: 2, raison: 'Réservations : tant qu\'il reste de la place' },
+  { motif: /valise|bagage|poids|emporter|check-in|enregistrement/, decalage: 'veille', raison: 'La veille du départ, quand tout est réuni' },
+];
+
+// Propose une échéance aux tâches « à faire » en retard ou sans date, entre aujourd'hui et la veille du départ.
+// Les tâches déjà datées dans le futur ne bougent pas, et une tâche faite n'est jamais proposée.
+export function proposerEcheances(taches: Tache[], aujourdhui: string, depart: string): PropositionEcheance[] {
+  const veille = depart !== '' && dateValide(depart) ? ajouterJours(depart, -1) : ajouterJours(aujourdhui, 2);
+  const limite = veille < aujourdhui ? aujourdhui : veille; // le départ est demain ou déjà passé : tout se fait aujourd'hui
+  const propositions: PropositionEcheance[] = [];
+  for (const t of taches) {
+    if (t.liste !== 'reste-a-faire' || t.fait) continue;
+    if (t.echeance !== '' && t.echeance >= aujourdhui) continue;
+    const titre = sansAccents(`${t.titre} ${t.note}`);
+    const theme = THEMES_ECHEANCE.find((x) => x.motif.test(titre));
+    const voulu = theme ? (theme.decalage === 'veille' ? limite : ajouterJours(aujourdhui, theme.decalage)) : ajouterJours(aujourdhui, 2);
+    const echeance = voulu > limite ? limite : voulu < aujourdhui ? aujourdhui : voulu;
+    propositions.push({ tache: t, dateSouhaitee: aujourdhui, echeance, raison: theme?.raison ?? "Avant la veille du départ, sans attendre le dernier jour" });
+  }
+  // les thèmes qui prennent du temps d'abord, puis par échéance proposée
+  const rang = (p: PropositionEcheance): number => {
+    const i = THEMES_ECHEANCE.findIndex((x) => x.motif.test(sansAccents(`${p.tache.titre} ${p.tache.note}`)));
+    return i < 0 ? THEMES_ECHEANCE.length : i;
+  };
+  return propositions.sort((a, b) => a.echeance.localeCompare(b.echeance) || rang(a) - rang(b) || a.tache.titre.localeCompare(b.tache.titre, 'fr'));
+}

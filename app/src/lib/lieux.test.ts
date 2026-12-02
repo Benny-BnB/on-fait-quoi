@@ -28,7 +28,7 @@ import {
   validerFichierLieux,
 } from './lieux.ts';
 import { instantLocal } from './temps.ts';
-import { classerSuggestions } from './suggestion.ts';
+import { classerSuggestions, correspondAuType, TYPES_ENVIE } from './suggestion.ts';
 
 const DOSSIER = new URL('../data/lieux/', import.meta.url);
 
@@ -94,7 +94,7 @@ test("un prix de source secondaire n'est jamais présenté comme confirmé : seu
 
 test('Dubaï : les fiches lues sont là, et ce qui n\'a pas pu être lu reste « à vérifier » (aucun prix ni horaire inventé)', () => {
   const dubai = base.filter((l) => l.zone === 'Dubaï');
-  assert.equal(dubai.length, 75);
+  assert.equal(dubai.length, 88);
   for (const id of ['dxb-miracle-garden', 'dxb-global-village', 'dxb-safari-park', 'dxb-dubai-frame', 'dxb-expo-city', 'dxb-burj-khalifa', 'dxb-aquarium', 'dxb-fountain', 'dxb-museum-future', 'dxb-legoland']) {
     assert.ok(dubai.some((l) => l.id === id), `${id} manque`);
   }
@@ -133,17 +133,17 @@ test('Dubaï : Global Village ferme à 01:00 du jeudi au samedi et à minuit les
 
 // ---------- Base de Krabi et Railay (étape 10) ----------
 
-test("Krabi et Railay : 27 fiches, Railay à part ; aucune source officielle lue (pages du tourisme thaïlandais refusées), donc rien n'est présenté comme vérifié", () => {
+test("Krabi et Railay : 29 fiches, Railay à part ; aucune source officielle lue (pages du tourisme thaïlandais refusées), donc rien n'est présenté comme vérifié", () => {
   const krabi = base.filter((l) => l.id.startsWith('krb-'));
-  assert.equal(krabi.length, 27);
+  assert.equal(krabi.length, 29);
   assert.deepEqual(krabi.filter((l) => l.zone === 'Railay').map((l) => l.id), ['krb-railay-beach', 'krb-phra-nang-beach', 'krb-railay-lagoon-viewpoint', 'krb-kayak-railay-phra-nang', 'krb-tonsai-beach']);
-  assert.equal(krabi.filter((l) => l.zone === 'Krabi').length, 22);
+  assert.equal(krabi.filter((l) => l.zone === 'Krabi').length, 24);
   for (const l of krabi) {
     if (l.id !== 'krb-tha-pom-klong-song-nam') assert.equal(l.lienOfficiel, '', `${l.nom} : aucun site officiel lu`);
     for (const s of [l.duree?.source, l.prix?.source, l.horaires?.source, l.public?.source, l.tenue?.source]) if (s) assert.equal(s.officielle, false, `${l.nom} : source secondaire`);
   }
   // « Krabi (étape) » ne ramène pas les lieux de Railay, et inversement
-  assert.equal(lieuxDeLaZone(base, 'Krabi').length, 22);
+  assert.equal(lieuxDeLaZone(base, 'Krabi').length, 24);
   assert.equal(lieuxDeLaZone(base, 'Railay Beach').length, 5);
 });
 
@@ -191,12 +191,12 @@ test("Railay : accès en bateau seulement, dit dans la fiche ; ce que la source 
 
 test("chaque séjour au bord de la mer a plusieurs plages dans la base : Pattaya, Krabi et Railay", () => {
   const plages = (zone: string): string[] => base.filter((l) => l.zone === zone && aCategorie(l, 'plages')).map((l) => l.id);
-  assert.deepEqual(plages('Pattaya'), ['pat-koh-larn', 'pat-pattaya-beach', 'pat-jomtien-beach', 'pat-cozy-beach', 'pat-wong-amat-beach', 'pat-na-jomtien-beach']);
-  assert.deepEqual(plages('Krabi'), ['krb-hong-islands', 'krb-ao-nam-mao', 'krb-ao-nang-beach', 'krb-quatre-iles', 'krb-plage-nopparat-thara']);
+  assert.deepEqual(plages('Pattaya'), ['pat-koh-larn', 'pat-pattaya-beach', 'pat-jomtien-beach', 'pat-cozy-beach', 'pat-wong-amat-beach', 'pat-na-jomtien-beach', 'pat-plage-dongtan']);
+  assert.deepEqual(plages('Krabi'), ['krb-hong-islands', 'krb-ao-nam-mao', 'krb-ao-nang-beach', 'krb-quatre-iles', 'krb-plage-nopparat-thara', 'krb-excursion-iles-phi-phi']);
   assert.deepEqual(plages('Railay'), ['krb-railay-beach', 'krb-phra-nang-beach', 'krb-tonsai-beach']);
   assert.deepEqual(plages('Bangkok'), []); // Bangkok n'a pas de plage
   // aucune plage n'est présentée comme vérifiée : toutes viennent d'un guide
-  for (const id of ['pat-pattaya-beach', 'pat-jomtien-beach', 'pat-cozy-beach', 'pat-wong-amat-beach', 'krb-ao-nang-beach', 'pat-na-jomtien-beach', 'krb-plage-nopparat-thara']) {
+  for (const id of ['pat-pattaya-beach', 'pat-jomtien-beach', 'pat-cozy-beach', 'pat-wong-amat-beach', 'krb-ao-nang-beach', 'pat-na-jomtien-beach', 'krb-plage-nopparat-thara', 'pat-plage-dongtan', 'krb-excursion-iles-phi-phi']) {
     const l = lieu(id);
     assert.equal(l.lienOfficiel, '');
     for (const s of [l.prix?.source, l.horaires?.source, l.public?.source]) if (s) assert.equal(s.officielle, false, id);
@@ -352,7 +352,7 @@ test("brunchs de Dubaï : seulement le jour du brunch, tarifs enfants par âge, 
   assert.equal(ouvertA(bub, '2026-12-26', '14:00').etat, 'oui'); // samedi
   assert.equal(ouvertLe(bub, '2026-12-25').etat, 'non'); // vendredi
   assert.deepEqual(bub.prix?.tarifs?.map((t) => [t.ageMin, t.ageMax, t.min]), [[6, 12, 325]]);
-  // Daydream : gratuit avant 6 ans, 149 AED de 6 à 11 ans, 249 AED de 12 à 20 ans : les deux neveux de 6 et 12 ans tombent dans deux tranches différentes
+  // Daydream : gratuit avant 6 ans, 149 AED de 6 à 11 ans, 249 AED de 12 à 20 ans : deux enfants de 6 et 12 ans tombent dans deux tranches différentes
   const dd = lieu('dxb-brunch-daydream');
   assert.deepEqual(dd.prix?.tarifs?.map((t) => [t.ageMin, t.ageMax, t.min]), [[0, 5, 0], [6, 11, 149], [12, 20, 249]]);
   assert.ok(aCategorie(dd, 'famille') && aCategorie(dd, 'nourriture'));
@@ -414,10 +414,10 @@ test("Pattaya : le parc aquatique de Na Chom Thian porte son nom actuel (Google 
   assert.ok(base.filter((l) => l.zone === 'Pattaya').length >= 19);
 });
 
-test('chaque lieu de la base a une position sauf six, et jamais une adresse de revendeur comme site officiel', () => {
+test('chaque lieu de la base a une position sauf sept, et jamais une adresse de revendeur comme site officiel', () => {
   const sans = base.filter((l) => l.gps === null).map((l) => l.id);
-  // les deux nouvelles : le festival de shopping se tient dans toute la ville, la piste cyclable suit toute la plage
-  assert.deepEqual(sans.sort(), ['auh-qasr-al-watan', 'bkk-supanniga-tha-tien', 'dxb-dubai-shopping-festival-2026', 'krb-quatre-iles', 'krb-railay-lagoon-viewpoint', 'pat-piste-cyclable-jomtien']);
+  // les nouvelles : le festival de shopping se tient dans toute la ville, la piste cyclable suit toute la plage, la ferme aux serpents n'a qu'une adresse
+  assert.deepEqual(sans.sort(), ['auh-qasr-al-watan', 'bkk-ferme-aux-serpents', 'bkk-supanniga-tha-tien', 'dxb-dubai-shopping-festival-2026', 'krb-quatre-iles', 'krb-railay-lagoon-viewpoint', 'pat-piste-cyclable-jomtien']);
   for (const l of base) {
     assert.ok(!/klook|getyourguide|viator|bit\.ly|ticket-advance|tripadvisor/i.test(l.lienOfficiel), `${l.nom} : lien officiel`);
     assert.ok(!/[?&](utm_|igsh|mibextid|fbclid|gclid)/i.test(l.lienOfficiel), `${l.nom} : paramètre de suivi`);
@@ -592,7 +592,7 @@ test('catégories : « incontournables » = cité par un guide nommé', () => {
 test("les lieux d'une étape : « Bangkok (centre) » ramène les lieux de Bangkok, « Pattaya » ceux de Pattaya, une ville sans fiche aucun", () => {
   const bangkok = base.filter((l) => l.zone === 'Bangkok');
   const pattaya = base.filter((l) => l.zone === 'Pattaya');
-  assert.ok(bangkok.length === 88 && pattaya.length === 24);
+  assert.ok(bangkok.length === 102 && pattaya.length === 29);
   assert.deepEqual(lieuxDeLaZone(base, 'Bangkok (centre)').map((l) => l.id), bangkok.map((l) => l.id));
   assert.deepEqual(lieuxDeLaZone(base, 'Pattaya').map((l) => l.id), pattaya.map((l) => l.id));
   assert.equal(lieuxDeLaZone(base, 'Ville sans fiche').length, 0);
@@ -685,7 +685,7 @@ test("filtre par catégorie, mots-clés, budget et durée ; les lieux sans prix 
   const nourriture = filtrerLieux(base, { ...demandeVide(), categories: ['nourriture'] }, [], []).map((p) => p.lieu.id);
   assert.ok(nourriture.includes('bkk-view-arun') && nourriture.includes('bkk-yaowarat') && !nourriture.includes('bkk-wat-arun'));
   const mots = filtrerLieux(base, { ...demandeVide(), mots: 'vue wat arun' }, [], []).map((p) => p.lieu.id);
-  assert.deepEqual(mots, ['bkk-view-arun']);
+  assert.ok(mots.includes('bkk-view-arun') && !mots.includes('bkk-wat-arun'), 'tous les mots doivent correspondre');
   const budget = filtrerLieux(base, { ...demandeVide(), budgetMax: 250 }, [], []).map((p) => p.lieu.id);
   assert.ok(!budget.includes('bkk-grand-palace') && !budget.includes('bkk-wat-pho'));
   assert.ok(budget.includes('bkk-wat-arun') && budget.includes('bkk-view-arun'), 'prix inconnu = gardé, signalé à vérifier');
@@ -941,29 +941,23 @@ test('Wafi City : activités gratuites, livret Père Noël en option (prix par l
   assert.equal(wafi.prix?.source.officielle, true);
 });
 
-test("Guggenheim Abu Dhabi : fermé avant le 11/12/2026 (communiqué officiel), prix de la presse, horaires à vérifier", () => {
-  const g = lieu('auh-guggenheim-abu-dhabi');
-  assert.equal(ouvertLe(g, '2026-12-10').etat, 'non');
-  assert.match(ouvertLe(g, '2026-12-10').detail, /11\/12\/2026/);
-  assert.equal(ouvertLe(g, '2026-12-11').etat, 'a-verifier');
-  assert.equal(ouvertLe(g, '2026-12-29').etat, 'a-verifier');
-  assert.equal(g.horaires?.source.officielle, true);
-  assert.equal(g.prix?.min, 70);
-  assert.equal(g.prix?.devise, 'AED');
-  assert.equal(g.prix?.source.officielle, false, 'le prix vient de la presse, pas du communiqué');
-  assert.equal(g.prix?.tarifs?.[0]?.ageMax, 17);
-  assert.equal(g.prix?.tarifs?.[0]?.max, 0);
-  assert.ok(faitsAVerifier(g).includes('durée'));
-});
-
-test("Abrahamic Family House : horaires et réservation de la page de Saadiyat Island, ni prix ni tenue inventés", () => {
-  const a = lieu('auh-abrahamic-family-house');
-  assert.equal(ouvertA(a, '2026-12-29', '11:00').etat, 'oui');
-  assert.equal(ouvertA(a, '2026-12-29', '17:30').etat, 'non');
-  assert.equal(a.reservation?.necessaire, true);
-  assert.equal(a.prix, null);
-  assert.equal(a.tenue, null);
-  assert.match(a.horaires?.note ?? '', /vendredi 12:00 et 14:30/);
+test("Abou Dabi : aucune journée prévue, donc seulement la mosquée, le palais et les quatre parcs de l'île de Yas pour les enfants, sans prix ni horaire inventés", () => {
+  const abudhabi = base.filter((l) => l.zone === 'Abou Dabi').map((l) => l.id);
+  assert.deepEqual(abudhabi, ['auh-grande-mosquee-sheikh-zayed', 'auh-qasr-al-watan', 'auh-ferrari-world', 'auh-warner-bros-world', 'auh-yas-waterworld', 'auh-seaworld-abu-dhabi']);
+  for (const id of ['auh-ferrari-world', 'auh-warner-bros-world', 'auh-yas-waterworld', 'auh-seaworld-abu-dhabi']) {
+    const l = lieu(id);
+    assert.ok(aCategorie(l, 'famille'), id);
+    assert.equal(l.prix, null, `${id} : aucun prix lisible sur la page officielle`);
+    assert.equal(l.horaires, null, `${id} : aucun horaire sur la page officielle`);
+    assert.equal(l.reservation?.source.officielle, true, id);
+    assert.match(l.notes, /Pas de journée prévue à Abou Dabi/);
+  }
+  // SeaWorld : « 375 » sans devise et un supplément de changement de date sans devise : jamais présentés comme des euros ou des dirhams
+  assert.match(lieu('auh-seaworld-abu-dhabi').notes, /375/);
+  assert.match(lieu('auh-seaworld-abu-dhabi').public?.texte ?? '', /3 à 11 ans/);
+  assert.equal(lieu('auh-yas-waterworld').tenue?.texte.includes('Maillot'), true);
+  // les fiches ajoutées puis retirées le 02/12 n'existent plus
+  for (const id of ['auh-guggenheim-abu-dhabi', 'auh-abrahamic-family-house', 'auh-louvre-abu-dhabi', 'auh-jubail-mangrove-park']) assert.ok(!base.some((l) => l.id === id), id);
 });
 
 test("Ras Al Khor : les deux sources divergent sur la fin de semaine, ces jours restent « à vérifier » ; l'entrée est gratuite", () => {
@@ -991,7 +985,7 @@ test("bibliothèques : Neilson Hays suit son site officiel (fermée le lundi), l
 
 test("fiches du 02/12/2026 : sans guide ni blog présenté comme officiel, et aucun prix de blog sans le dire", () => {
   const du2 = base.filter((l) => l.verifieLe === '2026-12-02');
-  assert.ok(du2.length >= 43, `${du2.length} fiches ajoutées le 02/12`);
+  assert.ok(du2.length >= 70, `${du2.length} fiches ajoutées le 02/12`);
   for (const l of du2) {
     assert.equal(l.lienOfficiel === '' || /^https:\/\//.test(l.lienOfficiel), true);
     for (const s of [l.prix?.source, l.horaires?.source, l.duree?.source, l.public?.source, l.reservation?.source]) {
@@ -1040,4 +1034,31 @@ test('suggestions à Dubaï fin décembre 2026 : le marché festif et Wafi City 
   assert.ok(!apres.includes('dxb-marche-festif-madinat-jumeirah-2026'));
   assert.ok(!apres.includes('dxb-wafi-festive-memories-2026'));
   assert.ok(apres.includes('dxb-dubai-shopping-festival-2026'));
+});
+
+test('envies précises sur la vraie base : rooftops à Bangkok, plages sans parc aquatique, balades et visites partout', () => {
+  const de = (type: string) => base.filter((l) => correspondAuType(l, type));
+  const zones = (type: string) => new Set(de(type).map((l) => l.zone));
+  assert.deepEqual([...zones('rooftop')], ['Bangkok']);
+  assert.ok(de('rooftop').length >= 4);
+  assert.ok(de('bar').some((l) => l.id === 'bkk-sky-bar-lebua'));
+  // une plage n'est pas un parc aquatique, même au bord de la mer
+  assert.ok(!de('plage').some((l) => l.id === 'dxb-aquaventure' || l.id === 'dxb-wild-wadi'));
+  assert.ok(de('plage').some((l) => l.id === 'pat-jomtien-beach') && de('plage').some((l) => l.id === 'krb-railay-beach'));
+  // balades, visites, points de vue : au moins quelques idées dans chaque ville du voyage
+  for (const type of ['balade', 'visite', 'vue']) for (const zone of ['Bangkok', 'Dubaï', 'Pattaya', 'Krabi']) assert.ok(de(type).filter((l) => l.zone === zone).length >= 2, `${type} à ${zone}`);
+  // les bibliothèques ne sont pas des spas
+  assert.ok(!de('detente').some((l) => /library|bibliotheque/.test(l.id)));
+  // chaque type a une réponse dans la base, sinon il ne serait pas proposé
+  for (const t of TYPES_ENVIE) assert.ok(de(t.id).length >= 3, `${t.id} : ${de(t.id).length} lieux`);
+});
+
+test('envies précises à Dubaï : un type choisi à midi ou le soir sort des repas, un filtre « extérieur » écarte les lieux couverts', () => {
+  const d: Donnees = { ...donneesVides(), etapes: [{ id: 'dubai', nom: 'Dubaï', pays: 'Émirats arabes unis', devise: 'AED', fuseau: 'Asia/Dubai', debut: '2026-12-20', fin: '2026-12-29' }] };
+  const balades = classerSuggestions(d, base, '2026-12-22', 'apres-midi', { types: ['balade'] });
+  assert.ok(balades.length >= 5 && balades.every((x) => correspondAuType(x.lieu, 'balade')));
+  const dehors = classerSuggestions(d, base, '2026-12-22', 'apres-midi', { types: ['balade'], interieur: 'exterieur' });
+  assert.ok(dehors.every((x) => x.lieu.interieur !== 'interieur'));
+  const gratuites = classerSuggestions(d, base, '2026-12-22', 'apres-midi', { gratuit: true });
+  assert.ok(gratuites.length > 0 && gratuites.every((x) => x.lieu.prix?.max === 0));
 });

@@ -2,7 +2,8 @@ import { useEffect, useState } from 'preact/hooks';
 import { demanderStockagePersistant } from '../data/stockage.ts';
 import { estInstallee, verifierHorsLigne, type EtatHorsLigne } from '../lib/hors-ligne.ts';
 import { formatDateHeure } from '../lib/format.ts';
-import { EVENEMENT_HORS_LIGNE_PRET } from './maj.ts';
+import { actionAutorisee, ecrireWifiSeulement, LIBELLE_RESEAU, lireWifiSeulement, reseauActuel } from '../lib/reseau.ts';
+import { chercherMiseAJour, EVENEMENT_HORS_LIGNE_PRET } from './maj.ts';
 
 export type Niveau = 'ok' | 'attention' | 'neutre';
 
@@ -40,6 +41,50 @@ function texteHorsLigne(etat: EtatHorsLigne): { valeur: string; niveau: Niveau; 
   }
 }
 
+// Mises à jour de l'app : jamais en données mobiles sans que tu le décides
+function MisesAJour() {
+  const [wifiSeulement, definirWifiSeulement] = useState<boolean>(() => lireWifiSeulement());
+  const [confirme, definirConfirme] = useState(false);
+  const [etat, definirEtat] = useState<'' | 'recherche' | 'prete' | 'a-jour' | 'indisponible'>('');
+  const reseau = reseauActuel();
+  const autorisation = actionAutorisee(reseau, wifiSeulement, confirme);
+  async function chercher() {
+    definirEtat('recherche');
+    definirEtat(await chercherMiseAJour());
+  }
+  return (
+    <section class="carte">
+      <h2>Mises à jour</h2>
+      <p class="discret">Réseau : {LIBELLE_RESEAU[reseau]}. Les nouveautés se téléchargent quand tu le décides, de préférence le soir en Wi-Fi.</p>
+      <label class="interrupteur">
+        <input
+          type="checkbox"
+          checked={wifiSeulement}
+          onChange={(e) => {
+            definirWifiSeulement(e.currentTarget.checked);
+            ecrireWifiSeulement(e.currentTarget.checked);
+          }}
+        />
+        <span>Seulement en Wi-Fi (l'app ne cherche rien toute seule en données mobiles)</span>
+      </label>
+      {wifiSeulement && reseau === 'inconnu' && (
+        <label class="interrupteur">
+          <input type="checkbox" checked={confirme} onChange={(e) => definirConfirme(e.currentTarget.checked)} />
+          <span>Je suis connecté en Wi-Fi</span>
+        </label>
+      )}
+      {!autorisation.ok && <p class="discret">{autorisation.raison}</p>}
+      <button type="button" class="bouton secondaire" onClick={() => void chercher()} disabled={!autorisation.ok || etat === 'recherche'}>
+        {etat === 'recherche' ? 'Recherche…' : 'Chercher une mise à jour'}
+      </button>
+      {etat === 'prete' && <p class="message ok">Une nouvelle version est prête : touche « Mettre à jour » en haut de l'écran.</p>}
+      {etat === 'a-jour' && <p class="message info">Tu as déjà la dernière version.</p>}
+      {etat === 'indisponible' && <p class="message info">Impossible de chercher pour l'instant (hors connexion, ou l'app n'est pas installée).</p>}
+      <p class="discret">Pour aller plus loin : sur iPhone, tu peux aussi couper les données en itinérance (Réglages, Données cellulaires, Options des données cellulaires).</p>
+    </section>
+  );
+}
+
 export function EtatApp() {
   const [enLigne, definirEnLigne] = useState<boolean>(navigator.onLine);
   const [horsLigne, definirHorsLigne] = useState<EtatHorsLigne>('verification');
@@ -72,6 +117,7 @@ export function EtatApp() {
   const sauvegarde = 'Exporte une sauvegarde de temps en temps (section « Mes données »).';
 
   return (
+    <>
     <section class="carte">
       <h2>État de l'app</h2>
       <ul class="lignes">
@@ -100,5 +146,7 @@ export function EtatApp() {
         <Ligne titre="Version" valeur={`Fabriquée le ${formatDateHeure(new Date(__BUILD_ISO__))}`} niveau="neutre" />
       </ul>
     </section>
+    <MisesAJour />
+    </>
   );
 }

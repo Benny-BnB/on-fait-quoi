@@ -35,6 +35,7 @@ export type Route =
   | { nom: 'controle' }
   | { nom: 'outils' }
   | { nom: 'rentrer' }
+  | { nom: 'boite' }
   | { nom: 'reglages' }
   | { nom: 'reglage'; id: string };
 
@@ -89,6 +90,7 @@ export function lireRoute(hash: string): Route {
   if (a === 'controle') return { nom: 'controle' };
   if (a === 'outils') return { nom: 'outils' };
   if (a === 'rentrer') return { nom: 'rentrer' };
+  if (a === 'boite') return { nom: 'boite' };
   if (a === 'reglages') return b ? { nom: 'reglage', id: b } : { nom: 'reglages' };
   return { nom: 'accueil' };
 }

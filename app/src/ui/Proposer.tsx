@@ -1,126 +1,234 @@
-import { useMemo, useState } from 'preact/hooks';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { nouvelId } from '../data/defauts.ts';
 import { tousLesLieux } from '../data/lieux-publics.ts';
 import { enregistrerCreneau, useStore } from '../data/store.ts';
-import type { Humeur, Periode } from '../data/types.ts';
-import { LIBELLES_CATEGORIE, LIBELLES_HUMEUR, LIBELLES_PERIODE } from '../data/types.ts';
+import type { Periode, TauxChange } from '../data/types.ts';
+import { LIBELLES_PERIODE } from '../data/types.ts';
 import { libelleEuro } from '../lib/budget.ts';
 import { deviseDuJour } from '../lib/creneaux.ts';
-import { creneauDepuisLieu } from '../lib/lieux.ts';
-import { choisirProposition, classerSuggestions, raisonsDeLaProposition } from '../lib/suggestion.ts';
+import { creneauDepuisLieu, pointDeDepart } from '../lib/lieux.ts';
+import type { Proposition } from '../lib/lieux.ts';
+import { aleatoireAvecGraine, classerSuggestions, correspondAuType, humeurDesTypes, melanger, raisonsDeLaProposition, TYPES_ENVIE } from '../lib/suggestion.ts';
 import { libelleDuree, libellePrix } from './AffichageLieu.tsx';
 import { lienLieu } from './routeur.ts';
 
-const ENVIES: Humeur[] = ['calme', 'actif', 'gourmand', 'festif'];
+const DISTANCE_PROCHE_KM = 3;
+const LIBELLE_INTERIEUR = { interieur: 'Intérieur', exterieur: 'Extérieur', mixte: 'Intérieur et extérieur', '': '' } as const;
 
-type Etat = { envie: Humeur | null; refuses: string[]; courantId: string | null; recommence: boolean; autres: number };
+type Filtres = { types: string[]; interieur: '' | 'interieur' | 'exterieur'; gratuit: boolean; proche: boolean };
+const AUCUN_FILTRE: Filtres = { types: [], interieur: '', gratuit: false, proche: false };
 
-// Une idée toute prête pour un moment libre. Elle s'affiche tout de suite, sans question : « Ajouter » la garde,
-// « Autre idée » passe à la suivante. L'envie du moment ne se demande qu'après un refus.
+// Une idée = une fiche. Les idées se suivent comme des cartes : on fait glisser vers la droite pour la suivante, vers la gauche
+// pour revenir à la précédente. Rien ne se perd : « Ajouter » garde la fiche affichée, le reste du paquet reste là.
 export function Proposer(props: { jour: string; periode: Periode; onFini: () => void; onEcrire?: () => void }) {
   const { donnees } = useStore();
   const lieux = useMemo(() => tousLesLieux(donnees), [donnees.lieuxPerso]);
   const chill = donnees.reglages.rythme.joursChill.includes(props.jour);
-  const [etat, definirEtat] = useState<Etat>({ envie: null, refuses: [], courantId: null, recommence: false, autres: 0 });
+  const depart = pointDeDepart(donnees, props.jour);
+  const [filtres, definirFiltres] = useState<Filtres>(AUCUN_FILTRE);
+  const [filtresOuverts, definirFiltresOuverts] = useState(false);
+  const [graine, definirGraine] = useState(0); // 0 = l'ordre conseillé ; sinon un tirage « au hasard »
+  const [index, definirIndex] = useState(0);
+  const piste = useRef<HTMLDivElement>(null);
 
   const classees = useMemo(
-    () => classerSuggestions(donnees, lieux, props.jour, props.periode, { envie: etat.envie, chill }),
-    [donnees.creneaux, donnees.suiviLieux, donnees.etapes, donnees.logements, donnees.personnes, donnees.reglages, lieux, props.jour, props.periode, etat.envie, chill],
+    () =>
+      classerSuggestions(donnees, lieux, props.jour, props.periode, {
+        types: filtres.types,
+        interieur: filtres.interieur,
+        gratuit: filtres.gratuit,
+        procheKm: filtres.proche && depart ? DISTANCE_PROCHE_KM : null,
+        chill,
+      }),
+    [donnees.creneaux, donnees.suiviLieux, donnees.etapes, donnees.logements, donnees.personnes, donnees.reglages, lieux, props.jour, props.periode, filtres, chill, depart?.nom],
   );
-  const courant = (etat.courantId !== null ? classees.find((x) => x.lieu.id === etat.courantId) : undefined) ?? choisirProposition(classees, etat.refuses).proposition;
+  const paquet = useMemo(() => (graine === 0 ? classees : melanger(classees, aleatoireAvecGraine(graine))), [classees, graine]);
+  const cle = paquet.map((x) => x.lieu.id).join('|');
+  const total = paquet.length;
 
-  function suivante(hasard: boolean, envie: Humeur | null = etat.envie) {
-    const refuses = [...etat.refuses, ...(courant ? [courant.lieu.id] : [])];
-    const tirage = choisirProposition(classees, refuses, hasard);
-    definirEtat({ envie, refuses: tirage.recommence ? [] : refuses, courantId: tirage.proposition?.lieu.id ?? null, recommence: tirage.recommence, autres: etat.autres + 1 });
-  }
-  const choisirEnvie = (envie: Humeur) => definirEtat({ envie, refuses: [], courantId: null, recommence: false, autres: etat.autres });
+  // Un nouveau paquet (autre envie, autre filtre, au hasard) repart de la première carte
+  useEffect(() => {
+    piste.current?.scrollTo({ left: 0 });
+    definirIndex(0);
+  }, [cle]);
 
-  async function ajouter() {
-    if (!courant) return;
-    const l = courant.lieu;
+  // La distance entre deux cartes, mesurée sur les cartes elles-mêmes (leur largeur plus l'espace entre elles)
+  const pas = (el: HTMLElement): number => {
+    const premiere = el.children[0];
+    const deuxieme = el.children[1];
+    return premiere && deuxieme ? deuxieme.getBoundingClientRect().left - premiere.getBoundingClientRect().left : el.clientWidth;
+  };
+  const aller = (i: number) => {
+    const el = piste.current;
+    if (!el) return;
+    const n = Math.max(0, Math.min(total, i));
+    el.scrollTo({ left: n * pas(el), behavior: 'smooth' });
+  };
+  const auDefilement = () => {
+    const el = piste.current;
+    if (!el) return;
+    const i = Math.round(el.scrollLeft / Math.max(1, pas(el)));
+    if (i !== index) definirIndex(i);
+  };
+  const basculerType = (id: string) => definirFiltres((f) => ({ ...f, types: f.types.includes(id) ? f.types.filter((t) => t !== id) : [...f.types, id] }));
+  const nbFiltres = filtres.types.length + (filtres.interieur !== '' ? 1 : 0) + (filtres.gratuit ? 1 : 0) + (filtres.proche ? 1 : 0);
+
+  async function ajouter(x: Proposition) {
+    const l = x.lieu;
     const c = creneauDepuisLieu(l, nouvelId('creneau'), props.jour, props.periode, '', l.prix?.devise ?? deviseDuJour(donnees, props.jour));
-    await enregistrerCreneau({ ...c, statut: 'prevu', humeur: etat.envie ?? '' });
+    await enregistrerCreneau({ ...c, statut: 'prevu', humeur: humeurDesTypes(filtres.types) });
     props.onFini();
   }
-
-  const l = courant?.lieu;
-  const euro = l?.prix ? libelleEuro(l.prix.min, l.prix.devise, donnees.reglages.tauxChange) : null;
-  const alertes = courant?.signalements.filter((s) => s.fort) ?? [];
-
   return (
-    <section class="proposer" aria-label={`Idée pour ${LIBELLES_PERIODE[props.periode].toLowerCase()}`}>
+    <section class="proposer" aria-label={`Idées pour ${LIBELLES_PERIODE[props.periode].toLowerCase()}`}>
       <header class="proposer-entete">
         <span class="etiquette">
           {LIBELLES_PERIODE[props.periode]}
           {chill ? ' · journée chill' : ''}
         </span>
-        <button type="button" class="bouton lien petit" onClick={props.onFini} aria-label="Fermer la suggestion">
+        <button type="button" class="bouton lien petit" onClick={props.onFini} aria-label="Fermer les suggestions">
           Fermer
         </button>
       </header>
 
-      {!courant || !l ? (
+      {total === 0 ? (
         <>
-          <p>Aucune idée ne convient à ce moment (lieux fermés, déjà prévus ou hors de la zone).</p>
-          {props.onEcrire && (
-            <button type="button" class="bouton secondaire" onClick={props.onEcrire}>
-              Écrire moi-même
+          <p>Aucune idée ne convient à ce moment{nbFiltres > 0 ? ' avec ces filtres' : ' (lieux fermés, déjà prévus ou hors de la zone)'}.</p>
+          {nbFiltres > 0 && (
+            <button type="button" class="bouton secondaire" onClick={() => definirFiltres(AUCUN_FILTRE)}>
+              Retirer les filtres
             </button>
           )}
         </>
       ) : (
         <>
-          <h3 class="proposer-titre">
-            <a href={lienLieu(l.id)}>{l.nom}</a>
-          </h3>
-          <p class="discret">{[...l.categories.slice(0, 2).map((c) => LIBELLES_CATEGORIE[c]), l.quartier].filter((x) => x !== '').join(' · ')}</p>
-          <p class="proposer-chiffres">
-            {l.duree ? `Durée ${libelleDuree(l.duree)}` : 'Durée à vérifier'}
-            {' · '}
-            {l.prix ? `${libellePrix(l.prix)}${euro ? ` (${euro})` : ''}` : 'Prix à vérifier'}
-          </p>
-          <ul class="raisons">
-            {raisonsDeLaProposition(courant, props.periode).map((r) => (
-              <li key={r}>{r}</li>
+          <div class="deck" ref={piste} onScroll={auDefilement} role="region" aria-roledescription="carrousel" aria-label="Idées, une fiche à la fois">
+            {paquet.map((x, i) => (
+              <CarteIdee key={x.lieu.id} x={x} rang={i + 1} total={total} periode={props.periode} taux={donnees.reglages.tauxChange} onAjouter={() => void ajouter(x)} />
             ))}
-          </ul>
-          {alertes.map((a) => (
-            <p class="attention-texte" key={a.cle}>
-              ⚠ {a.texte}
-            </p>
-          ))}
-          {etat.recommence && <p class="discret">Tu as fait le tour des idées : je repars du début (les lieux écartés reviennent).</p>}
-          <div class="rangee">
-            <button type="button" class="bouton" onClick={() => void ajouter()}>
-              Ajouter
+            <article class="fiche-idee fiche-idee-fin" aria-label="Fin des idées">
+              <h3 class="proposer-titre">Tu as vu toutes les idées</h3>
+              <p class="discret">Elles restent toutes là : reviens au début, change d'envie, ou écris ton idée.</p>
+              <button type="button" class="bouton" onClick={() => aller(0)}>
+                Revenir à la première
+              </button>
+            </article>
+          </div>
+
+          <div class="deck-barre" aria-label="Navigation entre les idées">
+            <button type="button" class="bouton secondaire petit" onClick={() => aller(index - 1)} disabled={index <= 0} aria-label="Idée précédente">
+              ‹
             </button>
-            <button type="button" class="bouton secondaire" onClick={() => suivante(false)}>
-              Autre idée
+            <span class="discret" aria-live="polite">
+              {index >= total ? 'Fin du paquet' : `Idée ${index + 1} sur ${total}`}
+            </span>
+            <button type="button" class="bouton secondaire petit" onClick={() => aller(index + 1)} disabled={index >= total} aria-label="Idée suivante">
+              ›
             </button>
           </div>
-          {etat.autres > 0 && (
-            <div class="envies">
-              <span class="discret">Plutôt…</span>
-              <div class="chips defilant">
-                {ENVIES.map((e) => (
-                  <button type="button" key={e} class={`chip${etat.envie === e ? ' choisi' : ''}`} onClick={() => choisirEnvie(e)}>
-                    {LIBELLES_HUMEUR[e]}
-                  </button>
-                ))}
-                <button type="button" class="chip" onClick={() => suivante(true, null)}>
-                  Surprends-moi
-                </button>
-              </div>
-            </div>
-          )}
-          {props.onEcrire && (
-            <button type="button" class="bouton lien petit" onClick={props.onEcrire}>
-              Écrire moi-même ›
-            </button>
-          )}
+          <button type="button" class="bouton secondaire" onClick={() => definirGraine((g) => (g === 0 ? 1 : g) + 1)}>
+            Au hasard
+          </button>
         </>
       )}
+
+      <div class="envies">
+        <button type="button" class="bouton lien petit" aria-expanded={filtresOuverts} onClick={() => definirFiltresOuverts((o) => !o)}>
+          {filtresOuverts ? 'Masquer les envies' : nbFiltres > 0 ? `Envies et filtres (${nbFiltres}) ›` : 'Une autre envie ? ›'}
+        </button>
+        {filtresOuverts && (
+          <>
+            <div class="chips defilant" role="group" aria-label="Type de lieu">
+              {TYPES_ENVIE.map((t) => (
+                <button type="button" key={t.id} class={`chip${filtres.types.includes(t.id) ? ' choisi' : ''}`} aria-pressed={filtres.types.includes(t.id)} onClick={() => basculerType(t.id)}>
+                  {t.libelle}
+                </button>
+              ))}
+            </div>
+            <div class="chips" role="group" aria-label="Filtres">
+              <button type="button" class={`chip${filtres.interieur === 'interieur' ? ' choisi' : ''}`} aria-pressed={filtres.interieur === 'interieur'} onClick={() => definirFiltres((f) => ({ ...f, interieur: f.interieur === 'interieur' ? '' : 'interieur' }))}>
+                Intérieur
+              </button>
+              <button type="button" class={`chip${filtres.interieur === 'exterieur' ? ' choisi' : ''}`} aria-pressed={filtres.interieur === 'exterieur'} onClick={() => definirFiltres((f) => ({ ...f, interieur: f.interieur === 'exterieur' ? '' : 'exterieur' }))}>
+                Extérieur
+              </button>
+              <button type="button" class={`chip${filtres.gratuit ? ' choisi' : ''}`} aria-pressed={filtres.gratuit} onClick={() => definirFiltres((f) => ({ ...f, gratuit: !f.gratuit }))}>
+                Gratuit
+              </button>
+              {depart && (
+                <button type="button" class={`chip${filtres.proche ? ' choisi' : ''}`} aria-pressed={filtres.proche} onClick={() => definirFiltres((f) => ({ ...f, proche: !f.proche }))}>
+                  À moins de {DISTANCE_PROCHE_KM} km
+                </button>
+              )}
+              {nbFiltres > 0 && (
+                <button type="button" class="chip" onClick={() => definirFiltres(AUCUN_FILTRE)}>
+                  Tout retirer
+                </button>
+              )}
+            </div>
+          </>
+        )}
+      </div>
+
+      {props.onEcrire && (
+        <button type="button" class="bouton lien petit" onClick={props.onEcrire}>
+          Écrire moi-même ›
+        </button>
+      )}
     </section>
+  );
+}
+
+// La fiche d'une idée : de quoi décider sans ouvrir autre chose
+function CarteIdee(props: { x: Proposition; rang: number; total: number; periode: Periode; taux: TauxChange[]; onAjouter: () => void }) {
+  const { x } = props;
+  const l = x.lieu;
+  const types = TYPES_ENVIE.filter((t) => correspondAuType(l, t.id)).slice(0, 3);
+  const euro = l.prix && l.prix.max > 0 ? libelleEuro(l.prix.min, l.prix.devise, props.taux) : null;
+  const alertes = x.signalements.filter((s) => s.fort);
+  const lieuInterieur = LIBELLE_INTERIEUR[l.interieur];
+  return (
+    <article class="fiche-idee" aria-label={`${l.nom}, idée ${props.rang} sur ${props.total}`}>
+      <div class="fiche-idee-etiquettes">
+        {types.map((t) => (
+          <span class="etiquette" key={t.id}>
+            {t.libelle}
+          </span>
+        ))}
+        {lieuInterieur !== '' && <span class="etiquette neutre">{lieuInterieur}</span>}
+      </div>
+      <h3 class="proposer-titre">
+        <a href={lienLieu(l.id)}>{l.nom}</a>
+      </h3>
+      <p class="discret">{[l.quartier, x.distanceKm !== null ? `à ${x.distanceKm < 1 ? 'moins de 1' : x.distanceKm.toFixed(1).replace('.', ',')} km du logement` : ''].filter((t) => t !== '').join(' · ')}</p>
+      <p class={`fiche-idee-ouverture ${x.ouvert.etat}`}>{x.ouvert.etat === 'oui' ? x.ouvert.detail : 'Horaires à vérifier'}</p>
+      <p class="proposer-chiffres">
+        {l.duree ? `Durée ${libelleDuree(l.duree)}` : 'Durée à vérifier'}
+        {' · '}
+        {l.prix ? `${libellePrix(l.prix)}${euro ? ` (${euro})` : ''}` : 'Prix à vérifier'}
+      </p>
+      {l.description !== '' && <p class="fiche-idee-texte">{l.description}</p>}
+      <ul class="raisons">
+        {raisonsDeLaProposition(x, props.periode)
+          .filter((r) => !r.startsWith('Ouvert') && r !== 'Horaires à vérifier' && !r.startsWith('Durée'))
+          .slice(0, 3)
+          .map((r) => (
+            <li key={r}>{r}</li>
+          ))}
+      </ul>
+      {alertes.map((a) => (
+        <p class="attention-texte" key={a.cle}>
+          ⚠ {a.texte}
+        </p>
+      ))}
+      <div class="rangee">
+        <button type="button" class="bouton petit" onClick={props.onAjouter}>
+          Ajouter
+        </button>
+        <a class="bouton lien petit" href={lienLieu(l.id)}>
+          Voir la fiche ›
+        </a>
+      </div>
+    </article>
   );
 }

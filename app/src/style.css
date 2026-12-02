@@ -1939,6 +1939,80 @@ button.chip {
   display: grid;
   gap: 6px;
 }
+
+/* Les idées sont des fiches qu'on fait glisser : à droite la suivante, à gauche la précédente */
+.deck {
+  display: flex;
+  gap: 10px;
+  padding: 2px 0 4px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  touch-action: pan-x pan-y;
+}
+.deck::-webkit-scrollbar {
+  display: none;
+}
+.fiche-idee {
+  display: grid;
+  flex: 0 0 100%;
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+  padding: 14px;
+  border-radius: var(--rayon-moyen);
+  background: var(--carte);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.fiche-idee-fin {
+  justify-items: start;
+}
+.fiche-idee-etiquettes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.etiquette.neutre {
+  background: var(--carte-2);
+  color: var(--texte-doux);
+}
+.fiche-idee-ouverture {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+.fiche-idee-ouverture.oui {
+  color: var(--ok);
+}
+.fiche-idee-ouverture.a-verifier {
+  color: var(--texte-doux);
+}
+.fiche-idee-texte {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--texte-doux);
+  font-size: 15px;
+  line-height: 1.4;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+.deck-barre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.deck-barre .bouton.petit {
+  flex: none;
+  width: 44px;
+  min-height: 40px;
+  font-size: 22px;
+  line-height: 1;
+}
 .et-maintenant h2 {
   margin: 0;
 }
@@ -2047,4 +2121,78 @@ button.chip {
   margin: 0;
   font-size: 22px;
   line-height: 1.3;
+}
+
+/* ---------- La boîte : garder une info pour plus tard ---------- */
+.cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.boite-saisie {
+  width: 100%;
+  min-height: 96px;
+  padding: 12px;
+  border: 0;
+  border-radius: var(--rayon-moyen);
+  background: var(--carte-2);
+  color: inherit;
+  font: inherit;
+  resize: vertical;
+}
+.boite-element {
+  display: grid;
+  gap: 8px;
+  padding: 12px 0;
+  border-top: 1px solid var(--sep);
+}
+.boite-element.fait {
+  opacity: 0.65;
+}
+.boite-entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.boite-texte {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.miniatures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.miniature {
+  width: 72px;
+  height: 72px;
+  border-radius: 10px;
+  background: var(--carte-2);
+  object-fit: cover;
+}
+.miniature-retrait {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.miniature-retrait span {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--texte);
+  color: var(--carte);
+  font-size: 15px;
+  line-height: 1;
 }

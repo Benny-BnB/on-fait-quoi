@@ -7,6 +7,7 @@ import { ecartHeures, heureChez, horlogesDuVoyage, libelleEcart } from '../lib/h
 import { useMaintenant } from '../lib/horloge.ts';
 import { LANGUES, langueDuJour, urlTraduction } from '../lib/traduction.ts';
 import { aujourdhuiIso, formatDateIso } from '../lib/temps.ts';
+import { automatiqueAutorise, lireWifiSeulement, reseauActuel } from '../lib/reseau.ts';
 import { actualiserTaux, devisesDuVoyage, tauxAActualiser } from './actualiserTaux.ts';
 import { Page } from './commun.tsx';
 
@@ -44,7 +45,7 @@ export function Change() {
 
   // À l'ouverture, si le taux manque ou date de plus de deux jours, on le met à jour tout seul (une seule tentative)
   useEffect(() => {
-    if (dejaEssaye.current || !tauxAActualiser(donnees) || !navigator.onLine) return;
+    if (dejaEssaye.current || !tauxAActualiser(donnees) || !automatiqueAutorise(reseauActuel(), lireWifiSeulement())) return;
     dejaEssaye.current = true;
     void majTaux();
   }, []);
@@ -90,9 +91,9 @@ export function Change() {
       ) : (
         <p class="discret">{etat === 'en-cours' ? 'Recherche du taux du jour…' : `Pas encore de taux pour ${devise}.`}</p>
       )}
-      {(!t || etat === 'echec') && etat !== 'en-cours' && (
+      {(!t || etat === 'echec' || tauxAActualiser(donnees)) && etat !== 'en-cours' && (
         <button type="button" class="bouton secondaire petit" onClick={() => void majTaux()}>
-          Récupérer le taux du jour
+          {t ? 'Mettre à jour le taux (en Wi-Fi)' : 'Récupérer le taux du jour'}
         </button>
       )}
       {etat === 'echec' && <p class="discret">Pas de connexion : le dernier taux connu reste utilisé.</p>}

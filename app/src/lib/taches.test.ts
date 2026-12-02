@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import type { Donnees, Tache } from '../data/types.ts';
 import { REGLAGES_PAR_DEFAUT } from '../data/defauts.ts';
-import { aDesRubriques, debutVoyage, delaiRelatif, descriptionDates, estEnRetard, groupeUrgence, grouperParRubrique, grouperTaches, joursDeRetard, progression, rubriquesUtilisees, tachesFaites } from './taches.ts';
+import { aDesRubriques, debutVoyage, delaiRelatif, descriptionDates, estEnRetard, groupeUrgence, grouperParRubrique, grouperTaches, joursDeRetard, progression, proposerEcheances, rubriquesUtilisees, tachesFaites } from './taches.ts';
 
 const AUJOURDHUI = '2027-03-10';
 const DEBUT = '2027-04-01';
@@ -154,4 +154,37 @@ test('sans aucune rubrique, la liste garde son affichage par urgence', () => {
 
 test('les rubriques déjà utilisées sont proposées une seule fois chacune', () => {
   assert.deepEqual(rubriquesUtilisees([tache('1', { categorie: 'Santé' }), tache('2', { categorie: 'Santé' }), tache('3'), tache('4', { categorie: 'Documents' })]), ['Santé', 'Documents']);
+});
+
+test('échéances proposées : la santé et les papiers d\'abord, les bagages la veille du départ, rien pour ce qui est déjà daté ou fait', () => {
+  const taches = [
+    tache('ordo', { titre: "Ordonnances et papiers du traitement médical", echeance: '2027-03-01' }),
+    tache('phar', { titre: 'Pharmacie : retirer les médicaments' }),
+    tache('valise', { titre: 'Faire la valise' }),
+    tache('billet', { titre: 'Réserver le billet de train' }),
+    tache('autre', { titre: 'Prévenir les voisins' }),
+    tache('futur', { titre: 'Tâche déjà datée', echeance: '2027-03-25' }),
+    tache('faite', { titre: 'Ordonnance faite', fait: true, faitLe: '2027-03-05' }),
+    tache('valise-liste', { titre: 'Chaussettes', liste: 'a-emporter' }),
+  ];
+  // « aujourd'hui » 10/03, départ le 15/03 : la veille est le 14/03
+  const p = proposerEcheances(taches, '2027-03-10', '2027-03-15');
+  assert.deepEqual(p.map((x) => x.tache.id).sort(), ['autre', 'billet', 'ordo', 'phar', 'valise']);
+  const de = (id: string) => p.find((x) => x.tache.id === id);
+  assert.equal(de('ordo')?.echeance, '2027-03-11', 'la santé passe en premier : demain');
+  assert.equal(de('phar')?.echeance, '2027-03-11');
+  assert.equal(de('billet')?.echeance, '2027-03-12');
+  assert.equal(de('valise')?.echeance, '2027-03-14', 'les bagages : la veille du départ');
+  assert.equal(de('autre')?.echeance, '2027-03-12');
+  assert.ok(p.every((x) => x.dateSouhaitee === '2027-03-10' && x.echeance >= '2027-03-10' && x.echeance <= '2027-03-14'));
+  assert.match(de('ordo')?.raison ?? '', /Santé/);
+  // triées par date proposée, la santé avant le reste à date égale
+  assert.deepEqual(p.map((x) => x.tache.id).slice(0, 2).sort(), ['ordo', 'phar']);
+});
+
+test('échéances proposées : départ demain ou déjà passé, tout se fait aujourd\'hui ; sans vol connu, deux jours', () => {
+  const taches = [tache('a', { titre: 'Passeport' }), tache('b', { titre: 'Valise' })];
+  assert.deepEqual(proposerEcheances(taches, '2027-03-10', '2027-03-11').map((x) => x.echeance), ['2027-03-10', '2027-03-10']);
+  assert.deepEqual(proposerEcheances(taches, '2027-03-10', '2027-03-05').map((x) => x.echeance), ['2027-03-10', '2027-03-10']);
+  assert.deepEqual(proposerEcheances([tache('c', { titre: 'Billet' })], '2027-03-10', '').map((x) => x.echeance), ['2027-03-12']);
 });

@@ -2033,8 +2033,7 @@
         }
       },
       "categories": [
-        "culture",
-        "bien-etre"
+        "culture"
       ],
       "etiquettes": [
         "bibliothèque",
@@ -2264,6 +2263,299 @@
       "notes": "Équipements, baignade et accès : non indiqués, à vérifier. Plus loin au sud de Jomtien (position OpenStreetMap).",
       "id": "pat-na-jomtien-beach",
       "nom": "Plage de Na Jomtien (plus tranquille)"
+    },
+    {
+      "zone": "Pattaya",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Jomtien (Thappraya Soi 12)",
+      "adresse": "Thappraya Soi 12, Jomtien, Pattaya",
+      "gps": {
+        "lat": 12.906274,
+        "lng": 100.8631645,
+        "source": {
+          "lien": "https://www.openstreetmap.org/node/4605338296",
+          "libelle": "OpenStreetMap (Pattaya Park Tower)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "famille",
+        "sport"
+      ],
+      "etiquettes": [
+        "enfants",
+        "parc aquatique",
+        "toboggans",
+        "tour",
+        "point de vue"
+      ],
+      "incontournable": null,
+      "description": "Parc aquatique aux toboggans géants et tour avec restaurant tournant, avec jeux et manèges (Wikivoyage).",
+      "duree": null,
+      "prix": {
+        "min": 200,
+        "max": 200,
+        "devise": "THB",
+        "note": "« 200 baht » (Wikivoyage, tarif non détaillé : adulte ou enfant non précisé).",
+        "source": {
+          "lien": "https://en.wikivoyage.org/wiki/Jomtien",
+          "libelle": "Wikivoyage (guide collaboratif, source secondaire) : « Jomtien »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "dimanche": [
+            {
+              "ouvre": "10:00",
+              "ferme": "19:00"
+            }
+          ],
+          "lundi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "19:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "19:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "19:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "19:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "19:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "20:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Wikivoyage : du dimanche au vendredi 10:00-19:00, samedi 10:00-20:00.",
+        "source": {
+          "lien": "https://en.wikivoyage.org/wiki/Jomtien",
+          "libelle": "Wikivoyage (guide collaboratif, source secondaire) : « Jomtien »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "mixte",
+      "public": null,
+      "attention": [],
+      "acces": [
+        {
+          "modes": [
+            "bus"
+          ],
+          "texte": "Wikivoyage : prendre le baht bus de Jomtien Beach jusqu'à Thappraya Soi 12 et descendre la ruelle à pied.",
+          "source": {
+            "lien": "https://en.wikivoyage.org/wiki/Jomtien",
+            "libelle": "Wikivoyage (guide collaboratif, source secondaire) : « Jomtien »",
+            "consulteLe": "2026-12-02",
+            "officielle": false
+          }
+        }
+      ],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Source secondaire (guide) : horaires et prix à confirmer.",
+      "id": "pat-pattaya-park-tower",
+      "nom": "Pattaya Park Tower et parc aquatique (Jomtien)"
+    },
+    {
+      "zone": "Pattaya",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Jomtien (nord)",
+      "adresse": "Au nord du poste de police au bout de Thappraya Road, Pattaya",
+      "gps": {
+        "lat": 12.9018517,
+        "lng": 100.8630274,
+        "source": {
+          "lien": "https://www.openstreetmap.org/way/173154608",
+          "libelle": "OpenStreetMap (Dongtan Beach)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "plages"
+      ],
+      "etiquettes": [
+        "plage",
+        "famille",
+        "calme"
+      ],
+      "incontournable": null,
+      "description": "Plage fréquentée surtout par des familles d'après Wikivoyage ; une partie de la plage est aussi connue comme plage gay.",
+      "duree": null,
+      "prix": null,
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": {
+        "texte": "Wikivoyage : plage surtout fréquentée par des familles.",
+        "source": {
+          "lien": "https://en.wikivoyage.org/wiki/Jomtien",
+          "libelle": "Wikivoyage (guide collaboratif, source secondaire) : « Jomtien »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Équipements, baignade et horaires : non indiqués, à vérifier.",
+      "id": "pat-plage-dongtan",
+      "nom": "Plage de Dongtan (fréquentée par des familles)"
+    },
+    {
+      "zone": "Pattaya",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Pattaya Beach Road",
+      "adresse": "436/49 Moo 9 Soi 1, Beach Road, Pattaya",
+      "gps": {
+        "lat": 12.9466477,
+        "lng": 100.885038,
+        "source": {
+          "lien": "https://www.openstreetmap.org/node/2783250295",
+          "libelle": "OpenStreetMap (Teddy Bear Museum)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "famille"
+      ],
+      "etiquettes": [
+        "enfants",
+        "musée",
+        "couvert"
+      ],
+      "incontournable": null,
+      "description": "Musée d'ours en peluche, cité par Wikivoyage.",
+      "duree": null,
+      "prix": null,
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Information d'une lecture partielle de la page du guide : à vérifier avant d'y aller. Le guide donne 09:00-20:30 et « 300-500 baht ».",
+      "id": "pat-musee-ours-en-peluche",
+      "nom": "Teddy Bear Museum"
+    },
+    {
+      "zone": "Pattaya",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Pattaya Beach (Royal Garden Plaza)",
+      "adresse": "Royal Garden Plaza, 3e étage, Pattaya",
+      "gps": {
+        "lat": 12.9287611,
+        "lng": 100.8785712,
+        "source": {
+          "lien": "https://www.openstreetmap.org/node/1555845109",
+          "libelle": "OpenStreetMap (Ripley's Believe it or Not, Pattaya)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "famille"
+      ],
+      "etiquettes": [
+        "enfants",
+        "musée",
+        "couvert",
+        "centre commercial"
+      ],
+      "incontournable": null,
+      "description": "Musée des curiosités au 3e étage d'un centre commercial ; des billets combinés ajoutent une maison hantée, un cinéma 4D et un labyrinthe (Wikivoyage).",
+      "duree": null,
+      "prix": null,
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Information d'une lecture partielle de la page du guide : à vérifier avant d'y aller. Le guide donne 11:00-23:00 et, pour les étrangers, 380 THB (adulte) et 280 THB (enfant).",
+      "id": "pat-ripleys-believe-it-or-not",
+      "nom": "Ripley's Believe It or Not (Royal Garden Plaza)"
+    },
+    {
+      "zone": "Pattaya",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Pied de Khao Pattaya",
+      "adresse": "Pied de Khao Pattaya, Pattaya",
+      "gps": {
+        "lat": 12.9159826,
+        "lng": 100.8684973,
+        "source": {
+          "lien": "https://www.openstreetmap.org/way/329818676",
+          "libelle": "OpenStreetMap (Chaloemphrakiat Park)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "nature",
+        "promenades"
+      ],
+      "etiquettes": [
+        "parc",
+        "balade",
+        "jardin",
+        "sentier"
+      ],
+      "incontournable": null,
+      "description": "Environ 6 acres de jardins avec des sentiers de marche et de jogging (Wikivoyage).",
+      "duree": null,
+      "prix": null,
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Information d'une lecture partielle de la page du guide : à vérifier avant d'y aller. Le guide prévient que le chemin depuis le sommet n'est pas évident.",
+      "id": "pat-parc-chaloemphrakiat",
+      "nom": "Parc Chaloemphrakiat (jardins et sentiers)"
     }
   ]
 }

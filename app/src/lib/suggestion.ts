@@ -5,7 +5,7 @@
 
 import type { Categorie, Donnees, Humeur, Lieu, Periode } from '../data/types.ts';
 import type { Proposition } from './lieux.ts';
-import { demandeVide, fenetresVols, filtrerLieux, pointDeDepart } from './lieux.ts';
+import { aCategorie, demandeVide, fenetresVols, filtrerLieux, normaliserTexte, pointDeDepart } from './lieux.ts';
 import { estPrincipal, periodeEffective, zoneDuJour } from './creneaux.ts';
 import { jourDans, etapesDuJour } from './planning.ts';
 import { idsPresentsLe, personnesDe } from './profils.ts';
@@ -40,6 +40,90 @@ export function categoriesPour(periode: Periode, envie: Humeur | null, chill: bo
   }
   if (chill) return ENVIE_ACTIVITE.calme;
   return envie !== null ? ENVIE_ACTIVITE[envie] : ACTIVITES;
+}
+
+// ---------- Envies précises : des types de lieux (plages, bars, rooftops…), pas des humeurs ----------
+
+export type TypeEnvie = { id: string; libelle: string };
+
+const etiquettesDe = (l: Lieu): string[] => l.etiquettes.map(normaliserTexte);
+const aEtiquette = (l: Lieu, ...mots: string[]): boolean => etiquettesDe(l).some((e) => mots.includes(e));
+
+// Chaque type se reconnaît à ses étiquettes (mots précis de la fiche), pas à une catégorie large : « Plages » ne ramène pas un parc aquatique.
+const REGLES_TYPES: Record<string, (l: Lieu) => boolean> = {
+  plage: (l) => !aEtiquette(l, 'parc aquatique', 'toboggans') && (aEtiquette(l, 'plage') || aCategorie(l, 'plages')),
+  balade: (l) => aCategorie(l, 'promenades') || aEtiquette(l, 'balade', 'promenade', 'sentier', 'passerelle', 'randonnee'),
+  visite: (l) => aEtiquette(l, 'visite', 'visite guidee', 'palais', 'histoire', 'ruines', 'temple', 'musee', 'fort') || aCategorie(l, 'incontournables'),
+  vue: (l) => aEtiquette(l, 'point de vue', 'panorama', 'belvedere', 'coucher de soleil', 'lever du soleil', 'rooftop', 'sky bar'),
+  rooftop: (l) => aEtiquette(l, 'rooftop', 'sky bar'),
+  bar: (l) => aCategorie(l, 'nocturne') || aEtiquette(l, 'bar', 'bars', 'rooftop', 'sky bar', 'cocktail'),
+  resto: (l) => aCategorie(l, 'nourriture') || aEtiquette(l, 'restaurant'),
+  cafe: (l) => aEtiquette(l, 'cafe', 'cafes'),
+  marche: (l) => aCategorie(l, 'marches') || aEtiquette(l, 'marche', 'marche de nuit', 'marche flottant', 'souk'),
+  nature: (l) => aEtiquette(l, 'parc', 'jardin', 'mangrove', 'lac', 'lacs', 'foret', 'cascade', 'parc national') || aCategorie(l, 'nature'),
+  temple: (l) => aEtiquette(l, 'temple', 'sanctuaire', 'mosquee', 'bouddha couche', 'lieux de culte'),
+  musee: (l) => aEtiquette(l, 'musee', 'galerie', 'art'),
+  enfants: (l) => aEtiquette(l, 'enfants', 'parc aquatique', "parc d'attractions", 'aquarium', 'safari', 'manèges', 'manejes', 'toboggans', 'animaux'),
+  spectacle: (l) => aEtiquette(l, 'spectacle', 'festival', 'concert', 'marche de noel', 'lumieres', "feux d'artifice", 'jazz'),
+  sport: (l) => aCategorie(l, 'sport') || aEtiquette(l, 'kayak', 'escalade', 'velo'),
+  detente: (l) => aEtiquette(l, 'spa', 'massage', 'sources chaudes', 'hammam') || aCategorie(l, 'bien-etre'),
+  shopping: (l) => aEtiquette(l, 'shopping', 'centre commercial'),
+};
+
+export const TYPES_ENVIE: TypeEnvie[] = [
+  { id: 'plage', libelle: 'Plages' },
+  { id: 'balade', libelle: 'Balades' },
+  { id: 'visite', libelle: 'Visites' },
+  { id: 'vue', libelle: 'Points de vue' },
+  { id: 'rooftop', libelle: 'Rooftops' },
+  { id: 'bar', libelle: 'Bars' },
+  { id: 'resto', libelle: 'Restos' },
+  { id: 'cafe', libelle: 'Cafés' },
+  { id: 'marche', libelle: 'Marchés' },
+  { id: 'nature', libelle: 'Parcs et nature' },
+  { id: 'temple', libelle: 'Temples' },
+  { id: 'musee', libelle: 'Musées' },
+  { id: 'enfants', libelle: 'Pour les enfants' },
+  { id: 'spectacle', libelle: 'Spectacles' },
+  { id: 'sport', libelle: 'Sport' },
+  { id: 'detente', libelle: 'Détente' },
+  { id: 'shopping', libelle: 'Shopping' },
+];
+
+export const correspondAuType = (l: Lieu, type: string): boolean => REGLES_TYPES[type]?.(l) ?? false;
+
+// L'humeur gardée sur un créneau ajouté d'après les types choisis (pour retrouver ce qu'on avait envie de faire)
+export function humeurDesTypes(types: string[]): Humeur | '' {
+  const premier = types[0];
+  if (premier === undefined) return '';
+  if (['plage', 'nature', 'detente', 'cafe', 'musee', 'temple'].includes(premier)) return 'calme';
+  if (['balade', 'sport', 'visite', 'vue', 'enfants'].includes(premier)) return 'actif';
+  if (['resto', 'marche'].includes(premier)) return 'gourmand';
+  return 'festif';
+}
+
+// Mélange (Fisher-Yates) : « Au hasard » remet le paquet dans un ordre quelconque, sans rien retirer
+export function melanger<T>(liste: T[], aleatoire: () => number = Math.random): T[] {
+  const copie = [...liste];
+  for (let i = copie.length - 1; i > 0; i--) {
+    const j = Math.floor(aleatoire() * (i + 1));
+    const a = copie[i] as T;
+    copie[i] = copie[j] as T;
+    copie[j] = a;
+  }
+  return copie;
+}
+
+// Générateur pseudo-aléatoire à graine (mulberry32) : un même tirage donne toujours le même ordre, ce qui le rend vérifiable
+export function aleatoireAvecGraine(graine: number): () => number {
+  let a = graine >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
 }
 
 // Les moments de la journée (matin, midi, après-midi, soir) sans rien de prévu et où l'on est libre :
@@ -91,7 +175,14 @@ function etapeDuJour(d: Donnees, jour: string) {
   return etapes.find((e) => e.debut <= jour && jour < e.fin) ?? etapesDuJour(jour, d.etapes)[0];
 }
 
-export type OptionsSuggestion = { envie?: Humeur | null; chill?: boolean };
+export type OptionsSuggestion = {
+  envie?: Humeur | null;
+  types?: string[]; // envies précises (plage, bar, rooftop…) : un lieu qui correspond à l'un d'eux suffit
+  interieur?: '' | 'interieur' | 'exterieur'; // un lieu « mixte » ou dont la fiche ne le dit pas n'est jamais écarté à tort
+  gratuit?: boolean; // seulement ce que la fiche dit gratuit
+  procheKm?: number | null; // seulement ce qui est à cette distance au plus du logement (à vol d'oiseau)
+  chill?: boolean;
+};
 
 // Tous les lieux qui conviennent à ce moment, du plus adapté au moins adapté. Jamais un lieu fermé, déjà prévu ou déjà fait.
 export function classerSuggestions(d: Donnees, lieux: Lieu[], jour: string, periode: Periode, options: OptionsSuggestion = {}): Proposition[] {
@@ -106,7 +197,8 @@ export function classerSuggestions(d: Donnees, lieux: Lieu[], jour: string, peri
     jour,
     debut: HEURE_SUGGESTION[p],
     periode,
-    categories: categoriesPour(periode, options.envie ?? null, chill),
+    // Une envie précise (types) remplace les catégories du moment : les bars à midi, les plages le soir restent possibles, vérifiés par l'ouverture
+    categories: (options.types ?? []).length > 0 ? [] : categoriesPour(periode, options.envie ?? null, chill),
     dureeMax: chill ? Math.min(DUREE_MAX_MIN[p], DUREE_MAX_CHILL_MIN) : DUREE_MAX_MIN[p],
     seulementOuverts: true,
     depuis: pointDeDepart(d, jour)?.point ?? null,
@@ -116,7 +208,16 @@ export function classerSuggestions(d: Donnees, lieux: Lieu[], jour: string, peri
     transports: d.reglages.transports,
     trajetLongKm: d.reglages.trajetLongKm,
   };
-  const trouves = filtrerLieux(lieux, demande, d.suiviLieux, fenetresVols(d)).filter((x) => x.ouvert.etat !== 'non' && !deja.has(x.lieu.id));
+  const types = options.types ?? [];
+  const trouves = filtrerLieux(lieux, demande, d.suiviLieux, fenetresVols(d)).filter((x) => {
+    if (x.ouvert.etat === 'non' || deja.has(x.lieu.id)) return false;
+    if (types.length > 0 && !types.some((t) => correspondAuType(x.lieu, t))) return false;
+    if (options.interieur === 'interieur' && x.lieu.interieur === 'exterieur') return false;
+    if (options.interieur === 'exterieur' && x.lieu.interieur === 'interieur') return false;
+    if (options.gratuit === true && !(x.lieu.prix !== null && x.lieu.prix.max === 0)) return false;
+    if (options.procheKm !== undefined && options.procheKm !== null && !(x.distanceKm !== null && x.distanceKm <= options.procheKm)) return false;
+    return true;
+  });
   // Les lieux qui contredisent une contrainte du groupe passent après les autres (sans disparaître)
   const fort = (x: Proposition): number => (x.signalements.some((s) => s.fort) ? 1 : 0);
   return trouves.map((x, i) => ({ x, i })).sort((a, b) => fort(a.x) - fort(b.x) || a.i - b.i).map(({ x }) => x);

@@ -7686,8 +7686,7 @@
         }
       },
       "categories": [
-        "culture",
-        "bien-etre"
+        "culture"
       ],
       "etiquettes": [
         "bibliothèque",
@@ -7800,8 +7799,7 @@
         }
       },
       "categories": [
-        "culture",
-        "bien-etre"
+        "culture"
       ],
       "etiquettes": [
         "bibliothèque",
@@ -8050,8 +8048,7 @@
         }
       },
       "categories": [
-        "nature",
-        "bien-etre"
+        "nature"
       ],
       "etiquettes": [
         "jardin",
@@ -8132,6 +8129,1051 @@
       "notes": "Horaires, entrée et tenue : non indiqués, à vérifier. Comme dans tout temple : épaules et genoux couverts (usage général, pas une source).",
       "id": "bkk-wat-ratchaorasaram",
       "nom": "Wat Ratchaorasaram (grand Bouddha couché)"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Rattanakosin (près de Tha Tien)",
+      "adresse": "Maha Rat Road, près du ponton de Tha Tien, Bangkok",
+      "gps": {
+        "lat": 13.7467923,
+        "lng": 100.4899194,
+        "source": {
+          "lien": "https://www.openstreetmap.org/way/1552957093",
+          "libelle": "OpenStreetMap (Nagaraphirom Park)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "promenades",
+        "spots"
+      ],
+      "etiquettes": [
+        "balade",
+        "promenade",
+        "fleuve",
+        "point de vue",
+        "coucher de soleil",
+        "gratuit"
+      ],
+      "incontournable": null,
+      "description": "Petit parc au bord du fleuve avec une promenade qui fait face à Wat Arun, cité par Wikivoyage.",
+      "duree": null,
+      "prix": null,
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": {
+        "texte": "Wikivoyage : bon endroit pour des photos de Wat Arun au lever ou au coucher du soleil.",
+        "source": {
+          "lien": "https://en.wikivoyage.org/wiki/Bangkok/Rattanakosin",
+          "libelle": "Wikivoyage (guide collaboratif, source secondaire) : « Bangkok/Rattanakosin »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Information d'une lecture partielle de la page du guide : à vérifier avant d'y aller. Le guide donne 05:00-21:00 et l'entrée gratuite ; rien d'autre n'est confirmé.",
+      "id": "bkk-parc-nagaraphirom",
+      "nom": "Parc Nagaraphirom (promenade face à Wat Arun)"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Thonburi (pont du Mémorial)",
+      "adresse": "24 Prachathipok Road, près du ponton du pont du Mémorial, Bangkok",
+      "gps": {
+        "lat": 13.7367946,
+        "lng": 100.4954214,
+        "source": {
+          "lien": "https://www.openstreetmap.org/way/304092138",
+          "libelle": "OpenStreetMap (Wat Prayurawongsawat)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "culture",
+        "promenades"
+      ],
+      "etiquettes": [
+        "temple",
+        "visite",
+        "balade",
+        "enfants",
+        "tortues"
+      ],
+      "incontournable": null,
+      "description": "Grand chedi blanc de style Ayutthaya et colline de sanctuaires (Khao Mor) ; Wikivoyage parle d'une promenade amusante, avec des tortues dans un bassin que l'on peut nourrir.",
+      "duree": null,
+      "prix": {
+        "min": 30,
+        "max": 30,
+        "devise": "THB",
+        "note": "30 THB pour le petit musée (Wikivoyage).",
+        "source": {
+          "lien": "https://en.wikivoyage.org/wiki/Bangkok/Thonburi",
+          "libelle": "Wikivoyage (guide collaboratif, source secondaire) : « Bangkok/Thonburi »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "16:30"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "16:30"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "16:30"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "16:30"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "16:30"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "16:30"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "09:00",
+              "ferme": "16:30"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Wikivoyage : tous les jours de 09:00 à 16:30.",
+        "source": {
+          "lien": "https://en.wikivoyage.org/wiki/Bangkok/Thonburi",
+          "libelle": "Wikivoyage (guide collaboratif, source secondaire) : « Bangkok/Thonburi »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "mixte",
+      "public": {
+        "texte": "Wikivoyage : les tortues du bassin peuvent être nourries avec la nourriture vendue sur place ; le pont du Mémorial est éclairé au crépuscule.",
+        "source": {
+          "lien": "https://en.wikivoyage.org/wiki/Bangkok/Thonburi",
+          "libelle": "Wikivoyage (guide collaboratif, source secondaire) : « Bangkok/Thonburi »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Source secondaire (guide) : horaires et prix à confirmer. Tenue de temple (épaules et genoux couverts) : usage général, pas une source.",
+      "id": "bkk-wat-prayoon",
+      "nom": "Wat Prayoon et la colline Khao Mor"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Thonburi (ponton de Wat Rakhang)",
+      "adresse": "250 Trok Wat Rakhang, Thonburi, Bangkok",
+      "gps": {
+        "lat": 13.7525748,
+        "lng": 100.4856438,
+        "source": {
+          "lien": "https://www.openstreetmap.org/way/333227704",
+          "libelle": "OpenStreetMap (Wat Rakhang Khositaram)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "culture"
+      ],
+      "etiquettes": [
+        "temple",
+        "visite",
+        "fleuve",
+        "gratuit"
+      ],
+      "incontournable": null,
+      "description": "Temple aux peintures murales, avec une rangée de cloches que l'on fait sonner pour porter chance (Wikivoyage).",
+      "duree": null,
+      "prix": {
+        "min": 0,
+        "max": 0,
+        "devise": "THB",
+        "note": "Entrée gratuite (Wikivoyage).",
+        "source": {
+          "lien": "https://en.wikivoyage.org/wiki/Bangkok/Thonburi",
+          "libelle": "Wikivoyage (guide collaboratif, source secondaire) : « Bangkok/Thonburi »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "06:00",
+              "ferme": "18:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "06:00",
+              "ferme": "18:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "06:00",
+              "ferme": "18:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "06:00",
+              "ferme": "18:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "06:00",
+              "ferme": "18:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "06:00",
+              "ferme": "18:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "06:00",
+              "ferme": "18:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Wikivoyage : tous les jours de 06:00 à 18:00.",
+        "source": {
+          "lien": "https://en.wikivoyage.org/wiki/Bangkok/Thonburi",
+          "libelle": "Wikivoyage (guide collaboratif, source secondaire) : « Bangkok/Thonburi »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "mixte",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Source secondaire (guide) : à confirmer. La façade est éclairée le soir d'après le guide.",
+      "id": "bkk-wat-rakhang",
+      "nom": "Wat Rakhang (rangée de cloches)"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Bangkok Noi (Thonburi)",
+      "adresse": "Arun-Amarin Road, Bangkok Noi, Bangkok",
+      "gps": {
+        "lat": 13.7620015,
+        "lng": 100.4845708,
+        "source": {
+          "lien": "https://www.openstreetmap.org/way/202235947",
+          "libelle": "OpenStreetMap (Royal Barges National Museum)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "culture"
+      ],
+      "etiquettes": [
+        "musée",
+        "visite",
+        "bateaux"
+      ],
+      "incontournable": null,
+      "description": "Musée des barges royales, dont le « Golden Swan » de 46 mètres (Wikivoyage). On y va à pied depuis le ponton de Phra Arthit en traversant le pont Phra Pin Klao.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "17:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "17:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "17:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "17:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "17:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "17:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "09:00",
+              "ferme": "17:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Wikivoyage : tous les jours de 09:00 à 17:00. Prix : la ligne du guide est coupée, donc non lu.",
+        "source": {
+          "lien": "https://en.wikivoyage.org/wiki/Bangkok/Thonburi",
+          "libelle": "Wikivoyage (guide collaboratif, source secondaire) : « Bangkok/Thonburi »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Source secondaire (guide) : prix et horaires à confirmer.",
+      "id": "bkk-musee-barges-royales",
+      "nom": "Musée national des barges royales"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Rattanakosin",
+      "adresse": "146 Bamrung Muang Road, Bangkok",
+      "gps": {
+        "lat": 13.7498878,
+        "lng": 100.5004779,
+        "source": {
+          "lien": "https://www.openstreetmap.org/way/1194923900",
+          "libelle": "OpenStreetMap (Wat Suthat Thepwararam (bureau du temple))",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "culture",
+        "incontournables"
+      ],
+      "etiquettes": [
+        "temple",
+        "visite"
+      ],
+      "incontournable": null,
+      "description": "Très grand temple royal et sa Balançoire géante (Wikivoyage). Le guide dit qu'il est difficile de s'y rendre à pied depuis le Grand Palais.",
+      "duree": null,
+      "prix": null,
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "mixte",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Information d'une lecture partielle de la page du guide : à vérifier avant d'y aller. Le guide donne 08:30-21:00 et 100 THB (pas clair : entrée du temple ou de la balançoire).",
+      "id": "bkk-wat-suthat-balancoire-geante",
+      "nom": "Wat Suthat et la Balançoire géante"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Rattanakosin",
+      "adresse": "2 Maha Chai Road, Bangkok",
+      "gps": {
+        "lat": 13.7548378,
+        "lng": 100.5042075,
+        "source": {
+          "lien": "https://www.openstreetmap.org/way/103097698",
+          "libelle": "OpenStreetMap (Loha Prasat)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "culture"
+      ],
+      "etiquettes": [
+        "temple",
+        "visite",
+        "point de vue"
+      ],
+      "incontournable": null,
+      "description": "Temple aux flèches de métal noir (Loha Prasat) dont l'étage supérieur donne une bonne vue sur la ville (Wikivoyage).",
+      "duree": null,
+      "prix": null,
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "mixte",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Information d'une lecture partielle de la page du guide : à vérifier avant d'y aller. Le guide donne 08:00-17:00, entrée gratuite, et une place éclairée le soir.",
+      "id": "bkk-loha-prasat",
+      "nom": "Wat Ratchanatdaram et Loha Prasat (flèches de fer)"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Rattanakosin",
+      "adresse": "Soi Siriphat, Maha Chai Road, Bangkok",
+      "gps": {
+        "lat": 13.7476489,
+        "lng": 100.5032735,
+        "source": {
+          "lien": "https://www.openstreetmap.org/node/10792963733",
+          "libelle": "OpenStreetMap (Rommaninat Park)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "nature",
+        "famille"
+      ],
+      "etiquettes": [
+        "parc",
+        "enfants",
+        "balade",
+        "gratuit"
+      ],
+      "incontournable": null,
+      "description": "Parc de l'ancienne prison, avec fontaines et aire de jeux pour enfants (Wikivoyage).",
+      "duree": null,
+      "prix": null,
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Information d'une lecture partielle de la page du guide : à vérifier avant d'y aller. Le guide donne 05:00-20:00 et l'entrée gratuite.",
+      "id": "bkk-parc-rommaninat",
+      "nom": "Parc Rommaninat (aire de jeux)"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Silom",
+      "adresse": "114 Narathiwas Road, Bangkok",
+      "gps": {
+        "lat": 13.7231503,
+        "lng": 100.5280809,
+        "source": {
+          "lien": "https://www.openstreetmap.org/node/6259620985",
+          "libelle": "OpenStreetMap (SkyWalk Mahanakhon)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "spots",
+        "incontournables"
+      ],
+      "etiquettes": [
+        "point de vue",
+        "panorama",
+        "rooftop",
+        "bar",
+        "verre"
+      ],
+      "incontournable": null,
+      "description": "Wikivoyage : le plus haut belvédère de Thaïlande, vue à 360° ; étage fermé au 74e, terrasse sommitale à plancher de verre et bar sur le toit.",
+      "duree": null,
+      "prix": null,
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "mixte",
+      "public": {
+        "texte": "Wikivoyage : terrasse sommitale ouverte avec plancher de verre.",
+        "source": {
+          "lien": "https://en.wikivoyage.org/wiki/Bangkok/Silom",
+          "libelle": "Wikivoyage (guide collaboratif, source secondaire) : « Bangkok/Silom »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Horaires, prix et réservation : non indiqués par le guide, à vérifier. Plancher de verre : à éviter en cas de vertige.",
+      "id": "bkk-mahanakhon-skywalk",
+      "nom": "Mahanakhon : plus haut point de vue de Thaïlande"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Khlong Toei (MRT Queen Sirikit)",
+      "adresse": "Ratchadaphisek Road, Bangkok",
+      "gps": {
+        "lat": 13.7292243,
+        "lng": 100.5585211,
+        "source": {
+          "lien": "https://www.openstreetmap.org/way/1306732424",
+          "libelle": "OpenStreetMap (Benjakitti Park)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "nature",
+        "promenades",
+        "sport"
+      ],
+      "etiquettes": [
+        "parc",
+        "balade",
+        "promenade",
+        "vélo",
+        "gratuit",
+        "lac"
+      ],
+      "incontournable": null,
+      "description": "Parc autour d'un lac, avec des pistes pour marcher et rouler à vélo et des appareils de sport (Wikivoyage).",
+      "duree": null,
+      "prix": {
+        "min": 0,
+        "max": 0,
+        "devise": "THB",
+        "note": "Entrée gratuite (Wikivoyage).",
+        "source": {
+          "lien": "https://en.wikivoyage.org/wiki/Bangkok/Sukhumvit",
+          "libelle": "Wikivoyage (guide collaboratif, source secondaire) : « Bangkok/Sukhumvit »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "05:00",
+              "ferme": "20:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "05:00",
+              "ferme": "20:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "05:00",
+              "ferme": "20:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "05:00",
+              "ferme": "20:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "05:00",
+              "ferme": "20:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "05:00",
+              "ferme": "20:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "05:00",
+              "ferme": "20:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Wikivoyage : tous les jours de 05:00 à 20:00.",
+        "source": {
+          "lien": "https://en.wikivoyage.org/wiki/Bangkok/Sukhumvit",
+          "libelle": "Wikivoyage (guide collaboratif, source secondaire) : « Bangkok/Sukhumvit »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Source secondaire (guide) : à confirmer.",
+      "id": "bkk-parc-benjakitti",
+      "nom": "Parc Benjakitti (lac, vélo et promenade)"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Silom (BTS Sala Daeng / MRT Si Lom)",
+      "adresse": "1874 Rama IV Road, Bangkok",
+      "gps": null,
+      "categories": [
+        "famille",
+        "culture"
+      ],
+      "etiquettes": [
+        "enfants",
+        "animaux",
+        "spectacle",
+        "visite"
+      ],
+      "incontournable": null,
+      "description": "Centre où l'on prélève le venin de serpents pour fabriquer des sérums antivenimeux ; démonstrations de venin et diaporama (Wikivoyage).",
+      "duree": null,
+      "prix": {
+        "min": 200,
+        "max": 200,
+        "devise": "THB",
+        "note": "200 THB (Wikivoyage).",
+        "source": {
+          "lien": "https://en.wikivoyage.org/wiki/Bangkok/Silom",
+          "libelle": "Wikivoyage (guide collaboratif, source secondaire) : « Bangkok/Silom »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "08:30",
+              "ferme": "16:30"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "08:30",
+              "ferme": "16:30"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "08:30",
+              "ferme": "16:30"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "08:30",
+              "ferme": "16:30"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "08:30",
+              "ferme": "16:30"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "08:30",
+              "ferme": "12:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "08:30",
+              "ferme": "12:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Wikivoyage : du lundi au vendredi 08:30-16:30 ; samedi, dimanche et jours fériés 08:30-12:00. Démonstration de venin : lundi-vendredi 11:00 et 14:30, jours fériés 11:00 ; diaporama : lundi-vendredi 10:30 et 14:00.",
+        "source": {
+          "lien": "https://en.wikivoyage.org/wiki/Bangkok/Silom",
+          "libelle": "Wikivoyage (guide collaboratif, source secondaire) : « Bangkok/Silom »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "mixte",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Source secondaire (guide) : à confirmer. Pas de position GPS lue (adresse seule). Une option photo avec un serpent existe d'après le guide.",
+      "id": "bkk-ferme-aux-serpents",
+      "nom": "Ferme aux serpents de l'Institut Reine Saovabha"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Siam (BTS National Stadium)",
+      "adresse": "939 Rama I Road, Bangkok",
+      "gps": {
+        "lat": 13.746778,
+        "lng": 100.5302625,
+        "source": {
+          "lien": "https://www.openstreetmap.org/way/48966995",
+          "libelle": "OpenStreetMap (Bangkok Art and Culture Centre)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "culture"
+      ],
+      "etiquettes": [
+        "musée",
+        "art",
+        "gratuit",
+        "galerie"
+      ],
+      "incontournable": null,
+      "description": "Centre d'art avec plus de 300 œuvres et des dispositifs interactifs ; certaines expositions temporaires sont bonnes (Wikivoyage).",
+      "duree": null,
+      "prix": {
+        "min": 0,
+        "max": 0,
+        "devise": "THB",
+        "note": "Entrée gratuite (Wikivoyage).",
+        "source": {
+          "lien": "https://en.wikivoyage.org/wiki/Bangkok/Siam_Square",
+          "libelle": "Wikivoyage (guide collaboratif, source secondaire) : « Bangkok/Siam Square »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "mardi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "22:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "22:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "22:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "22:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "22:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "10:00",
+              "ferme": "22:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Wikivoyage : du mardi au dimanche de 10:00 à 22:00 ; le lundi n'est pas mentionné : à vérifier.",
+        "source": {
+          "lien": "https://en.wikivoyage.org/wiki/Bangkok/Siam_Square",
+          "libelle": "Wikivoyage (guide collaboratif, source secondaire) : « Bangkok/Siam Square »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Source secondaire (guide) : à confirmer.",
+      "id": "bkk-bacc",
+      "nom": "Centre des arts et de la culture de Bangkok (BACC)"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Siam (BTS Siam)",
+      "adresse": "Rama I Road, Bangkok",
+      "gps": {
+        "lat": 13.7452928,
+        "lng": 100.5366237,
+        "source": {
+          "lien": "https://www.openstreetmap.org/node/4789460023",
+          "libelle": "OpenStreetMap (Wat Pathum Wanaram)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "culture"
+      ],
+      "etiquettes": [
+        "temple",
+        "visite",
+        "calme",
+        "gratuit"
+      ],
+      "incontournable": null,
+      "description": "Temple fondé en 1857 par le roi Mongkut, havre de calme entre deux grands centres commerciaux (Wikivoyage).",
+      "duree": null,
+      "prix": {
+        "min": 0,
+        "max": 0,
+        "devise": "THB",
+        "note": "Entrée gratuite (Wikivoyage).",
+        "source": {
+          "lien": "https://en.wikivoyage.org/wiki/Bangkok/Siam_Square",
+          "libelle": "Wikivoyage (guide collaboratif, source secondaire) : « Bangkok/Siam Square »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "07:00",
+              "ferme": "18:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "07:00",
+              "ferme": "18:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "07:00",
+              "ferme": "18:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "07:00",
+              "ferme": "18:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "07:00",
+              "ferme": "18:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "07:00",
+              "ferme": "18:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "07:00",
+              "ferme": "18:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Wikivoyage : tous les jours de 07:00 à 18:00.",
+        "source": {
+          "lien": "https://en.wikivoyage.org/wiki/Bangkok/Siam_Square",
+          "libelle": "Wikivoyage (guide collaboratif, source secondaire) : « Bangkok/Siam Square »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "mixte",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Source secondaire (guide) : à confirmer.",
+      "id": "bkk-wat-pathum-wanaram",
+      "nom": "Wat Pathum Wanaram (temple entre deux centres commerciaux)"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Sathorn",
+      "adresse": "1648 Charoen Krung Road, Bangkok",
+      "gps": {
+        "lat": 13.7173522,
+        "lng": 100.5135219,
+        "source": {
+          "lien": "https://www.openstreetmap.org/way/332853807",
+          "libelle": "OpenStreetMap (Wat Yannawa)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "culture",
+        "spots"
+      ],
+      "etiquettes": [
+        "temple",
+        "visite",
+        "atypique"
+      ],
+      "incontournable": null,
+      "description": "Temple dont la base a la forme d'une jonque chinoise (Wikivoyage).",
+      "duree": null,
+      "prix": null,
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "mixte",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Information d'une lecture partielle de la page du guide : à vérifier avant d'y aller. Le guide donne 05:00-21:00 et l'entrée gratuite.",
+      "id": "bkk-wat-yan-nawa",
+      "nom": "Wat Yan Nawa (le temple-bateau)"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Taling Chan (Thonburi)",
+      "adresse": "Chak Phra Road, Bangkok",
+      "gps": {
+        "lat": 13.7764049,
+        "lng": 100.4565735,
+        "source": {
+          "lien": "https://www.openstreetmap.org/way/256162460",
+          "libelle": "OpenStreetMap (Taling Chan Floating Market)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "marches",
+        "nourriture"
+      ],
+      "etiquettes": [
+        "marché",
+        "marché flottant",
+        "week-end",
+        "street food"
+      ],
+      "incontournable": null,
+      "description": "Marché flottant du week-end, présenté par Wikivoyage comme une attraction majeure de Thonburi.",
+      "duree": null,
+      "prix": null,
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Information d'une lecture partielle de la page du guide : à vérifier avant d'y aller. Le guide donne samedi et dimanche 07:00-17:00, entrée gratuite. Ouvert seulement le week-end.",
+      "id": "bkk-marche-flottant-taling-chan",
+      "nom": "Marché flottant de Taling Chan (week-end)"
     }
   ]
 }
