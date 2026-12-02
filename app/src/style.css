@@ -7,9 +7,9 @@
 :root {
   color-scheme: light dark;
 
-  --fond: #f2f4f5;
+  --fond: #f6f3ec; /* un sable clair, plus chaud que le gris d'avant */
   --carte: #ffffff;
-  --carte-2: #f6f7f8; /* fond d'une sous-carte */
+  --carte-2: #f9f7f2; /* fond d'une sous-carte */
   --texte: #1c1c1e;
   --texte-doux: #636366;
   --texte-faible: #8e8e93; /* chevrons, cases vides */
@@ -17,8 +17,9 @@
   --bord: var(--sep);
   --remplissage: rgba(118, 118, 128, 0.12); /* fond des champs et des puces */
   --accent: #0e7c86; /* identique à vite.config.ts */
-  --accent-texte: #0b6169; /* l'accent quand il sert de couleur de texte (contraste suffisant) */
-  --accent-pale: rgba(14, 124, 134, 0.1);
+  --accent-texte: var(--ville-texte-clair, #0b6169); /* l'accent quand il sert de couleur de texte (contraste suffisant) */
+  --accent-pale: color-mix(in srgb, var(--accent) 11%, transparent);
+  /* --accent, --ville-texte-clair et --ville-texte-sombre sont remplacés par la couleur de la ville (ui/ambiance.ts) */
   --sur-accent: #ffffff;
   --ok: #1f7a35;
   --attention: #98590a;
@@ -30,6 +31,8 @@
   --rayon: 20px;
   --rayon-moyen: 14px;
   --police: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif;
+  /* Titres : la version arrondie de la police de l'iPhone (plus joyeuse) ; ailleurs, la police normale */
+  --police-titre: ui-rounded, 'SF Pro Rounded', var(--police);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -42,8 +45,8 @@
     --texte-faible: #6f7f86;
     --sep: rgba(235, 242, 245, 0.13);
     --remplissage: rgba(130, 150, 160, 0.2);
-    --accent-texte: #5ad2da;
-    --accent-pale: rgba(90, 210, 218, 0.14);
+    --accent-texte: var(--ville-texte-sombre, #5ad2da);
+    --accent-pale: color-mix(in srgb, var(--accent) 26%, transparent);
     --ok: #5fd38a;
     --attention: #f0b252;
     --alerte: #ff8a7a;
@@ -1893,10 +1896,22 @@ button.chip {
   background: transparent;
   box-shadow: inset 0 0 0 1px var(--sep);
 }
+.moment-vide {
+  gap: 8px;
+}
+.moment-vide .moment-corps {
+  flex: none;
+  min-width: 2.8em;
+  white-space: nowrap;
+}
 .moment-vide .bouton.petit {
   flex: none;
   width: auto;
   min-height: 38px;
+  padding-inline: 14px;
+}
+.moment-vide .bouton.lien.petit {
+  padding-inline: 4px;
 }
 .chip-chill {
   justify-self: start;
@@ -2195,4 +2210,388 @@ button.chip {
   color: var(--carte);
   font-size: 15px;
   line-height: 1;
+}
+
+/* ==========================================================================
+   Allure « voyage » : paysages, billets, tampons, autocollants, confettis.
+   Une couleur par ville (posée par ui/ambiance.ts sur <html>), une lumière selon l'heure.
+   ========================================================================== */
+
+/* ---------- Paysage (dessin SVG de la ville, éclairé selon l'heure) ---------- */
+.paysage {
+  --ciel-haut: #39a8e0;
+  --ciel-bas: #bfe9f6;
+  --astre: #ffe14d;
+  --loin: #78c3a1;
+  --pres: #23865a;
+  --mer: #1a9cc4;
+  --sable: #f3dfaa;
+  position: relative;
+  height: 140px;
+  border-radius: 24px;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(var(--ciel-haut), var(--ciel-bas));
+}
+
+.paysage.compact {
+  height: 96px;
+  border-radius: 20px;
+}
+
+.paysage.matin {
+  --ciel-haut: #7fcbe6;
+  --ciel-bas: #ffe1b0;
+  --astre: #fff3b8;
+  --loin: #9ccdbd;
+  --pres: #2c7a68;
+  --mer: #4fbdd0;
+  --sable: #f1d8a2;
+}
+
+.paysage.soir {
+  --ciel-haut: #6a3f8e;
+  --ciel-bas: #ff9a5c;
+  --astre: #ffe08a;
+  --loin: #b5527a;
+  --pres: #4a2250;
+  --mer: #c9566e;
+  --sable: #d9894f;
+}
+
+.paysage.nuit {
+  --ciel-haut: #1b1850;
+  --ciel-bas: #6a4fa3;
+  --astre: #fff4d6;
+  --loin: #3d3585;
+  --pres: #120f36;
+  --mer: #2a2670;
+  --sable: #5b4f96;
+}
+
+.paysage svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.paysage .loin {
+  fill: var(--loin);
+}
+
+.paysage .pres {
+  fill: var(--pres);
+}
+
+.paysage .mer {
+  fill: var(--mer);
+}
+
+.paysage .sable {
+  fill: var(--sable);
+}
+
+.paysage .astre {
+  fill: var(--astre);
+}
+
+.paysage .nuage ellipse {
+  fill: #fff;
+  opacity: 0.78;
+}
+
+.paysage .etoile circle {
+  fill: #fff;
+  opacity: 0.85;
+}
+
+.paysage .vague {
+  stroke: #fff;
+  opacity: 0.3;
+}
+
+.paysage .reflet {
+  stroke: var(--astre);
+  opacity: 0.55;
+}
+
+@media (prefers-color-scheme: dark) {
+  .paysage {
+    filter: brightness(0.9) saturate(0.92);
+  }
+}
+
+/* Autocollants posés sur le paysage : le texte utile (ville, jour) est ici, pas dans le dessin */
+.autocollant {
+  position: absolute;
+  padding: 4px 13px;
+  border: 2px solid #fff;
+  border-radius: 99px;
+  background: #fff;
+  color: #10303a;
+  font-family: var(--police-titre);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
+  transform: rotate(-4deg);
+}
+
+.autocollant.ville {
+  left: 14px;
+  bottom: 12px;
+  background: var(--accent);
+  color: var(--sur-accent);
+}
+
+.autocollant.jour {
+  right: 14px;
+  top: 12px;
+  background: #ffd23f;
+  color: #3a2a00;
+  transform: rotate(4deg);
+}
+
+/* ---------- Billets : une étape ou un jour = un billet d'embarquement (code de la ville sur la souche) ---------- */
+.billet {
+  --encoche: var(--fond); /* la couleur de ce qui est DERRIÈRE le billet : elle fait les deux encoches */
+  position: relative;
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  border-radius: 20px;
+  background: var(--carte);
+  box-shadow: var(--ombre-carte);
+}
+
+.billet::before,
+.billet::after {
+  content: '';
+  position: absolute;
+  left: 74px;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  border-radius: 50%;
+  background: var(--encoche);
+  z-index: 1;
+}
+
+.billet::before {
+  top: -8px;
+}
+
+.billet::after {
+  bottom: -8px;
+}
+
+.billet-souche {
+  position: relative;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 5px;
+  padding: 22px 6px 14px;
+  border-radius: 20px 0 0 20px;
+  background: var(--accent);
+  color: var(--sur-accent);
+  font-family: var(--police-titre);
+  text-align: center;
+}
+
+.billet-souche::after {
+  content: '';
+  position: absolute;
+  top: 14px;
+  right: 0;
+  bottom: 14px;
+  border-right: 2px dashed rgba(255, 255, 255, 0.55);
+}
+
+.billet-souche strong {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  padding-left: 0.08em;
+}
+
+.billet-souche small {
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.1em;
+  opacity: 0.95;
+}
+
+.billet-corps {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+  padding: 16px 16px 14px;
+}
+
+.billet .carte-entete {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.billet h2 {
+  font-family: var(--police-titre);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Le billet du jour affiché dans le Programme est posé SUR une carte : ses encoches prennent la couleur de la carte */
+.panneau-entete.billet {
+  --encoche: var(--carte);
+  background: var(--carte-2);
+  grid-template-columns: 74px 1fr;
+}
+
+.panneau-entete.avec-tampon .billet-corps > p {
+  padding-right: 104px; /* le tampon est posé dans ce coin */
+}
+
+.panneau-entete.billet .bouton.petit {
+  justify-self: start;
+  min-height: 40px;
+  padding: 6px 14px;
+  font-size: 15px;
+}
+
+/* Le tampon : posé de travers dans un coin du billet */
+.tampon {
+  position: absolute;
+  right: 10px;
+  bottom: 11px;
+  padding: 3px 8px;
+  border: 2px solid var(--accent-texte);
+  border-radius: 8px;
+  color: var(--accent-texte);
+  font-family: var(--police-titre);
+  font-size: 9.5px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  transform: rotate(-8deg);
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-texte) 28%, transparent);
+}
+
+.tampon.passe {
+  border-color: var(--texte-faible);
+  color: var(--texte-doux);
+  box-shadow: none;
+}
+
+/* ---------- Confettis (un feu d'artifice discret quand une liste est terminée) ---------- */
+.confettis {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confettis i {
+  position: absolute;
+  top: -16px;
+  left: var(--x);
+  width: 9px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--c);
+  opacity: 0;
+  animation: confetti-chute var(--d) cubic-bezier(0.25, 0.6, 0.4, 1) var(--delai) forwards;
+}
+
+.confettis i.rond {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+@keyframes confetti-chute {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx), 108vh, 0) rotate(var(--rot));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confettis {
+    display: none;
+  }
+}
+
+/* ---------- Un peu de couleur sur l'accueil et plus de chaleur partout ---------- */
+:root {
+  --ombre-carte: 0 1px 0 rgba(70, 55, 30, 0.05), 0 8px 22px rgba(70, 55, 30, 0.06);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ombre-carte: 0 0 0 0.5px rgba(255, 255, 255, 0.05);
+  }
+}
+
+h1,
+.carte h2,
+.entete h1 {
+  font-family: var(--police-titre);
+}
+
+.carte {
+  box-shadow: var(--ombre-carte);
+}
+
+.tuile {
+  box-shadow: var(--ombre-carte);
+}
+
+.tuile-valeur {
+  font-family: var(--police-titre);
+  font-weight: 600;
+}
+
+.tuile.t-valise {
+  background: color-mix(in srgb, #2fa564 15%, var(--carte));
+}
+
+.tuile.t-afaire {
+  background: color-mix(in srgb, var(--accent) 13%, var(--carte));
+}
+
+.tuile.t-change {
+  background: color-mix(in srgb, #e9a21b 17%, var(--carte));
+}
+
+.tuile.t-traduire {
+  background: color-mix(in srgb, #2fb3c4 16%, var(--carte));
+}
+
+/* Une guirlande de fanions sous le titre de chaque écran : un clin d'œil de fête, sans rien changer à la lecture */
+.entete::after {
+  content: '';
+  display: block;
+  height: 16px;
+  margin: 6px -20px 2px;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='16' viewBox='0 0 180 16'><path d='M0 1Q90 6 180 1' fill='none' stroke='%23999999' stroke-width='1' opacity='.55'/><path d='M11 1.9 L25 1.9 L18 12.9Z' fill='%23ff4f9a'/><path d='M47 3.1 L61 3.1 L54 14.1Z' fill='%23ffb347'/><path d='M83 3.5 L97 3.5 L90 14.5Z' fill='%232dd4bf'/><path d='M119 3.1 L133 3.1 L126 14.1Z' fill='%23ffd23f'/><path d='M155 1.9 L169 1.9 L162 12.9Z' fill='%236cb8ff'/></svg>") repeat-x 0 0 / 180px 16px;
+  opacity: 0.9;
+  pointer-events: none;
 }

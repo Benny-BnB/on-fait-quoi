@@ -10,6 +10,8 @@ import { creneauxImposes, etapesDuJour } from '../lib/planning.ts';
 import { toutesLesAlertes } from '../lib/alertes.ts';
 import { ajouterJours, jourSemaine } from '../lib/sejour.ts';
 import { dateValide, formatDateIso, fuseauTelephone, instantLocal } from '../lib/temps.ts';
+import { villeDuJour } from '../lib/villes.ts';
+import { useVille } from './ambiance.ts';
 import { AjoutRapide } from './AjoutRapide.tsx';
 import { ChoixParticipants } from './ChoixParticipants.tsx';
 import { Page, Repli } from './commun.tsx';
@@ -26,6 +28,7 @@ export function Jour(props: { jour: string }) {
   const jour = props.jour;
   const imposes = useMemo(() => creneauxImposes(donnees), [donnees]);
   const alertes = useMemo<Alerte[]>(() => toutesLesAlertes(donnees, tousLesLieux(donnees)), [donnees]);
+  useVille(villeDuJour(jour, donnees.etapes));
 
   if (!dateValide(jour)) {
     return (

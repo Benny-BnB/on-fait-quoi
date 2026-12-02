@@ -1,4 +1,5 @@
-import { useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
+import { lancerConfettis } from '../lib/confettis.ts';
 import { basculerTache, enregistrerTache, useStore } from '../data/store.ts';
 import type { ListeTache, Tache } from '../data/types.ts';
 import { aDesRubriques, descriptionDates, debutVoyage, grouperParRubrique, grouperTaches, LIBELLES_GROUPE, progression, proposerEcheances, tachesFaites } from '../lib/taches.ts';
@@ -111,6 +112,14 @@ export function Taches(props: { liste: ListeTache }) {
   // La valise est rangée par rubrique quand les affaires en ont (sinon, par urgence comme les autres tâches)
   const parRubriques = aEmporter && aDesRubriques(toutes);
   const rubriques = parRubriques ? grouperParRubrique(toutes) : [];
+
+  // La dernière case d'une liste cochée : une pluie de confettis (pas à l'ouverture d'une liste déjà finie, pas en changeant de liste)
+  const dernier = useRef({ liste: props.liste, faites: p.faites });
+  useEffect(() => {
+    const d = dernier.current;
+    if (d.liste === props.liste && p.total > 0 && p.faites === p.total && d.faites < p.total) lancerConfettis();
+    dernier.current = { liste: props.liste, faites: p.faites };
+  }, [props.liste, p.faites, p.total]);
 
   return (
     <Page titre="Check-lists" retour={{ href: '#/reglages', libelle: 'Plus' }}>

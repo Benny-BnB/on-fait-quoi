@@ -1,4 +1,7 @@
-import { useEffect } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
+import { aujourdhuiIso } from './lib/temps.ts';
+import { VILLE_PAR_DEFAUT, villeDuMoment } from './lib/villes.ts';
+import { appliquerVille } from './ui/ambiance.ts';
 import { chargerDonnees, useStore } from './data/store.ts';
 import { demanderStockagePersistant } from './data/stockage.ts';
 import { ACompleter } from './ui/ACompleter.tsx';
@@ -25,6 +28,7 @@ import { FormulaireLogement } from './ui/FormulaireLogement.tsx';
 import { FormulaireTache } from './ui/FormulaireTache.tsx';
 import { FormulaireTrajet } from './ui/FormulaireTrajet.tsx';
 import { FormulaireVol } from './ui/FormulaireVol.tsx';
+import { Confettis } from './ui/Confettis.tsx';
 import { Navigation } from './ui/Navigation.tsx';
 import { Outils } from './ui/Outils.tsx';
 import { Boite } from './ui/Boite.tsx';
@@ -40,7 +44,24 @@ import { Vols } from './ui/Vols.tsx';
 
 export function App() {
   const route = useRoute();
-  const { charge } = useStore();
+  const { charge, donnees } = useStore();
+  // Les couleurs suivent la ville du moment ; le Programme et la page d'un jour choisissent eux-mêmes (ils montrent d'autres jours)
+  const [aujourdhui, definirAujourdhui] = useState(aujourdhuiIso());
+  useEffect(() => {
+    // Le jour change (minuit, ou on rouvre l'app le lendemain) : la ville du moment peut changer avec lui
+    const maj = () => definirAujourdhui(aujourdhuiIso());
+    const minuteur = window.setInterval(maj, 60_000);
+    document.addEventListener('visibilitychange', maj);
+    return () => {
+      window.clearInterval(minuteur);
+      document.removeEventListener('visibilitychange', maj);
+    };
+  }, []);
+  const villeActuelle = villeDuMoment(donnees.etapes, aujourdhui) ?? VILLE_PAR_DEFAUT;
+  const choisitSaVille = route.nom === 'planning' || route.nom === 'jour';
+  useEffect(() => {
+    if (!choisitSaVille) appliquerVille(villeActuelle);
+  }, [choisitSaVille, villeActuelle.cle, villeActuelle.couleur]);
 
   useEffect(() => {
     void chargerDonnees();
@@ -170,6 +191,7 @@ export function App() {
     <>
       {page}
       <Navigation route={route} />
+      <Confettis />
     </>
   );
 }

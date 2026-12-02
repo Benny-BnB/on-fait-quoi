@@ -10,9 +10,11 @@ import { debutVoyage, progression } from '../lib/taches.ts';
 import { logementDuJour } from '../lib/rentrer.ts';
 import { langueDuJour, urlTraduction } from '../lib/traduction.ts';
 import { aujourdhuiIso, formatDateIso } from '../lib/temps.ts';
+import { VILLE_PAR_DEFAUT, momentDeLaJournee, numeroDeJour, villeDuJour, villeDuMoment } from '../lib/villes.ts';
 import { CarteCompteur } from './CarteCompteur.tsx';
 import { EtMaintenant } from './EtMaintenant.tsx';
 import { Page, Rang } from './commun.tsx';
+import { Paysage } from './Paysage.tsx';
 import { useBoite } from '../data/boite.ts';
 import { aEnvoyer } from '../lib/boite.ts';
 import { HorlogesRapides } from './Outils.tsx';
@@ -40,6 +42,12 @@ export function Accueil() {
   const langue = langueDuJour(donnees, jourCible ?? aujourdhui);
   const sauvegarde = etatSauvegarde(meta, donneesVidesQ(donnees), aujourdhui, debut);
 
+  // Le paysage : la ville du jour montré (sinon la prochaine étape), à la lumière de l'heure qu'il est
+  const villeDuJourCible = jourCible ? villeDuJour(jourCible, donnees.etapes) : null;
+  const ville = villeDuJourCible ?? villeDuMoment(donnees.etapes, aujourdhui) ?? VILLE_PAR_DEFAUT;
+  const moment = jourCible === aujourdhui ? momentDeLaJournee(new Date(maintenant)) : 'matin';
+  const numero = jourCible ? numeroDeJour(jourCible, jours) : 0;
+
   if (donnees.vols.length === 0 && donnees.etapes.length === 0) {
     return (
       <Page titre="On fait quoi ?">
@@ -59,6 +67,11 @@ export function Accueil() {
 
   return (
     <Page titre="On fait quoi ?">
+      <Paysage ville={ville} moment={moment}>
+        <span class="autocollant ville">{villeDuJourCible || ville.cle === 'voyage' ? ville.nom : `Cap sur ${ville.nom}`}</span>
+        {numero > 0 && <span class="autocollant jour">Jour {numero}</span>}
+      </Paysage>
+
       <EtMaintenant donnees={donnees} maintenant={maintenant} imposes={imposes} jours={jours} zone={zoneDuJour(jourCible ?? aujourdhui, donnees.etapes, '')} />
 
       {visibles.map((c) => (
@@ -74,27 +87,34 @@ export function Accueil() {
       ))}
 
       {jourCible && (
-        <a class="carte carte-lien" href={lienJour(jourCible)}>
-          <div class="carte-entete">
-            <h2>{jourCible === aujourdhui ? "Aujourd'hui" : 'Prochain jour'}</h2>
-            <span class="discret">
-              {jourSemaine(jourCible)} {formatDateIso(jourCible)}
-            </span>
+        <a class={`billet carte-lien${jourCible === aujourdhui ? ' avec-tampon' : ''}`} href={lienJour(jourCible)}>
+          <div class="billet-souche">
+            <strong>{ville.code}</strong>
+            {numero > 0 && <small>JOUR {numero}</small>}
           </div>
-          {etapes.length > 0 && <p class="discret">{etapes.map((e) => e.nom).join(' → ')}</p>}
-          {lignes.length === 0 ? (
-            <p class="discret">Rien de prévu pour l'instant.</p>
-          ) : (
-            <ul class="apercu">
-              {lignes.slice(0, MAX_LIGNES).map((l) => (
-                <li key={l.cle}>
-                  <span class="apercu-heure">{l.heure !== '' ? l.heure : '—'}</span>
-                  <span class="apercu-titre">{l.titre}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-          <span class="lien-carte">{lignes.length > MAX_LIGNES ? `Voir les ${lignes.length} choses ›` : 'Ouvrir la journée ›'}</span>
+          <div class="billet-corps">
+            <div class="carte-entete">
+              <h2>{jourCible === aujourdhui ? "Aujourd'hui" : 'Prochain jour'}</h2>
+              <span class="discret">
+                {jourSemaine(jourCible)} {formatDateIso(jourCible)}
+              </span>
+            </div>
+            {etapes.length > 0 && <p class="discret">{etapes.map((e) => e.nom).join(' → ')}</p>}
+            {lignes.length === 0 ? (
+              <p class="discret">Rien de prévu pour l'instant.</p>
+            ) : (
+              <ul class="apercu">
+                {lignes.slice(0, MAX_LIGNES).map((l) => (
+                  <li key={l.cle}>
+                    <span class="apercu-heure">{l.heure !== '' ? l.heure : '—'}</span>
+                    <span class="apercu-titre">{l.titre}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <span class="lien-carte">{lignes.length > MAX_LIGNES ? `Voir les ${lignes.length} choses ›` : 'Ouvrir la journée ›'}</span>
+            {jourCible === aujourdhui && <span class="tampon">AUJOURD'HUI</span>}
+          </div>
         </a>
       )}
 
@@ -102,7 +122,7 @@ export function Accueil() {
 
       <div class="tuiles">
         {donnees.taches.some((t) => t.liste === 'a-emporter') && (
-          <a class="tuile" href="#/taches/emporter">
+          <a class="tuile t-valise" href="#/taches/emporter">
             <span class="tuile-titre">Valise</span>
             <span class="tuile-valeur">
               {valise.faites}
@@ -114,17 +134,17 @@ export function Accueil() {
           </a>
         )}
         {donnees.taches.some((t) => t.liste === 'reste-a-faire') && (
-          <a class={`tuile${aFaire.enRetard > 0 ? ' alerte' : ''}`} href="#/taches">
+          <a class={`tuile t-afaire${aFaire.enRetard > 0 ? ' alerte' : ''}`} href="#/taches">
             <span class="tuile-titre">À faire</span>
             <span class="tuile-valeur">{aFaire.restantes}</span>
             {aFaire.enRetard > 0 && <span class="tuile-note">{aFaire.enRetard} en retard</span>}
           </a>
         )}
-        <a class="tuile" href="#/outils">
+        <a class="tuile t-change" href="#/outils">
           <span class="tuile-titre">Change</span>
           <span class="tuile-note">€ ⇄ monnaie locale</span>
         </a>
-        <a class="tuile" href={urlTraduction(langue.code)} target="_blank" rel="noopener noreferrer">
+        <a class="tuile t-traduire" href={urlTraduction(langue.code)} target="_blank" rel="noopener noreferrer">
           <span class="tuile-titre">Traduire</span>
           <span class="tuile-note">{langue.nom}</span>
         </a>

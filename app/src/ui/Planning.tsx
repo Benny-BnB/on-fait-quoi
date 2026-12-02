@@ -20,9 +20,16 @@ import { Page, Repli } from './commun.tsx';
 import { Proposer } from './Proposer.tsx';
 import { ResumeTotaux, montant } from './LignesPlanning.tsx';
 import { lienCreneau, lienJour, lienNouveauCreneau, lienProgramme, lienSource } from './routeur.ts';
+import { VILLE_PAR_DEFAUT, numeroDeJour, villeDeNom, villeDuJour } from '../lib/villes.ts';
+import { useVille } from './ambiance.ts';
 
 // Une couleur par étape du voyage : on voit d'un coup d'œil où l'on est
 const COULEURS = ['#0e7c86', '#d9822b', '#7a5ac8', '#d6516b', '#3f8f4f', '#3b73c9'];
+// La couleur de la ville quand on la reconnaît (Bangkok est toujours de la même couleur, même au retour) ; sinon la couleur du rang
+const couleurEtape = (nom: string, rang: number): string => {
+  const v = villeDeNom(nom);
+  return v.cle !== 'voyage' ? v.couleur : (COULEURS[rang % COULEURS.length] ?? COULEURS[0] ?? '#0e7c86');
+};
 const LETTRES = ['D', 'L', 'M', 'M', 'J', 'V', 'S'];
 const lettreJour = (jour: string): string => LETTRES[new Date(`${jour}T12:00:00Z`).getUTCDay()] ?? '';
 type Ligne = ElementJour | { cle: string; tri: number; vide: Periode };
@@ -164,8 +171,11 @@ export function Planning(props: { jourInitial?: string }) {
   const couleurDe = (jour: string): string | null => {
     const e = etapeDuJour(jour);
     const i = e ? etapes.findIndex((x) => x.id === e.id) : -1;
-    return i < 0 ? null : (COULEURS[i % COULEURS.length] ?? null);
+    return e && i >= 0 ? couleurEtape(e.nom, i) : null;
   };
+  // Les couleurs de toute l'app suivent la ville du jour affiché
+  const villeChoisie = villeDuJour(choisi, etapes);
+  useVille(villeChoisie);
 
   function choisir(jour: string) {
     if (jour === choisi) return;
@@ -249,6 +259,8 @@ export function Planning(props: { jourInitial?: string }) {
   const grandesLignes = lignes.filter((l) => 'vide' in l || !('impose' in l) || l.impose.genre !== 'trajet' || /train|bateau/i.test(l.impose.details[0] ?? ''));
   const detail = vue === 'detail' ? detailDuJour(donnees, choisi, imposes, lieuxTous, jours, fuseauTelephone()) : [];
   const aPrendre = aPrendreLe(donnees, choisi, imposes, lieuxTous);
+  // Un tampon sur le billet : le jour en cours, ou un jour déjà passé
+  const tampon = choisi === aujourdhui ? "AUJOURD'HUI" : choisi < aujourdhui ? 'PASSÉ' : '';
   // « Proposer » en tête : le prochain moment libre (aujourd'hui, à partir de maintenant)
   const prochainVide = ouvert === null ? prochainMomentVide(donnees, Date.now(), [choisi]) : null;
 
@@ -260,7 +272,7 @@ export function Planning(props: { jourInitial?: string }) {
             const premier = jours.find((j) => j >= e.debut && j <= e.fin) ?? jours.find((j) => j >= e.debut);
             const actif = etapeDuJour(choisi)?.id === e.id;
             return (
-              <button type="button" key={e.id} class={`pastille-etape${actif ? ' actif' : ''}`} style={{ '--etape': COULEURS[i % COULEURS.length] }} onClick={() => premier && choisir(premier)}>
+              <button type="button" key={e.id} class={`pastille-etape${actif ? ' actif' : ''}`} style={{ '--etape': couleurEtape(e.nom, i) }} onClick={() => premier && choisir(premier)}>
                 <i aria-hidden="true" />
                 {e.nom}
               </button>
@@ -315,18 +327,23 @@ export function Planning(props: { jourInitial?: string }) {
           if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6) aller(dx < 0 ? 1 : -1); // glisser vers la gauche = jour suivant
         }}
       >
-        <header class="panneau-entete">
-          <div>
+        <header class={`panneau-entete billet${tampon ? ' avec-tampon' : ''}`}>
+          <div class="billet-souche">
+            <strong>{(villeChoisie ?? VILLE_PAR_DEFAUT).code}</strong>
+            {numeroDeJour(choisi, jours) > 0 && <small>JOUR {numeroDeJour(choisi, jours)}</small>}
+          </div>
+          <div class="billet-corps">
             <h2>
               {jourSemaine(choisi)} {formatDateIso(choisi)}
             </h2>
             <p class="discret">{etapesJour.length > 0 ? etapesJour.map((e) => e.nom).join(' → ') : 'Voyage'}</p>
+            {choisi !== aujourdhui && jours.includes(aujourdhui) && (
+              <button type="button" class="bouton secondaire petit" onClick={() => choisir(aujourdhui)}>
+                Aujourd'hui
+              </button>
+            )}
+            {tampon && <span class={`tampon${tampon === 'PASSÉ' ? ' passe' : ''}`}>{tampon}</span>}
           </div>
-          {choisi !== aujourdhui && jours.includes(aujourdhui) && (
-            <button type="button" class="bouton secondaire petit" onClick={() => choisir(aujourdhui)}>
-              Aujourd'hui
-            </button>
-          )}
         </header>
 
         {prochainVide && (
