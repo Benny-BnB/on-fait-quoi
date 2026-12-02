@@ -196,6 +196,506 @@
       "lienOfficiel": "https://www.qasralwatan.ae/",
       "verifieLe": "2026-12-01",
       "notes": "Horaires par jour et prix : non indiqués sur les pages lues (à vérifier sur le site ou au +971 600 544 442, numéro du centre de contact donné par le site)."
+    },
+    {
+      "zone": "Abou Dabi",
+      "fuseau": "Asia/Dubai",
+      "quartier": "Île de Saadiyat (quartier culturel)",
+      "adresse": "Île de Saadiyat, Abou Dabi (la source ne donne pas d'adresse plus précise)",
+      "gps": {
+        "lat": 24.5401926,
+        "lng": 54.3993174,
+        "source": {
+          "lien": "https://www.openstreetmap.org/way/363048787",
+          "libelle": "OpenStreetMap (Guggenheim Abu Dhabi, bâtiment)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "culture"
+      ],
+      "etiquettes": [
+        "musée",
+        "art",
+        "nouveauté 2026",
+        "Saadiyat"
+      ],
+      "incontournable": null,
+      "description": "Nouveau musée Guggenheim sur l'île de Saadiyat, qui ouvre au public le 11 décembre 2026 selon le communiqué officiel du Département de la Culture et du Tourisme. Environ 30 galeries (communiqué et The National ; Khaleej Times en compte 28).",
+      "duree": null,
+      "prix": {
+        "min": 70,
+        "max": 70,
+        "devise": "AED",
+        "note": "Adulte : 70 AED (« Dh70 »). Gratuit : moins de 18 ans ; étudiants des universités des Émirats (justificatif, billet à retirer au guichet le jour même) ; personnes en situation de handicap (billet d'accompagnant offert) ; la presse écrit aussi « senior citizens and UAE residents aged 60 and above » (à vérifier pour des touristes). Tarifs réduits à 35 ou 50 AED pour des groupes liés aux Émirats (enseignants, militaires, titulaires des cartes Fazaa et Esaad).",
+        "source": {
+          "lien": "https://www.thenationalnews.com/arts-culture/art-design/2026/09/18/guggenheim-abu-dhabi-tickets-go-on-sale-with-prices-revealed/",
+          "libelle": "The National (presse) : ouverture de la billetterie du Guggenheim Abu Dhabi, 18/09/2026 (mis à jour le 22/09/2026)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        },
+        "tarifs": [
+          {
+            "libelle": "Moins de 18 ans (gratuit)",
+            "ageMin": null,
+            "ageMax": 17,
+            "min": 0,
+            "max": 0
+          }
+        ]
+      },
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {},
+        "fermetures": [
+          {
+            "du": "2026-01-01",
+            "au": "2026-12-10",
+            "motif": "pas encore ouvert (ouverture annoncée le 11/12/2026)"
+          }
+        ],
+        "derniereEntree": "",
+        "note": "Aucun horaire dans le communiqué officiel ni dans la presse du 18/09/2026 : à vérifier sur le site du musée avant d'y aller.",
+        "source": {
+          "lien": "https://www.mediaoffice.abudhabi/en/arts-culture/department-of-culture-and-tourism-abu-dhabi-announces-opening-of-guggenheim-abu-dhabi-on-11-december-2026/",
+          "libelle": "Abu Dhabi Media Office : communiqué du Département de la Culture et du Tourisme (28/07/2026)",
+          "consulteLe": "2026-12-02",
+          "officielle": true
+        }
+      },
+      "reservation": {
+        "necessaire": null,
+        "lien": "",
+        "note": "Billets vendus sur le site du musée depuis le 18/09/2026 (presse). L'obligation de réserver n'est pas précisée.",
+        "source": {
+          "lien": "https://www.thenationalnews.com/arts-culture/art-design/2026/09/18/guggenheim-abu-dhabi-tickets-go-on-sale-with-prices-revealed/",
+          "libelle": "The National (presse) : ouverture de la billetterie du Guggenheim Abu Dhabi, 18/09/2026 (mis à jour le 22/09/2026)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Les enfants de 12 ans et moins doivent être accompagnés d'un adulte en tout temps.",
+        "source": {
+          "lien": "https://www.thenationalnews.com/arts-culture/art-design/2026/09/18/guggenheim-abu-dhabi-tickets-go-on-sale-with-prices-revealed/",
+          "libelle": "The National (presse) : ouverture de la billetterie du Guggenheim Abu Dhabi, 18/09/2026 (mis à jour le 22/09/2026)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Ouverture annoncée le 11/12/2026 : lire les horaires officiels avant de venir (20/12 ou 29-30/12). Le communiqué officiel ne donne ni horaires, ni prix ; les prix ci-dessus viennent de la presse (The National, Khaleej Times).",
+      "id": "auh-guggenheim-abu-dhabi",
+      "nom": "Guggenheim Abu Dhabi (ouverture le 11/12/2026)"
+    },
+    {
+      "zone": "Abou Dabi",
+      "fuseau": "Asia/Dubai",
+      "quartier": "Île de Saadiyat (quartier culturel)",
+      "adresse": "Île de Saadiyat, Abou Dabi",
+      "gps": {
+        "lat": 24.531391,
+        "lng": 54.40553,
+        "source": {
+          "lien": "https://www.saadiyatisland.ae/experience/the-abrahamic-family-house/",
+          "libelle": "Saadiyat Island (site officiel) : point « Navigate » de la page, 24.5313910, 54.4055300",
+          "consulteLe": "2026-12-02",
+          "officielle": true
+        }
+      },
+      "categories": [
+        "culture"
+      ],
+      "etiquettes": [
+        "lieux de culte",
+        "visite guidée",
+        "calme",
+        "Saadiyat"
+      ],
+      "incontournable": null,
+      "description": "Complexe de lieux de culte (« houses of worship ») ouvert aux visiteurs sur l'île de Saadiyat, avec visites guidées en anglais ou en arabe.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "17:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "17:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "17:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "17:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "17:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "17:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "10:00",
+              "ferme": "17:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Visites guidées tous les jours de 10:00 à 17:00. Visite sans guide (créneau à réserver) : vendredi 12:00 et 14:30 ; samedi 10:00 à 14:30 ; dimanche 11:30 à 13:30. « Visitation times vary with ticket availability and public holidays ». Lieux de culte : selon les heures de prière, sans réservation.",
+        "source": {
+          "lien": "https://www.saadiyatisland.ae/experience/the-abrahamic-family-house/",
+          "libelle": "Saadiyat Island (site officiel de la destination) : Abrahamic Family House",
+          "consulteLe": "2026-12-02",
+          "officielle": true
+        }
+      },
+      "reservation": {
+        "necessaire": true,
+        "lien": "https://www.abrahamicfamilyhouse.ae/visit-us",
+        "note": "Réserver son créneau à l'avance, avec ou sans visite guidée (la page renvoie vers abrahamicfamilyhouse.ae/visit-us pour les billets). Pas de réservation pour les fidèles dans les lieux de culte.",
+        "source": {
+          "lien": "https://www.saadiyatisland.ae/experience/the-abrahamic-family-house/",
+          "libelle": "Saadiyat Island (site officiel de la destination) : Abrahamic Family House",
+          "consulteLe": "2026-12-02",
+          "officielle": true
+        }
+      },
+      "tenue": null,
+      "interieur": "",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://www.abrahamicfamilyhouse.ae/visit-us",
+      "verifieLe": "2026-12-02",
+      "notes": "Tarifs et tenue demandée : non indiqués sur la page lue, à vérifier sur le site officiel. Les horaires de visite changent avec les jours fériés.",
+      "id": "auh-abrahamic-family-house",
+      "nom": "Abrahamic Family House"
+    },
+    {
+      "zone": "Abou Dabi",
+      "fuseau": "Asia/Dubai",
+      "quartier": "Île de Saadiyat (quartier culturel)",
+      "adresse": "Île de Saadiyat, Abou Dabi",
+      "gps": {
+        "lat": 24.5336814,
+        "lng": 54.3986061,
+        "source": {
+          "lien": "https://www.openstreetmap.org/way/498046180",
+          "libelle": "OpenStreetMap (Louvre Museum Abu Dhabi)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "culture"
+      ],
+      "etiquettes": [
+        "musée",
+        "expositions temporaires",
+        "Saadiyat"
+      ],
+      "incontournable": null,
+      "description": "Musée du Louvre à Abou Dabi. Selon The National (21/08/2026), trois expositions temporaires sont ouvertes à la fin décembre 2026 : « Spices and Wonders: Sailing the Indian Ocean » (du 14 octobre au 14 février), « Art Here 2026: Confluences » (du 11 novembre au 28 février) et « Living Legacies: Protecting Heritage, Building Hope » (du 25 novembre au 25 avril).",
+      "duree": null,
+      "prix": null,
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "The National (21/08/2026) : expositions temporaires en cours à la fin décembre 2026 (voir la description).",
+        "source": {
+          "lien": "https://www.thenationalnews.com/arts-culture/2026/08/21/nine-cultural-events-to-look-forward-to-in-abu-dhabi-before-the-end-of-2026/",
+          "libelle": "The National (presse) : neuf événements culturels à Abou Dabi d'ici fin 2026, 21/08/2026",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Horaires, prix et réservation : à vérifier, le site officiel du musée a refusé la lecture. Les dates des expositions viennent d'un article de presse (août 2026), pas du site du musée.",
+      "id": "auh-louvre-abu-dhabi",
+      "nom": "Louvre Abu Dhabi"
+    },
+    {
+      "zone": "Abou Dabi",
+      "fuseau": "Asia/Dubai",
+      "quartier": "Eastern Mangroves",
+      "adresse": "Eastern Mangroves Promenade, Abou Dabi",
+      "gps": {
+        "lat": 24.4463778,
+        "lng": 54.4386329,
+        "source": {
+          "lien": "https://www.openstreetmap.org/way/392067529",
+          "libelle": "OpenStreetMap (Eastern Mangroves Promenade)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "promenades",
+        "nature"
+      ],
+      "etiquettes": [
+        "mangroves",
+        "bord de l'eau",
+        "calme",
+        "coucher de soleil"
+      ],
+      "incontournable": null,
+      "description": "Promenade au bord des mangroves, avec des bancs au bord de l'eau, citée par Gulf News (« Eastern Mangrove Park, near the Dolphin area ») comme un endroit calme où s'asseoir. Khaleej Times cite aussi « Eastern Mangroves Promenade » dans un sondage des habitants.",
+      "duree": null,
+      "prix": null,
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": {
+        "texte": "Gulf News : la promenade « only really works after the sun goes down and the heat backs off » ; en décembre, il fait plus frais qu'en été.",
+        "source": {
+          "lien": "https://gulfnews.com/lifestyle/abu-dhabi-off-the-beaten-path-10-best-spots-that-earn-a-real-yes-go-there-1.500660484",
+          "libelle": "Gulf News (presse) : « Abu Dhabi off the beaten path », mis à jour le 02/09/2026 (d'après des fils de discussion d'habitants)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Horaires, accès et prix : non indiqués par les sources lues (presse) : à vérifier sur place. Deux sources de presse, pas de site officiel lu.",
+      "id": "auh-eastern-mangroves",
+      "nom": "Promenade des mangroves de l'Est"
+    },
+    {
+      "zone": "Abou Dabi",
+      "fuseau": "Asia/Dubai",
+      "quartier": "Île de Hudayriyat",
+      "adresse": "Île de Hudayriyat, Abou Dabi (la position est celle de l'île, pas du bout du parc)",
+      "gps": {
+        "lat": 24.4116092,
+        "lng": 54.3467557,
+        "source": {
+          "lien": "https://www.openstreetmap.org/way/1102893439",
+          "libelle": "OpenStreetMap (Hudayriyat Sign, position approximative de l'île)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "nature",
+        "promenades"
+      ],
+      "etiquettes": [
+        "coucher de soleil",
+        "calme",
+        "voiture",
+        "bord de l'eau"
+      ],
+      "incontournable": null,
+      "description": "Gulf News conseille de rouler jusqu'au bout du Trail Park de l'île de Hudayriyat et de se garer face à l'eau, pour un coucher de soleil tranquille (« car-trunk sunset spot »).",
+      "duree": null,
+      "prix": null,
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": {
+        "texte": "Gulf News : coin tranquille pour le coucher de soleil, on se gare face à l'eau.",
+        "source": {
+          "lien": "https://gulfnews.com/lifestyle/abu-dhabi-off-the-beaten-path-10-best-spots-that-earn-a-real-yes-go-there-1.500660484",
+          "libelle": "Gulf News (presse) : « Abu Dhabi off the beaten path », mis à jour le 02/09/2026 (d'après des fils de discussion d'habitants)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Source de presse seule (fils d'habitants). Horaires, prix, accès : non indiqués, à vérifier. Une voiture ou un taxi est nécessaire (la page parle de se garer face à l'eau).",
+      "id": "auh-hudayriyat-trail-park",
+      "nom": "Île de Hudayriyat : bout du Trail Park (coucher de soleil)"
+    },
+    {
+      "zone": "Abou Dabi",
+      "fuseau": "Asia/Dubai",
+      "quartier": "Mina Zayed (port)",
+      "adresse": "Mina Zayed, Abou Dabi",
+      "gps": {
+        "lat": 24.5160771,
+        "lng": 54.3800427,
+        "source": {
+          "lien": "https://www.openstreetmap.org/way/1349972462",
+          "libelle": "OpenStreetMap (Abu Dhabi Dates Souk, à quelques pas du marché aux poissons selon Gulf News)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "marches",
+        "nourriture"
+      ],
+      "etiquettes": [
+        "poisson",
+        "port",
+        "souk",
+        "dattes"
+      ],
+      "incontournable": null,
+      "description": "Gulf News : au marché aux poissons du port (Mina Zayed), on achète son poisson et on le fait cuire sur place dans les restaurants Al Shader, Al Bahri et Gandofly ; café Al Quanatir « right across from the market entrance » ; le souk aux dattes est « a short walk further on ».",
+      "duree": null,
+      "prix": null,
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "mixte",
+      "public": {
+        "texte": "Gulf News : on choisit son poisson au marché et on le fait cuire dans les restaurants voisins.",
+        "source": {
+          "lien": "https://gulfnews.com/lifestyle/abu-dhabi-off-the-beaten-path-10-best-spots-that-earn-a-real-yes-go-there-1.500660484",
+          "libelle": "Gulf News (presse) : « Abu Dhabi off the beaten path », mis à jour le 02/09/2026 (d'après des fils de discussion d'habitants)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Horaires et prix : non indiqués, à vérifier. La position est celle du souk aux dattes, voisin du marché aux poissons (OpenStreetMap).",
+      "id": "auh-souk-al-mina",
+      "nom": "Souk Al Mina : marché aux poissons et souk aux dattes"
+    },
+    {
+      "zone": "Abou Dabi",
+      "fuseau": "Asia/Dubai",
+      "quartier": "Jubail Island",
+      "adresse": "Jubail Mangrove Park, Abou Dabi",
+      "gps": {
+        "lat": 24.5459872,
+        "lng": 54.4867266,
+        "source": {
+          "lien": "https://www.openstreetmap.org/node/13826405305",
+          "libelle": "OpenStreetMap (Jubail Mangrove Park)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "nature",
+        "promenades"
+      ],
+      "etiquettes": [
+        "mangrove",
+        "passerelles en bois",
+        "kayak",
+        "calme"
+      ],
+      "incontournable": null,
+      "description": "Platinum List : des passerelles en bois traversent la mangrove (« wooden boardwalks weaving through lush mangroves ») ; kayak possible.",
+      "duree": null,
+      "prix": null,
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": {
+        "texte": "Platinum List : passerelles en bois dans la mangrove, kayak possible.",
+        "source": {
+          "lien": "https://platinumlist.net/guide/hidden-gems-in-abu-dhabi/",
+          "libelle": "Platinum List (guide d'une billetterie), mis à jour le 10/01/2025",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Horaires, prix, réservation : à vérifier. Le site du parc n'a rien affiché à la lecture, et le guide cité date de janvier 2025.",
+      "id": "auh-jubail-mangrove-park",
+      "nom": "Jubail Mangrove Park"
+    },
+    {
+      "zone": "Abou Dabi",
+      "fuseau": "Asia/Dubai",
+      "quartier": "Masdar City",
+      "adresse": "Masdar City, Abou Dabi",
+      "gps": {
+        "lat": 24.4314521,
+        "lng": 54.6172222,
+        "source": {
+          "lien": "https://www.openstreetmap.org/way/1229985367",
+          "libelle": "OpenStreetMap (Masdar City Central Park)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "promenades",
+        "nature"
+      ],
+      "etiquettes": [
+        "parc",
+        "café",
+        "calme"
+      ],
+      "incontournable": null,
+      "description": "Gulf News : parc « leafy, walkable, and anchored by a low-key café ». L'article le déconseille en été et le recommande de novembre à mars.",
+      "duree": null,
+      "prix": null,
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": {
+        "texte": "Gulf News : à éviter en été, recommandé de novembre à mars.",
+        "source": {
+          "lien": "https://gulfnews.com/lifestyle/abu-dhabi-off-the-beaten-path-10-best-spots-that-earn-a-real-yes-go-there-1.500660484",
+          "libelle": "Gulf News (presse) : « Abu Dhabi off the beaten path », mis à jour le 02/09/2026 (d'après des fils de discussion d'habitants)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Horaires, prix, accès : non indiqués, à vérifier. Masdar City est à l'écart du centre d'Abou Dabi (position OpenStreetMap).",
+      "id": "auh-masdar-city-park",
+      "nom": "Parc de Masdar City"
     }
   ]
 }

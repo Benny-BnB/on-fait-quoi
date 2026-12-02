@@ -2016,6 +2016,254 @@
       "lienOfficiel": "https://www.silverlakewinethailand.com/",
       "verifieLe": "2026-11-22",
       "notes": "Hors du centre : prévoir le trajet. Prix à vérifier : aucune source de prix lue. Position, adresse et horaires : fiche Google Maps (source secondaire)."
+    },
+    {
+      "zone": "Pattaya",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Centre (Soi Thepprasit 7)",
+      "adresse": "Soi Thepprasit 7, Pattaya",
+      "gps": {
+        "lat": 12.8957586,
+        "lng": 100.8861881,
+        "source": {
+          "lien": "https://www.openstreetmap.org/way/331474822",
+          "libelle": "OpenStreetMap (Pattaya City Public Library)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "culture",
+        "bien-etre"
+      ],
+      "etiquettes": [
+        "bibliothèque",
+        "climatisé",
+        "calme",
+        "gratuit",
+        "livres en anglais"
+      ],
+      "incontournable": null,
+      "description": "PattayaTalk : « Free, air-conditioned retreat » avec des livres en anglais.",
+      "duree": null,
+      "prix": {
+        "min": 0,
+        "max": 0,
+        "devise": "THB",
+        "note": "Gratuit d'après PattayaTalk (guide communautaire).",
+        "source": {
+          "lien": "https://pattayatalk.com/first-time/hidden-gems",
+          "libelle": "PattayaTalk (guide communautaire) : « Hidden gems », mis à jour en 2026",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "PattayaTalk : refuge gratuit et climatisé, livres en anglais.",
+        "source": {
+          "lien": "https://pattayatalk.com/first-time/hidden-gems",
+          "libelle": "PattayaTalk (guide communautaire) : « Hidden gems », mis à jour en 2026",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Horaires : non indiqués, à vérifier.",
+      "id": "pat-bibliotheque-municipale",
+      "nom": "Bibliothèque municipale de Pattaya (refuge climatisé)"
+    },
+    {
+      "zone": "Pattaya",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Naklua / Wong Amat",
+      "adresse": "Soi Naklua 16, Naklua, Pattaya",
+      "gps": {
+        "lat": 12.9618105,
+        "lng": 100.8934333,
+        "source": {
+          "lien": "https://www.openstreetmap.org/way/321949719",
+          "libelle": "OpenStreetMap (Wat Photisampan)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "culture"
+      ],
+      "etiquettes": [
+        "temple",
+        "calme",
+        "peu touristique"
+      ],
+      "incontournable": null,
+      "description": "PattayaTalk le cite parmi les temples « Rarely visited by tourists ».",
+      "duree": null,
+      "prix": null,
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "mixte",
+      "public": {
+        "texte": "PattayaTalk : temple rarement visité par les touristes.",
+        "source": {
+          "lien": "https://pattayatalk.com/first-time/hidden-gems",
+          "libelle": "PattayaTalk (guide communautaire) : « Hidden gems », mis à jour en 2026",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Horaires et entrée : non indiqués, à vérifier. Tenue de temple (épaules et genoux couverts) recommandée par PattayaTalk pour les temples.",
+      "id": "pat-wat-photisampan",
+      "nom": "Wat Photisampan (temple peu visité)"
+    },
+    {
+      "zone": "Pattaya",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Naklua (Lan Pho)",
+      "adresse": "Pattaya-Naklua Road, Naklua, Pattaya",
+      "gps": {
+        "lat": 12.9734398,
+        "lng": 100.9064243,
+        "source": {
+          "lien": "https://www.openstreetmap.org/way/363719863",
+          "libelle": "OpenStreetMap (LanPao Naklua Market (même marché, à confirmer))",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "marches",
+        "nourriture"
+      ],
+      "etiquettes": [
+        "poisson",
+        "marché",
+        "matin"
+      ],
+      "incontournable": null,
+      "description": "PattayaTalk : « Best before 9 AM ».",
+      "duree": null,
+      "prix": null,
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "mixte",
+      "public": {
+        "texte": "PattayaTalk : marché aux poissons de Naklua (Lan Pho), à voir avant 9:00.",
+        "source": {
+          "lien": "https://pattayatalk.com/first-time/hidden-gems",
+          "libelle": "PattayaTalk (guide communautaire) : « Hidden gems », mis à jour en 2026",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "La position vient d'OpenStreetMap (« LanPao Naklua Market ») : à confirmer. Horaires précis et prix : non indiqués.",
+      "id": "pat-marche-aux-poissons-naklua",
+      "nom": "Marché aux poissons de Naklua (Lan Pho)"
+    },
+    {
+      "zone": "Pattaya",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Jomtien",
+      "adresse": "Le long de la plage de Jomtien, Pattaya",
+      "gps": null,
+      "categories": [
+        "promenades",
+        "sport"
+      ],
+      "etiquettes": [
+        "vélo",
+        "plage",
+        "matin",
+        "sans voiture"
+      ],
+      "incontournable": null,
+      "description": "PattayaTalk : « Dedicated bike path along Jomtien Beach. Rent a bike and enjoy traffic-free riding. Best early morning. »",
+      "duree": null,
+      "prix": null,
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": {
+        "texte": "PattayaTalk : piste réservée aux vélos le long de la plage, location sur place, plus agréable tôt le matin.",
+        "source": {
+          "lien": "https://pattayatalk.com/first-time/hidden-gems",
+          "libelle": "PattayaTalk (guide communautaire) : « Hidden gems », mis à jour en 2026",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Prix de la location et horaires : non indiqués, à vérifier. Pas de position unique (le tracé suit la plage de Jomtien).",
+      "id": "pat-piste-cyclable-jomtien",
+      "nom": "Piste cyclable de la plage de Jomtien"
+    },
+    {
+      "zone": "Pattaya",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Na Jomtien",
+      "adresse": "Na Jomtien, Sattahip, Chonburi",
+      "gps": {
+        "lat": 12.847723,
+        "lng": 100.9018154,
+        "source": {
+          "lien": "https://www.openstreetmap.org/way/185459752",
+          "libelle": "OpenStreetMap (Na Jomtien Beach (nord))",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "plages"
+      ],
+      "etiquettes": [
+        "plage",
+        "calme",
+        "peu aménagée"
+      ],
+      "incontournable": null,
+      "description": "PattayaTalk : Na Jomtien, « Less developed, more peaceful » que le reste de la côte.",
+      "duree": null,
+      "prix": null,
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": {
+        "texte": "PattayaTalk : plage moins aménagée et plus paisible.",
+        "source": {
+          "lien": "https://pattayatalk.com/first-time/hidden-gems",
+          "libelle": "PattayaTalk (guide communautaire) : « Hidden gems », mis à jour en 2026",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Équipements, baignade et accès : non indiqués, à vérifier. Plus loin au sud de Jomtien (position OpenStreetMap).",
+      "id": "pat-na-jomtien-beach",
+      "nom": "Plage de Na Jomtien (plus tranquille)"
     }
   ]
 }

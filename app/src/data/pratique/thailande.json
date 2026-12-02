@@ -713,6 +713,70 @@
    ],
    "verifieLe": "2026-11-12",
    "notes": ""
+  },
+  {
+   "id": "th-pattaya-tomorrowland-2026",
+   "zone": "Pattaya",
+   "rubrique": "transport-local",
+   "titre": "Tomorrowland Thailand à Pattaya, du 11 au 13 décembre 2026",
+   "resume": "Un très grand festival de musique électronique se tient près de Pattaya pendant le séjour. La page officielle ne dit rien de la circulation : prévoir de la marge pour les trajets de ces trois jours.",
+   "faits": [
+    {
+     "libelle": "Dates",
+     "valeur": "11 au 13 décembre 2026",
+     "source": {
+      "lien": "https://www.tatnews.org/2026/02/tat-announces-tomorrowland-thailand-full-scale-asian-debut-in-december-2026/",
+      "libelle": "Office du tourisme de Thaïlande (TAT) : « TAT announces Tomorrowland Thailand full-scale Asian debut in December 2026 », 27/02/2026",
+      "consulteLe": "2026-12-02",
+      "officielle": true
+     }
+    },
+    {
+     "libelle": "Lieu",
+     "valeur": "Wisdom Valley, Pattaya, province de Chon Buri",
+     "source": {
+      "lien": "https://www.tatnews.org/2026/02/tat-announces-tomorrowland-thailand-full-scale-asian-debut-in-december-2026/",
+      "libelle": "Office du tourisme de Thaïlande (TAT) : « TAT announces Tomorrowland Thailand full-scale Asian debut in December 2026 », 27/02/2026",
+      "consulteLe": "2026-12-02",
+      "officielle": true
+     }
+    },
+    {
+     "libelle": "Navettes",
+     "valeur": "Des navettes dédiées entre les hôtels et le site du festival sont prévues dans les offres d'hôtel (« dedicated shuttle transfers between hotels and the festival site »).",
+     "source": {
+      "lien": "https://www.tatnews.org/2026/02/tat-announces-tomorrowland-thailand-full-scale-asian-debut-in-december-2026/",
+      "libelle": "Office du tourisme de Thaïlande (TAT) : « TAT announces Tomorrowland Thailand full-scale Asian debut in December 2026 », 27/02/2026",
+      "consulteLe": "2026-12-02",
+      "officielle": true
+     }
+    },
+    {
+     "libelle": "Vente",
+     "valeur": "Offres d'hôtel en vente le 28 février 2026 à 16:00 et billets le 7 mars 2026 à 16:00 (heure de Thaïlande).",
+     "source": {
+      "lien": "https://www.tatnews.org/2026/02/tat-announces-tomorrowland-thailand-full-scale-asian-debut-in-december-2026/",
+      "libelle": "Office du tourisme de Thaïlande (TAT) : « TAT announces Tomorrowland Thailand full-scale Asian debut in December 2026 », 27/02/2026",
+      "consulteLe": "2026-12-02",
+      "officielle": true
+     }
+    }
+   ],
+   "aVerifier": [
+    "Circulation, routes fermées et affluence autour de Pattaya et de Wisdom Valley pendant ces trois jours : la page lue n'en parle pas.",
+    "Disponibilité des billets et des hôtels : la page date de février 2026.",
+    "Effet sur les prix et la disponibilité des hôtels, des taxis et des applications de transport ces jours-là : non lu."
+   ],
+   "liens": [
+    {
+     "lien": "https://www.tatnews.org/2026/02/tat-announces-tomorrowland-thailand-full-scale-asian-debut-in-december-2026/",
+     "libelle": "Office du tourisme de Thaïlande (TAT) : « TAT announces Tomorrowland Thailand full-scale Asian debut in December 2026 », 27/02/2026",
+     "consulteLe": "2026-12-02",
+     "officielle": true
+    }
+   ],
+   "verifieLe": "2026-12-02",
+   "notes": "Édition 2026 seulement."
   }
  ]
 }

@@ -299,7 +299,11 @@ export function Planning(props: { jourInitial?: string }) {
         aria-live="polite"
         onTouchStart={(ev: TouchEvent) => {
           const t = ev.touches[0];
-          toucher.current = t ? { x: t.clientX, y: t.clientY } : null;
+          // Un geste qui commence sur une bande à faire défiler (envies de « Proposer », puces…), sur la carte d'idée ou dans un champ
+          // sert à cette bande, pas à changer de jour
+          const cible = ev.target instanceof Element ? ev.target : null;
+          const reserve = cible?.closest('.defilant, .proposer, input, textarea, select, [data-sans-glisse]') ?? null;
+          toucher.current = t && !reserve ? { x: t.clientX, y: t.clientY } : null;
         }}
         onTouchEnd={(ev: TouchEvent) => {
           const debut = toucher.current;

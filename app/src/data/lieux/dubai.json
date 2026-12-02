@@ -6032,6 +6032,843 @@
       "lienOfficiel": "https://www.marriott.com/en-us/hotels/dxbhr-dubai-marriott-harbour-hotel-and-suites/overview/",
       "verifieLe": "2026-11-22",
       "notes": "Forfait de 3 heures. Le guide annonce « 1 acheté, 1 offert » sur la formule soft avec l'appli More Cravings, et +100 AED pour passer à la formule house. Position et adresse : fiche Google Maps (Dubai Marriott Harbour Hotel & Suites) ; ce sont celles du lieu, pas du brunch (source secondaire)."
+    },
+    {
+      "zone": "Dubaï",
+      "fuseau": "Asia/Dubai",
+      "quartier": "Madinat Jumeirah (Fort Island)",
+      "adresse": "Madinat Jumeirah Fort Island, Dubaï",
+      "gps": {
+        "lat": 25.1334241,
+        "lng": 55.1857858,
+        "source": {
+          "lien": "https://www.openstreetmap.org/way/202638341",
+          "libelle": "OpenStreetMap (Souk Madinat Jumeirah, tout près de Fort Island)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "famille",
+        "marches"
+      ],
+      "etiquettes": [
+        "marché de Noël",
+        "festif",
+        "abra",
+        "gratuit",
+        "soir"
+      ],
+      "incontournable": null,
+      "description": "Marché festif du 4 au 27 décembre 2026 : stands, plats de saison, sapin de 36 pieds avec spectacles son et lumière, abras décorés sur les canaux, petit train, carrousel vénitien, saut à l'élastique, groupe en direct, maisons en pain d'épice.",
+      "duree": null,
+      "prix": {
+        "min": 0,
+        "max": 0,
+        "devise": "AED",
+        "note": "Entrée gratuite, « first come, first served ». Les manèges, plats et achats ne sont pas détaillés par la page (à vérifier).",
+        "source": {
+          "lien": "https://www.jumeirah.com/en/stay/dubai/madinat-jumeirah/experiences/madinat-jumeirah-festive-market",
+          "libelle": "Jumeirah : page « Madinat Jumeirah Festive Market »",
+          "consulteLe": "2026-12-02",
+          "officielle": true
+        }
+      },
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "15:00",
+              "ferme": ""
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "15:00",
+              "ferme": ""
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "15:00",
+              "ferme": ""
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "15:00",
+              "ferme": ""
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "12:00",
+              "ferme": ""
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "12:00",
+              "ferme": ""
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "12:00",
+              "ferme": ""
+            }
+          ]
+        },
+        "fermetures": [
+          {
+            "du": "2026-01-01",
+            "au": "2026-12-03",
+            "motif": "avant le début du marché (04/12/2026)"
+          },
+          {
+            "du": "2026-12-28",
+            "au": "2027-12-31",
+            "motif": "après la fin du marché (27/12/2026)"
+          }
+        ],
+        "derniereEntree": "",
+        "note": "Du lundi au jeudi à partir de 15:00 « till late » ; du vendredi au dimanche à partir de 12:00 « till late ». La page officielle ne donne pas l'heure de fermeture : elle reste « non précisée ».",
+        "source": {
+          "lien": "https://www.jumeirah.com/en/stay/dubai/madinat-jumeirah/experiences/madinat-jumeirah-festive-market",
+          "libelle": "Jumeirah : page « Madinat Jumeirah Festive Market »",
+          "consulteLe": "2026-12-02",
+          "officielle": true
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "",
+      "public": null,
+      "attention": [],
+      "acces": [
+        {
+          "modes": [
+            "taxi"
+          ],
+          "texte": "Le parking est limité : la page conseille le taxi. Deux parkings payants : celui du centre de conférences de Madinat Jumeirah et celui du Souk Madinat Jumeirah.",
+          "source": {
+            "lien": "https://www.jumeirah.com/en/stay/dubai/madinat-jumeirah/experiences/madinat-jumeirah-festive-market",
+            "libelle": "Jumeirah : page « Madinat Jumeirah Festive Market »",
+            "consulteLe": "2026-12-02",
+            "officielle": true
+          }
+        }
+      ],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Dernier jour : 27/12/2026. La position GPS est celle du Souk Madinat Jumeirah, voisin de Fort Island.",
+      "id": "dxb-marche-festif-madinat-jumeirah-2026",
+      "nom": "Marché festif de Madinat Jumeirah (04/12 au 27/12/2026)"
+    },
+    {
+      "zone": "Dubaï",
+      "fuseau": "Asia/Dubai",
+      "quartier": "Toute la ville",
+      "adresse": "Dans toute la ville de Dubaï",
+      "gps": null,
+      "categories": [
+        "famille",
+        "marches"
+      ],
+      "etiquettes": [
+        "festival",
+        "shopping",
+        "concerts",
+        "soir"
+      ],
+      "incontournable": null,
+      "description": "32e édition du festival de shopping de Dubaï, du 4 décembre 2026 au 17 janvier 2027 (communiqué de Dubai Festivals and Retail Establishment) : soirées « DSF Nights » avec concerts, séances de Just Dance et spectacles pour enfants, spectacle de lumière, offres dans les centres commerciaux. Le programme complet devait être annoncé « in the coming month » (communiqué).",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "animation",
+        "jours": {},
+        "fermetures": [
+          {
+            "du": "2026-01-01",
+            "au": "2026-12-03",
+            "motif": "avant le début du festival (04/12/2026)"
+          },
+          {
+            "du": "2027-01-18",
+            "au": "2027-12-31",
+            "motif": "après la fin du festival (17/01/2027)"
+          }
+        ],
+        "derniereEntree": "",
+        "note": "La page de Visit Dubai donne seulement les dates : « from 4 December - 17 January ». Horaires et lieux des animations : à vérifier.",
+        "source": {
+          "lien": "https://www.visitdubai.com/en/dubai-shopping-festival-2027",
+          "libelle": "Visit Dubai (office du tourisme du gouvernement de Dubaï) : Dubai Shopping Festival",
+          "consulteLe": "2026-12-02",
+          "officielle": true
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "",
+      "public": {
+        "texte": "Communiqué de lancement : « etisalat DSF Nights, DSF x Hatta Wadi Hub, DSF Auto Season, and etisalat MOTB », et une nouvelle « etisalat Beach Canteen at Sunset Beach ».",
+        "source": {
+          "lien": "https://www.zawya.com/en/press-release/government-news/citywide-dubai-shopping-festival-returns-with-most-action-packed-season-yet-1650724",
+          "libelle": "Zawya : communiqué de Dubai Festivals and Retail Establishment, 32e Dubai Shopping Festival (4 décembre 2026 au 17 janvier 2027)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Pas de position unique : le festival est dans toute la ville. Prix des animations non lus : à vérifier sur le site officiel du festival.",
+      "id": "dxb-dubai-shopping-festival-2026",
+      "nom": "Dubai Shopping Festival (04/12/2026 au 17/01/2027)"
+    },
+    {
+      "zone": "Dubaï",
+      "fuseau": "Asia/Dubai",
+      "quartier": "Oud Metha",
+      "adresse": "Oud Metha Road, Dubaï",
+      "gps": {
+        "lat": 25.22876,
+        "lng": 55.3192275,
+        "source": {
+          "lien": "https://www.openstreetmap.org/relation/5749027",
+          "libelle": "OpenStreetMap (Wafi Mall)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "famille",
+        "marches"
+      ],
+      "etiquettes": [
+        "Père Noël",
+        "marché de Noël",
+        "enfants",
+        "centre commercial"
+      ],
+      "incontournable": null,
+      "description": "Au centre commercial Wafi City, du 6 au 24 décembre 2026 : rencontre avec le Père Noël (premier arrivé, premier servi), activités gratuites autour du grand sapin et marché de cadeaux au rez-de-chaussée.",
+      "duree": null,
+      "prix": {
+        "min": 0,
+        "max": 0,
+        "devise": "AED",
+        "note": "Les activités gratuites (ateliers, jeux de kermesse, photos, contes avec Mme Noël, parcours « Toy Trail » et lettre au Père Noël pour les 5 à 12 ans) ne demandent pas de livret. Option payante : livret « Père Noël » 100 AED (85 AED si préinscrit ou membre Wafi Rewards) : visite du Père Noël pour une famille de 5 au plus, un jouet, une photo imprimée, un chocolat chaud et des offres dans les boutiques ; un livret par enfant si chacun veut un jouet ; les parents entrent gratuitement ; gratuit pour les personnes en situation de handicap.",
+        "source": {
+          "lien": "https://www.wafi.com/festive-memories-at-wafi-city/",
+          "libelle": "Wafi City : page « Festive Memories at Wafi City »",
+          "consulteLe": "2026-12-02",
+          "officielle": true
+        }
+      },
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "08:30",
+              "ferme": "21:30"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "08:30",
+              "ferme": "21:30"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "08:30",
+              "ferme": "21:30"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "08:30",
+              "ferme": "21:30"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "08:30",
+              "ferme": "21:30"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "08:30",
+              "ferme": "21:30"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "08:30",
+              "ferme": "21:30"
+            }
+          ]
+        },
+        "fermetures": [
+          {
+            "du": "2026-01-01",
+            "au": "2026-12-05",
+            "motif": "avant le début de la fête (06/12/2026)"
+          },
+          {
+            "du": "2026-12-25",
+            "au": "2027-12-31",
+            "motif": "après la fin de la fête (24/12/2026)"
+          }
+        ],
+        "derniereEntree": "",
+        "note": "Centre commercial et Père Noël : le 6 décembre de 10:00 à 21:30, puis du 7 au 24 décembre de 8:30 à 21:30. Marché de cadeaux (rez-de-chaussée) : tous les jours de 10:00 à 22:00. Les livrets sont vendus sur place et peuvent fermer dès 19:00. Horaires habituels du centre : dimanche à jeudi 10:00-22:00, vendredi et samedi 10:00-minuit.",
+        "source": {
+          "lien": "https://www.wafi.com/festive-memories-at-wafi-city/",
+          "libelle": "Wafi City : page « Festive Memories at Wafi City »",
+          "consulteLe": "2026-12-02",
+          "officielle": true
+        }
+      },
+      "reservation": {
+        "necessaire": false,
+        "lien": "https://www.wafi.com/festive-memories-at-wafi-city/",
+        "note": "« There is no advance booking or reserved time slot ». La préinscription donne seulement le prix réduit et ne réserve pas de place ; livrets vendus sur place, dans la limite des places.",
+        "source": {
+          "lien": "https://www.wafi.com/festive-memories-at-wafi-city/",
+          "libelle": "Wafi City : page « Festive Memories at Wafi City »",
+          "consulteLe": "2026-12-02",
+          "officielle": true
+        }
+      },
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Parcours « Toy Trail » (5 à 12 ans, dix autocollants à trouver dans le souk Khan Murjan et le centre) et lettre au Père Noël (5 à 12 ans). Le programme des animations est publié sur les réseaux sociaux de Wafi City.",
+        "source": {
+          "lien": "https://www.wafi.com/festive-memories-at-wafi-city/",
+          "libelle": "Wafi City : page « Festive Memories at Wafi City »",
+          "consulteLe": "2026-12-02",
+          "officielle": true
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://www.wafi.com/festive-memories-at-wafi-city/",
+      "verifieLe": "2026-12-02",
+      "notes": "Tirage au sort de 20 000 AED de bons d'achat le 30/12/2026 (hors voyage).",
+      "id": "dxb-wafi-festive-memories-2026",
+      "nom": "Wafi City : Père Noël et marché de cadeaux (06/12 au 24/12/2026)"
+    },
+    {
+      "zone": "Dubaï",
+      "fuseau": "Asia/Dubai",
+      "quartier": "Au bout de la crique de Dubaï (Ras Al Khor)",
+      "adresse": "Ras Al Khor Wildlife Sanctuary, Dubaï (repères Makani des observatoires : flamants 29772 87328, lagune 30487 87923)",
+      "gps": {
+        "lat": 25.1917984,
+        "lng": 55.3220824,
+        "source": {
+          "lien": "https://www.openstreetmap.org/node/5109710124",
+          "libelle": "OpenStreetMap (Ras Al Khor Wildlife Sanctuary (attraction))",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "nature"
+      ],
+      "etiquettes": [
+        "flamants roses",
+        "observatoire",
+        "calme",
+        "gratuit",
+        "oiseaux"
+      ],
+      "incontournable": null,
+      "description": "Zone humide protégée d'environ 6,2 km² à l'extrémité de la crique de Dubaï. Des observatoires (« hides ») permettent de voir des flamants roses ; l'hiver, d'octobre à mars, est la saison de visite.",
+      "duree": null,
+      "prix": {
+        "min": 0,
+        "max": 0,
+        "devise": "AED",
+        "note": "« Access to the public observation hides is free » (Emaar).",
+        "source": {
+          "lien": "https://www.emaar.com/en/blog/flamingo-season-ras-al-khor-dubai-creek-harbour",
+          "libelle": "Emaar (promoteur immobilier), blog sur la saison des flamants roses, 23/10/2026",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "07:30",
+              "ferme": "17:30"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "07:30",
+              "ferme": "17:30"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "07:30",
+              "ferme": "17:30"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "07:30",
+              "ferme": "17:30"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Emaar (octobre 2026) : en hiver, d'octobre à mars, de 7:30 à 17:30 ; en été de 6:00 à 18:00 ; sans détail par jour. Un communiqué de Dubai Municipality de décembre 2020 donnait « 7.30 am to 5.30 pm, Sundays to Thursdays », vendredi et samedi fermés. Les sources ne s'accordent pas sur la fin de semaine : vendredi, samedi et dimanche restent « à vérifier ».",
+        "source": {
+          "lien": "https://www.emaar.com/en/blog/flamingo-season-ras-al-khor-dubai-creek-harbour",
+          "libelle": "Emaar (promoteur immobilier), blog sur la saison des flamants roses, 23/10/2026",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "reservation": {
+        "necessaire": false,
+        "lien": "https://www.dm.gov.ae/dubai-protected-areas/book-a-visit/",
+        "note": "Dubai Municipality : les familles et les particuliers viennent sans réserver pendant les heures d'ouverture, avec une inscription sur place (« Walk-in Registration is required »). Réservation obligatoire pour les écoles et les agences.",
+        "source": {
+          "lien": "https://www.dm.gov.ae/dubai-protected-areas/book-a-visit/",
+          "libelle": "Dubai Municipality : réserves protégées de Dubaï, « Book a visit »",
+          "consulteLe": "2026-12-02",
+          "officielle": true
+        }
+      },
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": {
+        "texte": "Emaar : arriver tôt pour plus de calme ; dans les observatoires, rester silencieux et ne pas apporter nourriture, boissons ni animaux.",
+        "source": {
+          "lien": "https://www.emaar.com/en/blog/flamingo-season-ras-al-khor-dubai-creek-harbour",
+          "libelle": "Emaar (promoteur immobilier), blog sur la saison des flamants roses, 23/10/2026",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://www.dm.gov.ae/dubai-protected-areas/book-a-visit/",
+      "verifieLe": "2026-12-02",
+      "notes": "Dubai Municipality indique que l'observatoire des mangroves (Mangrove Hide) est « temporarily closed » ; l'observatoire des flamants roses est annoncé ouvert « all year round ».",
+      "id": "dxb-ras-al-khor-flamants",
+      "nom": "Réserve de Ras Al Khor : observatoire des flamants roses"
+    },
+    {
+      "zone": "Dubaï",
+      "fuseau": "Asia/Dubai",
+      "quartier": "Réserve de conservation Al Marmoom (désert)",
+      "adresse": "Al Qudra Lakes, Dubaï (à l'écart de la ville, dans le désert)",
+      "gps": {
+        "lat": 24.8366703,
+        "lng": 55.3698448,
+        "source": {
+          "lien": "https://www.openstreetmap.org/node/4511030189",
+          "libelle": "OpenStreetMap (Al Qudra Lakes (attraction))",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "nature",
+        "promenades"
+      ],
+      "etiquettes": [
+        "lacs",
+        "désert",
+        "calme",
+        "oiseaux"
+      ],
+      "incontournable": null,
+      "description": "Lacs artificiels dans le désert, décrits par le blog de Marriott comme « serene » et par Platinum List comme « a peaceful escape from the city ».",
+      "duree": null,
+      "prix": null,
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": {
+        "texte": "Dubai Municipality (page sur les réserves protégées, à propos des lacs de Marmoom) : « Tourists and families can visit the lakes throughout the year for leisure and recreation ».",
+        "source": {
+          "lien": "https://www.dm.gov.ae/dubai-protected-areas/book-a-visit/",
+          "libelle": "Dubai Municipality : réserves protégées de Dubaï, « Book a visit »",
+          "consulteLe": "2026-12-02",
+          "officielle": true
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Horaires, prix et accès : non lus, à vérifier. Il faut une voiture ou un taxi (le lieu est hors de la ville).",
+      "id": "dxb-al-qudra-lakes",
+      "nom": "Lacs Al Qudra"
+    },
+    {
+      "zone": "Dubaï",
+      "fuseau": "Asia/Dubai",
+      "quartier": "Al Quoz",
+      "adresse": "Alserkal Avenue, Al Quoz, Dubaï",
+      "gps": {
+        "lat": 25.1418676,
+        "lng": 55.2255782,
+        "source": {
+          "lien": "https://www.openstreetmap.org/way/634289883",
+          "libelle": "OpenStreetMap (Alserkal Avenue)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "culture",
+        "spots"
+      ],
+      "etiquettes": [
+        "galeries",
+        "art",
+        "cinéma",
+        "cafés"
+      ],
+      "incontournable": null,
+      "description": "Quartier d'anciens entrepôts occupé par des galeries d'art et des cinémas, cité par Platinum List parmi les « hidden gems » de Dubaï.",
+      "duree": null,
+      "prix": null,
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "mixte",
+      "public": {
+        "texte": "Platinum List : « art, galleries, cinemas » à Al Quoz.",
+        "source": {
+          "lien": "https://platinumlist.net/guide/best-hidden-gems-in-dubai/",
+          "libelle": "Platinum List (guide d'une billetterie), mis à jour le 24/12/2024",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Horaires, entrée et programme : non lus (le site officiel est resté introuvable à la lecture), à vérifier.",
+      "id": "dxb-alserkal-avenue",
+      "nom": "Alserkal Avenue"
+    },
+    {
+      "zone": "Dubaï",
+      "fuseau": "Asia/Dubai",
+      "quartier": "Quartier historique Al Fahidi",
+      "adresse": "Quartier historique Al Fahidi, Bur Dubaï",
+      "gps": {
+        "lat": 25.2637077,
+        "lng": 55.3000981,
+        "source": {
+          "lien": "https://www.openstreetmap.org/node/5334433325",
+          "libelle": "OpenStreetMap (Coffee Museum)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "culture"
+      ],
+      "etiquettes": [
+        "café",
+        "histoire",
+        "dégustation",
+        "Al Fahidi"
+      ],
+      "incontournable": null,
+      "description": "Petit musée sur l'histoire du café avec dégustation, dans le quartier historique d'Al Fahidi (Platinum List).",
+      "duree": null,
+      "prix": null,
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Platinum List : « coffee history and tasting ».",
+        "source": {
+          "lien": "https://platinumlist.net/guide/best-hidden-gems-in-dubai/",
+          "libelle": "Platinum List (guide d'une billetterie), mis à jour le 24/12/2024",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Horaires et prix : non lus, à vérifier.",
+      "id": "dxb-musee-du-cafe",
+      "nom": "Musée du café de Dubaï (Al Fahidi)"
+    },
+    {
+      "zone": "Dubaï",
+      "fuseau": "Asia/Dubai",
+      "quartier": "Quartier historique Al Fahidi",
+      "adresse": "Quartier historique Al Fahidi, Bur Dubaï",
+      "gps": {
+        "lat": 25.2641163,
+        "lng": 55.2996612,
+        "source": {
+          "lien": "https://www.openstreetmap.org/node/5154973021",
+          "libelle": "OpenStreetMap (XVA Art Hotel)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "culture",
+        "bien-etre"
+      ],
+      "etiquettes": [
+        "galerie",
+        "café",
+        "cour",
+        "calme"
+      ],
+      "incontournable": null,
+      "description": "Petit hôtel-galerie d'art avec un café dans une cour, décrit par Platinum List comme « a quiet retreat » dans Al Fahidi.",
+      "duree": null,
+      "prix": null,
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "mixte",
+      "public": {
+        "texte": "Platinum List : boutique-hôtel, galerie d'art, café dans la cour.",
+        "source": {
+          "lien": "https://platinumlist.net/guide/best-hidden-gems-in-dubai/",
+          "libelle": "Platinum List (guide d'une billetterie), mis à jour le 24/12/2024",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Horaires et prix du café : non lus, à vérifier.",
+      "id": "dxb-xva-art-hotel",
+      "nom": "XVA Art Hotel : galerie et café-cour"
+    },
+    {
+      "zone": "Dubaï",
+      "fuseau": "Asia/Dubai",
+      "quartier": "Jumeirah",
+      "adresse": "Jumeirah Fishing Harbour, Jumeirah, Dubaï",
+      "gps": {
+        "lat": 25.2102772,
+        "lng": 55.2444751,
+        "source": {
+          "lien": "https://www.openstreetmap.org/node/1619099753",
+          "libelle": "OpenStreetMap (Jumeirah Fishing Harbour)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "promenades",
+        "spots"
+      ],
+      "etiquettes": [
+        "port",
+        "calme",
+        "bord de mer"
+      ],
+      "incontournable": null,
+      "description": "Platinum List : « a quieter alternative to the bustling Marina » ; le blog de Marriott le range parmi les endroits calmes de la côte de Jumeirah.",
+      "duree": null,
+      "prix": null,
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": {
+        "texte": "Platinum List : port de pêche plus calme que la Marina.",
+        "source": {
+          "lien": "https://platinumlist.net/guide/best-hidden-gems-in-dubai/",
+          "libelle": "Platinum List (guide d'une billetterie), mis à jour le 24/12/2024",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Horaires et accès : non lus, à vérifier.",
+      "id": "dxb-port-de-peche-jumeirah",
+      "nom": "Port de pêche de Jumeirah"
+    },
+    {
+      "zone": "Dubaï",
+      "fuseau": "Asia/Dubai",
+      "quartier": "Umm Hurair",
+      "adresse": "Dubai Creek Park, Umm Hurair, Dubaï",
+      "gps": {
+        "lat": 25.24085,
+        "lng": 55.325918,
+        "source": {
+          "lien": "https://www.openstreetmap.org/way/21081900",
+          "libelle": "OpenStreetMap (Dubai Creek Park)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "nature",
+        "promenades",
+        "famille"
+      ],
+      "etiquettes": [
+        "parc",
+        "calme",
+        "crique"
+      ],
+      "incontournable": null,
+      "description": "Grand parc au bord de la crique, décrit par le blog de Marriott comme offrant « plenty of peace and quiet ».",
+      "duree": null,
+      "prix": null,
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": {
+        "texte": "Blog de Marriott : parc calme au bord de la crique de Dubaï.",
+        "source": {
+          "lien": "https://traveler.marriott.com/dubai/quiet-spots-dubai-parks/",
+          "libelle": "Marriott Bonvoy Traveler (blog d'une chaîne d'hôtels) : endroits calmes de Dubaï",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Horaires et prix d'entrée : non lus, à vérifier.",
+      "id": "dxb-parc-de-la-crique",
+      "nom": "Parc de la crique de Dubaï (Dubai Creek Park)"
+    },
+    {
+      "zone": "Dubaï",
+      "fuseau": "Asia/Dubai",
+      "quartier": "Al Sufouh",
+      "adresse": "Al Sufouh Beach, Dubaï",
+      "gps": {
+        "lat": 25.1174582,
+        "lng": 55.167708,
+        "source": {
+          "lien": "https://www.openstreetmap.org/way/337780860",
+          "libelle": "OpenStreetMap (Al Sufouh Beach)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "plages",
+        "nature"
+      ],
+      "etiquettes": [
+        "plage",
+        "calme",
+        "non aménagée"
+      ],
+      "incontournable": null,
+      "description": "Platinum List : « Secret Beach (Al Sufouh Beach) », une portion de côte non aménagée (« undeveloped stretch of coastline ») et calme.",
+      "duree": null,
+      "prix": null,
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": {
+        "texte": "Platinum List : côte non aménagée à Al Sufouh.",
+        "source": {
+          "lien": "https://platinumlist.net/guide/best-hidden-gems-in-dubai/",
+          "libelle": "Platinum List (guide d'une billetterie), mis à jour le 24/12/2024",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Accès, équipements et baignade : non précisés, à vérifier sur place.",
+      "id": "dxb-plage-secrete-al-sufouh",
+      "nom": "Plage « secrète » d'Al Sufouh"
+    },
+    {
+      "zone": "Dubaï",
+      "fuseau": "Asia/Dubai",
+      "quartier": "Jumeirah",
+      "adresse": "Jumeirah Archaeological Site, Jumeirah 2, Dubaï",
+      "gps": {
+        "lat": 25.1965968,
+        "lng": 55.2415884,
+        "source": {
+          "lien": "https://www.openstreetmap.org/way/468287548",
+          "libelle": "OpenStreetMap (Jumeirah Archaeological Site)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "culture"
+      ],
+      "etiquettes": [
+        "ruines",
+        "histoire",
+        "calme"
+      ],
+      "incontournable": null,
+      "description": "Ruines de l'époque abbasside, plutôt petites (« relatively small » selon Platinum List).",
+      "duree": null,
+      "prix": null,
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": {
+        "texte": "Platinum List : ruines abbassides.",
+        "source": {
+          "lien": "https://platinumlist.net/guide/best-hidden-gems-in-dubai/",
+          "libelle": "Platinum List (guide d'une billetterie), mis à jour le 24/12/2024",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Horaires et entrée : non lus, à vérifier.",
+      "id": "dxb-site-archeologique-jumeirah",
+      "nom": "Site archéologique de Jumeirah"
     }
   ]
 }

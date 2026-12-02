@@ -7,7 +7,7 @@ import { JOURS_SEMAINE } from '../data/types.ts';
 import { libelleEuro } from '../lib/budget.ts';
 import { formatMontant } from '../lib/format.ts';
 import type { Ouverture } from '../lib/lieux.ts';
-import { jourSemaineDe } from '../lib/lieux.ts';
+import { jourSemaineDe, libellePlage } from '../lib/lieux.ts';
 import { lienSur } from '../lib/sejour.ts';
 import { totalGroupe } from '../lib/tarifs.ts';
 import { formatDateIso, formatDureeMin } from '../lib/temps.ts';
@@ -78,7 +78,7 @@ export function TableauHoraires(props: { h: HorairesLieu; jourMis?: string }) {
             return (
               <tr key={j} class={j === aujourdhui ? 'jour-choisi' : ''}>
                 <th scope="row">{j}</th>
-                <td>{v === undefined ? <span class="attention-texte">à vérifier</span> : v === 'ferme' ? 'fermé' : v.map((p) => `${p.ouvre}–${p.ferme}`).join(', ')}</td>
+                <td>{v === undefined ? <span class="attention-texte">à vérifier</span> : v === 'ferme' ? 'fermé' : v.map(libellePlage).join(', ')}</td>
               </tr>
             );
           })}

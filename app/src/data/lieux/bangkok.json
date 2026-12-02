@@ -7511,6 +7511,627 @@
       "lienOfficiel": "https://www.facebook.com/hoithod539/",
       "verifieLe": "2026-11-22",
       "notes": "Prix à vérifier : aucune source de prix lue. Position, adresse et horaires : fiche Google Maps (source secondaire)."
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Lumphini (One Bangkok)",
+      "adresse": "One Bangkok Park, Bangkok",
+      "gps": {
+        "lat": 13.727055,
+        "lng": 100.5472851,
+        "source": {
+          "lien": "https://www.openstreetmap.org/way/1328095238",
+          "libelle": "OpenStreetMap (One Bangkok Park)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "famille",
+        "marches"
+      ],
+      "etiquettes": [
+        "marché de Noël",
+        "parc",
+        "défilé",
+        "soir"
+      ],
+      "incontournable": null,
+      "description": "« Onederous Christmas » : marché de Noël au parc de One Bangkok du 1er au 25 décembre 2026 (un second marché à The Storeys Square du 5 décembre au 3 janvier). Défilé « Christmas Troupe » les samedis et dimanches de décembre, ainsi que les 24, 25 et 31 décembre, à 11:40, 13:00, 17:00 et 18:40 (environ 20 minutes chacun).",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "animation",
+        "jours": {},
+        "fermetures": [
+          {
+            "du": "2026-01-01",
+            "au": "2026-11-30",
+            "motif": "avant le début du marché (01/12/2026)"
+          },
+          {
+            "du": "2026-12-26",
+            "au": "2027-12-31",
+            "motif": "après la fin du marché (25/12/2026)"
+          }
+        ],
+        "derniereEntree": "",
+        "note": "Heures d'ouverture du marché non indiquées par le communiqué : à vérifier. Défilé « Christmas Troupe » : 11:40-12:00, 13:00-13:20, 17:00-17:20 et 18:40-19:00, les samedis et dimanches de décembre.",
+        "source": {
+          "lien": "https://www.nationthailand.com/pr-news/40073448",
+          "libelle": "The Nation Thailand (rubrique communiqués) : communiqué de One Bangkok « Onederous Christmas 2026 », 13/11/2026",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Dans la même programmation : « Melodies of Christmas » le 25/12 à 18:30, « Rhythm in the Park » du 21 au 29/12 (après le séjour à Bangkok) et un compte à rebours le 31/12. Prix d'entrée non indiqués : à vérifier.",
+      "id": "bkk-marche-de-noel-one-bangkok-2026",
+      "nom": "Marché de Noël de One Bangkok (01/12 au 25/12/2026)"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Lumphini (One Bangkok)",
+      "adresse": "One Bangkok Park, Bangkok",
+      "gps": {
+        "lat": 13.727055,
+        "lng": 100.5472851,
+        "source": {
+          "lien": "https://www.openstreetmap.org/way/1328095238",
+          "libelle": "OpenStreetMap (One Bangkok Park)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "nocturne",
+        "famille"
+      ],
+      "etiquettes": [
+        "jazz",
+        "concert",
+        "parc",
+        "soir"
+      ],
+      "incontournable": null,
+      "description": "Concerts de jazz au parc de One Bangkok du jeudi au dimanche de 18:00 à 22:00, du 19 novembre au 13 décembre 2026 (communiqué de One Bangkok).",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "jeudi": [
+            {
+              "ouvre": "18:00",
+              "ferme": "22:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "18:00",
+              "ferme": "22:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "18:00",
+              "ferme": "22:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "18:00",
+              "ferme": "22:00"
+            }
+          ],
+          "lundi": "ferme",
+          "mardi": "ferme",
+          "mercredi": "ferme"
+        },
+        "fermetures": [
+          {
+            "du": "2026-01-01",
+            "au": "2026-11-18",
+            "motif": "avant le début des concerts (19/11/2026)"
+          },
+          {
+            "du": "2026-12-14",
+            "au": "2027-12-31",
+            "motif": "après le dernier concert (13/12/2026)"
+          }
+        ],
+        "derniereEntree": "",
+        "note": "Du jeudi au dimanche de 18:00 à 22:00, du 19/11 au 13/12/2026.",
+        "source": {
+          "lien": "https://www.nationthailand.com/pr-news/40073448",
+          "libelle": "The Nation Thailand (rubrique communiqués) : communiqué de One Bangkok « Onederous Christmas 2026 », 13/11/2026",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Prix d'entrée non indiqués : à vérifier. Pendant le séjour à Bangkok (06 au 09/12), seul le dimanche 06/12 tombe un soir de concert.",
+      "id": "bkk-jazz-in-the-park-one-bangkok-2026",
+      "nom": "Jazz in the Park, One Bangkok (jusqu'au 13/12/2026)"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Bang Rak (Surawong)",
+      "adresse": "195 Surawong Road, Suriyawongse, Bangrak, Bangkok 10500",
+      "gps": {
+        "lat": 13.7271053,
+        "lng": 100.5229655,
+        "source": {
+          "lien": "https://www.openstreetmap.org/way/231405191",
+          "libelle": "OpenStreetMap (Neilson Hays Library)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "culture",
+        "bien-etre"
+      ],
+      "etiquettes": [
+        "bibliothèque",
+        "jardin",
+        "café",
+        "calme",
+        "enfants"
+      ],
+      "incontournable": null,
+      "description": "Bibliothèque anglophone historique, « an oasis for readers, families, and the community since 1869 » (site officiel), avec un café-jardin (Time Out, mars 2026).",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "mardi": [
+            {
+              "ouvre": "09:30",
+              "ferme": "17:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "09:30",
+              "ferme": "17:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "09:30",
+              "ferme": "17:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "09:30",
+              "ferme": "17:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "09:30",
+              "ferme": "17:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "09:30",
+              "ferme": "17:00"
+            }
+          ],
+          "lundi": "ferme"
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Site officiel : « Tuesday to Sunday, 9:30 AM - 5:00 PM », fermé le lundi. Time Out (mars 2026) écrit « Open daily 9am-6pm » : les deux sources se contredisent, la source officielle est retenue. Les heures du café ne sont pas indiquées.",
+        "source": {
+          "lien": "https://www.neilsonhayslibrary.org/contact",
+          "libelle": "Neilson Hays Library (site officiel) : page « Visit »",
+          "consulteLe": "2026-12-02",
+          "officielle": true
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Le site officiel annonce des lectures pour tout-petits, des programmes de lecture en famille et des ateliers de bricolage.",
+        "source": {
+          "lien": "https://www.neilsonhayslibrary.org",
+          "libelle": "Neilson Hays Library (site officiel)",
+          "consulteLe": "2026-12-02",
+          "officielle": true
+        }
+      },
+      "attention": [],
+      "acces": [
+        {
+          "modes": [
+            "metro"
+          ],
+          "texte": "Site officiel : BTS Saladaeng ou Chong Nonsi, MRT Silom ou Sam Yan. Stationnement limité ; un garage voisin (175/177 Surawong Road) coûte 30 THB de l'heure.",
+          "source": {
+            "lien": "https://www.neilsonhayslibrary.org/contact",
+            "libelle": "Neilson Hays Library (site officiel) : page « Visit »",
+            "consulteLe": "2026-12-02",
+            "officielle": true
+          }
+        }
+      ],
+      "lienOfficiel": "https://www.neilsonhayslibrary.org",
+      "verifieLe": "2026-12-02",
+      "notes": "Tarif de la visite d'un jour : non indiqué (Time Out : « Day visitor and membership access available »). Time Out orthographie « Nielson ».",
+      "id": "bkk-neilson-hays-library",
+      "nom": "Neilson Hays Library (bibliothèque et café-jardin)"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Pathumwan (près de National Stadium)",
+      "adresse": "Henry B. Thompson Building (4e étage), Soi Kasemsan 2, Bangkok",
+      "gps": {
+        "lat": 13.7488692,
+        "lng": 100.5281486,
+        "source": {
+          "lien": "https://www.openstreetmap.org/node/6515004824",
+          "libelle": "OpenStreetMap (William Warren Library)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "culture",
+        "bien-etre"
+      ],
+      "etiquettes": [
+        "bibliothèque",
+        "climatisé",
+        "calme",
+        "Wi-Fi gratuit"
+      ],
+      "incontournable": null,
+      "description": "Bibliothèque au dernier étage d'un bâtiment près de la station BTS National Stadium, décrite comme « a quiet retreat for travelers » : calme, climatisée, Wi-Fi gratuit, seule l'eau est servie, nourriture et boissons interdites.",
+      "duree": null,
+      "prix": null,
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Article de 2013 : « food and drinks prohibited », « the only refreshment served here is water », « the Wi-Fi is free ».",
+        "source": {
+          "lien": "https://www.coconuts.co/bangkok/food-drink/indoor-voices-william-warren-library-offers-urban-retreat",
+          "libelle": "Coconuts Bangkok (presse), article du 09/04/2013",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "SOURCE ANCIENNE (2013) : horaires (alors « Tuesday – Saturday, 9am – 5pm »), conditions d'entrée et même ouverture à confirmer avant d'y aller (tél. donné alors : 02-612-6741).",
+      "id": "bkk-william-warren-library",
+      "nom": "William Warren Library (bibliothèque climatisée)"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Pont Phra Pok Klao (Rattanakosin / Khlong San)",
+      "adresse": "Pont Phra Pok Klao, Bangkok",
+      "gps": {
+        "lat": 13.7389727,
+        "lng": 100.4984969,
+        "source": {
+          "lien": "https://www.openstreetmap.org/way/820534940",
+          "libelle": "OpenStreetMap (Chao Phraya Sky Park)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "promenades",
+        "spots"
+      ],
+      "etiquettes": [
+        "fleuve",
+        "passerelle",
+        "vue",
+        "coucher de soleil"
+      ],
+      "incontournable": null,
+      "description": "Passerelle surélevée d'environ 280 mètres sur le pont Phra Pok Klao, au-dessus du Chao Phraya (Time Out).",
+      "duree": null,
+      "prix": null,
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": {
+        "texte": "Time Out : « 280-metre elevated walkway on Phra Pok Klao Bridge ».",
+        "source": {
+          "lien": "https://www.timeout.com/bangkok/things-to-do/hidden-spots-in-bangkok-only-locals-know",
+          "libelle": "Time Out Bangkok (presse, article commandité), 01/08/2025",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Horaires et entrée : non indiqués, à vérifier. Article commandité.",
+      "id": "bkk-chao-phraya-sky-park",
+      "nom": "Chao Phraya Sky Park (passerelle suspendue)"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Bang Phlat",
+      "adresse": "Sirindhorn Road, Bang Bamru, Bang Phlat, Bangkok",
+      "gps": {
+        "lat": 13.7891828,
+        "lng": 100.4702143,
+        "source": {
+          "lien": "https://www.openstreetmap.org/way/1210022607",
+          "libelle": "OpenStreetMap (Chang Chui)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "spots",
+        "marches"
+      ],
+      "etiquettes": [
+        "art",
+        "bricolage",
+        "festival",
+        "atypique"
+      ],
+      "incontournable": null,
+      "description": "Time Out : stands et œuvres d'art, « part sculpture, part park », avec des festivals.",
+      "duree": null,
+      "prix": null,
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "mixte",
+      "public": {
+        "texte": "Time Out : stands et art, lieu de festivals.",
+        "source": {
+          "lien": "https://www.timeout.com/bangkok/things-to-do/hidden-spots-in-bangkok-only-locals-know",
+          "libelle": "Time Out Bangkok (presse, article commandité), 01/08/2025",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Horaires et prix : non indiqués, à vérifier. Plus loin du centre que les autres fiches (Bang Phlat). L'adresse exacte n'est pas donnée par la source : la position vient d'OpenStreetMap.",
+      "id": "bkk-chang-chui",
+      "nom": "Chang Chui (marché-atelier d'art)"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Bangkok Noi (Siriraj)",
+      "adresse": "Soi Wang Lang 1, Siriraj, Bangkok Noi, Bangkok",
+      "gps": {
+        "lat": 13.7545101,
+        "lng": 100.4859586,
+        "source": {
+          "lien": "https://www.openstreetmap.org/relation/4051990",
+          "libelle": "OpenStreetMap (Wang Lang Market)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "marches",
+        "nourriture"
+      ],
+      "etiquettes": [
+        "marché",
+        "bord du fleuve",
+        "street food",
+        "friperie"
+      ],
+      "incontournable": null,
+      "description": "Marché au bord du fleuve : cuisine de rue et vêtements d'occasion (Time Out).",
+      "duree": null,
+      "prix": null,
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "mixte",
+      "public": {
+        "texte": "Time Out : « riverside market, street food, secondhand clothes ».",
+        "source": {
+          "lien": "https://www.timeout.com/bangkok/things-to-do/hidden-spots-in-bangkok-only-locals-know",
+          "libelle": "Time Out Bangkok (presse, article commandité), 01/08/2025",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Horaires et prix : non indiqués, à vérifier.",
+      "id": "bkk-marche-wang-lang",
+      "nom": "Marché de Wang Lang (au bord du fleuve)"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Kudi Chin (Thonburi)",
+      "adresse": "Soi Kudi Chin 1, Wat Kanlaya, Thonburi, Bangkok",
+      "gps": {
+        "lat": 13.7389448,
+        "lng": 100.4937727,
+        "source": {
+          "lien": "https://www.openstreetmap.org/way/304092134",
+          "libelle": "OpenStreetMap (Wat Santa Cruz)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "culture",
+        "promenades"
+      ],
+      "etiquettes": [
+        "ruelles",
+        "église",
+        "quartier portugais",
+        "fleuve"
+      ],
+      "incontournable": null,
+      "description": "Quartier de la communauté portugaise, au bord du fleuve : ruelles étroites (« there are no 7-Elevens here ») et église Santa Cruz, construite en 1770 (National Geographic).",
+      "duree": null,
+      "prix": null,
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "mixte",
+      "public": {
+        "texte": "National Geographic : visite du quartier en bateau électrique solaire.",
+        "source": {
+          "lien": "https://www.nationalgeographic.com/travel/article/where-to-find-the-peaceful-side-of-bangkok-thailand",
+          "libelle": "National Geographic (presse), mis à jour le 27/04/2025",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Horaires, accès à l'église et prix : non indiqués, à vérifier. Se rejoint depuis le fleuve ou la route (position d'OpenStreetMap).",
+      "id": "bkk-kudi-chin-santa-cruz",
+      "nom": "Kudi Chin : le quartier portugais et l'église Santa Cruz"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Chom Thong (Thonburi)",
+      "adresse": "Soi Rama 2 - 28 - 18, Chom Thong, Bangkok",
+      "gps": {
+        "lat": 13.6915168,
+        "lng": 100.4664538,
+        "source": {
+          "lien": "https://www.openstreetmap.org/node/9502088717",
+          "libelle": "OpenStreetMap (Poomjai Garden)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "nature",
+        "bien-etre"
+      ],
+      "etiquettes": [
+        "jardin",
+        "café",
+        "calme",
+        "atypique"
+      ],
+      "incontournable": null,
+      "description": "Jardin familial d'environ trois acres où l'on peut se perdre en paix sur des sentiers discrets (« Secret pathways allow visitors to get quietly lost »), avec le café en plein air Natura Cafe (National Geographic).",
+      "duree": null,
+      "prix": null,
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": {
+        "texte": "National Geographic : jardin familial de Thonburi, café en plein air.",
+        "source": {
+          "lien": "https://www.nationalgeographic.com/travel/article/where-to-find-the-peaceful-side-of-bangkok-thailand",
+          "libelle": "National Geographic (presse), mis à jour le 27/04/2025",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Horaires, entrée et accès : non indiqués, à vérifier. Plus loin du centre (Chom Thong).",
+      "id": "bkk-jardin-poomjai",
+      "nom": "Poomjai Garden (jardin familial de Thonburi)"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Chom Thong (Thonburi)",
+      "adresse": "Soi Ekkachai 4, Chom Thong, Bangkok",
+      "gps": {
+        "lat": 13.7024496,
+        "lng": 100.464492,
+        "source": {
+          "lien": "https://www.openstreetmap.org/way/379200814",
+          "libelle": "OpenStreetMap (Wat Ratchaorasaram)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "culture"
+      ],
+      "etiquettes": [
+        "temple",
+        "Bouddha couché",
+        "calme",
+        "atypique"
+      ],
+      "incontournable": null,
+      "description": "Temple qui « rarely makes its way onto travellers' itineraries » avec un Bouddha couché doré de 65 pieds de long (National Geographic).",
+      "duree": null,
+      "prix": null,
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "mixte",
+      "public": {
+        "texte": "National Geographic : temple des canaux de l'ouest, peu visité.",
+        "source": {
+          "lien": "https://www.nationalgeographic.com/travel/article/where-to-find-the-peaceful-side-of-bangkok-thailand",
+          "libelle": "National Geographic (presse), mis à jour le 27/04/2025",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Horaires, entrée et tenue : non indiqués, à vérifier. Comme dans tout temple : épaules et genoux couverts (usage général, pas une source).",
+      "id": "bkk-wat-ratchaorasaram",
+      "nom": "Wat Ratchaorasaram (grand Bouddha couché)"
     }
   ]
 }

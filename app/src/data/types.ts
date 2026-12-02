@@ -342,6 +342,7 @@ export const JOURS_SEMAINE = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi',
 export type JourSemaine = (typeof JOURS_SEMAINE)[number];
 
 // "ferme" plus petit que "ouvre" = fermeture après minuit ("24:00" = minuit)
+// ferme vide = la source donne l'heure d'ouverture mais pas celle de fermeture (« dès 15:00 ») : jamais une heure inventée
 export type PlageHoraire = { ouvre: string; ferme: string };
 
 export type HorairesLieu = {

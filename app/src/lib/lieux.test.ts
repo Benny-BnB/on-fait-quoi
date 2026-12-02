@@ -28,6 +28,7 @@ import {
   validerFichierLieux,
 } from './lieux.ts';
 import { instantLocal } from './temps.ts';
+import { classerSuggestions } from './suggestion.ts';
 
 const DOSSIER = new URL('../data/lieux/', import.meta.url);
 
@@ -68,7 +69,7 @@ test('chaque fait de la base a un lien https, une date de consultation et un sta
       assert.match(s.consulteLe, /^\d{4}-\d{2}-\d{2}$/);
       assert.equal(typeof s.officielle, 'boolean');
     }
-    assert.match(l.verifieLe, /^2026-1(1-(1[123]|22)|2-01)$/, `${l.nom} : date de vérification`);
+    assert.match(l.verifieLe, /^2026-1(1-(1[123]|22)|2-0[12])$/, `${l.nom} : date de vérification`);
   }
 });
 
@@ -83,8 +84,8 @@ test("la base publique ne contient aucun souhait ni note personnelle (le dépôt
 
 test("un prix de source secondaire n'est jamais présenté comme confirmé : seuls les prix officiels sont marqués vérifiés", () => {
   const officiels = base.filter((l) => l.prix?.source.officielle).map((l) => l.id);
-  // Grand Palace (site officiel), festival et spectacles (communiqué de l'Office du tourisme de Thaïlande), Thip Samai (site officiel), puis Dubaï
-  assert.deepEqual(officiels, ['bkk-grand-palace', 'bkk-vijit-chao-phraya-2026', 'bkk-vijit-drones-wat-arun', 'bkk-vijit-pont-du-memorial', 'bkk-thip-samai', 'dxb-miracle-garden', 'dxb-safari-park', 'dxb-dubai-frame', 'dxb-burj-khalifa', 'dxb-legoland', 'dxb-wild-wadi', 'dxb-garden-glow', 'dxb-dxb-winter-festival', 'dxb-brunch-noel-solara', 'dxb-brunch-noel-prime68', 'dxb-noel-kitchen6']);
+  // Grand Palace (site officiel), festival et spectacles (communiqué de l'Office du tourisme de Thaïlande), Thip Samai (site officiel), puis Dubaï (dont le marché festif de Madinat Jumeirah et Wafi City, pages officielles)
+  assert.deepEqual(officiels, ['bkk-grand-palace', 'bkk-vijit-chao-phraya-2026', 'bkk-vijit-drones-wat-arun', 'bkk-vijit-pont-du-memorial', 'bkk-thip-samai', 'dxb-miracle-garden', 'dxb-safari-park', 'dxb-dubai-frame', 'dxb-burj-khalifa', 'dxb-legoland', 'dxb-wild-wadi', 'dxb-garden-glow', 'dxb-dxb-winter-festival', 'dxb-brunch-noel-solara', 'dxb-brunch-noel-prime68', 'dxb-noel-kitchen6', 'dxb-marche-festif-madinat-jumeirah-2026', 'dxb-wafi-festive-memories-2026']);
   // un guide, un blog ou un revendeur n'est jamais déclaré officiel
   for (const l of base) if (l.prix?.source.officielle) assert.ok(!/guide|blog|revendeur/i.test(l.prix.source.libelle), `${l.nom} : source du prix`);
 });
@@ -93,7 +94,7 @@ test("un prix de source secondaire n'est jamais présenté comme confirmé : seu
 
 test('Dubaï : les fiches lues sont là, et ce qui n\'a pas pu être lu reste « à vérifier » (aucun prix ni horaire inventé)', () => {
   const dubai = base.filter((l) => l.zone === 'Dubaï');
-  assert.equal(dubai.length, 63);
+  assert.equal(dubai.length, 75);
   for (const id of ['dxb-miracle-garden', 'dxb-global-village', 'dxb-safari-park', 'dxb-dubai-frame', 'dxb-expo-city', 'dxb-burj-khalifa', 'dxb-aquarium', 'dxb-fountain', 'dxb-museum-future', 'dxb-legoland']) {
     assert.ok(dubai.some((l) => l.id === id), `${id} manque`);
   }
@@ -132,17 +133,17 @@ test('Dubaï : Global Village ferme à 01:00 du jeudi au samedi et à minuit les
 
 // ---------- Base de Krabi et Railay (étape 10) ----------
 
-test("Krabi et Railay : 19 fiches, Railay à part ; aucune source officielle lue (pages du tourisme thaïlandais refusées), donc rien n'est présenté comme vérifié", () => {
+test("Krabi et Railay : 27 fiches, Railay à part ; aucune source officielle lue (pages du tourisme thaïlandais refusées), donc rien n'est présenté comme vérifié", () => {
   const krabi = base.filter((l) => l.id.startsWith('krb-'));
-  assert.equal(krabi.length, 19);
+  assert.equal(krabi.length, 27);
   assert.deepEqual(krabi.filter((l) => l.zone === 'Railay').map((l) => l.id), ['krb-railay-beach', 'krb-phra-nang-beach', 'krb-railay-lagoon-viewpoint', 'krb-kayak-railay-phra-nang', 'krb-tonsai-beach']);
-  assert.equal(krabi.filter((l) => l.zone === 'Krabi').length, 14);
+  assert.equal(krabi.filter((l) => l.zone === 'Krabi').length, 22);
   for (const l of krabi) {
     if (l.id !== 'krb-tha-pom-klong-song-nam') assert.equal(l.lienOfficiel, '', `${l.nom} : aucun site officiel lu`);
     for (const s of [l.duree?.source, l.prix?.source, l.horaires?.source, l.public?.source, l.tenue?.source]) if (s) assert.equal(s.officielle, false, `${l.nom} : source secondaire`);
   }
   // « Krabi (étape) » ne ramène pas les lieux de Railay, et inversement
-  assert.equal(lieuxDeLaZone(base, 'Krabi').length, 14);
+  assert.equal(lieuxDeLaZone(base, 'Krabi').length, 22);
   assert.equal(lieuxDeLaZone(base, 'Railay Beach').length, 5);
 });
 
@@ -190,12 +191,12 @@ test("Railay : accès en bateau seulement, dit dans la fiche ; ce que la source 
 
 test("chaque séjour au bord de la mer a plusieurs plages dans la base : Pattaya, Krabi et Railay", () => {
   const plages = (zone: string): string[] => base.filter((l) => l.zone === zone && aCategorie(l, 'plages')).map((l) => l.id);
-  assert.deepEqual(plages('Pattaya'), ['pat-koh-larn', 'pat-pattaya-beach', 'pat-jomtien-beach', 'pat-cozy-beach', 'pat-wong-amat-beach']);
-  assert.deepEqual(plages('Krabi'), ['krb-hong-islands', 'krb-ao-nam-mao', 'krb-ao-nang-beach', 'krb-quatre-iles']);
+  assert.deepEqual(plages('Pattaya'), ['pat-koh-larn', 'pat-pattaya-beach', 'pat-jomtien-beach', 'pat-cozy-beach', 'pat-wong-amat-beach', 'pat-na-jomtien-beach']);
+  assert.deepEqual(plages('Krabi'), ['krb-hong-islands', 'krb-ao-nam-mao', 'krb-ao-nang-beach', 'krb-quatre-iles', 'krb-plage-nopparat-thara']);
   assert.deepEqual(plages('Railay'), ['krb-railay-beach', 'krb-phra-nang-beach', 'krb-tonsai-beach']);
   assert.deepEqual(plages('Bangkok'), []); // Bangkok n'a pas de plage
   // aucune plage n'est présentée comme vérifiée : toutes viennent d'un guide
-  for (const id of ['pat-pattaya-beach', 'pat-jomtien-beach', 'pat-cozy-beach', 'pat-wong-amat-beach', 'krb-ao-nang-beach']) {
+  for (const id of ['pat-pattaya-beach', 'pat-jomtien-beach', 'pat-cozy-beach', 'pat-wong-amat-beach', 'krb-ao-nang-beach', 'pat-na-jomtien-beach', 'krb-plage-nopparat-thara']) {
     const l = lieu(id);
     assert.equal(l.lienOfficiel, '');
     for (const s of [l.prix?.source, l.horaires?.source, l.public?.source]) if (s) assert.equal(s.officielle, false, id);
@@ -413,9 +414,10 @@ test("Pattaya : le parc aquatique de Na Chom Thian porte son nom actuel (Google 
   assert.ok(base.filter((l) => l.zone === 'Pattaya').length >= 19);
 });
 
-test('chaque lieu de la base a une position sauf quatre, et jamais une adresse de revendeur comme site officiel', () => {
+test('chaque lieu de la base a une position sauf six, et jamais une adresse de revendeur comme site officiel', () => {
   const sans = base.filter((l) => l.gps === null).map((l) => l.id);
-  assert.deepEqual(sans.sort(), ['auh-qasr-al-watan', 'bkk-supanniga-tha-tien', 'krb-quatre-iles', 'krb-railay-lagoon-viewpoint']);
+  // les deux nouvelles : le festival de shopping se tient dans toute la ville, la piste cyclable suit toute la plage
+  assert.deepEqual(sans.sort(), ['auh-qasr-al-watan', 'bkk-supanniga-tha-tien', 'dxb-dubai-shopping-festival-2026', 'krb-quatre-iles', 'krb-railay-lagoon-viewpoint', 'pat-piste-cyclable-jomtien']);
   for (const l of base) {
     assert.ok(!/klook|getyourguide|viator|bit\.ly|ticket-advance|tripadvisor/i.test(l.lienOfficiel), `${l.nom} : lien officiel`);
     assert.ok(!/[?&](utm_|igsh|mibextid|fbclid|gclid)/i.test(l.lienOfficiel), `${l.nom} : paramètre de suivi`);
@@ -590,7 +592,7 @@ test('catégories : « incontournables » = cité par un guide nommé', () => {
 test("les lieux d'une étape : « Bangkok (centre) » ramène les lieux de Bangkok, « Pattaya » ceux de Pattaya, une ville sans fiche aucun", () => {
   const bangkok = base.filter((l) => l.zone === 'Bangkok');
   const pattaya = base.filter((l) => l.zone === 'Pattaya');
-  assert.ok(bangkok.length === 78 && pattaya.length === 19);
+  assert.ok(bangkok.length === 88 && pattaya.length === 24);
   assert.deepEqual(lieuxDeLaZone(base, 'Bangkok (centre)').map((l) => l.id), bangkok.map((l) => l.id));
   assert.deepEqual(lieuxDeLaZone(base, 'Pattaya').map((l) => l.id), pattaya.map((l) => l.id));
   assert.equal(lieuxDeLaZone(base, 'Ville sans fiche').length, 0);
@@ -879,4 +881,163 @@ test("Abou Dabi : la mosquée a les horaires, la réservation et la tenue du sit
   assert.equal(qasr.horaires, null);
   assert.equal(qasr.prix, null);
   assert.equal(qasr.gps, null);
+});
+
+// ---------- Événements de décembre 2026 et endroits calmes (2 décembre) ----------
+
+test('événements temporaires : fermés avant et après leurs dates, « à vérifier » quand la source ne donne pas l\'heure', () => {
+  // marché festif de Madinat Jumeirah : du 04/12 au 27/12/2026, heure de fermeture non donnée (« till late »)
+  const marche = lieu('dxb-marche-festif-madinat-jumeirah-2026');
+  assert.equal(ouvertLe(marche, '2026-12-03').etat, 'non');
+  assert.equal(ouvertLe(marche, '2026-12-04').etat, 'oui'); // vendredi : dès 12:00
+  assert.equal(ouvertLe(marche, '2026-12-27').etat, 'oui');
+  assert.equal(ouvertLe(marche, '2026-12-28').etat, 'non');
+  // en semaine, il n'ouvre qu'à 15:00 : jamais proposé le matin ; la fermeture n'est pas inventée
+  assert.equal(jourSemaineDe('2026-12-21'), 'lundi');
+  assert.equal(ouvertA(marche, '2026-12-21', '10:00').etat, 'non');
+  assert.match(ouvertA(marche, '2026-12-21', '10:00').detail, /ouvert dès 15:00/);
+  assert.equal(ouvertA(marche, '2026-12-21', '19:00').etat, 'oui');
+  assert.match(ouvertA(marche, '2026-12-21', '19:00').detail, /heure de fermeture non précisée/);
+  assert.equal(ouvertA(marche, '2026-12-25', '13:00').etat, 'oui'); // vendredi 25/12 : dès midi
+  assert.ok(marche.horaires && Object.values(marche.horaires.jours).every((plages) => Array.isArray(plages) && plages.every((p) => p.ferme === '')));
+  assert.equal(marche.prix?.max, 0);
+  assert.equal(marche.prix?.source.officielle, true);
+  assert.match(marche.horaires?.note ?? '', /15:00.*till late/);
+  // festival de shopping : 04/12/2026 au 17/01/2027, aucune heure ni position inventée
+  const dsf = lieu('dxb-dubai-shopping-festival-2026');
+  assert.equal(ouvertLe(dsf, '2026-12-03').etat, 'non');
+  assert.equal(ouvertLe(dsf, '2026-12-20').etat, 'a-verifier');
+  assert.equal(ouvertLe(dsf, '2027-01-17').etat, 'a-verifier');
+  assert.equal(ouvertLe(dsf, '2027-01-18').etat, 'non');
+  assert.equal(dsf.gps, null);
+  assert.equal(dsf.prix, null);
+  // marché de Noël de One Bangkok : du 01/12 au 25/12/2026
+  const noel = lieu('bkk-marche-de-noel-one-bangkok-2026');
+  assert.equal(ouvertLe(noel, '2026-11-30').etat, 'non');
+  assert.equal(ouvertLe(noel, '2026-12-25').etat, 'a-verifier');
+  assert.equal(ouvertLe(noel, '2026-12-26').etat, 'non');
+});
+
+test("Jazz in the Park (One Bangkok) : jeudi au dimanche de 18:00 à 22:00, du 19/11 au 13/12/2026 seulement", () => {
+  const jazz = lieu('bkk-jazz-in-the-park-one-bangkok-2026');
+  assert.equal(jourSemaineDe('2026-12-06'), 'dimanche');
+  assert.equal(ouvertA(jazz, '2026-12-06', '19:00').etat, 'oui');
+  assert.equal(ouvertA(jazz, '2026-12-06', '22:30').etat, 'non'); // le concert est fini
+  assert.equal(ouvertA(jazz, '2026-12-09', '19:00').etat, 'non'); // mercredi : pas de concert
+  assert.equal(ouvertA(jazz, '2026-12-13', '20:00').etat, 'oui'); // dernier dimanche
+  assert.equal(ouvertA(jazz, '2026-12-14', '20:00').etat, 'non');
+  assert.equal(ouvertA(jazz, '2026-11-18', '20:00').etat, 'non');
+});
+
+test('Wafi City : activités gratuites, livret Père Noël en option (prix par livret, pas par personne), du 06/12 au 24/12/2026', () => {
+  const wafi = lieu('dxb-wafi-festive-memories-2026');
+  assert.equal(ouvertA(wafi, '2026-12-21', '10:00').etat, 'oui');
+  assert.equal(ouvertA(wafi, '2026-12-21', '22:00').etat, 'non');
+  assert.equal(ouvertLe(wafi, '2026-12-25').etat, 'non');
+  assert.equal(ouvertLe(wafi, '2026-12-05').etat, 'non');
+  assert.equal(wafi.prix?.max, 0, 'rien à payer pour les activités gratuites');
+  assert.match(wafi.prix?.note ?? '', /100 AED \(85 AED/);
+  assert.equal(wafi.reservation?.necessaire, false);
+  assert.equal(wafi.prix?.source.officielle, true);
+});
+
+test("Guggenheim Abu Dhabi : fermé avant le 11/12/2026 (communiqué officiel), prix de la presse, horaires à vérifier", () => {
+  const g = lieu('auh-guggenheim-abu-dhabi');
+  assert.equal(ouvertLe(g, '2026-12-10').etat, 'non');
+  assert.match(ouvertLe(g, '2026-12-10').detail, /11\/12\/2026/);
+  assert.equal(ouvertLe(g, '2026-12-11').etat, 'a-verifier');
+  assert.equal(ouvertLe(g, '2026-12-29').etat, 'a-verifier');
+  assert.equal(g.horaires?.source.officielle, true);
+  assert.equal(g.prix?.min, 70);
+  assert.equal(g.prix?.devise, 'AED');
+  assert.equal(g.prix?.source.officielle, false, 'le prix vient de la presse, pas du communiqué');
+  assert.equal(g.prix?.tarifs?.[0]?.ageMax, 17);
+  assert.equal(g.prix?.tarifs?.[0]?.max, 0);
+  assert.ok(faitsAVerifier(g).includes('durée'));
+});
+
+test("Abrahamic Family House : horaires et réservation de la page de Saadiyat Island, ni prix ni tenue inventés", () => {
+  const a = lieu('auh-abrahamic-family-house');
+  assert.equal(ouvertA(a, '2026-12-29', '11:00').etat, 'oui');
+  assert.equal(ouvertA(a, '2026-12-29', '17:30').etat, 'non');
+  assert.equal(a.reservation?.necessaire, true);
+  assert.equal(a.prix, null);
+  assert.equal(a.tenue, null);
+  assert.match(a.horaires?.note ?? '', /vendredi 12:00 et 14:30/);
+});
+
+test("Ras Al Khor : les deux sources divergent sur la fin de semaine, ces jours restent « à vérifier » ; l'entrée est gratuite", () => {
+  const r = lieu('dxb-ras-al-khor-flamants');
+  // 2026-12-21 est un lundi, 2026-12-25 un vendredi, 2026-12-26 un samedi, 2026-12-27 un dimanche
+  assert.equal(ouvertA(r, '2026-12-21', '09:00').etat, 'oui');
+  assert.equal(ouvertA(r, '2026-12-21', '18:00').etat, 'non');
+  for (const jour of ['2026-12-25', '2026-12-26', '2026-12-27']) assert.equal(ouvertA(r, jour, '09:00').etat, 'a-verifier', jour);
+  assert.equal(r.prix?.max, 0);
+  assert.equal(r.reservation?.necessaire, false);
+  assert.match(r.notes, /Mangrove Hide/);
+});
+
+test("bibliothèques : Neilson Hays suit son site officiel (fermée le lundi), la William Warren n'a aucun horaire (source de 2013)", () => {
+  const nh = lieu('bkk-neilson-hays-library');
+  assert.equal(ouvertA(nh, '2026-12-08', '10:00').etat, 'oui'); // mardi
+  assert.equal(ouvertA(nh, '2026-12-07', '10:00').etat, 'non'); // lundi
+  assert.equal(ouvertA(nh, '2026-12-08', '17:30').etat, 'non'); // le site officiel dit 17:00, pas les 18:00 de la presse
+  assert.equal(nh.horaires?.source.officielle, true);
+  assert.match(nh.horaires?.note ?? '', /se contredisent/);
+  const ww = lieu('bkk-william-warren-library');
+  assert.equal(ww.horaires, null);
+  assert.match(ww.notes, /SOURCE ANCIENNE \(2013\)/);
+});
+
+test("fiches du 02/12/2026 : sans guide ni blog présenté comme officiel, et aucun prix de blog sans le dire", () => {
+  const du2 = base.filter((l) => l.verifieLe === '2026-12-02');
+  assert.ok(du2.length >= 43, `${du2.length} fiches ajoutées le 02/12`);
+  for (const l of du2) {
+    assert.equal(l.lienOfficiel === '' || /^https:\/\//.test(l.lienOfficiel), true);
+    for (const s of [l.prix?.source, l.horaires?.source, l.duree?.source, l.public?.source, l.reservation?.source]) {
+      if (s?.officielle) assert.ok(!/blog|guide|presse|Time Out|Gulf News|Khaleej|National Geographic|Platinum|Nomado|Travelguidestip|PattayaTalk|Backpacking|Wanderlust/i.test(s.libelle), `${l.nom} : source « officielle » ${s.libelle}`);
+    }
+    // une source de presse ou de blog ne donne jamais un horaire avec une heure inventée : toute plage vient d'une source qui la cite
+    if (l.horaires && Object.keys(l.horaires.jours).length > 0) assert.ok(l.horaires.note.length > 20, `${l.nom} : les horaires sont expliqués`);
+  }
+});
+
+test('horaires sans heure de fermeture : acceptés quand la source ne la donne pas, jamais sans heure d\'ouverture', () => {
+  const fiche = (plage: unknown) => ({
+    format: 'on-fait-quoi-lieux', version: 1,
+    lieux: [{
+      id: 'x-test', nom: 'Marché test', zone: 'Ville', fuseau: 'Asia/Dubai', categories: ['marches'],
+      horaires: { nature: 'ouverture', jours: { lundi: [plage] }, fermetures: [], derniereEntree: '', note: '', source: { lien: 'https://exemple.test/page', libelle: 'Page de test', consulteLe: '2026-12-01', officielle: false } },
+    }],
+  });
+  assert.equal(validerFichierLieux(fiche({ ouvre: '15:00', ferme: '' })).ok, true);
+  assert.equal(validerFichierLieux(fiche({ ouvre: '15:00' })).ok, true);
+  assert.equal(validerFichierLieux(fiche({ ouvre: '', ferme: '18:00' })).ok, false);
+  assert.equal(validerFichierLieux(fiche({ ouvre: '15:00', ferme: '15:00' })).ok, false);
+  assert.equal(validerFichierLieux(fiche({ ouvre: '15:00', ferme: '25:00' })).ok, false);
+  const r = validerFichierLieux(fiche({ ouvre: '15:00', ferme: '' }));
+  if (r.ok) {
+    const l = r.lieux[0];
+    assert.ok(l);
+    assert.equal(ouvertA(l, '2026-12-21', '14:00').etat, 'non'); // lundi avant 15:00
+    assert.equal(ouvertA(l, '2026-12-21', '23:30').etat, 'oui');
+    assert.equal(ouvertLe(l, '2026-12-21').detail, 'dès 15:00');
+  }
+});
+
+test('suggestions à Dubaï fin décembre 2026 : le marché festif et Wafi City selon leurs dates et leurs heures, le festival de shopping jusqu\'au 17/01', () => {
+  const d: Donnees = { ...donneesVides(), etapes: [{ id: 'dubai', nom: 'Dubaï', pays: 'Émirats arabes unis', devise: 'AED', fuseau: 'Asia/Dubai', debut: '2026-12-20', fin: '2026-12-29' }] };
+  const ids = (jour: string, periode: 'matin' | 'apres-midi'): string[] => classerSuggestions(d, base, jour, periode).map((x) => x.lieu.id);
+  // mardi 22/12 l'après-midi : le marché ouvre à 15:00, Wafi City est ouvert, le festival est en cours
+  const aprem = ids('2026-12-22', 'apres-midi');
+  for (const id of ['dxb-marche-festif-madinat-jumeirah-2026', 'dxb-wafi-festive-memories-2026', 'dxb-dubai-shopping-festival-2026']) assert.ok(aprem.includes(id), `${id} manque l'après-midi du 22/12`);
+  // lundi 21/12 le matin : le marché n'ouvre qu'à 15:00, il n'est pas proposé
+  const matin = ids('2026-12-21', 'matin');
+  assert.ok(!matin.includes('dxb-marche-festif-madinat-jumeirah-2026'));
+  assert.ok(matin.includes('dxb-wafi-festive-memories-2026'));
+  // lundi 28/12 : le marché (fini le 27) et Wafi (fini le 24) ne sont plus proposés, le festival oui
+  const apres = ids('2026-12-28', 'apres-midi');
+  assert.ok(!apres.includes('dxb-marche-festif-madinat-jumeirah-2026'));
+  assert.ok(!apres.includes('dxb-wafi-festive-memories-2026'));
+  assert.ok(apres.includes('dxb-dubai-shopping-festival-2026'));
 });

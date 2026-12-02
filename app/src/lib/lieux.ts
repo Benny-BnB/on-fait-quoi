@@ -121,8 +121,9 @@ function lireHoraires(brut: unknown, qui: string, erreurs: string[]): HorairesLi
       } else if (Array.isArray(valeur) && valeur.length > 0) {
         const plages: PlageHoraire[] = [];
         for (const p of valeur) {
-          if (!estObjet(p) || !heureHoraire(texte(p, 'ouvre')) || !heureHoraire(texte(p, 'ferme')) || texte(p, 'ouvre') === texte(p, 'ferme')) {
-            erreurs.push(`${qui} (horaires, ${cle}) : plage invalide (HH:MM, avec ouverture différente de la fermeture).`);
+          // « ferme » vide = la source donne l'heure d'ouverture mais pas celle de fermeture (« dès 15:00 »)
+          if (!estObjet(p) || !heureHoraire(texte(p, 'ouvre')) || (texte(p, 'ferme') !== '' && !heureHoraire(texte(p, 'ferme'))) || texte(p, 'ouvre') === texte(p, 'ferme')) {
+            erreurs.push(`${qui} (horaires, ${cle}) : plage invalide (HH:MM, avec ouverture différente de la fermeture ; fermeture vide si la source ne la donne pas).`);
           } else {
             plages.push({ ouvre: texte(p, 'ouvre'), ferme: texte(p, 'ferme') });
           }
@@ -447,7 +448,10 @@ export function jourSemaineDe(dateIso: string): JourSemaine {
   return JOURS_SEMAINE[(dimancheZero + 6) % 7];
 }
 
-const traverseMinuit = (p: PlageHoraire): boolean => enMinutes(p.ferme) <= enMinutes(p.ouvre);
+// Une plage sans heure de fermeture (« dès 15:00 ») ne traverse pas minuit : on la suit jusqu'à la fin de la journée
+const sansFermeture = (p: PlageHoraire): boolean => p.ferme === '';
+const traverseMinuit = (p: PlageHoraire): boolean => !sansFermeture(p) && enMinutes(p.ferme) <= enMinutes(p.ouvre);
+export const libellePlage = (p: PlageHoraire): string => (sansFermeture(p) ? `dès ${p.ouvre}` : `${p.ouvre}–${p.ferme}`);
 
 // Le lieu est-il ouvert ce jour-là à cette heure ? "a-verifier" si on ne sait pas : jamais un "oui" ou un "non" inventé.
 export function ouvertA(l: Lieu, dateIso: string, heure: string): Ouverture {
@@ -468,14 +472,15 @@ export function ouvertA(l: Lieu, dateIso: string, heure: string): Ouverture {
   const plages = h.jours[jour];
   if (plages === undefined) return { etat: 'a-verifier', detail: 'Horaires de ce jour à vérifier', officielle: false };
   if (plages === 'ferme') return { etat: 'non', detail: 'Fermé ce jour-là', officielle };
-  const ouverte = plages.find((p) => (traverseMinuit(p) ? t >= enMinutes(p.ouvre) : t >= enMinutes(p.ouvre) && t < enMinutes(p.ferme)));
+  const ouverte = plages.find((p) => (traverseMinuit(p) ? t >= enMinutes(p.ouvre) : t >= enMinutes(p.ouvre) && (sansFermeture(p) || t < enMinutes(p.ferme))));
   if (ouverte) {
     if (h.derniereEntree !== '' && !traverseMinuit(ouverte) && t >= enMinutes(h.derniereEntree)) {
       return { etat: 'non', detail: `Dernière entrée à ${h.derniereEntree}`, officielle };
     }
-    return { etat: 'oui', detail: `${h.nature === 'animation' ? 'Animé' : 'Ouvert'} ${ouverte.ouvre}–${ouverte.ferme}`, officielle };
+    const mot = h.nature === 'animation' ? 'Animé' : 'Ouvert';
+    return { etat: 'oui', detail: sansFermeture(ouverte) ? `${mot} dès ${ouverte.ouvre} (heure de fermeture non précisée)` : `${mot} ${ouverte.ouvre}–${ouverte.ferme}`, officielle };
   }
-  const liste = plages.map((p) => `${p.ouvre}–${p.ferme}`).join(', ');
+  const liste = plages.map(libellePlage).join(', ');
   if (h.nature === 'animation') return { etat: 'a-verifier', detail: `Hors des heures d'animation habituelles (${liste})`, officielle: false };
   return { etat: 'non', detail: `Fermé à ${heure} (ouvert ${liste})`, officielle };
 }
@@ -490,7 +495,7 @@ export function ouvertLe(l: Lieu, dateIso: string): Ouverture {
   const plages = h.jours[jourSemaineDe(dateIso)];
   if (plages === undefined) return { etat: 'a-verifier', detail: 'Horaires de ce jour à vérifier', officielle: false };
   if (plages === 'ferme') return { etat: 'non', detail: 'Fermé ce jour-là', officielle };
-  return { etat: 'oui', detail: plages.map((p) => `${p.ouvre}–${p.ferme}`).join(', '), officielle };
+  return { etat: 'oui', detail: plages.map(libellePlage).join(', '), officielle };
 }
 
 // ---------- Ce qui manque, fraîcheur ----------

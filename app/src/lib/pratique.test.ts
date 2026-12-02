@@ -37,7 +37,7 @@ test('la base Pratique est valide, sans doublon ; chaque fait a un lien https, u
       assert.match(s.consulteLe, /^\d{4}-\d{2}-\d{2}$/);
       assert.equal(typeof s.officielle, 'boolean');
     }
-    assert.match(f.verifieLe, /^2026-1(1-1\d|2-01)$/, `${f.titre} : date de vérification`);
+    assert.match(f.verifieLe, /^2026-1(1-1\d|2-0[12])$/, `${f.titre} : date de vérification`);
   }
 });
 
@@ -172,8 +172,8 @@ test("la base publique couvre des étapes par le nom ou le pays : Thaïlande, vi
   ];
   const groupes = grouperPratique(base, nomsEtapes);
   assert.deepEqual(groupes.map((g) => g.titre), ['Dubaï', 'Krabi', 'Bangkok', 'Railay', 'Pattaya']);
-  // les fiches « Thaïlande » (6) sont sous la première étape du pays, ici Krabi ; chaque ville a sa fiche de transfert
-  assert.deepEqual(groupes.map((g) => g.fiches.length), [8, 7, 1, 1, 1]);
+  // les fiches « Thaïlande » (6) sont sous la première étape du pays, ici Krabi ; chaque ville a sa fiche de transfert, Pattaya a aussi celle de Tomorrowland
+  assert.deepEqual(groupes.map((g) => g.fiches.length), [8, 7, 1, 1, 2]);
 });
 
 // ---------- Transferts thaïlandais (étape 10) ----------
@@ -261,4 +261,18 @@ test("des données enregistrées avant l'étape 9 (sans pratiquePerso) se charge
   const d = normaliser({ pratiquePerso: [{ id: 'x', zone: 'Z', rubrique: 'argent', titre: 'T' } as FichePratique] });
   assert.deepEqual([d.pratiquePerso[0].faits, d.pratiquePerso[0].aVerifier, d.pratiquePerso[0].liens], [[], [], []]);
   assert.deepEqual(donneesVides().pratiquePerso, []);
+});
+
+test("Tomorrowland Thailand : dates et lieu viennent de l'Office du tourisme de Thaïlande ; la circulation et les billets restent « à vérifier »", () => {
+  const f = fiche('th-pattaya-tomorrowland-2026');
+  assert.equal(f.zone, 'Pattaya');
+  assert.equal(f.rubrique, 'transport-local');
+  const dates = f.faits.find((x) => x.libelle === 'Dates');
+  assert.equal(dates?.valeur, '11 au 13 décembre 2026');
+  assert.equal(dates?.source.officielle, true);
+  assert.match(f.faits.find((x) => x.libelle === 'Lieu')?.valeur ?? '', /Wisdom Valley/);
+  assert.match(f.aVerifier.join(' '), /Circulation, routes fermées/);
+  assert.match(f.aVerifier.join(' '), /billets/);
+  // aucun prix dans cette fiche : rien à sourcer
+  assert.ok(!f.faits.some((x) => /\d\s?(THB|baht|฿|€|AED)/i.test(x.valeur)));
 });

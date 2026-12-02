@@ -1615,6 +1615,566 @@
       "lienOfficiel": "",
       "verifieLe": "2026-11-22",
       "notes": "Prix à vérifier : aucune source de prix lue. Position, adresse et horaires : fiche Google Maps (source secondaire)."
+    },
+    {
+      "zone": "Krabi",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Khao Klom (ouest de Krabi Town)",
+      "adresse": "Din Daeng Doi, Ban Khao Klom, Mueang Krabi",
+      "gps": {
+        "lat": 8.1102408,
+        "lng": 98.7842924,
+        "source": {
+          "lien": "https://www.openstreetmap.org/node/11708040169",
+          "libelle": "OpenStreetMap (Din Daeng Doi)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "nature",
+        "spots"
+      ],
+      "etiquettes": [
+        "lever du soleil",
+        "point de vue",
+        "tôt le matin"
+      ],
+      "incontournable": null,
+      "description": "Point de vue pour le lever du soleil : environ 10 minutes de montée depuis le parking ; arriver vers 5:00 avec une lampe pour la marche avant l'aube (The Backpacking Family).",
+      "duree": null,
+      "prix": {
+        "min": 50,
+        "max": 50,
+        "devise": "THB",
+        "note": "Adulte : 50 THB ; enfants : 20 THB (âge non précisé par le blog).",
+        "source": {
+          "lien": "https://thebackpackingfamily.com/4-hidden-gems-in-krabi-travel-guide/",
+          "libelle": "The Backpacking Family (blog de voyage en famille) : « 4 hidden gems in Krabi »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": {
+        "texte": "Prévoir une lampe pour la marche avant le lever du soleil (blog).",
+        "source": {
+          "lien": "https://thebackpackingfamily.com/4-hidden-gems-in-krabi-travel-guide/",
+          "libelle": "The Backpacking Family (blog de voyage en famille) : « 4 hidden gems in Krabi »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "attention": [],
+      "acces": [
+        {
+          "modes": [
+            "taxi",
+            "voiture"
+          ],
+          "texte": "Voiture ou taxi : environ 500 à 800 THB l'aller-retour en taxi privé, puis 10 minutes de côte à pied depuis le parking.",
+          "source": {
+            "lien": "https://thebackpackingfamily.com/4-hidden-gems-in-krabi-travel-guide/",
+            "libelle": "The Backpacking Family (blog de voyage en famille) : « 4 hidden gems in Krabi »",
+            "consulteLe": "2026-12-02",
+            "officielle": false
+          }
+        }
+      ],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Horaires officiels : non indiqués. Source : un blog (secondaire), à confirmer.",
+      "id": "krb-point-de-vue-din-daeng-doi",
+      "nom": "Point de vue de Din Daeng Doi (lever du soleil)"
+    },
+    {
+      "zone": "Krabi",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Entre Ao Nang et Krabi Town",
+      "adresse": "Baan Ton Mai, Ao Nang, Mueang Krabi",
+      "gps": {
+        "lat": 8.0731705,
+        "lng": 98.8002264,
+        "source": {
+          "lien": "https://www.openstreetmap.org/node/7095123485",
+          "libelle": "OpenStreetMap (Baan Ton Mai (café))",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "nourriture",
+        "nature"
+      ],
+      "etiquettes": [
+        "café",
+        "jungle",
+        "calme",
+        "cabane"
+      ],
+      "incontournable": null,
+      "description": "Café-cabane dans la jungle, à 10 à 20 minutes d'Ao Nang ou de Krabi Town, décrit comme calme (The Backpacking Family).",
+      "duree": null,
+      "prix": {
+        "min": 0,
+        "max": 0,
+        "devise": "THB",
+        "note": "« There are no entry fees ». Consommations : boissons 90 à 120 THB, plats 100 à 800 THB (blog).",
+        "source": {
+          "lien": "https://thebackpackingfamily.com/4-hidden-gems-in-krabi-travel-guide/",
+          "libelle": "The Backpacking Family (blog de voyage en famille) : « 4 hidden gems in Krabi »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "mixte",
+      "public": {
+        "texte": "Le blog conseille un anti-moustiques et signale de grandes araignées (orbitèles dorées) sur les sentiers du jardin.",
+        "source": {
+          "lien": "https://thebackpackingfamily.com/4-hidden-gems-in-krabi-travel-guide/",
+          "libelle": "The Backpacking Family (blog de voyage en famille) : « 4 hidden gems in Krabi »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "attention": [],
+      "acces": [
+        {
+          "modes": [
+            "taxi"
+          ],
+          "texte": "Taxi depuis Ao Nang ou Krabi Town : 150 à 200 THB (blog).",
+          "source": {
+            "lien": "https://thebackpackingfamily.com/4-hidden-gems-in-krabi-travel-guide/",
+            "libelle": "The Backpacking Family (blog de voyage en famille) : « 4 hidden gems in Krabi »",
+            "consulteLe": "2026-12-02",
+            "officielle": false
+          }
+        }
+      ],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Horaires : non indiqués, à vérifier. Source : un blog (secondaire).",
+      "id": "krb-jungle-treehouse-cafe",
+      "nom": "Jungle Treehouse Café (Baan Ton Mai)"
+    },
+    {
+      "zone": "Krabi",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Nord-est d'Ao Nang",
+      "adresse": "Klong Root, Mueang Krabi",
+      "gps": {
+        "lat": 8.0999747,
+        "lng": 98.8113237,
+        "source": {
+          "lien": "https://www.openstreetmap.org/way/636904348",
+          "libelle": "OpenStreetMap (Klong Root)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "nature",
+        "sport"
+      ],
+      "etiquettes": [
+        "kayak",
+        "eau claire",
+        "canal"
+      ],
+      "incontournable": null,
+      "description": "Canal d'eau claire où l'on loue un kayak ; ouvert dès 7:00, sans limite de temps (The Backpacking Family).",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {},
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "« Opens at 7 am » d'après le blog ; heure de fermeture non indiquée.",
+        "source": {
+          "lien": "https://thebackpackingfamily.com/4-hidden-gems-in-krabi-travel-guide/",
+          "libelle": "The Backpacking Family (blog de voyage en famille) : « 4 hidden gems in Krabi »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": null,
+      "attention": [],
+      "acces": [
+        {
+          "modes": [
+            "taxi"
+          ],
+          "texte": "Taxi : 200 à 300 THB l'aller (blog).",
+          "source": {
+            "lien": "https://thebackpackingfamily.com/4-hidden-gems-in-krabi-travel-guide/",
+            "libelle": "The Backpacking Family (blog de voyage en famille) : « 4 hidden gems in Krabi »",
+            "consulteLe": "2026-12-02",
+            "officielle": false
+          }
+        }
+      ],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Prix : un kayak à deux places coûte 300 THB, sans limite de temps, sans droit d'entrée (blog) : le prix est par kayak, pas par personne, donc il n'est pas dans la fiche. Source : un blog, à confirmer.",
+      "id": "krb-kayak-klong-root",
+      "nom": "Canal de Klong Root : kayak en eau claire"
+    },
+    {
+      "zone": "Krabi",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Ouest de Krabi (Mueang Krabi)",
+      "adresse": "Than Bok Khorani National Park, Mueang Krabi",
+      "gps": {
+        "lat": 8.1119615,
+        "lng": 98.6769011,
+        "source": {
+          "lien": "https://www.openstreetmap.org/relation/3283184",
+          "libelle": "OpenStreetMap (Than Bok Khorani National Park)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "nature",
+        "promenades"
+      ],
+      "etiquettes": [
+        "parc national",
+        "mangrove",
+        "calme"
+      ],
+      "incontournable": null,
+      "description": "Parc national de la province de Krabi, cité par Nomado Travel parmi les lieux hors des sentiers battus.",
+      "duree": null,
+      "prix": {
+        "min": 300,
+        "max": 300,
+        "devise": "THB",
+        "note": "« foreign adult entry is ฿300 » (Nomado Travel, guide) ; tarif enfant non lu.",
+        "source": {
+          "lien": "https://www.nomadotravel.app/en/guides/krabi-hidden-gems",
+          "libelle": "Nomado Travel (guide, liens d'affiliation) : « Krabi hidden gems »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "16:30"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "16:30"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "16:30"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "16:30"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "16:30"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "16:30"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "08:00",
+              "ferme": "16:30"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Nomado Travel : « open daily around 08:00-16:30 » (« around » : à confirmer).",
+        "source": {
+          "lien": "https://www.nomadotravel.app/en/guides/krabi-hidden-gems",
+          "libelle": "Nomado Travel (guide, liens d'affiliation) : « Krabi hidden gems »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Source : un guide (secondaire) : tarifs et horaires à confirmer auprès du parc.",
+      "id": "krb-parc-national-than-bok-khorani",
+      "nom": "Parc national de Than Bok Khorani"
+    },
+    {
+      "zone": "Krabi",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Nord de Krabi Town",
+      "adresse": "Khao Phanom Bencha National Park, Mueang Krabi",
+      "gps": {
+        "lat": 8.2404917,
+        "lng": 98.9143636,
+        "source": {
+          "lien": "https://www.openstreetmap.org/node/4604984593",
+          "libelle": "OpenStreetMap (Khao Phanom Bencha National Park)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "nature",
+        "promenades"
+      ],
+      "etiquettes": [
+        "parc national",
+        "cascade",
+        "forêt",
+        "peu fréquenté"
+      ],
+      "incontournable": null,
+      "description": "Parc national au nord de Krabi Town ; le haut du sentier de la cascade de Huai To reçoit très peu de visiteurs (Nomado Travel).",
+      "duree": null,
+      "prix": {
+        "min": 100,
+        "max": 100,
+        "devise": "THB",
+        "note": "« Entry is just ฿100 for foreign adults » (Nomado Travel, guide) ; tarif enfant non lu.",
+        "source": {
+          "lien": "https://www.nomadotravel.app/en/guides/krabi-hidden-gems",
+          "libelle": "Nomado Travel (guide, liens d'affiliation) : « Krabi hidden gems »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Horaires : non indiqués. Source : un guide (secondaire), à confirmer.",
+      "id": "krb-parc-national-khao-phanom-bencha",
+      "nom": "Parc national de Khao Phanom Bencha (cascade de Huai To)"
+    },
+    {
+      "zone": "Krabi",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Île en face de Krabi Town",
+      "adresse": "Koh Klang, Mueang Krabi",
+      "gps": {
+        "lat": 8.0328581,
+        "lng": 98.9363695,
+        "source": {
+          "lien": "https://www.openstreetmap.org/relation/19859881",
+          "libelle": "OpenStreetMap (Koh Klang)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "culture",
+        "promenades"
+      ],
+      "etiquettes": [
+        "île",
+        "village de pêcheurs",
+        "vélo",
+        "batik"
+      ],
+      "incontournable": null,
+      "description": "Île au village de pêcheurs musulman, que l'on visite à vélo, avec des ateliers de batik (Nomado Travel) ; « safe and enjoyable for families with children » selon The Land of Wanderlust.",
+      "duree": null,
+      "prix": null,
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": {
+        "texte": "The Land of Wanderlust : sûr et agréable pour les familles avec enfants ; s'habiller modestement dans le village.",
+        "source": {
+          "lien": "https://www.thelandofwanderlust.com/hidden-gems-in-krabi-off-the-beaten-path/",
+          "libelle": "The Land of Wanderlust (blog et agence) : « Hidden gems in Krabi »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "attention": [],
+      "acces": [
+        {
+          "modes": [
+            "bateau"
+          ],
+          "texte": "En bateau depuis Krabi Town (Nomado Travel).",
+          "source": {
+            "lien": "https://www.nomadotravel.app/en/guides/krabi-hidden-gems",
+            "libelle": "Nomado Travel (guide, liens d'affiliation) : « Krabi hidden gems »",
+            "consulteLe": "2026-12-02",
+            "officielle": false
+          }
+        }
+      ],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Prix du bateau, horaires et location de vélos : non indiqués, à vérifier.",
+      "id": "krb-koh-klang",
+      "nom": "Koh Klang (village de pêcheurs et batik)"
+    },
+    {
+      "zone": "Krabi",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Krabi Town",
+      "adresse": "Khao Khanab Nam, Krabi Town",
+      "gps": {
+        "lat": 8.078329,
+        "lng": 98.9210931,
+        "source": {
+          "lien": "https://www.openstreetmap.org/node/4467179689",
+          "libelle": "OpenStreetMap (Khao Khanab Nam (entrée de grotte))",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "nature",
+        "promenades"
+      ],
+      "etiquettes": [
+        "grotte",
+        "bateau",
+        "mangrove",
+        "peu touristique"
+      ],
+      "incontournable": null,
+      "description": "Grottes accessibles en bateau-longtail depuis le ponton en face du marché de nuit de Krabi Town ; entrée libre (Travelguidestip).",
+      "duree": null,
+      "prix": {
+        "min": 0,
+        "max": 0,
+        "devise": "THB",
+        "note": "« Entry to the cave complex is free » ; le bateau coûte 50 THB l'aller (Travelguidestip).",
+        "source": {
+          "lien": "https://travelguidestip.com/hidden-gems-krabi/",
+          "libelle": "Travelguidestip (guide, liens d'affiliation) : « Hidden gems in Krabi », mis à jour le 18/11/2026",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "mixte",
+      "public": {
+        "texte": "Travelguidestip : apporter des chaussures d'eau. Nomado Travel : « almost no international tourists bother to visit ».",
+        "source": {
+          "lien": "https://travelguidestip.com/hidden-gems-krabi/",
+          "libelle": "Travelguidestip (guide, liens d'affiliation) : « Hidden gems in Krabi », mis à jour le 18/11/2026",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "attention": [],
+      "acces": [
+        {
+          "modes": [
+            "bateau"
+          ],
+          "texte": "Longtail depuis le ponton en face du marché de nuit : 50 THB l'aller (guide).",
+          "source": {
+            "lien": "https://travelguidestip.com/hidden-gems-krabi/",
+            "libelle": "Travelguidestip (guide, liens d'affiliation) : « Hidden gems in Krabi », mis à jour le 18/11/2026",
+            "consulteLe": "2026-12-02",
+            "officielle": false
+          }
+        }
+      ],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Horaires : non indiqués. Source : des guides (secondaires), à confirmer.",
+      "id": "krb-grottes-khao-khanab-nam",
+      "nom": "Grottes de Khao Khanab Nam (en bateau depuis Krabi Town)"
+    },
+    {
+      "zone": "Krabi",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Nord d'Ao Nang",
+      "adresse": "Nopparat Thara, Ao Nang, Mueang Krabi",
+      "gps": {
+        "lat": 8.0432922,
+        "lng": 98.8087792,
+        "source": {
+          "lien": "https://www.openstreetmap.org/relation/14937094",
+          "libelle": "OpenStreetMap (Nopparat Thara Beach)",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "plages",
+        "promenades"
+      ],
+      "etiquettes": [
+        "plage",
+        "marée basse",
+        "banc de sable"
+      ],
+      "incontournable": null,
+      "description": "Plage au nord d'Ao Nang avec un banc de sable à marée basse (Nomado Travel).",
+      "duree": null,
+      "prix": null,
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "exterieur",
+      "public": {
+        "texte": "Nomado Travel : banc de sable visible à marée basse.",
+        "source": {
+          "lien": "https://www.nomadotravel.app/en/guides/krabi-hidden-gems",
+          "libelle": "Nomado Travel (guide, liens d'affiliation) : « Krabi hidden gems »",
+          "consulteLe": "2026-12-02",
+          "officielle": false
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-02",
+      "notes": "Équipements, accès et heures de marée : non indiqués, à vérifier.",
+      "id": "krb-plage-nopparat-thara",
+      "nom": "Plage de Nopparat Thara (banc de sable à marée basse)"
     }
   ]
 }

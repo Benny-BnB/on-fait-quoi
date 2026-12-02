@@ -1521,6 +1521,7 @@ input.recherche {
 }
 
 .chips.defilant {
+  touch-action: pan-x pan-y; /* la bande se fait défiler à l'horizontale même dans le panneau d'un jour */
   flex-wrap: nowrap;
   gap: 8px;
   margin: 0 -16px;
