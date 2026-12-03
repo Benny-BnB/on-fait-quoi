@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import { aujourdhuiIso } from './lib/temps.ts';
-import { VILLE_PAR_DEFAUT, villeDuMoment } from './lib/villes.ts';
+import { VILLE_PAR_DEFAUT, momentDeLaJournee, villeDuMoment } from './lib/villes.ts';
 import { appliquerVille } from './ui/ambiance.ts';
 import { chargerDonnees, useStore } from './data/store.ts';
 import { demanderStockagePersistant } from './data/stockage.ts';
@@ -29,12 +29,15 @@ import { FormulaireTache } from './ui/FormulaireTache.tsx';
 import { FormulaireTrajet } from './ui/FormulaireTrajet.tsx';
 import { FormulaireVol } from './ui/FormulaireVol.tsx';
 import { Confettis } from './ui/Confettis.tsx';
+import { Fond } from './ui/Fond.tsx';
 import { Navigation } from './ui/Navigation.tsx';
 import { Outils } from './ui/Outils.tsx';
 import { Boite } from './ui/Boite.tsx';
 import { Rentrer } from './ui/Rentrer.tsx';
 import { Planning } from './ui/Planning.tsx';
 import { QuoiFaire } from './ui/QuoiFaire.tsx';
+import { DossierAccueil } from './ui/DossierAccueil.tsx';
+import { EditerDossier, PersonnaliserAccueil } from './ui/PersonnaliserAccueil.tsx';
 import { Reglages, SousReglage } from './ui/Reglages.tsx';
 import { useRoute } from './ui/routeur.ts';
 import { Sejour } from './ui/Sejour.tsx';
@@ -47,9 +50,13 @@ export function App() {
   const { charge, donnees } = useStore();
   // Les couleurs suivent la ville du moment ; le Programme et la page d'un jour choisissent eux-mêmes (ils montrent d'autres jours)
   const [aujourdhui, definirAujourdhui] = useState(aujourdhuiIso());
+  const [moment, definirMoment] = useState(() => momentDeLaJournee(new Date()));
   useEffect(() => {
-    // Le jour change (minuit, ou on rouvre l'app le lendemain) : la ville du moment peut changer avec lui
-    const maj = () => definirAujourdhui(aujourdhuiIso());
+    // Le jour change (minuit, ou on rouvre l'app le lendemain) : la ville du moment peut changer avec lui ; la lumière aussi, d'heure en heure
+    const maj = () => {
+      definirAujourdhui(aujourdhuiIso());
+      definirMoment(momentDeLaJournee(new Date()));
+    };
     const minuteur = window.setInterval(maj, 60_000);
     document.addEventListener('visibilitychange', maj);
     return () => {
@@ -77,6 +84,15 @@ export function App() {
     );
   } else {
     switch (route.nom) {
+      case 'accueil-dossier':
+        page = <DossierAccueil id={route.id} />;
+        break;
+      case 'accueil-modifier':
+        page = <PersonnaliserAccueil />;
+        break;
+      case 'accueil-dossier-modifier':
+        page = <EditerDossier id={route.id} />;
+        break;
       case 'vols':
         page = <Vols />;
         break;
@@ -189,6 +205,7 @@ export function App() {
 
   return (
     <>
+      <Fond ville={villeActuelle} moment={moment} />
       {page}
       <Navigation route={route} />
       <Confettis />

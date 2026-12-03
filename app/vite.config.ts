@@ -3,7 +3,7 @@ import preact from '@preact/preset-vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
 // Couleurs de l'app (doivent rester identiques à celles de style.css)
-const COULEUR_FOND = '#0f1417';
+const COULEUR_FOND = '#0b0c0e';
 const COULEUR_ACCENT = '#0e7c86';
 
 export default defineConfig({

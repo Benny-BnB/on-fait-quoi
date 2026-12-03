@@ -1,59 +1,111 @@
 /* ==========================================================================
    « On fait quoi ? » : feuille de style unique.
-   Esprit : iOS. Titres larges, listes groupées, barre du bas flottante et translucide,
-   couleurs douces, texte aéré. Clair par défaut, sombre automatique (réglage de l'iPhone).
+   Esprit : l'écran d'accueil d'un iPhone. Un fond d'écran, des cartes et des icônes en verre translucide
+   (« Liquid Glass »), un style au choix : transparent sombre graphite (départ), transparent clair, ou couleurs.
+   Le style et le fond sont posés sur <html> par ui/apparence.ts : data-style, data-fond, data-teinte (sombre ou clair).
    ========================================================================== */
 
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
 
-  --fond: #f6f3ec; /* un sable clair, plus chaud que le gris d'avant */
-  --carte: #ffffff;
-  --carte-2: #f9f7f2; /* fond d'une sous-carte */
-  --texte: #1c1c1e;
-  --texte-doux: #636366;
-  --texte-faible: #8e8e93; /* chevrons, cases vides */
-  --sep: rgba(60, 60, 67, 0.16); /* filets fins entre deux lignes */
+  /* Verre sombre : la teinte de départ (graphite). Le verre clair est plus bas, sous data-teinte='clair'. */
+  --fond: #0b0c0e; /* derrière le fond d'écran */
+  --carte: rgba(46, 46, 50, 0.5); /* le verre */
+  --carte-2: rgba(255, 255, 255, 0.07); /* une sous-carte posée sur le verre */
+  --texte: #f5f5f7;
+  --texte-doux: rgba(240, 240, 248, 0.78);
+  --texte-faible: rgba(235, 235, 245, 0.45); /* chevrons, cases vides */
+  --sep: rgba(255, 255, 255, 0.13); /* filets fins entre deux lignes */
   --bord: var(--sep);
-  --remplissage: rgba(118, 118, 128, 0.12); /* fond des champs et des puces */
+  --remplissage: rgba(255, 255, 255, 0.13); /* fond des champs et des puces */
   --accent: #0e7c86; /* identique à vite.config.ts */
-  --accent-texte: var(--ville-texte-clair, #0b6169); /* l'accent quand il sert de couleur de texte (contraste suffisant) */
-  --accent-pale: color-mix(in srgb, var(--accent) 11%, transparent);
-  /* --accent, --ville-texte-clair et --ville-texte-sombre sont remplacés par la couleur de la ville (ui/ambiance.ts) */
+  --accent-texte: var(--ville-texte-sombre, #5ad2da); /* l'accent quand il sert de couleur de texte (contraste suffisant) */
+  --accent-pale: color-mix(in srgb, var(--accent) 30%, transparent);
+  /* --accent, --ville-texte-clair et --ville-texte-sombre sont remplacés par la couleur de la ville (ui/ambiance.ts) dans le style « Couleurs » */
   --sur-accent: #ffffff;
-  --ok: #1f7a35;
-  --attention: #98590a;
-  --alerte: #c9261a;
-  --segment-actif: #ffffff;
-  --verre: rgba(255, 255, 255, 0.74);
-  --ombre-flottante: 0 10px 32px rgba(20, 40, 45, 0.14), 0 0 0 0.5px rgba(20, 40, 45, 0.08);
+  --ok: #5fd38a;
+  --attention: #f0b252;
+  --alerte: #ff8a7a;
+  --segment-actif: rgba(255, 255, 255, 0.22);
+  --verre: rgba(38, 38, 42, 0.58); /* barres flottantes */
+  --flou: saturate(1.6) blur(24px);
+  --ombre-carte: inset 0 0.5px 0 rgba(255, 255, 255, 0.2), 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 10px 28px rgba(0, 0, 0, 0.28);
+  --ombre-flottante: var(--ombre-carte);
 
-  --rayon: 20px;
-  --rayon-moyen: 14px;
+  /* Fonds d'écran (teinte sombre) */
+  --lune-ciel-haut: #050506;
+  --lune-ciel-bas: #0e0e11;
+  --lune-1: #54545a;
+  --lune-2: #3d3d43;
+  --lune-3: #242428;
+  --lune-4: #0e0e10;
+  --lune-creux: #000;
+  --lune-bord: rgba(255, 255, 255, 0.07);
+  --lune-limbe: 0.55;
+  --uni-haut: #121316;
+  --uni-bas: #060607;
+  --att-fond: 0.5; /* comme « atténuer le fond d'écran » en mode sombre sur l'iPhone */
+  --sat-fond: 0.9;
+  --voile-fond: rgba(0, 0, 0, 0.3);
+
+  --rayon: 22px;
+  --rayon-moyen: 15px;
   --police: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif;
   /* Titres : la version arrondie de la police de l'iPhone (plus joyeuse) ; ailleurs, la police normale */
   --police-titre: ui-rounded, 'SF Pro Rounded', var(--police);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --fond: #0f1417; /* identique à vite.config.ts */
-    --carte: #182126;
-    --carte-2: #1e2a30;
-    --texte: #f2f4f5;
-    --texte-doux: #a5b2b8;
-    --texte-faible: #6f7f86;
-    --sep: rgba(235, 242, 245, 0.13);
-    --remplissage: rgba(130, 150, 160, 0.2);
-    --accent-texte: var(--ville-texte-sombre, #5ad2da);
-    --accent-pale: color-mix(in srgb, var(--accent) 26%, transparent);
-    --ok: #5fd38a;
-    --attention: #f0b252;
-    --alerte: #ff8a7a;
-    --segment-actif: #33444c;
-    --verre: rgba(24, 33, 38, 0.74);
-    --ombre-flottante: 0 10px 32px rgba(0, 0, 0, 0.5), 0 0 0 0.5px rgba(255, 255, 255, 0.1);
-  }
+/* Verre clair : blanc translucide, texte sombre */
+:root[data-teinte='clair'] {
+  color-scheme: light;
+
+  --fond: #eceef2;
+  --carte: rgba(255, 255, 255, 0.58);
+  --carte-2: rgba(255, 255, 255, 0.5);
+  --texte: #1c1c1e;
+  --texte-doux: rgba(28, 28, 34, 0.85);
+  --texte-faible: rgba(60, 60, 67, 0.5);
+  --sep: rgba(60, 60, 67, 0.16);
+  --remplissage: rgba(118, 118, 128, 0.14);
+  --accent-texte: var(--ville-texte-clair, #0b6169);
+  --accent-pale: color-mix(in srgb, var(--accent) 14%, transparent);
+  --ok: #1f7a35;
+  --attention: #98590a;
+  --alerte: #c9261a;
+  --segment-actif: rgba(255, 255, 255, 0.9);
+  --verre: rgba(255, 255, 255, 0.62);
+  --ombre-carte: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 0 0 0.5px rgba(60, 70, 90, 0.12), 0 8px 24px rgba(40, 50, 70, 0.12);
+
+  --lune-ciel-haut: #f5f6f9;
+  --lune-ciel-bas: #dadde5;
+  --lune-1: #ffffff;
+  --lune-2: #eceef3;
+  --lune-3: #cfd2db;
+  --lune-4: #b4b8c2;
+  --lune-creux: #6c7280;
+  --lune-bord: rgba(255, 255, 255, 0.3);
+  --lune-limbe: 0.1;
+  --uni-haut: #f5f6f9;
+  --uni-bas: #dfe2e9;
+  --att-fond: 1;
+  --sat-fond: 1;
+  --voile-fond: rgba(255, 255, 255, 0.2);
+}
+
+/* Transparent sombre graphite et transparent clair : monochromes, comme les icônes d'un iPhone en mode « transparent ».
+   (!important : --accent est posé directement sur <html> par ui/ambiance.ts, il faut passer devant) */
+:root[data-style='graphite'] {
+  --accent: #f2f2f5 !important;
+  --accent-texte: #f5f5f7;
+  --accent-pale: rgba(255, 255, 255, 0.16);
+  --sur-accent: #101012;
+}
+
+:root[data-style='clair'] {
+  --accent: #1c1c1e !important;
+  --accent-texte: #1c1c1e;
+  --accent-pale: rgba(0, 0, 0, 0.07);
+  --sur-accent: #ffffff;
 }
 
 * {
@@ -78,7 +130,7 @@ body {
   touch-action: manipulation;
 }
 
-/* Sous l'heure et la batterie de l'iPhone (appli installée) : une bande pleine, pour que l'heure reste lisible
+/* Sous l'heure et la batterie de l'iPhone (appli installée) : une bande de verre, pour que l'heure reste lisible
    quand la page défile dessous. Elle n'existe pas (hauteur 0) quand le système réserve déjà cette zone. */
 body::before {
   content: '';
@@ -87,15 +139,11 @@ body::before {
   left: 0;
   right: 0;
   height: env(safe-area-inset-top);
-  background: var(--accent);
+  background: var(--verre);
+  -webkit-backdrop-filter: var(--flou);
+  backdrop-filter: var(--flou);
   z-index: 60;
   pointer-events: none;
-}
-
-@media (prefers-color-scheme: dark) {
-  body::before {
-    background: var(--fond);
-  }
 }
 
 h1,
@@ -705,7 +753,8 @@ fieldset.groupe legend {
   background: var(--remplissage);
 }
 
-.segments a {
+.segments a,
+.segments button {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -717,7 +766,16 @@ fieldset.groupe legend {
   font-weight: 500;
 }
 
-.segments a.actif {
+.segments button {
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.segments a.actif,
+.segments button.actif {
   background: var(--segment-actif);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
   font-weight: 600;
@@ -1277,36 +1335,10 @@ fieldset.groupe legend {
 }
 
 /* ---------- Accueil : raccourcis ---------- */
-.tuiles {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
 
-.tuile {
-  display: grid;
-  align-content: start;
-  gap: 6px;
-  min-height: 104px;
-  padding: 16px;
-  border-radius: var(--rayon);
-  background: var(--carte);
-  color: inherit;
-  text-decoration: none;
-}
 
-.tuile strong {
-  font-weight: 600;
-}
 
-.tuile .discret {
-  font-size: 14px;
-  line-height: 1.3;
-}
 
-.tuile.alerte strong {
-  color: var(--alerte);
-}
 
 /* ---------- Pastilles de statut (ex. 12 / 68) ---------- */
 .pastille {
@@ -1411,36 +1443,10 @@ fieldset.groupe legend {
   font-weight: 500;
 }
 
-.tuile-titre {
-  color: var(--texte-doux);
-  font-size: 15px;
-  font-weight: 600;
-}
 
-.tuile-valeur {
-  font-size: 34px;
-  font-weight: 300;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
-}
 
-.tuile-valeur small {
-  color: var(--texte-doux);
-  font-size: 18px;
-  font-weight: 400;
-}
 
-.tuile-note {
-  color: var(--texte-doux);
-  font-size: 14px;
-  line-height: 1.3;
-}
 
-.tuile.alerte .tuile-note {
-  color: var(--alerte);
-  font-weight: 600;
-}
 
 /* ---------- Programme : une ligne par jour ---------- */
 .jour-ligne {
@@ -2207,13 +2213,13 @@ button.chip {
   place-items: center;
   border-radius: 50%;
   background: var(--texte);
-  color: var(--carte);
+  color: var(--fond);
   font-size: 15px;
   line-height: 1;
 }
 
 /* ==========================================================================
-   Allure « voyage » : paysages, billets, tampons, autocollants, confettis.
+   Allure « voyage » : paysages, billets, tampons, confettis.
    Une couleur par ville (posée par ui/ambiance.ts sur <html>), une lumière selon l'heure.
    ========================================================================== */
 
@@ -2234,10 +2240,6 @@ button.chip {
   background: linear-gradient(var(--ciel-haut), var(--ciel-bas));
 }
 
-.paysage.compact {
-  height: 96px;
-  border-radius: 20px;
-}
 
 .paysage.matin {
   --ciel-haut: #7fcbe6;
@@ -2317,43 +2319,9 @@ button.chip {
   opacity: 0.55;
 }
 
-@media (prefers-color-scheme: dark) {
-  .paysage {
-    filter: brightness(0.9) saturate(0.92);
-  }
-}
-
 /* Autocollants posés sur le paysage : le texte utile (ville, jour) est ici, pas dans le dessin */
-.autocollant {
-  position: absolute;
-  padding: 4px 13px;
-  border: 2px solid #fff;
-  border-radius: 99px;
-  background: #fff;
-  color: #10303a;
-  font-family: var(--police-titre);
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: 0;
-  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
-  transform: rotate(-4deg);
-}
 
-.autocollant.ville {
-  left: 14px;
-  bottom: 12px;
-  background: var(--accent);
-  color: var(--sur-accent);
-}
 
-.autocollant.jour {
-  right: 14px;
-  top: 12px;
-  background: #ffd23f;
-  color: #3a2a00;
-  transform: rotate(4deg);
-}
 
 /* ---------- Billets : une étape ou un jour = un billet d'embarquement (code de la ville sur la souche) ---------- */
 .billet {
@@ -2539,59 +2507,703 @@ button.chip {
   }
 }
 
-/* ---------- Un peu de couleur sur l'accueil et plus de chaleur partout ---------- */
-:root {
-  --ombre-carte: 0 1px 0 rgba(70, 55, 30, 0.05), 0 8px 22px rgba(70, 55, 30, 0.06);
+/* ==========================================================================
+   Écran d'iPhone : fond d'écran, verre, icônes, widgets, grille d'applications
+   ========================================================================== */
+
+/* ---------- Fond d'écran (derrière toute l'app) ---------- */
+.fond-ecran {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--fond);
+  pointer-events: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --ombre-carte: 0 0 0 0.5px rgba(255, 255, 255, 0.05);
-  }
+.fond-ecran > svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
-h1,
-.carte h2,
-.entete h1 {
-  font-family: var(--police-titre);
+.fond-uni {
+  background: linear-gradient(var(--uni-haut), var(--uni-bas));
 }
 
-.carte {
+.fond-lune .etoile circle {
+  fill: #fff;
+  opacity: 0.7;
+}
+
+:root[data-teinte='clair'] .fond-lune .etoile {
+  display: none;
+}
+
+/* Sur une lune claire, les cratères restent très discrets : derrière le verre ils ressembleraient à des bulles */
+:root[data-teinte='clair'] .fond-lune .crateres {
+  opacity: 0.3;
+}
+
+/* « Ville du moment » : le ciel de l'heure sur tout l'écran, le paysage posé en bas. Atténué en teinte sombre, comme un fond d'iPhone. */
+.fond-ville .paysage {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  border-radius: 0;
+  filter: brightness(var(--att-fond)) saturate(var(--sat-fond));
+}
+
+.fond-ville .paysage svg {
+  top: auto;
+  bottom: 0;
+  height: auto;
+  aspect-ratio: 390 / 140;
+}
+
+.fond-ville::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--voile-fond);
+}
+
+/* ---------- Verre : les surfaces posées sur le fond d'écran ---------- */
+.carte,
+.liste,
+.widget,
+.billet,
+.navigation,
+.choix-carte,
+.recherche-pilule,
+.panneau-jour,
+.fiche-idee,
+.message {
+  -webkit-backdrop-filter: var(--flou);
+  backdrop-filter: var(--flou);
+}
+
+.carte,
+.liste,
+.billet,
+.choix-carte {
   box-shadow: var(--ombre-carte);
 }
 
-.tuile {
-  box-shadow: var(--ombre-carte);
+/* Les titres posés directement sur le fond d'écran */
+:root[data-teinte='sombre'] .entete h1,
+:root[data-teinte='sombre'] .section-titre,
+:root[data-teinte='sombre'] .note {
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
 }
 
-.tuile-valeur {
+/* Plus de grille de fanions : l'écran reste sobre */
+.entete-cachee {
+  padding-bottom: 0;
+}
+
+.entete-cachee h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Icônes : un carré arrondi, la matière dépend du style ---------- */
+.icone-app {
+  display: grid;
+  flex: none;
+  width: 62px;
+  height: 62px;
+  place-items: center;
+  border-radius: 15px;
+  -webkit-backdrop-filter: var(--flou);
+  backdrop-filter: var(--flou);
+}
+
+.icone-app.petite {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+}
+
+.icone-app svg {
+  display: block;
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.18));
+}
+
+/* :where() garde ces règles discrètes : l'aperçu de l'écran « Apparence » (.skin-…) peut les remplacer */
+:where(:root[data-style='graphite']) .icone-app,
+.skin-graphite .icone-app {
+  background: linear-gradient(155deg, rgba(128, 128, 136, 0.55), rgba(28, 28, 32, 0.74));
+  color: #ececf2;
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.3), 0 0 0 0.5px rgba(255, 255, 255, 0.12), 0 6px 14px rgba(0, 0, 0, 0.3);
+}
+
+:where(:root[data-style='clair']) .icone-app,
+.skin-clair .icone-app {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.55));
+  color: #2b2d35;
+  box-shadow: inset 0 1px 0 #fff, 0 0 0 0.5px rgba(60, 70, 90, 0.14), 0 6px 14px rgba(40, 50, 70, 0.14);
+}
+
+:where(:root[data-style='couleurs']) .icone-app,
+.skin-couleurs .icone-app {
+  background: linear-gradient(155deg, color-mix(in srgb, var(--teinte, #8e8e93) 72%, #fff), var(--teinte, #8e8e93) 78%);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 6px 14px color-mix(in srgb, var(--teinte, #8e8e93) 38%, transparent);
+}
+
+/* ---------- L'accueil : 4 colonnes ; une icône en prend 1, un widget carré 2, un widget large toute la largeur ---------- */
+.ecran-accueil {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-flow: row dense; /* un widget carré qui ne tient pas en bout de ligne laisse passer les icônes suivantes */
+  gap: 20px 14px;
+  padding: 4px 0;
+}
+
+.ecran-accueil > .widget-groupe {
+  grid-column: span 2;
+}
+
+.bloc-large {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: 12px;
+  min-width: 0;
+}
+
+.bloc-large:empty {
+  display: none;
+}
+
+.bloc-large.centre {
+  justify-items: center;
+}
+
+.app {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 7px;
+  min-width: 0;
+  color: var(--texte);
+  text-decoration: none;
+  font-size: 12.5px;
+  line-height: 1.15;
+  text-align: center;
+  letter-spacing: 0;
+}
+
+.app-carre {
+  position: relative;
+  display: block;
+}
+
+.app-nom {
+  max-width: 100%;
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:root[data-teinte='sombre'] .app-nom {
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+}
+
+.badge {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 11px;
+  background: var(--accent);
+  color: var(--sur-accent);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 22px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.badge.alerte {
+  background: #ff453a;
+  color: #fff;
+}
+
+/* ---------- Widgets (horloge, jour, avancement d'une liste) ---------- */
+.widgets {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.widget-groupe {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.widget-nom {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+:root[data-teinte='sombre'] .widget-nom {
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+}
+
+.widget {
+  position: relative;
+  display: grid;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 15px;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--carte);
+  box-shadow: var(--ombre-carte);
+  color: var(--texte);
+  text-decoration: none;
+}
+
+.widget-horloge {
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+}
+
+.widget-couronne {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.widget-couronne .trait {
+  stroke: var(--texte-faible);
+}
+
+.widget-couronne .trait.vif {
+  stroke: var(--texte-doux);
+}
+
+.widget-code {
+  color: var(--texte-doux);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+}
+
+.widget-heure {
   font-family: var(--police-titre);
+  font-size: 46px;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.widget-ecart {
+  margin-top: 3px;
+  color: var(--texte-doux);
+  font-size: 13px;
+}
+
+.widget-jour {
+  align-content: start;
+  gap: 2px;
+  padding: 15px 15px 12px;
+}
+
+.widget-jour-nom {
+  color: var(--texte-doux);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.widget-jour-numero {
+  font-family: var(--police-titre);
+  font-size: 46px;
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.widget-jour-suite {
+  margin-bottom: 4px;
+  overflow: hidden;
+  color: var(--texte-doux);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.widget-jour-ligne {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  font-size: 13.5px;
+  line-height: 1.25;
+}
+
+.widget-jour-ligne i {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--texte);
+}
+
+.widget-jour-ligne span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.widget-jour-ligne.vide {
+  color: var(--texte-doux);
+}
+
+/* ---------- Recherche (comme sous les icônes de l'iPhone) ---------- */
+.recherche-pilule {
+  display: inline-flex;
+  align-items: center;
+  justify-self: center;
+  gap: 8px;
+  padding: 9px 24px;
+  border-radius: 99px;
+  background: var(--verre);
+  box-shadow: var(--ombre-carte);
+  color: var(--texte);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* ---------- Lignes de liste avec un petit picto, comme les Réglages d'iOS ---------- */
+.rang .icone-app.petite {
+  margin-right: -2px;
+  box-shadow: none;
+}
+
+.rang + .rang:has(.icone-app)::before {
+  left: 58px;
+}
+
+/* ---------- Écran « Apparence » ---------- */
+.choix {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.choix-carte {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 10px 8px 12px;
+  border: 2px solid transparent;
+  border-radius: 20px;
+  background: var(--carte);
+  color: var(--texte);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+
+.choix-carte.actif {
+  border-color: var(--accent-texte);
+}
+
+.choix-titre {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.choix-detail {
+  color: var(--texte-doux);
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+.apercu-style {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  padding: 10px 4px;
+  border-radius: 13px;
+}
+
+.apercu-style.skin-graphite {
+  background: linear-gradient(#1b1c20, #0b0c0e);
+}
+
+.apercu-style.skin-clair {
+  background: linear-gradient(#f5f6f9, #dadde5);
+}
+
+.apercu-style.skin-couleurs {
+  background: linear-gradient(135deg, #2c3350, #8a93b8);
+}
+
+.apercu-style .icone-app {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+}
+
+.apercu-style .icone-app svg {
+  width: 16px;
+  height: 16px;
+}
+
+.apercu-fond {
+  width: 100%;
+  height: 76px;
+  border-radius: 13px;
+}
+
+.apercu-lune {
+  background: radial-gradient(circle at 76% 84%, var(--lune-2) 0 44%, var(--lune-3) 45% 60%, transparent 61%), linear-gradient(var(--lune-ciel-haut), var(--lune-ciel-bas));
+}
+
+.apercu-ville {
+  background: radial-gradient(ellipse at 30% 112%, #23865a 0 40%, transparent 41%), radial-gradient(ellipse at 80% 118%, #2c7a68 0 38%, transparent 39%), linear-gradient(#6a3f8e, #ff9a5c);
+}
+
+.apercu-uni {
+  background: linear-gradient(var(--uni-haut), var(--uni-bas));
+}
+
+/* ---------- Dossiers, avancement d'une liste, « Mon accueil » ---------- */
+.icone-app.dossier {
+  display: grid;
+  grid-template-columns: repeat(3, 14px);
+  grid-auto-rows: 14px;
+  gap: 4px;
+  align-content: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.icone-app.dossier .picto {
+  opacity: 0.85;
+  filter: none;
+}
+
+.widget-progres {
+  align-content: start;
+  gap: 2px;
+  padding: 15px;
+}
+
+.widget-progres-nombre {
+  margin-top: 6px;
+  font-family: var(--police-titre);
+  font-size: 46px;
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.widget-progres-nombre small {
+  margin-left: 2px;
+  color: var(--texte-doux);
+  font-size: 20px;
+  letter-spacing: 0;
+}
+
+.widget-progres-legende {
+  color: var(--texte-doux);
+  font-size: 13px;
   font-weight: 600;
 }
 
-.tuile.t-valise {
-  background: color-mix(in srgb, #2fa564 15%, var(--carte));
+.widget-progres.alerte .widget-progres-nombre,
+.widget-progres.alerte > .picto {
+  color: #ff6a5e;
 }
 
-.tuile.t-afaire {
-  background: color-mix(in srgb, var(--accent) 13%, var(--carte));
+.widget-progres-barre {
+  align-self: end;
+  height: 6px;
+  margin-top: auto;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--remplissage);
 }
 
-.tuile.t-change {
-  background: color-mix(in srgb, #e9a21b 17%, var(--carte));
-}
-
-.tuile.t-traduire {
-  background: color-mix(in srgb, #2fb3c4 16%, var(--carte));
-}
-
-/* Une guirlande de fanions sous le titre de chaque écran : un clin d'œil de fête, sans rien changer à la lecture */
-.entete::after {
-  content: '';
+.widget-progres-barre i {
   display: block;
-  height: 16px;
-  margin: 6px -20px 2px;
-  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='16' viewBox='0 0 180 16'><path d='M0 1Q90 6 180 1' fill='none' stroke='%23999999' stroke-width='1' opacity='.55'/><path d='M11 1.9 L25 1.9 L18 12.9Z' fill='%23ff4f9a'/><path d='M47 3.1 L61 3.1 L54 14.1Z' fill='%23ffb347'/><path d='M83 3.5 L97 3.5 L90 14.5Z' fill='%232dd4bf'/><path d='M119 3.1 L133 3.1 L126 14.1Z' fill='%23ffd23f'/><path d='M155 1.9 L169 1.9 L162 12.9Z' fill='%236cb8ff'/></svg>") repeat-x 0 0 / 180px 16px;
-  opacity: 0.9;
-  pointer-events: none;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--texte);
+}
+
+.personnaliser {
+  display: inline-flex;
+  align-items: center;
+  justify-self: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 99px;
+  color: var(--texte-doux);
+  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 500;
+}
+
+:root[data-teinte='sombre'] .personnaliser {
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+}
+
+.reglage-liste {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reglage-ligne {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+}
+
+.reglage-ligne + .reglage-ligne::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 58px;
+  height: 0.5px;
+  background: var(--sep);
+}
+
+.reglage-tete {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.reglage-texte {
+  display: grid;
+  flex: 1;
+  gap: 1px;
+  min-width: 0;
+}
+
+.reglage-texte strong {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.reglage-texte small {
+  color: var(--texte-doux);
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.reglage-fleches {
+  display: flex;
+  flex: none;
+  gap: 6px;
+}
+
+.bouton-rond {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--remplissage);
+  color: var(--texte);
+  font: inherit;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.bouton-rond:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.reglage-choix {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding-left: 42px;
+}
+
+.reglage-choix .segments {
+  flex: 1 1 180px;
+  max-width: 260px;
+}
+
+.reglage-choix .bouton-texte {
+  min-height: 40px;
+}
+
+.bouton.pastille {
+  flex: none;
+  width: auto;
+  min-height: 38px;
+  padding: 0 16px;
+  border-radius: 99px;
+  font-size: 15px;
+}
+
+.reglage-tete .bouton-texte.masquer {
+  flex: none;
+  min-height: 40px;
+  padding: 0 4px;
+  font-size: 14px;
+}
+
+/* ---------- Billets sur le verre : pas d'encoches (on ne peut pas « percer » un fond d'écran) ---------- */
+.billet::before,
+.billet::after {
+  display: none;
+}
+
+/* ---------- Transparence réduite (réglage d'accessibilité de l'iPhone) : des cartes plus opaques ---------- */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --carte: rgba(40, 40, 44, 0.94);
+    --verre: rgba(40, 40, 44, 0.96);
+  }
+
+  :root[data-teinte='clair'] {
+    --carte: rgba(255, 255, 255, 0.96);
+    --verre: rgba(255, 255, 255, 0.97);
+  }
 }

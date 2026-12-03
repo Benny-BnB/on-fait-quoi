@@ -7,9 +7,10 @@ import { aujourdhuiIso, formatDateIso, formatDureeMin, formatUtc, fuseauTelephon
 import { LIBELLES_A_EVITER } from '../data/types.ts';
 import { instantDepart, prochainVol } from '../lib/vols.ts';
 import { Champ, Page, Rang } from './commun.tsx';
+import { ChoixApparence } from './ChoixApparence.tsx';
 import { EtatApp } from './EtatApp.tsx';
 import { ImportExport } from './ImportExport.tsx';
-import { lienACompleter, lienPratique } from './routeur.ts';
+import { lienACompleter, lienModifierAccueil, lienPratique } from './routeur.ts';
 
 function DelaisAeroport() {
   const { donnees } = useStore();
@@ -76,51 +77,54 @@ export function Reglages() {
     <Page titre="Plus">
       <p class="section-titre">Mon voyage</p>
       <div class="liste">
-        <Rang href="#/vols" titre="Vols et trajets" valeur={donnees.vols.length} />
-        <Rang href="#/sejour" titre="Logements et étapes" valeur={donnees.logements.length} />
-        <Rang href="#/boite" titre="Ajouter une info" detail="Photo, lien, texte ou demande" />
-        <Rang href="#/outils" titre="Outils" detail="Change, heures, traduction" />
-        <Rang href={lienPratique()} titre="Infos pratiques" detail="Papiers, argent, numéros utiles" />
-        {aCompleter > 0 && <Rang href={lienACompleter()} titre="À trouver" valeur={aCompleter} />}
+        <Rang href="#/vols" titre="Vols et trajets" valeur={donnees.vols.length} picto="vol" />
+        <Rang href="#/sejour" titre="Logements et étapes" valeur={donnees.logements.length} picto="lit" />
+        <Rang href="#/boite" titre="Ajouter une info" detail="Photo, lien, texte ou demande" picto="boite" />
+        <Rang href="#/outils" titre="Outils" detail="Change, heures, traduction" picto="change" />
+        <Rang href={lienPratique()} titre="Infos pratiques" detail="Papiers, argent, numéros utiles" picto="info" />
+        {aCompleter > 0 && <Rang href={lienACompleter()} titre="À trouver" valeur={aCompleter} picto="recherche" />}
       </div>
 
       <p class="section-titre">Listes</p>
       <div class="liste">
-        <Rang href="#/taches" titre="À faire" valeur={aFaire.enRetard > 0 ? `${aFaire.enRetard} en retard` : aFaire.restantes} alerte={aFaire.enRetard > 0} />
-        <Rang href="#/taches/emporter" titre="Valise" valeur={valise.total > 0 ? `${valise.faites}/${valise.total}` : ''} />
+        <Rang href="#/taches" titre="À faire" valeur={aFaire.enRetard > 0 ? `${aFaire.enRetard} en retard` : aFaire.restantes} alerte={aFaire.enRetard > 0} picto="afaire" />
+        <Rang href="#/taches/emporter" titre="Valise" valeur={valise.total > 0 ? `${valise.faites}/${valise.total}` : ''} picto="valise" />
       </div>
 
       <p class="section-titre">Voyageurs</p>
       <div class="liste">
-        <Rang href="#/personnes" titre="Personnes" valeur={donnees.personnes.length} />
-        <Rang href="#/groupes" titre="Groupes" valeur={donnees.groupes.length} />
+        <Rang href="#/personnes" titre="Personnes" valeur={donnees.personnes.length} picto="personnes" />
+        <Rang href="#/groupes" titre="Groupes" valeur={donnees.groupes.length} picto="personnes" />
       </div>
 
       <p class="section-titre">Partager</p>
       <div class="liste">
-        <Rang href="#/partage" titre="Partager et agenda" detail="Fichier .ics, lien ou code à scanner" />
-        <Rang href="#/controle" titre="Avant le départ" detail="Dernière vérification" />
+        <Rang href="#/partage" titre="Partager et agenda" detail="Fichier .ics, lien ou code à scanner" picto="partage" />
+        <Rang href="#/controle" titre="Avant le départ" detail="Dernière vérification" picto="controle" />
       </div>
 
       <p class="section-titre">Réglages</p>
       <div class="liste">
-        <Rang href="#/taux" titre="Taux de change" valeur={r.tauxChange.length > 0 ? r.tauxChange.map((t) => t.devise).join(', ') : 'aucun'} />
-        <Rang href="#/budget" titre="Budget" valeur={r.budget.length > 0 ? r.budget.length : 'aucun'} />
+        <Rang href={lienModifierAccueil()} titre="Mon accueil" detail="Icônes, widgets, dossiers, ordre" picto="accueil" />
+        <Rang href="#/reglages/apparence" titre="Apparence" detail="Style des icônes et fond d'écran" picto="apparence" />
+        <Rang href="#/taux" titre="Taux de change" valeur={r.tauxChange.length > 0 ? r.tauxChange.map((t) => t.devise).join(', ') : 'aucun'} picto="change" />
+        <Rang href="#/budget" titre="Budget" valeur={r.budget.length > 0 ? r.budget.length : 'aucun'} picto="budget" />
         <Rang
           href="#/rythme"
           titre="Rythme, à éviter, transports"
           detail={`${r.rythme.activitesMax !== null ? `${r.rythme.activitesMax} activités au plus par jour` : 'Pas de limite'} · À éviter : ${r.aEviter.length > 0 ? r.aEviter.map((a) => LIBELLES_A_EVITER[a].toLowerCase()).join(', ') : 'rien de particulier'}`}
+          picto="rythme"
         />
-        <Rang href="#/reglages/aeroport" titre="Arrivée à l'aéroport" valeur={`${formatDureeMin(r.delaiAeroportMin.international)}`} />
-        <Rang href="#/compteurs" titre="Compteurs de l'accueil" />
+        <Rang href="#/reglages/aeroport" titre="Arrivée à l'aéroport" valeur={`${formatDureeMin(r.delaiAeroportMin.international)}`} picto="vol" />
+        <Rang href="#/compteurs" titre="Compteurs de l'accueil" picto="compteur" />
       </div>
       {r.tauxChange.length > 0 && <p class="note">Taux : {r.tauxChange.map((t) => `${t.devise} (${formatDateIso(t.date)})`).join(', ')}.</p>}
 
       <p class="section-titre">Données</p>
       <div class="liste">
-        <Rang href="#/reglages/donnees" titre="Sauvegarde et import" detail="Garder une copie, restaurer, importer un fichier" />
-        <Rang href="#/reglages/heures" titre="Vérifier les heures" />
-        <Rang href="#/reglages/etat" titre="État de l'app" detail="Hors ligne, version" />
+        <Rang href="#/reglages/donnees" titre="Sauvegarde et import" detail="Garder une copie, restaurer, importer un fichier" picto="sauvegarde" />
+        <Rang href="#/reglages/heures" titre="Vérifier les heures" picto="heure" />
+        <Rang href="#/reglages/etat" titre="État de l'app" detail="Hors ligne, version" picto="info" />
       </div>
     </Page>
   );
@@ -134,6 +138,12 @@ export function SousReglage(props: { id: string }) {
       return (
         <Page titre="Sauvegarde et import" retour={retour}>
           <ImportExport />
+        </Page>
+      );
+    case 'apparence':
+      return (
+        <Page titre="Apparence" retour={retour}>
+          <ChoixApparence />
         </Page>
       );
     case 'aeroport':

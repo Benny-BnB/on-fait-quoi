@@ -1,10 +1,9 @@
 import type { ComponentChildren } from 'preact';
-import { LIBELLES_MOMENT } from '../lib/villes.ts';
 import type { CleVille, Moment, Ville } from '../lib/villes.ts';
 
 // Un paysage dessiné à la main (SVG, aucune image à télécharger) : un par ville, éclairé selon l'heure.
 // Les couleurs viennent de la feuille de style (.paysage.matin, .jour, .soir, .nuit) : le même dessin sert aux quatre lumières.
-// Tout est décoratif : le texte utile (ville, jour) est dans les autocollants posés dessus.
+// Tout est décoratif : il sert de fond d'écran (réglage « Ville du moment »), le texte utile est ailleurs.
 
 const ETOILES: [number, number, number][] = [
   [28, 20, 1.4], [64, 44, 1], [102, 16, 1.2], [148, 34, 1], [190, 12, 1.4], [236, 30, 1], [262, 14, 1.2], [352, 52, 1], [372, 22, 1.4], [334, 12, 1],
@@ -137,33 +136,30 @@ const SCENES: Record<CleVille, () => ComponentChildren> = {
   ),
 };
 
-// Le décor complet d'une ville, à une heure donnée
-export function Paysage(props: { ville: Ville; moment: Moment; compact?: boolean; children?: ComponentChildren }) {
+// Le dessin d'une ville à une heure donnée (le ciel est posé derrière par la feuille de style : .paysage + .matin/.jour/.soir/.nuit)
+export function PaysageDessin(props: { ville: Ville; moment: Moment }) {
   const { ville, moment } = props;
   const astre =
-    moment === 'nuit' ? { cx: 214, cy: 34, r: 13 } : moment === 'jour' ? { cx: 208, cy: 32, r: 17 } : { cx: 214, cy: 92, r: 24 }; // à gauche de l'autocollant « Jour »
+    moment === 'nuit' ? { cx: 214, cy: 34, r: 13 } : moment === 'jour' ? { cx: 208, cy: 32, r: 17 } : { cx: 214, cy: 92, r: 24 };
   return (
-    <div class={`paysage ${moment} v-${ville.cle}${props.compact ? ' compact' : ''}`} role="img" aria-label={`Paysage de ${ville.nom}, ${LIBELLES_MOMENT[moment]}`}>
-      <svg viewBox="0 0 390 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-        {moment === 'nuit' && (
-          <g class="etoile">
-            {ETOILES.map(([x, y, r]) => (
-              <circle key={`${x}-${y}`} cx={x} cy={y} r={r} />
-            ))}
-          </g>
-        )}
-        <circle class="astre" cx={astre.cx} cy={astre.cy} r={astre.r} />
-        {(moment === 'matin' || moment === 'jour') && (
-          <g class="nuage">
-            <ellipse cx="86" cy="32" rx="26" ry="7" />
-            <ellipse cx="104" cy="26" rx="16" ry="7" />
-            <ellipse cx="226" cy="50" rx="22" ry="6" />
-            <ellipse cx="240" cy="45" rx="12" ry="5.5" />
-          </g>
-        )}
-        {SCENES[ville.cle]()}
-      </svg>
-      {props.children}
-    </div>
+    <svg viewBox="0 0 390 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+      {moment === 'nuit' && (
+        <g class="etoile">
+          {ETOILES.map(([x, y, r]) => (
+            <circle key={`${x}-${y}`} cx={x} cy={y} r={r} />
+          ))}
+        </g>
+      )}
+      <circle class="astre" cx={astre.cx} cy={astre.cy} r={astre.r} />
+      {(moment === 'matin' || moment === 'jour') && (
+        <g class="nuage">
+          <ellipse cx="86" cy="32" rx="26" ry="7" />
+          <ellipse cx="104" cy="26" rx="16" ry="7" />
+          <ellipse cx="226" cy="50" rx="22" ry="6" />
+          <ellipse cx="240" cy="45" rx="12" ry="5.5" />
+        </g>
+      )}
+      {SCENES[ville.cle]()}
+    </svg>
   );
 }

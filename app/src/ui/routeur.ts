@@ -3,6 +3,9 @@ import { useEffect, useState } from 'preact/hooks';
 // Navigation simple par l'adresse (#/vols, #/vols/abc...). Marche sans serveur.
 export type Route =
   | { nom: 'accueil' }
+  | { nom: 'accueil-dossier'; id: string }
+  | { nom: 'accueil-modifier' }
+  | { nom: 'accueil-dossier-modifier'; id: string }
   | { nom: 'vols' }
   | { nom: 'vol'; id: string }
   | { nom: 'compteurs' }
@@ -50,6 +53,11 @@ function decoder(morceau: string): string {
 export function lireRoute(hash: string): Route {
   const morceaux = hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decoder);
   const [a, b, c, d, e] = morceaux;
+  if (a === 'accueil') {
+    if (b === 'dossier' && c) return { nom: 'accueil-dossier', id: c };
+    if (b === 'modifier') return c === 'dossier' && d ? { nom: 'accueil-dossier-modifier', id: d } : { nom: 'accueil-modifier' };
+    return { nom: 'accueil' };
+  }
   if (a === 'sejour') {
     if (b === 'etape' && c) return { nom: 'etape', id: c };
     if (b === 'logement' && c) return { nom: 'logement', id: c, etapeId: d };
@@ -112,6 +120,9 @@ export function aller(chemin: string): void {
   window.location.hash = chemin;
 }
 
+export const lienDossierAccueil = (id: string): string => `#/accueil/dossier/${encodeURIComponent(id)}`;
+export const lienModifierAccueil = (): string => '#/accueil/modifier';
+export const lienModifierDossier = (id: string): string => `#/accueil/modifier/dossier/${encodeURIComponent(id)}`;
 export const lienVol = (id: string): string => `#/vols/${encodeURIComponent(id)}`;
 export const lienCompteur = (id: string): string => `#/compteurs/${encodeURIComponent(id)}`;
 export const lienTache = (id: string): string => `#/tache/${encodeURIComponent(id)}`;
