@@ -2,7 +2,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { actionAutorisee, automatiqueAutorise, etatReseau } from './reseau.ts';
+import { actionAutorisee, automatiqueAutorise, etatReseau, legerAutorise } from './reseau.ts';
 
 test('le réseau se lit sur la connexion du navigateur ; sans information (iPhone), il est « inconnu »', () => {
   assert.equal(etatReseau(false, { type: 'wifi' }), 'hors-ligne');
@@ -34,4 +34,11 @@ test('ce que l\'app fait toute seule : seulement avec un Wi-Fi certain, ou si la
   assert.equal(automatiqueAutorise('mobile', true), false);
   assert.equal(automatiqueAutorise('inconnu', false), true);
   assert.equal(automatiqueAutorise('hors-ligne', false), false);
+});
+
+test('une mise à jour légère (le taux de change) se fait partout sauf hors ligne, même quand le téléphone ne dit pas son réseau', () => {
+  assert.equal(legerAutorise('wifi'), true);
+  assert.equal(legerAutorise('mobile'), true);
+  assert.equal(legerAutorise('inconnu'), true);
+  assert.equal(legerAutorise('hors-ligne'), false);
 });

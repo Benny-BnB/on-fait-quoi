@@ -60,6 +60,7 @@ export function donneesVides(): Donnees {
     lieuxPerso: [],
     suiviLieux: [],
     pratiquePerso: [],
+    depenses: [],
   };
 }
 

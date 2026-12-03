@@ -132,6 +132,8 @@ export type Logement = {
   statut: StatutLogement;
   lien: string; // annonce ou réservation, vide si aucun
   adresse: string;
+  adresseLocale?: string; // la même adresse dans l'écriture du pays (thaï, arabe), à montrer à un chauffeur ; vide ou absente si inconnue
+  telephone?: string; // numéro du logement, avec l'indicatif du pays (ex. +66…) ; vide ou absent si inconnu
   gps: Coordonnees | null;
   arrivee: MomentLogement;
   depart: MomentLogement;
@@ -446,6 +448,9 @@ export type Creneau = {
 // Qui est là un jour donné. Sans entrée pour un jour, tout le monde est là.
 export type JourPlan = { jour: string; participants: string[] };
 
+// Une dépense saisie sur place, en une ligne : un montant dans une devise, un jour, un mot pour s'en souvenir
+export type Depense = { id: string; jour: string; montant: number; devise: string; libelle: string };
+
 export type Donnees = {
   vols: Vol[];
   compteurs: Compteur[];
@@ -461,6 +466,7 @@ export type Donnees = {
   lieuxPerso: Lieu[]; // lieux ajoutés par l'utilisateur (souhaits) : jamais publiés
   suiviLieux: SuiviLieu[];
   pratiquePerso: FichePratique[]; // fiches Pratique ajoutées ou corrigées par l'utilisateur : jamais publiées
+  depenses: Depense[]; // dépenses saisies sur place (Outils › Dépense rapide)
 };
 
 export const ID_PROCHAIN_VOL = 'prochain-vol';

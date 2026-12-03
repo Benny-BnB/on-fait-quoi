@@ -3,6 +3,7 @@ import { nouvelId } from '../data/defauts.ts';
 import { enregistrerLogement, supprimerLogement, useStore } from '../data/store.ts';
 import type { Etape, Logement, MomentLogement } from '../data/types.ts';
 import { LIBELLES_STATUT_LOGEMENT, STATUTS_LOGEMENT } from '../data/types.ts';
+import { telephoneValide } from '../lib/rentrer.ts';
 import { analyserGps, etapesTriees, formatGps, lienSur, liensCartes, nbNuits } from '../lib/sejour.ts';
 import { dateValide, formatDateIso, heureValide } from '../lib/temps.ts';
 import { BoutonConfirme, Champ, ListeErreurs, Page } from './commun.tsx';
@@ -23,6 +24,8 @@ function verifier(s: Saisie): { logement: Logement } | { erreurs: string[] } {
   if (!nom) erreurs.push('Donne un nom au logement (ou mets le statut « À trouver »).');
   const lien = s.lien.trim();
   if (lien !== '' && lienSur(lien) === null) erreurs.push('Le lien doit commencer par https:// ou http://.');
+  const telephone = (s.telephone ?? '').trim();
+  if (telephone !== '' && !telephoneValide(telephone)) erreurs.push('Numéro de téléphone invalide. Exemple : +66 2 123 4567 (chiffres, + et espaces).');
   const gps = analyserGps(s.gpsTexte);
   if (!gps.ok) erreurs.push('Coordonnées GPS invalides. Exemple : 13.7563, 100.5018 (latitude, longitude).');
   for (const [quand, m] of [
@@ -43,6 +46,8 @@ function verifier(s: Saisie): { logement: Logement } | { erreurs: string[] } {
       nom,
       lien,
       adresse: s.adresse.trim(),
+      adresseLocale: (s.adresseLocale ?? '').trim(),
+      telephone,
       gps: gps.gps,
       arrivee: { date: s.arrivee.date, heure: s.arrivee.heure.trim() },
       depart: { date: s.depart.date, heure: s.depart.heure.trim() },
@@ -154,6 +159,12 @@ function Editeur(props: { initial: Logement; nouveau: boolean; etapes: Etape[] }
         <Champ etiquette="Adresse (facultatif)">
           <textarea rows={2} value={saisie.adresse} onInput={(e) => maj({ adresse: e.currentTarget.value })} />
         </Champ>
+        <Champ etiquette="Adresse en écriture locale (thaï, arabe…) (facultatif)" aide="À copier depuis la réservation ou Google Maps (langue du pays). L'écran « Rentrer » l'affiche en grand : un chauffeur la lit sans traduction.">
+          <textarea rows={2} value={saisie.adresseLocale ?? ''} autocomplete="off" spellcheck={false} onInput={(e) => maj({ adresseLocale: e.currentTarget.value })} />
+        </Champ>
+        <Champ etiquette="Téléphone du logement (facultatif)" aide="Avec l'indicatif du pays, par exemple +66 2 123 4567. L'écran « Rentrer » propose un bouton pour l'appeler.">
+          <input type="tel" value={saisie.telephone ?? ''} inputMode="tel" autocomplete="off" spellcheck={false} onInput={(e) => maj({ telephone: e.currentTarget.value })} />
+        </Champ>
         <Champ etiquette="Coordonnées GPS (facultatif)" aide="Latitude, longitude. Exemple : 13.7563, 100.5018. À copier depuis Plans ou Google Maps.">
           <input type="text" value={saisie.gpsTexte} inputMode="decimal" autocomplete="off" spellcheck={false} onInput={(e) => maj({ gpsTexte: e.currentTarget.value })} />
         </Champ>
@@ -231,6 +242,8 @@ export function FormulaireLogement(props: { id: string; etapeId?: string }) {
     statut: 'a-verifier',
     lien: '',
     adresse: '',
+    adresseLocale: '',
+    telephone: '',
     gps: null,
     arrivee: { date: etapeDepart?.debut ?? '', heure: '' },
     depart: { date: etapeDepart?.fin ?? '', heure: '' },

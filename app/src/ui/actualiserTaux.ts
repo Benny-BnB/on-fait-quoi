@@ -4,6 +4,7 @@
 import { enregistrerReglages } from '../data/store.ts';
 import type { Donnees } from '../data/types.ts';
 import { joursEntre } from '../lib/sejour.ts';
+import { legerAutorise, reseauActuel } from '../lib/reseau.ts';
 import { chargerTauxEnLigne } from '../lib/tauxEnLigne.ts';
 import { aujourdhuiIso } from '../lib/temps.ts';
 
@@ -29,4 +30,14 @@ export async function actualiserTaux(d: Donnees): Promise<{ ok: true; devises: s
   const gardes = d.reglages.tauxChange.filter((t) => !r.taux.some((n) => n.devise === t.devise));
   await enregistrerReglages({ ...d.reglages, tauxChange: [...gardes, ...r.taux].sort((a, b) => a.devise.localeCompare(b.devise)) });
   return { ok: true, devises: r.taux.map((t) => t.devise), date: r.taux[0]?.date ?? '', manquantes: r.manquantes };
+}
+
+// À l'ouverture de l'app et quand on y revient : si un taux manque ou date de plus de deux jours, on le met à jour tout seul,
+// au plus une fois par heure. Les taux sont alors prêts même sans Internet, quand on en a besoin sur place.
+let dernierEssaiMs = 0;
+export async function actualiserTauxSiBesoin(d: Donnees): Promise<void> {
+  if (Date.now() - dernierEssaiMs < 3_600_000) return;
+  if (!tauxAActualiser(d) || !legerAutorise(reseauActuel())) return;
+  dernierEssaiMs = Date.now();
+  await actualiserTaux(d);
 }

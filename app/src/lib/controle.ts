@@ -10,7 +10,7 @@ import { grouperPratique } from './pratique.ts';
 import { estActif } from './creneaux.ts';
 import { donneesVidesQ, etatSauvegarde, type MetaSauvegarde } from './sauvegarde.ts';
 import { joursEntre } from './sejour.ts';
-import { debutVoyage } from './taches.ts';
+import { debutVoyage, progression } from './taches.ts';
 
 // Une fiche vérifiée il y a plus longtemps que cela est à relire avant de partir
 export const JOURS_FICHE_ANCIENNE = 30;
@@ -58,6 +58,9 @@ export type PointControle = { cle: string; niveau: NiveauPoint; titre: string; d
 
 const pluriel = (n: number, mot: string, motPluriel = `${mot}s`): string => `${n} ${n > 1 ? motPluriel : mot}`;
 
+// Le nombre de points qui demandent encore de l'attention : la pastille de « Contrôle » et le verdict de l'écran
+export const nombreARegler = (points: PointControle[]): number => points.filter((p) => p.niveau === 'attention').length;
+
 export function pointsControle(d: Donnees, lieux: Lieu[], pratique: FichePratique[], meta: MetaSauvegarde, aujourdhui: string): PointControle[] {
   const points: PointControle[] = [];
   const debut = debutVoyage(d);
@@ -71,6 +74,30 @@ export function pointsControle(d: Donnees, lieux: Lieu[], pratique: FichePratiqu
     lien: '#/reglages/donnees',
     libelleLien: 'Sauvegarder',
   });
+
+  // Les listes : la valise et ce qui reste à faire (rien à dire si l'utilisateur n'a pas de liste)
+  const valise = progression(d.taches.filter((t) => t.liste === 'a-emporter'), aujourdhui, debut);
+  if (valise.total > 0) {
+    points.push({
+      cle: 'valise',
+      niveau: valise.restantes === 0 ? 'ok' : 'attention',
+      titre: valise.restantes === 0 ? 'Valise prête' : `Valise : ${valise.faites} sur ${valise.total} prêtes`,
+      detail: valise.restantes === 0 ? 'Tout ce qui était sur ta liste est dans les bagages.' : `${pluriel(valise.restantes, 'affaire')} à emporter ou à vérifier.`,
+      lien: '#/taches/emporter',
+      libelleLien: 'Voir la valise',
+    });
+  }
+  const aFaire = progression(d.taches.filter((t) => t.liste === 'reste-a-faire'), aujourdhui, debut);
+  if (aFaire.total > 0) {
+    points.push({
+      cle: 'afaire',
+      niveau: aFaire.restantes === 0 ? 'ok' : 'attention',
+      titre: aFaire.restantes === 0 ? 'Rien à faire en retard' : aFaire.enRetard > 0 ? `${pluriel(aFaire.enRetard, 'tâche')} en retard` : `${pluriel(aFaire.restantes, 'tâche')} à faire`,
+      detail: aFaire.restantes === 0 ? 'Toutes les tâches sont faites.' : aFaire.enRetard > 0 ? `${aFaire.restantes} au total à faire, dont ${aFaire.enRetard} dépassée${aFaire.enRetard > 1 ? 's' : ''}.` : 'Elles ne sont pas encore en retard.',
+      lien: '#/taches',
+      libelleLien: 'Voir les tâches',
+    });
+  }
 
   const manques = elementsACompleter(d);
   points.push({

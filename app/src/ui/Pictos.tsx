@@ -32,7 +32,25 @@ export type NomPicto =
   | 'apparence'
   | 'compteur'
   | 'dossier'
-  | 'crayon';
+  | 'crayon'
+  | 'cat-incontournables'
+  | 'cat-culture'
+  | 'cat-nature'
+  | 'cat-plages'
+  | 'cat-promenades'
+  | 'cat-sport'
+  | 'cat-nourriture'
+  | 'cat-nocturne'
+  | 'cat-marches'
+  | 'cat-bien-etre'
+  | 'cat-spots'
+  | 'cat-famille'
+  | 'meteo-soleil'
+  | 'meteo-nuageux'
+  | 'meteo-brouillard'
+  | 'meteo-pluie'
+  | 'meteo-orage'
+  | 'meteo-neige';
 
 const GLYPHES: Record<NomPicto, ComponentChildren> = {
   accueil: <path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />,
@@ -161,6 +179,58 @@ const GLYPHES: Record<NomPicto, ComponentChildren> = {
       <path d="M14.5 6.3l3.2 3.2" />
     </>
   ),
+  'cat-incontournables': <path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z" />,
+  'cat-culture': <path d="M3 9.5L12 4l9 5.5M5.5 10.5v7.5M9.8 10.5v7.5M14.2 10.5v7.5M18.5 10.5v7.5M3.5 20.5h17" />,
+  'cat-nature': <path d="M2.5 19.5l6-10.5 4 6.5 2.5-3.5 6.5 7.5z" />,
+  'cat-plages': (
+    <>
+      <circle cx="12" cy="8.5" r="3.4" />
+      <path d="M3 15.5c1.8 0 1.8-1.4 3.5-1.4S8.3 15.5 10 15.5s1.8-1.4 3.5-1.4 1.8 1.4 3.5 1.4 1.8-1.4 4-1.4M3 20c1.8 0 1.8-1.4 3.5-1.4S8.3 20 10 20s1.8-1.4 3.5-1.4 1.8 1.4 3.5 1.4 1.8-1.4 4-1.4" />
+    </>
+  ),
+  'cat-promenades': (
+    <>
+      <path d="M7 20.5c0-3.2 10-3 10-7.2S9 10 9 7" />
+      <circle cx="9" cy="4.8" r="1.6" />
+    </>
+  ),
+  'cat-sport': <path d="M13 2.5L5 13.5h6l-1 8 8-11h-6z" />,
+  'cat-nourriture': <path d="M6 3v5a3 3 0 0 0 6 0V3M9 3v18M17.5 21V3.5C15.2 4.8 14 7.5 14 10.5h3.5" />,
+  'cat-nocturne': <path d="M5 4h14l-7 8zM12 12v8M8 20h8" />,
+  'cat-marches': <path d="M5 8h14l-1 12H6zM9 8V6.5a3 3 0 0 1 6 0V8" />,
+  'cat-bien-etre': <path d="M12 3.5c3.5 4.2 6 7 6 10.3a6 6 0 0 1-12 0c0-3.3 2.5-6.1 6-10.3z" />,
+  'cat-spots': (
+    <>
+      <path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" />
+      <circle cx="12" cy="13.2" r="3.3" />
+    </>
+  ),
+  'cat-famille': <path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7C10.5 4 7 4 8 6.5M12 7c1.5-3 5-3 4-.5" />,
+  'meteo-soleil': (
+    <>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8" />
+    </>
+  ),
+  'meteo-nuageux': <path d="M7 18.5a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 10.5a4 4 0 0 1-.5 8z" />,
+  'meteo-brouillard': <path d="M4 8h16M3 12h18M5 16h14M8 20h8" />,
+  'meteo-pluie': (
+    <>
+      <path d="M7 15.5a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 7.5a4 4 0 0 1-.5 8z" />
+      <path d="M8 19l-1 2M12 19l-1 2M16 19l-1 2" />
+    </>
+  ),
+  'meteo-orage': (
+    <>
+      <path d="M7 15.5a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 7.5a4 4 0 0 1-.5 8z" />
+      <path d="M12.5 13l-2.5 4h3l-2 4" />
+    </>
+  ),
+  'meteo-neige': (
+    <>
+      <path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9" />
+    </>
+  ),
 };
 
 // La teinte de chaque icône dans le style « Couleurs » (les autres styles n'en tiennent pas compte)
@@ -194,6 +264,24 @@ export const TEINTES: Record<NomPicto, string> = {
   compteur: '#d8683a',
   dossier: '#8e8e93',
   crayon: '#8e8e93',
+  'cat-incontournables': '#e8a317',
+  'cat-culture': '#b07a4a',
+  'cat-nature': '#2fa564',
+  'cat-plages': '#2f9fe0',
+  'cat-promenades': '#6f9a3a',
+  'cat-sport': '#ef5b4c',
+  'cat-nourriture': '#e0782a',
+  'cat-nocturne': '#7b61d6',
+  'cat-marches': '#d9568a',
+  'cat-bien-etre': '#14a3a0',
+  'cat-spots': '#4f8cff',
+  'cat-famille': '#a259f0',
+  'meteo-soleil': '#ff9f0a',
+  'meteo-nuageux': '#8e8e93',
+  'meteo-brouillard': '#8e8e93',
+  'meteo-pluie': '#0a84ff',
+  'meteo-orage': '#5e5ce6',
+  'meteo-neige': '#64d2ff',
 };
 
 export function Picto(props: { nom: NomPicto; taille?: number }) {

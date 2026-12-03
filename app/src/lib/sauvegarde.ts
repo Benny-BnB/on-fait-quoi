@@ -29,7 +29,8 @@ export function donneesVidesQ(d: Donnees): boolean {
     d.creneaux.length === 0 &&
     d.lieuxPerso.length === 0 &&
     d.suiviLieux.length === 0 &&
-    d.pratiquePerso.length === 0
+    d.pratiquePerso.length === 0 &&
+    d.depenses.length === 0
   );
 }
 

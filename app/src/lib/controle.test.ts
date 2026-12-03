@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { donneesVides } from '../data/defauts.ts';
 import type { Creneau, Donnees, Etape, FichePratique, Lieu } from '../data/types.ts';
-import { JOURS_FICHE_ANCIENNE, fichesARelire, pointsControle } from './controle.ts';
+import { JOURS_FICHE_ANCIENNE, fichesARelire, nombreARegler, pointsControle } from './controle.ts';
 import { META_VIDE } from './sauvegarde.ts';
 
 const lieu = (id: string, verifieLe: string): Lieu => ({
@@ -71,4 +71,31 @@ test("un vol « à vérifier » et une fiche ancienne demandent de l'attention",
   assert.match(par('vols')?.detail ?? '', /XX100/);
   assert.equal(par('fiches')?.niveau, 'attention');
   assert.equal(par('sauvegarde')?.niveau, 'attention'); // données saisies, jamais sauvegardées
+});
+
+const tache = (id: string, liste: 'a-emporter' | 'reste-a-faire', extra: Partial<Donnees['taches'][number]> = {}): Donnees['taches'][number] => ({
+  id, titre: `Tâche ${id}`, liste, dateSouhaitee: '', echeance: '', fait: false, faitLe: '', note: '', lien: '', ...extra,
+});
+
+test('la valise et les tâches comptent dans le contrôle, et « à régler » les compte', () => {
+  const d = donnees({
+    taches: [tache('v1', 'a-emporter'), tache('v2', 'a-emporter', { fait: true, faitLe: '2027-03-09' }), tache('t1', 'reste-a-faire', { echeance: '2027-03-05' }), tache('t2', 'reste-a-faire', { fait: true, faitLe: '2027-03-09' })],
+  });
+  const points = pointsControle(d, [], [], META_VIDE, AUJOURDHUI);
+  const par = (cle: string) => points.find((p) => p.cle === cle);
+  assert.equal(par('valise')?.niveau, 'attention');
+  assert.match(par('valise')?.titre ?? '', /1 sur 2/);
+  assert.equal(par('afaire')?.niveau, 'attention');
+  assert.match(par('afaire')?.titre ?? '', /1 tâche en retard/);
+  assert.equal(nombreARegler(points), points.filter((p) => p.niveau === 'attention').length);
+  assert.ok(nombreARegler(points) >= 2);
+});
+
+test('valise et tâches terminées : points « ok » ; sans liste : aucun point', () => {
+  const fini = donnees({ taches: [tache('v1', 'a-emporter', { fait: true, faitLe: '2027-03-09' }), tache('t1', 'reste-a-faire', { fait: true, faitLe: '2027-03-09' })] });
+  const points = pointsControle(fini, [], [], META_VIDE, AUJOURDHUI);
+  assert.equal(points.find((p) => p.cle === 'valise')?.niveau, 'ok');
+  assert.equal(points.find((p) => p.cle === 'afaire')?.niveau, 'ok');
+  const vide = pointsControle(donnees(), [], [], META_VIDE, AUJOURDHUI);
+  assert.equal(vide.some((p) => p.cle === 'valise' || p.cle === 'afaire'), false);
 });

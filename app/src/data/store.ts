@@ -2,7 +2,7 @@
 // dans le téléphone. Tous les écrans passent par ici.
 
 import { useEffect, useState } from 'preact/hooks';
-import type { Compteur, Creneau, Donnees, Etape, FichePratique, Groupe, Lieu, Logement, Personne, Reglages, SuiviLieu, Tache, Trajet, Vol } from './types.ts';
+import type { Compteur, Creneau, Depense, Donnees, Etape, FichePratique, Groupe, Lieu, Logement, Personne, Reglages, SuiviLieu, Tache, Trajet, Vol } from './types.ts';
 import { aujourdhuiIso } from '../lib/temps.ts';
 import { echanger, promouvoirPlanB, suivrePlace } from '../lib/creneaux.ts';
 import { ID_PROCHAIN_VOL } from './types.ts';
@@ -52,7 +52,20 @@ export function normaliser(brut: Partial<Donnees> | undefined): Donnees {
   const etapes = brut && Array.isArray(brut.etapes) ? brut.etapes : [];
   const logements = brut && Array.isArray(brut.logements) ? brut.logements : [];
   const trajets = brut && Array.isArray(brut.trajets) ? brut.trajets : [];
-  const taches = brut && Array.isArray(brut.taches) ? brut.taches : [];
+  // Une tâche à moitié remplie (ancienne version, données saisies à la main) est complétée : sans titre elle est écartée, le reste prend sa valeur vide
+  const chaine = (v: unknown): string => (typeof v === 'string' ? v : '');
+  const taches: Tache[] = (brut && Array.isArray(brut.taches) ? brut.taches : [])
+    .filter((t) => typeof t === 'object' && t !== null && typeof t.id === 'string' && typeof t.titre === 'string')
+    .map((t) => ({
+      ...t,
+      liste: t.liste === 'a-emporter' ? 'a-emporter' : 'reste-a-faire',
+      dateSouhaitee: chaine(t.dateSouhaitee),
+      echeance: chaine(t.echeance),
+      fait: t.fait === true,
+      faitLe: t.fait === true ? chaine(t.faitLe) : '',
+      note: chaine(t.note),
+      lien: chaine(t.lien),
+    }));
   // Les personnes enregistrées avant l'étape 8 n'ont ni âge, ni contraintes, ni présence : on complète
   const personnes = (brut && Array.isArray(brut.personnes) ? brut.personnes : []).map(normaliserPersonne);
   const groupes = (brut && Array.isArray(brut.groupes) ? brut.groupes : []).map((g) => ({ ...g, personneIds: Array.isArray(g.personneIds) ? g.personneIds : [] }));
@@ -62,7 +75,11 @@ export function normaliser(brut: Partial<Donnees> | undefined): Donnees {
   const lieuxPerso = (brut && Array.isArray(brut.lieuxPerso) ? brut.lieuxPerso : []).map((l) => ({ ...l, attention: Array.isArray(l.attention) ? l.attention : [], acces: Array.isArray(l.acces) ? l.acces : [] }));
   const suiviLieux = brut && Array.isArray(brut.suiviLieux) ? brut.suiviLieux : [];
   const pratiquePerso = (brut && Array.isArray(brut.pratiquePerso) ? brut.pratiquePerso : []).map((f) => ({ ...f, faits: Array.isArray(f.faits) ? f.faits : [], aVerifier: Array.isArray(f.aVerifier) ? f.aVerifier : [], liens: Array.isArray(f.liens) ? f.liens : [] }));
-  return { vols, compteurs, reglages, etapes, logements, trajets, taches, personnes, groupes, creneaux, joursPlan, lieuxPerso, suiviLieux, pratiquePerso };
+  // Une dépense abîmée (montant ou jour illisible) est écartée plutôt que de fausser les totaux
+  const depenses = (brut && Array.isArray(brut.depenses) ? brut.depenses : []).filter(
+    (x) => typeof x === 'object' && x !== null && typeof x.id === 'string' && typeof x.jour === 'string' && typeof x.montant === 'number' && Number.isFinite(x.montant) && x.montant >= 0 && typeof x.devise === 'string',
+  ).map((x) => ({ ...x, libelle: typeof x.libelle === 'string' ? x.libelle : '' }));
+  return { vols, compteurs, reglages, etapes, logements, trajets, taches, personnes, groupes, creneaux, joursPlan, lieuxPerso, suiviLieux, pratiquePerso, depenses };
 }
 
 export async function chargerDonnees(): Promise<void> {
@@ -280,6 +297,16 @@ export function supprimerPersonne(id: string): Promise<void> {
   }));
 }
 
+// ---------- Dépenses ----------
+
+export function enregistrerDepense(depense: Depense): Promise<void> {
+  return modifier((d) => ({ ...d, depenses: d.depenses.some((x) => x.id === depense.id) ? d.depenses.map((x) => (x.id === depense.id ? depense : x)) : [...d.depenses, depense] }));
+}
+
+export function supprimerDepense(id: string): Promise<void> {
+  return modifier((d) => ({ ...d, depenses: d.depenses.filter((x) => x.id !== id) }));
+}
+
 // ---------- Groupes ----------
 
 export function enregistrerGroupe(groupe: Groupe): Promise<void> {
@@ -451,6 +478,7 @@ export async function importerDonnees(partiel: Partial<Donnees>, fusion = false,
       lieuxPerso: partiel.lieuxPerso ?? d.lieuxPerso,
       suiviLieux: partiel.suiviLieux ?? d.suiviLieux,
       pratiquePerso: partiel.pratiquePerso ?? d.pratiquePerso,
+      depenses: partiel.depenses ?? d.depenses,
     });
   });
 }

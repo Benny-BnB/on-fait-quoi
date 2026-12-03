@@ -1,6 +1,6 @@
 import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
-import { CONTENUS, LONGUEUR_MAX_NOM, afficherEn, contenuDe, creerDossier, deplacer, deplacerDansDossier, idDossierLibre, masquer, nouveauDepart, placeDe, rangerDansDossier, renommerDossier, supprimerDossier } from '../lib/accueil.ts';
+import { CONTENUS, LONGUEUR_MAX_NOM, afficherEn, contenuDe, creerDossier, definirGrand, deplacer, deplacerDansDossier, idDossierLibre, masquer, nouveauDepart, placeDe, rangerDansDossier, renommerDossier, supprimerDossier } from '../lib/accueil.ts';
 import type { IdContenu, ModeAffichage } from '../lib/accueil.ts';
 import { BoutonConfirme, Champ, Page } from './commun.tsx';
 import { PICTO_DE } from './contenusAccueil.ts';
@@ -108,6 +108,15 @@ export function PersonnaliserAccueil() {
                 </div>
               ) : (
                 <span class="etiquette">{LIBELLE_MODE[e.mode]}</span>
+              )}
+              {c.grand && e.mode === 'widget' && (
+                <div class="segments" role="group" aria-label={`Taille du widget ${c.nom}`}>
+                  {([false, true] as const).map((g) => (
+                    <button key={String(g)} type="button" class={(e.grand === true) === g ? 'actif' : ''} aria-pressed={(e.grand === true) === g} onClick={() => changerAccueil((a) => definirGrand(a, e.id, g))}>
+                      {g ? 'Grand' : 'Petit'}
+                    </button>
+                  ))}
+                </div>
               )}
               {masquerCe}
             </Ligne>

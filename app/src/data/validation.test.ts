@@ -106,6 +106,28 @@ test('étapes et logements valides : acceptés, devise en majuscules, heure vide
   }
 });
 
+test('logement : adresse en écriture locale et téléphone acceptés, téléphone invalide refusé', () => {
+  const bon = validerImport(fichierSejour({ logements: [{ ...logementValide, adresseLocale: ' ١٢ شارع الشيخ زايد ', telephone: '+971 4 123 4567' }] }));
+  assert.equal(bon.ok, true);
+  if (bon.ok) {
+    assert.equal(bon.donnees.logements?.[0].adresseLocale, '١٢ شارع الشيخ زايد');
+    assert.equal(bon.donnees.logements?.[0].telephone, '+971 4 123 4567');
+  }
+  const mauvais = validerImport(fichierSejour({ logements: [{ ...logementValide, telephone: 'appelle-moi' }] }));
+  assert.equal(mauvais.ok, false);
+  if (!mauvais.ok) assert.match(mauvais.erreurs.join(' '), /numéro de téléphone invalide/);
+});
+
+test('dépenses : un fichier valide est accepté (devise en majuscules), un montant ou un jour invalide est refusé', () => {
+  const base = { format: 'on-fait-quoi', version: 1 };
+  const bon = validerImport({ ...base, depenses: [{ id: 'd1', jour: '2030-01-05', montant: 120.5, devise: 'thb', libelle: ' Repas ' }] });
+  assert.equal(bon.ok, true);
+  if (bon.ok) assert.deepEqual(bon.donnees.depenses, [{ id: 'd1', jour: '2030-01-05', montant: 120.5, devise: 'THB', libelle: 'Repas' }]);
+  for (const mauvaise of [{ id: 'd', jour: '5 janvier', montant: 1, devise: 'THB' }, { id: 'd', jour: '2030-01-05', montant: -1, devise: 'THB' }, { id: 'd', jour: '2030-01-05', montant: 1, devise: 'baht' }]) {
+    assert.equal(validerImport({ ...base, depenses: [mauvaise] }).ok, false);
+  }
+});
+
 test('logement rattaché à une étape inconnue : refusé', () => {
   const r = validerImport(fichierSejour({ logements: [{ ...logementValide, etapeId: 'absente' }] }));
   assert.equal(r.ok, false);

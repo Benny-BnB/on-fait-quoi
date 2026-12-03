@@ -9,6 +9,7 @@ import {
   afficher,
   afficherEn,
   creerDossier,
+  definirGrand,
   deplacer,
   deplacerDansDossier,
   ecrireAccueil,
@@ -45,20 +46,29 @@ function verifierUnSeulEndroit(a: Accueil) {
   assert.deepEqual([...vus].sort(), CONTENUS.map((c) => c.id).sort(), 'un contenu manque ou est en trop');
 }
 
+// L'accueil de départ sans ses dossiers de départ : toutes les icônes à plat, pour tester les dossiers à partir de rien
+const aPlat = (): Accueil => supprimerDossier(supprimerDossier(nouveauDepart(), 'voyage'), 'outils');
+
 const dossier = (a: Accueil, id: string): ElementDossier => {
   const d = a.elements.find((e): e is ElementDossier => e.type === 'dossier' && e.id === id);
   assert.ok(d, `dossier introuvable : ${id}`);
   return d;
 };
 
-test('l\'accueil de départ : tout est là une seule fois, « Et maintenant ? » en haut, l\'horloge masquée', () => {
+test('l\'accueil de départ : tout est là une seule fois, « Et maintenant ? » en haut, l\'horloge masquée, des dossiers rangés', () => {
   verifierUnSeulEndroit(ACCUEIL_PAR_DEFAUT);
   assert.deepEqual(ACCUEIL_PAR_DEFAUT.masques, ['horloge']);
   assert.deepEqual(ACCUEIL_PAR_DEFAUT.elements[0], { type: 'contenu', id: 'maintenant', mode: 'widget' });
-  // Les icônes d'abord, les widgets « larges » et la recherche ensuite
-  const ordre = ACCUEIL_PAR_DEFAUT.elements.map((e) => (e.type === 'contenu' ? e.id : e.id));
+  const ordre = ACCUEIL_PAR_DEFAUT.elements.map((e) => e.id);
+  // Les icônes d'abord, les comptes à rebours, les heures et la recherche ensuite
   assert.ok(ordre.indexOf('programme') < ordre.indexOf('recherche'));
   assert.ok(ordre.indexOf('plus') < ordre.indexOf('compteurs'));
+  // Seize icônes d'un coup, c'est trop : les moins utiles vivent dans deux dossiers
+  const dossiers = ACCUEIL_PAR_DEFAUT.elements.filter((e): e is ElementDossier => e.type === 'dossier');
+  assert.deepEqual(dossiers.map((d) => d.nom), ['Voyage', 'Outils']);
+  assert.ok(dossiers.every((d) => d.contenus.length > 0));
+  const icones = ACCUEIL_PAR_DEFAUT.elements.filter((e) => e.type === 'dossier' || (e.type === 'contenu' && e.mode === 'icone'));
+  assert.ok(icones.length <= 12, `trop d'éléments en icône sur l'accueil : ${icones.length}`);
 });
 
 test('chaque contenu a au moins un mode, et ses modes sont connus', () => {
@@ -173,7 +183,7 @@ test('monter et descendre : le premier ne monte pas, le dernier ne descend pas',
 });
 
 test('dossiers : ranger dedans, réordonner, ressortir', () => {
-  let a = creerDossier(nouveauDepart(), 'voyage', 'Voyage');
+  let a = creerDossier(aPlat(), 'voyage', 'Voyage');
   a = rangerDansDossier(a, 'voyage', 'vols', true);
   a = rangerDansDossier(a, 'voyage', 'logements', true);
   a = rangerDansDossier(a, 'voyage', 'infos', true);
@@ -213,7 +223,7 @@ test('dossiers : un widget ne se range pas dans un dossier, un masqué y entre',
 });
 
 test('masquer un contenu rangé dans un dossier le sort du dossier', () => {
-  let a = creerDossier(nouveauDepart(), 'd', 'D');
+  let a = creerDossier(aPlat(), 'd', 'D');
   a = rangerDansDossier(a, 'd', 'budget', true);
   a = masquer(a, 'budget');
   verifierUnSeulEndroit(a);
@@ -222,7 +232,7 @@ test('masquer un contenu rangé dans un dossier le sort du dossier', () => {
 });
 
 test('afficher en widget un contenu rangé dans un dossier le sort du dossier', () => {
-  let a = creerDossier(nouveauDepart(), 'd', 'D');
+  let a = creerDossier(aPlat(), 'd', 'D');
   a = rangerDansDossier(a, 'd', 'valise', true);
   a = afficherEn(a, 'valise', 'widget');
   verifierUnSeulEndroit(a);
@@ -230,7 +240,7 @@ test('afficher en widget un contenu rangé dans un dossier le sort du dossier', 
 });
 
 test('supprimer un dossier ne perd rien : ses contenus reviennent à sa place', () => {
-  let a = creerDossier(nouveauDepart(), 'd', 'D');
+  let a = creerDossier(aPlat(), 'd', 'D');
   a = rangerDansDossier(a, 'd', 'vols', true);
   a = rangerDansDossier(a, 'd', 'logements', true);
   const i = a.elements.findIndex((e) => e.type === 'dossier');
@@ -242,7 +252,7 @@ test('supprimer un dossier ne perd rien : ses contenus reviennent à sa place', 
 });
 
 test('un nouvel identifiant de dossier n\'est jamais celui d\'un dossier qui existe', () => {
-  let a = nouveauDepart();
+  let a = aPlat();
   for (let i = 0; i < 6; i++) {
     const id = idDossierLibre(a);
     assert.ok(!a.elements.some((e) => e.type === 'dossier' && e.id === id), `${id} existe déjà`);
@@ -256,4 +266,39 @@ test('créer un dossier avec un identifiant déjà pris ne change rien', () => {
   const a = creerDossier(nouveauDepart(), 'd', 'D');
   assert.equal(creerDossier(a, 'd', 'Autre'), a);
   assert.equal(creerDossier(a, '', 'Vide'), a);
+});
+
+test('un widget peut passer en grand, puis revenir en petit ; une icône ou un contenu sans grand widget ne change pas', () => {
+  const enWidget = afficherEn(nouveauDepart(), 'valise', 'widget');
+  const grand = definirGrand(enWidget, 'valise', true);
+  assert.equal(grand.elements.find((e) => e.type === 'contenu' && e.id === 'valise')?.type === 'contenu' && (grand.elements.find((e) => e.type === 'contenu' && e.id === 'valise') as { grand?: true }).grand, true);
+  const petit = definirGrand(grand, 'valise', false);
+  assert.equal((petit.elements.find((e) => e.type === 'contenu' && e.id === 'valise') as { grand?: true }).grand, undefined);
+  // une icône reste telle quelle
+  const icone = afficherEn(nouveauDepart(), 'valise', 'icone');
+  assert.deepEqual(definirGrand(icone, 'valise', true), icone);
+  // un contenu qui n'a pas de grand widget (l'horloge) reste tel quel
+  const horloge = afficherEn(nouveauDepart(), 'horloge', 'widget');
+  assert.deepEqual(definirGrand(horloge, 'horloge', true), horloge);
+});
+
+test('le grand widget est gardé à la relecture, mais écarté pour une icône ou un contenu qui ne le permet pas', () => {
+  const lu = normaliserAccueil({
+    elements: [
+      { type: 'contenu', id: 'valise', mode: 'widget', grand: true },
+      { type: 'contenu', id: 'afaire', mode: 'icone', grand: true },
+      { type: 'contenu', id: 'horloge', mode: 'widget', grand: true },
+    ],
+    masques: [],
+  });
+  const de = (id: string) => lu.elements.find((e) => e.type === 'contenu' && e.id === id) as { grand?: true } | undefined;
+  assert.equal(de('valise')?.grand, true);
+  assert.equal(de('afaire')?.grand, undefined);
+  assert.equal(de('horloge')?.grand, undefined);
+});
+
+test('passer un widget en icône puis en widget le remet en petit', () => {
+  const grand = definirGrand(afficherEn(nouveauDepart(), 'afaire', 'widget'), 'afaire', true);
+  const retour = afficherEn(afficherEn(grand, 'afaire', 'icone'), 'afaire', 'widget');
+  assert.equal((retour.elements.find((e) => e.type === 'contenu' && e.id === 'afaire') as { grand?: true }).grand, undefined);
 });

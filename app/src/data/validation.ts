@@ -1,10 +1,11 @@
 // Contrôle d'un fichier d'import avant de toucher aux données : un fichier erroné
 // est refusé avec un message clair, il n'abîme jamais les données déjà enregistrées.
 
-import type { Aeroport, BudgetLigne, Compteur, CibleCompteur, Coordonnees, Creneau, Donnees, Etape, Groupe, JourPlan, Logement, ModeTrajet, MomentLogement, Personne, PlagePresence, Reglages, TauxChange, Tache, Trajet, Vol } from './types.ts';
+import type { Aeroport, BudgetLigne, Compteur, CibleCompteur, Coordonnees, Creneau, Depense, Donnees, Etape, Groupe, JourPlan, Logement, ModeTrajet, MomentLogement, Personne, PlagePresence, Reglages, TauxChange, Tache, Trajet, Vol } from './types.ts';
 import { A_EVITER, CONFORTS, HUMEURS, LISTES_TACHE, MOBILITES, MODES_TRAJET, PERIMETRES_BUDGET, PERIODES, PORTEES, PREPARATION_PAR_DEFAUT, REGIMES, STATUTS_CRENEAU, STATUTS_LOGEMENT, STATUTS_VOL, TRANCHES_AGE, TYPES_EVENEMENT } from './types.ts';
 import { dateValide, fuseauValide, heureValide, instantLocal } from '../lib/temps.ts';
 import { lienSur } from '../lib/sejour.ts';
+import { telephoneValide } from '../lib/rentrer.ts';
 import { lireLieux, lireSuivis } from '../lib/lieux.ts';
 import { lireFichesPratique } from '../lib/pratique.ts';
 import { normaliserPreparation } from '../lib/profils.ts';
@@ -15,7 +16,7 @@ export const FORMAT_FICHIER = 'on-fait-quoi';
 // Les sections ajoutées plus tard sont facultatives : un ancien fichier reste valide, la version ne change pas
 export const VERSION_FORMAT = 1;
 
-const CLES_CONNUES = ['format', 'version', 'exporteLe', 'vols', 'compteurs', 'reglages', 'etapes', 'logements', 'trajets', 'taches', 'personnes', 'creneaux', 'joursPlan', 'lieuxPerso', 'suiviLieux', 'groupes', 'pratiquePerso', 'mode', 'retouches'];
+const CLES_CONNUES = ['format', 'version', 'exporteLe', 'vols', 'compteurs', 'reglages', 'etapes', 'logements', 'trajets', 'taches', 'personnes', 'creneaux', 'joursPlan', 'lieuxPerso', 'suiviLieux', 'groupes', 'pratiquePerso', 'depenses', 'mode', 'retouches'];
 
 export type ResultatImport =
   | { ok: true; donnees: Partial<Donnees>; avertissements: string[]; fusion: boolean; retouches: Retouche[] }
@@ -254,6 +255,9 @@ function lireLogement(brut: unknown, index: number, erreurs: string[], ids: Set<
   const lien = texte(brut, 'lien');
   if (lien !== '' && lienSur(lien) === null) erreurs.push(`${qui} : le lien doit commencer par https:// ou http://.`);
 
+  const telephone = texte(brut, 'telephone');
+  if (telephone !== '' && !telephoneValide(telephone)) erreurs.push(`${qui} : numéro de téléphone invalide (chiffres, +, espaces ; exemple : +66 2 123 4567).`);
+
   const gps = lireGps(brut.gps, qui, erreurs);
   const arrivee = lireMoment(brut.arrivee, `${qui}, arrivée`, erreurs);
   const depart = lireMoment(brut.depart, `${qui}, départ`, erreurs);
@@ -269,6 +273,8 @@ function lireLogement(brut: unknown, index: number, erreurs: string[], ids: Set<
     statut: statutBrut as Logement['statut'],
     lien,
     adresse: texte(brut, 'adresse'),
+    adresseLocale: texte(brut, 'adresseLocale'),
+    telephone,
     gps,
     arrivee,
     depart,
@@ -483,6 +489,26 @@ function lireGroupe(brut: unknown, index: number, erreurs: string[], ids: Set<st
   const personneIds = lireListeIds(brut.personneIds, qui, erreurs, idsPersonnes, 'personneIds');
   if (erreurs.length > avant) return null;
   return { id, nom: titre, personneIds };
+}
+
+function lireDepense(brut: unknown, index: number, erreurs: string[], ids: Set<string>): Depense | null {
+  const nom = `Dépense n°${index + 1}`;
+  if (!estObjet(brut)) {
+    erreurs.push(`${nom} : ce n'est pas une dépense valide.`);
+    return null;
+  }
+  const avant = erreurs.length;
+  const id = texte(brut, 'id') || `depense-import-${index + 1}`;
+  if (ids.has(id)) erreurs.push(`${nom} : identifiant « ${id} » utilisé deux fois.`);
+  ids.add(id);
+  const jour = texte(brut, 'jour');
+  if (!dateValide(jour)) erreurs.push(`${nom} : « jour » doit être une date AAAA-MM-JJ.`);
+  const montant = brut.montant;
+  if (typeof montant !== 'number' || !Number.isFinite(montant) || montant < 0 || montant > 100_000_000) erreurs.push(`${nom} : « montant » doit être un nombre positif.`);
+  const devise = texte(brut, 'devise').toUpperCase();
+  if (!/^[A-Z]{3}$/.test(devise)) erreurs.push(`${nom} : « devise » doit être un code à 3 lettres (ex. THB).`);
+  if (erreurs.length > avant) return null;
+  return { id, jour, montant: montant as number, devise, libelle: texte(brut, 'libelle') };
 }
 
 function lireListeIds(brut: unknown, qui: string, erreurs: string[], idsPersonnes: Set<string> | null, champ = 'participants'): string[] {
@@ -791,6 +817,16 @@ export function validerImport(brut: unknown): ResultatImport {
     }
   }
 
+  if (brut.depenses !== undefined) {
+    if (!Array.isArray(brut.depenses)) {
+      erreurs.push('« depenses » doit être une liste.');
+    } else {
+      const ids = new Set<string>();
+      const depenses = brut.depenses.map((x, i) => lireDepense(x, i, erreurs, ids));
+      donnees.depenses = depenses.filter((x): x is Depense => x !== null);
+    }
+  }
+
   if (brut.creneaux !== undefined) {
     if (!Array.isArray(brut.creneaux)) {
       erreurs.push('« creneaux » doit être une liste.');
@@ -846,8 +882,8 @@ export function validerImport(brut: unknown): ResultatImport {
   }
 
   if (erreurs.length > 0) return { ok: false, erreurs };
-  if (retouches.length === 0 && !donnees.vols && !donnees.compteurs && !donnees.reglages && !donnees.etapes && !donnees.logements && !donnees.trajets && !donnees.taches && !donnees.personnes && !donnees.groupes && !donnees.creneaux && !donnees.joursPlan && !donnees.lieuxPerso && !donnees.suiviLieux && !donnees.pratiquePerso) {
-    return { ok: false, erreurs: ['Le fichier ne contient ni vols, ni compteurs, ni réglages, ni étapes, ni logements, ni trajets, ni tâches, ni personnes, ni groupes, ni créneaux, ni lieux, ni fiches Pratique.'] };
+  if (retouches.length === 0 && !donnees.vols && !donnees.compteurs && !donnees.reglages && !donnees.etapes && !donnees.logements && !donnees.trajets && !donnees.taches && !donnees.personnes && !donnees.groupes && !donnees.creneaux && !donnees.joursPlan && !donnees.lieuxPerso && !donnees.suiviLieux && !donnees.pratiquePerso && !donnees.depenses) {
+    return { ok: false, erreurs: ['Le fichier ne contient ni vols, ni compteurs, ni réglages, ni étapes, ni logements, ni trajets, ni tâches, ni personnes, ni groupes, ni créneaux, ni lieux, ni fiches Pratique, ni dépenses.'] };
   }
   return { ok: true, donnees, avertissements, fusion, retouches };
 }

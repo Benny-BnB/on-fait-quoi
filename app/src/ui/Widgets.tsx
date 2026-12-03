@@ -41,9 +41,9 @@ export function WidgetHorloge(props: { maintenant: number; fuseau: string; code:
 const LIBELLE_JOUR = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', timeZone: 'UTC' });
 
 // Le jour montré : le nom du jour, le quantième en grand, puis les prochaines choses prévues
-export function WidgetJour(props: { jour: string; enCours: boolean; numero: number; lieu: string; lignes: LigneApercu[]; href: string }) {
+export function WidgetJour(props: { jour: string; enCours: boolean; numero: number; lieu: string; lignes: LigneApercu[]; href: string; grand?: boolean }) {
   const date = new Date(`${props.jour}T12:00:00Z`);
-  const lignes = props.lignes.slice(0, 2);
+  const lignes = props.lignes.slice(0, props.grand ? 3 : 2);
   return (
     <a class="widget widget-jour" href={props.href}>
       <span class="widget-jour-nom">{LIBELLE_JOUR.format(date)}</span>

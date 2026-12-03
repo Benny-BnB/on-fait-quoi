@@ -69,7 +69,7 @@ test('chaque fait de la base a un lien https, une date de consultation et un sta
       assert.match(s.consulteLe, /^\d{4}-\d{2}-\d{2}$/);
       assert.equal(typeof s.officielle, 'boolean');
     }
-    assert.match(l.verifieLe, /^2026-1(1-(1[123]|22)|2-0[12])$/, `${l.nom} : date de vérification`);
+    assert.match(l.verifieLe, /^2026-1(1-(1[123]|22)|2-0[123])$/, `${l.nom} : date de vérification`);
   }
 });
 
@@ -84,8 +84,8 @@ test("la base publique ne contient aucun souhait ni note personnelle (le dépôt
 
 test("un prix de source secondaire n'est jamais présenté comme confirmé : seuls les prix officiels sont marqués vérifiés", () => {
   const officiels = base.filter((l) => l.prix?.source.officielle).map((l) => l.id);
-  // Grand Palace (site officiel), festival et spectacles (communiqué de l'Office du tourisme de Thaïlande), Thip Samai (site officiel), puis Dubaï (dont le marché festif de Madinat Jumeirah et Wafi City, pages officielles)
-  assert.deepEqual(officiels, ['bkk-grand-palace', 'bkk-vijit-chao-phraya-2026', 'bkk-vijit-drones-wat-arun', 'bkk-vijit-pont-du-memorial', 'bkk-thip-samai', 'dxb-miracle-garden', 'dxb-safari-park', 'dxb-dubai-frame', 'dxb-burj-khalifa', 'dxb-legoland', 'dxb-wild-wadi', 'dxb-garden-glow', 'dxb-dxb-winter-festival', 'dxb-brunch-noel-solara', 'dxb-brunch-noel-prime68', 'dxb-noel-kitchen6', 'dxb-marche-festif-madinat-jumeirah-2026', 'dxb-wafi-festive-memories-2026']);
+  // Grand Palace (site officiel), festival et spectacles (communiqué de l'Office du tourisme de Thaïlande), Thip Samai, Museum Siam et Underwater World Pattaya (sites officiels), puis Dubaï (dont le marché festif de Madinat Jumeirah et Wafi City, pages officielles)
+  assert.deepEqual(officiels, ['bkk-grand-palace', 'bkk-vijit-chao-phraya-2026', 'bkk-vijit-drones-wat-arun', 'bkk-vijit-pont-du-memorial', 'bkk-thip-samai', 'bkk-museum-siam', 'dxb-miracle-garden', 'dxb-safari-park', 'dxb-dubai-frame', 'dxb-burj-khalifa', 'dxb-legoland', 'dxb-wild-wadi', 'dxb-garden-glow', 'dxb-dxb-winter-festival', 'dxb-brunch-noel-solara', 'dxb-brunch-noel-prime68', 'dxb-noel-kitchen6', 'dxb-marche-festif-madinat-jumeirah-2026', 'dxb-wafi-festive-memories-2026', 'pat-underwater-world']);
   // un guide, un blog ou un revendeur n'est jamais déclaré officiel
   for (const l of base) if (l.prix?.source.officielle) assert.ok(!/guide|blog|revendeur/i.test(l.prix.source.libelle), `${l.nom} : source du prix`);
 });
@@ -1062,3 +1062,21 @@ test('envies précises à Dubaï : un type choisi à midi ou le soir sort des re
   const gratuites = classerSuggestions(d, base, '2026-12-22', 'apres-midi', { gratuit: true });
   assert.ok(gratuites.length > 0 && gratuites.every((x) => x.lieu.prix?.max === 0));
 });
+
+test("Museum Siam et Underwater World : prix et horaires lus sur les pages du lieu ; SEA LIFE et Madame Tussauds : les tarifs affichés sont réservés aux résidents, donc aucun prix retenu", () => {
+  const siam = lieu('bkk-museum-siam');
+  assert.equal(siam.prix?.min, 100);
+  assert.equal(siam.prix?.source.officielle, true);
+  // gratuit avant 15 ans et à partir de 60 ans (page officielle)
+  assert.deepEqual(siam.prix?.tarifs?.map((t) => [t.ageMin, t.ageMax, t.min]), [[null, 14, 0], [60, null, 0]]);
+  assert.equal(ouvertLe(siam, '2027-03-01').etat, 'non'); // lundi : fermé
+  assert.equal(ouvertA(siam, '2027-03-02', '10:30').etat, 'oui'); // mardi
+  const uw = lieu('pat-underwater-world');
+  assert.equal(uw.prix?.min, 550);
+  assert.equal(uw.horaires?.derniereEntree, '17:30');
+  assert.equal(lieu('bkk-sea-life-ocean-world').prix, null);
+  assert.equal(lieu('bkk-madame-tussauds').prix, null);
+  assert.ok(faitsAVerifier(lieu('bkk-sea-life-ocean-world')).includes('prix'));
+  assert.equal(lieu('bkk-madame-tussauds').horaires?.derniereEntree, '19:00');
+});
+

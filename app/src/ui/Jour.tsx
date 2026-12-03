@@ -10,12 +10,17 @@ import { creneauxImposes, etapesDuJour } from '../lib/planning.ts';
 import { toutesLesAlertes } from '../lib/alertes.ts';
 import { ajouterJours, jourSemaine } from '../lib/sejour.ts';
 import { dateValide, formatDateIso, fuseauTelephone, instantLocal } from '../lib/temps.ts';
-import { villeDuJour } from '../lib/villes.ts';
+import { arretsDuJour, liensItineraireJour } from '../lib/itineraire.ts';
+import { meteoDuJour, pointMeteoDeLEtape } from '../lib/meteo.ts';
+import { logementDuJour } from '../lib/rentrer.ts';
+import { etapeDuJour, villeDuJour } from '../lib/villes.ts';
 import { useVille } from './ambiance.ts';
 import { AjoutRapide } from './AjoutRapide.tsx';
 import { ChoixParticipants } from './ChoixParticipants.tsx';
 import { Page, Repli } from './commun.tsx';
 import { LigneImpose, LigneLibre, ResumeTotaux } from './LignesPlanning.tsx';
+import { MeteoJour } from './MeteoJour.tsx';
+import { useMeteo } from './meteo.ts';
 import { lienJour, lienNouveauCreneau, lienProgramme, lienSource } from './routeur.ts';
 
 const PERIODES_RAPIDES: Periode[] = ['matin', 'midi', 'apres-midi', 'soir'];
@@ -27,7 +32,9 @@ export function Jour(props: { jour: string }) {
   const [ouvert, definirOuvert] = useState<Periode | null>(null);
   const jour = props.jour;
   const imposes = useMemo(() => creneauxImposes(donnees), [donnees]);
-  const alertes = useMemo<Alerte[]>(() => toutesLesAlertes(donnees, tousLesLieux(donnees)), [donnees]);
+  const lieux = useMemo(() => tousLesLieux(donnees), [donnees]);
+  const alertes = useMemo<Alerte[]>(() => toutesLesAlertes(donnees, lieux), [donnees, lieux]);
+  const cacheMeteo = useMeteo();
   useVille(villeDuJour(jour, donnees.etapes));
 
   if (!dateValide(jour)) {
@@ -43,6 +50,9 @@ export function Jour(props: { jour: string }) {
   const zone = zoneDuJour(jour, donnees.etapes, fuseauTelephone());
   const devise = deviseDuJour(donnees, jour);
   const etapes = etapesDuJour(jour, donnees.etapes);
+  const nomEtape = etapeDuJour(jour, donnees.etapes)?.nom;
+  const meteo = meteoDuJour(cacheMeteo, nomEtape, jour);
+  const villeMeteo = nomEtape ? pointMeteoDeLEtape(nomEtape) : null;
 
   const elements = elementsDuJour(donnees, jour, imposes);
   const actifs = elements.filter((e) => !('libre' in e) || e.libre.statut !== 'fait');
@@ -59,6 +69,8 @@ export function Jour(props: { jour: string }) {
   const clesImposesDuJour = new Set(imposes.filter((s) => s.jour === jour).map((s) => `${s.genre}:${s.id}`));
   const alertesJour = alertes.filter((a) => a.jour === jour || (a.genre !== undefined && a.id !== undefined && clesImposesDuJour.has(`${a.genre}:${a.id}`)));
 
+  const itineraire = arretsDuJour(elements, lieux, logementDuJour(donnees, jour));
+  const liensCartes = liensItineraireJour(itineraire);
   const totaux = totauxJour(donnees, jour, imposes);
   const idsJour = idsParticipantsJour(donnees, jour);
   const nomsJour = donnees.personnes.filter((p) => idsJour.includes(p.id)).map((p) => p.prenom);
@@ -66,6 +78,8 @@ export function Jour(props: { jour: string }) {
   return (
     <Page titre={`${jourSemaine(jour)} ${formatDateIso(jour)}`} retour={{ href: lienProgramme(jour), libelle: 'Programme' }}>
       {etapes.length > 0 && <p class="discret">{etapes.map((e) => e.nom).join(' → ')}</p>}
+
+      {meteo && <MeteoJour meteo={meteo} majLe={villeMeteo ? cacheMeteo[villeMeteo.cle]?.chargeLe : undefined} />}
 
       {alertesJour.length > 0 && (
         <details class="message attention" aria-label="À surveiller ce jour">
@@ -110,6 +124,24 @@ export function Jour(props: { jour: string }) {
           </div>
         )}
       </section>
+
+      {itineraire && liensCartes && (
+        <div class="itineraire-jour">
+          <strong>Itinéraire du jour</strong>
+          <span class="discret">
+            {itineraire.arrets.length} lieu{itineraire.arrets.length > 1 ? 'x' : ''} dans l'ordre de la journée{itineraire.depart ? ', départ du logement' : ', départ de ta position'}.
+            {itineraire.coupes > 0 && ` Les ${itineraire.coupes} derniers ne sont pas dans le trajet (dix lieux au plus).`}
+          </span>
+          <div class="boutons-ligne">
+            <a class="bouton secondaire petit" href={liensCartes.plans} target="_blank" rel="noopener noreferrer">
+              Plans
+            </a>
+            <a class="bouton secondaire petit" href={liensCartes.google} target="_blank" rel="noopener noreferrer">
+              Google Maps
+            </a>
+          </div>
+        </div>
+      )}
 
       <a class="lien-discret" href={lienNouveauCreneau(jour)}>
         Ajouter avec une heure précise ›

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
-import { COULEUR_BARRE, ecrireApparence, lireApparence, teinteDe } from '../lib/apparence.ts';
+import { COEFFICIENT_TAILLE, COULEUR_BARRE, ecrireApparence, lireApparence, teinteDe } from '../lib/apparence.ts';
 import type { Apparence } from '../lib/apparence.ts';
 
 // L'apparence choisie (style + fond) est posée sur <html> : data-style, data-fond et data-teinte (sombre ou clair).
@@ -24,6 +24,7 @@ export function appliquerApparence(a: Apparence = courante): void {
   racine.dataset.style = a.style;
   racine.dataset.fond = a.fond;
   racine.dataset.teinte = teinte;
+  racine.style.setProperty('--ta', String(COEFFICIENT_TAILLE[a.taille]));
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', COULEUR_BARRE[teinte]);
 }
 

@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import type { Donnees, Logement } from '../data/types.ts';
 import { donneesVides } from '../data/defauts.ts';
-import { liensItineraire, logementDuJour } from './rentrer.ts';
+import { lienAppel, liensItineraire, logementDuJour, telephoneValide } from './rentrer.ts';
 
 const logement = (id: string, du: string, au: string, extra: Partial<Logement> = {}): Logement => ({
   id, etapeId: 'e1', nom: `Logement ${id}`, statut: 'confirme', lien: '', adresse: '', gps: null, arrivee: { date: du, heure: '' }, depart: { date: au, heure: '' }, reference: '', notes: '', ...extra,
@@ -25,4 +25,16 @@ test('liens vers les cartes : par coordonnées quand on les a, sinon par le nom 
   const sans = liensItineraire({ nom: 'Chez moi', adresse: '1 rue test', gps: null });
   assert.match(sans.plans, /q=Chez%20moi%201%20rue%20test/);
   assert.match(sans.google, /query=Chez%20moi%201%20rue%20test/);
+});
+
+test('un numéro de téléphone valable donne un lien « appeler » sans espaces', () => {
+  assert.equal(telephoneValide('+66 2 123 4567'), true);
+  assert.equal(telephoneValide('02/123.45.67'), false);
+  assert.equal(telephoneValide('12'), false);
+  assert.equal(telephoneValide('abc'), false);
+  assert.equal(lienAppel('+66 (0)2-123 4567'), 'tel:+66021234567');
+  assert.equal(lienAppel('02 123 45 67'), 'tel:021234567');
+  assert.equal(lienAppel(''), null);
+  assert.equal(lienAppel(undefined), null);
+  assert.equal(lienAppel('pas un numéro'), null);
 });

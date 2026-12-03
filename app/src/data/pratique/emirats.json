@@ -15,7 +15,7 @@
           "source": {
             "lien": "https://diplomatie.belgium.be/fr/pays/emirats-arabes-unis/voyager-aux-emirats-arabes-unis-conseils-aux-voyageurs/derniere-mise-jour-aux-emirats-arabes-unis",
             "libelle": "SPF Affaires étrangères (Belgique) : « Dernière mise à jour aux Émirats arabes unis », 05/08/2026",
-            "consulteLe": "2026-11-12",
+            "consulteLe": "2026-12-03",
             "officielle": true
           }
         },
@@ -25,7 +25,7 @@
           "source": {
             "lien": "https://diplomatie.belgium.be/fr/pays/emirats-arabes-unis/voyager-aux-emirats-arabes-unis-conseils-aux-voyageurs/derniere-mise-jour-aux-emirats-arabes-unis",
             "libelle": "SPF Affaires étrangères (Belgique) : « Dernière mise à jour aux Émirats arabes unis », 05/08/2026",
-            "consulteLe": "2026-11-12",
+            "consulteLe": "2026-12-03",
             "officielle": true
           }
         },
@@ -35,7 +35,7 @@
           "source": {
             "lien": "https://diplomatie.belgium.be/fr/pays/emirats-arabes-unis/voyager-aux-emirats-arabes-unis-conseils-aux-voyageurs/derniere-mise-jour-aux-emirats-arabes-unis",
             "libelle": "SPF Affaires étrangères (Belgique) : « Dernière mise à jour aux Émirats arabes unis », 05/08/2026",
-            "consulteLe": "2026-11-12",
+            "consulteLe": "2026-12-03",
             "officielle": true
           }
         },
@@ -61,7 +61,8 @@
         }
       ],
       "aVerifier": [
-        "Page datée du 05/08/2026 : relire la version à jour juste avant le départ."
+        "Page relue le 03/12/2026 : elle porte toujours la date du 05/08/2026 et la même consigne. Relis la version à jour juste avant le départ.",
+        "Les éléments « Images » et « Assurance » n'ont pas été relus le 03/12/2026 (lecture du 12/11/2026)."
       ],
       "liens": [
         {
@@ -77,8 +78,101 @@
           "officielle": true
         }
       ],
-      "verifieLe": "2026-11-12",
+      "verifieLe": "2026-12-03",
       "notes": "L'app ne donne pas de conseil de voyage : la décision se prend avec la source officielle."
+    },
+    {
+      "id": "ae-regles-locales",
+      "zone": "Émirats arabes unis",
+      "rubrique": "formalites",
+      "titre": "Règles locales aux Émirats : ce que dit le SPF",
+      "resume": "Résumé de la page « Législation locale aux Émirats arabes unis » du SPF Affaires étrangères (mise à jour du 05/08/2026). L'app n'ajoute rien à ce que la page écrit.",
+      "faits": [
+        {
+          "libelle": "Principe général",
+          "valeur": "Le SPF écrit que de petites infractions et des comportements inappropriés peuvent entraîner une plainte officielle, et qu'une fois la plainte déposée une interdiction de sortie du territoire est imposée (elle peut durer plusieurs mois). Des comportements sans problème en Belgique peuvent être punissables.",
+          "source": {
+            "lien": "https://diplomatie.belgium.be/fr/pays/emirats-arabes-unis/voyager-aux-emirats-arabes-unis-conseils-aux-voyageurs/legislation-locale-aux-emirats-arabes-unis",
+            "libelle": "SPF Affaires étrangères (Belgique) : « Législation locale aux Émirats arabes unis », mise à jour du 05/08/2026",
+            "consulteLe": "2026-12-03",
+            "officielle": true
+          }
+        },
+        {
+          "libelle": "Habits et coutumes",
+          "valeur": "Les Émirats sont un pays islamique : respecter les coutumes islamiques est très important. Pendant le Ramadan, manger et boire en public, mettre de la musique forte et danser peuvent être mal vus. Il est recommandé de s'habiller modestement dans les espaces publics (épaules et genoux couverts) ; les codes sont plus souples à Dubaï. Les maillots de bain, bikinis compris, ne sont admis que sur la plage. Dans les lieux religieux et certaines attractions, les codes vestimentaires sont à respecter strictement.",
+          "source": {
+            "lien": "https://diplomatie.belgium.be/fr/pays/emirats-arabes-unis/voyager-aux-emirats-arabes-unis-conseils-aux-voyageurs/legislation-locale-aux-emirats-arabes-unis",
+            "libelle": "SPF Affaires étrangères (Belgique) : « Législation locale aux Émirats arabes unis », mise à jour du 05/08/2026",
+            "consulteLe": "2026-12-03",
+            "officielle": true
+          }
+        },
+        {
+          "libelle": "Couples et vie privée",
+          "valeur": "Les contacts physiques et démonstrations d'affection entre hommes et femmes en public ne sont pas autorisés. La cohabitation non mariée est autorisée ; l'adultère est un délit. Le SPF précise aussi que les actes sexuels entre personnes LGBTQI+ sont interdits et que la prostitution est interdite.",
+          "source": {
+            "lien": "https://diplomatie.belgium.be/fr/pays/emirats-arabes-unis/voyager-aux-emirats-arabes-unis-conseils-aux-voyageurs/legislation-locale-aux-emirats-arabes-unis",
+            "libelle": "SPF Affaires étrangères (Belgique) : « Législation locale aux Émirats arabes unis », mise à jour du 05/08/2026",
+            "consulteLe": "2026-12-03",
+            "officielle": true
+          }
+        },
+        {
+          "libelle": "Alcool",
+          "valeur": "L'alcool est autorisé sauf dans l'émirat de Sharjah. Il ne se vend que dans des magasins, bars, restaurants et hôtels agréés, l'âge légal est de 21 ans, et la consommation dans les espaces publics ainsi que l'ivresse publique sont strictement interdites (sanctions sévères possibles).",
+          "source": {
+            "lien": "https://diplomatie.belgium.be/fr/pays/emirats-arabes-unis/voyager-aux-emirats-arabes-unis-conseils-aux-voyageurs/legislation-locale-aux-emirats-arabes-unis",
+            "libelle": "SPF Affaires étrangères (Belgique) : « Législation locale aux Émirats arabes unis », mise à jour du 05/08/2026",
+            "consulteLe": "2026-12-03",
+            "officielle": true
+          }
+        },
+        {
+          "libelle": "Drogues et médicaments",
+          "valeur": "Tolérance zéro pour toute forme de drogue, y compris les drogues douces ; des traces de drogue dans le sang sont considérées comme de la possession. L'importation de certains médicaments est soumise à des restrictions et à des sanctions sévères, de même que celle de dérivés du cannabis comme l'huile de CBD.",
+          "source": {
+            "lien": "https://diplomatie.belgium.be/fr/pays/emirats-arabes-unis/voyager-aux-emirats-arabes-unis-conseils-aux-voyageurs/legislation-locale-aux-emirats-arabes-unis",
+            "libelle": "SPF Affaires étrangères (Belgique) : « Législation locale aux Émirats arabes unis », mise à jour du 05/08/2026",
+            "consulteLe": "2026-12-03",
+            "officielle": true
+          }
+        },
+        {
+          "libelle": "Comportement et réseaux sociaux",
+          "valeur": "Les agressions verbales et physiques, jurons compris, ne sont pas tolérées et peuvent mener à une arrestation immédiate. Les autorités peuvent surveiller l'activité sur Internet et les réseaux sociaux : critiquer le pays, ses coutumes, sa religion, ses entreprises ou ses habitants est interdit (partager ou « liker » un tel contenu aussi), avec des amendes allant jusqu'à 1 million d'AED et de la prison possible, touristes compris.",
+          "source": {
+            "lien": "https://diplomatie.belgium.be/fr/pays/emirats-arabes-unis/voyager-aux-emirats-arabes-unis-conseils-aux-voyageurs/legislation-locale-aux-emirats-arabes-unis",
+            "libelle": "SPF Affaires étrangères (Belgique) : « Législation locale aux Émirats arabes unis », mise à jour du 05/08/2026",
+            "consulteLe": "2026-12-03",
+            "officielle": true
+          }
+        },
+        {
+          "libelle": "Photos",
+          "valeur": "Ne pas photographier ni filmer les bâtiments gouvernementaux, les ambassades, les aéroports (et d'autres infrastructures citées par le SPF). Ne pas photographier des personnes ni leur propriété privée sans leur accord. Si les autorités demandent de supprimer des photos, obéir sans discuter.",
+          "source": {
+            "lien": "https://diplomatie.belgium.be/fr/pays/emirats-arabes-unis/voyager-aux-emirats-arabes-unis-conseils-aux-voyageurs/legislation-locale-aux-emirats-arabes-unis",
+            "libelle": "SPF Affaires étrangères (Belgique) : « Législation locale aux Émirats arabes unis », mise à jour du 05/08/2026",
+            "consulteLe": "2026-12-03",
+            "officielle": true
+          }
+        }
+      ],
+      "aVerifier": [
+        "Ce résumé n'est pas un avis juridique : relis la page du SPF (mise à jour du 05/08/2026) avant de partir, les règles changent.",
+        "Prises électriques et pourboires : aucune source officielle lue, donc rien n'est affirmé ici."
+      ],
+      "liens": [
+        {
+          "lien": "https://diplomatie.belgium.be/fr/pays/emirats-arabes-unis/voyager-aux-emirats-arabes-unis-conseils-aux-voyageurs/legislation-locale-aux-emirats-arabes-unis",
+          "libelle": "SPF Affaires étrangères (Belgique) : « Législation locale aux Émirats arabes unis », mise à jour du 05/08/2026",
+          "consulteLe": "2026-12-03",
+          "officielle": true
+        }
+      ],
+      "verifieLe": "2026-12-03",
+      "notes": ""
     },
     {
       "id": "ae-formalites",

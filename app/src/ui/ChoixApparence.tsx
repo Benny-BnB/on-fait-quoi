@@ -1,4 +1,4 @@
-import { FONDS, LIBELLES_FOND, LIBELLES_STYLE, STYLES } from '../lib/apparence.ts';
+import { FONDS, LIBELLES_FOND, LIBELLES_STYLE, LIBELLES_TAILLE, STYLES, TAILLES } from '../lib/apparence.ts';
 import { choisirApparence, useApparence } from './apparence.ts';
 import { IconeApp } from './Pictos.tsx';
 
@@ -29,6 +29,15 @@ export function ChoixApparence() {
             <span class={`apercu-fond apercu-${f}`} aria-hidden="true" />
             <span class="choix-titre">{LIBELLES_FOND[f].titre}</span>
             <span class="choix-detail">{LIBELLES_FOND[f].detail}</span>
+          </button>
+        ))}
+      </div>
+      <p class="section-titre">Taille du texte</p>
+      <div class="choix" role="radiogroup" aria-label="Taille du texte">
+        {TAILLES.map((t) => (
+          <button key={t} type="button" role="radio" aria-checked={a.taille === t} class={`choix-carte${a.taille === t ? ' actif' : ''}`} onClick={() => choisirApparence({ taille: t })}>
+            <span class="choix-titre">{LIBELLES_TAILLE[t].titre}</span>
+            <span class="choix-detail">{LIBELLES_TAILLE[t].detail}</span>
           </button>
         ))}
       </div>

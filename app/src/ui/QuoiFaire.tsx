@@ -5,16 +5,25 @@ import { enregistrerCreneau, useStore } from '../data/store.ts';
 import type { AEviter, Categorie, ModeTrajet, Periode, Personne, TauxChange } from '../data/types.ts';
 import { A_EVITER, CATEGORIES, LIBELLES_A_EVITER, LIBELLES_CATEGORIE, LIBELLES_MODE, LIBELLES_PERIODE, MODES_TRAJET, PERIODES } from '../data/types.ts';
 import { LIBELLES_PLURIEL } from '../lib/affinites.ts';
+import { dureeEstimee, libelleDureeEstimee } from '../lib/dureeEstimee.ts';
+import { formatMontant } from '../lib/format.ts';
+import { ajouterJours } from '../lib/sejour.ts';
 import { libelleEuro } from '../lib/budget.ts';
 import { alternatifDe, creerAlternative, deviseDuJour, participantsEffectifs, periodeEffective } from '../lib/creneaux.ts';
 import { groupeComplet, idsPresentsLe, personnesDe } from '../lib/profils.ts';
 import { activitesDuJour } from '../lib/rythme.ts';
-import type { Demande, Proposition, Tri } from '../lib/lieux.ts';
+import type { Demande, Point, Proposition, Tri } from '../lib/lieux.ts';
 import { creneauDepuisLieu, demandeVide, fenetresVols, filtrerLieux, formatDistance, heureDeLaDemande, lieuxDeLaZone, pointDeDepart } from '../lib/lieux.ts';
-import { dateValide, formatDateIso, heureValide } from '../lib/temps.ts';
-import { BadgeOuverture, libelleDuree, libellePrix, PrixGroupe, resumeSources } from './AffichageLieu.tsx';
+import { abritesDAbord, meteoDuJour, pluieAnnoncee, pointMeteoDeLEtape } from '../lib/meteo.ts';
+import { aujourdhuiIso, dateValide, formatDateIso, heureValide } from '../lib/temps.ts';
+import { etapeDuJour } from '../lib/villes.ts';
+import { MeteoJour } from './MeteoJour.tsx';
+import { useMeteo } from './meteo.ts';
+import { BadgeOuverture, libelleDuree, PrixGroupe, resumeSources } from './AffichageLieu.tsx';
 import { ChoixListe } from './ChoixListe.tsx';
 import { Champ, Page, Repli } from './commun.tsx';
+import { IconeApp } from './Pictos.tsx';
+import { PICTO_CATEGORIE } from './pictosCategories.ts';
 import { aller, lienJour, lienLieu, lienNouveauLieu } from './routeur.ts';
 
 const TRIS: { cle: Tri; libelle: string }[] = [
@@ -32,16 +41,41 @@ const nombreOuNull = (t: string): number | null => {
   return Number.isFinite(n) && n >= 0 ? n : null;
 };
 
-function CartePropositon(props: { p: Proposition; taux: TauxChange[]; personnes: Personne[]; action: string; actionActive: boolean; onAction: () => void; surprise?: boolean }) {
+// Ce qu'il faut pour décider, sans ouvrir « Détails » : le prix (avec l'équivalent en euros), la durée et la distance.
+// Ce qui n'a pas de source reste « à vérifier » ; une durée estimée est dite « estimée ».
+function ChiffresCarte(props: { p: Proposition; taux: TauxChange[]; origine: string }) {
+  const { p } = props;
+  const l = p.lieu;
+  const estimee = dureeEstimee(l);
+  let prix: string | null = null;
+  if (l.prix) {
+    const euroMin = libelleEuro(l.prix.min, l.prix.devise, props.taux);
+    const euroMax = libelleEuro(l.prix.max, l.prix.devise, props.taux);
+    const montant = l.prix.min === 0 && l.prix.max === 0 ? 'Gratuit' : l.prix.min === l.prix.max ? formatMontant(l.prix.min, l.prix.devise) : `${formatMontant(l.prix.min, l.prix.devise)} à ${formatMontant(l.prix.max, l.prix.devise)}`;
+    prix = `${montant}${euroMin && l.prix.max > 0 ? ` (${euroMin}${euroMax && l.prix.max !== l.prix.min ? ` à ${euroMax}` : ''})` : ''}${l.prix.source.officielle ? '' : ' · à confirmer'}`;
+  }
+  return (
+    <p class="proposition-chiffres">
+      <span class={prix === null ? 'attention-texte' : ''}>{prix ?? 'Prix à vérifier'}</span>
+      <span class={l.duree || estimee ? '' : 'attention-texte'}>{l.duree ? libelleDuree(l.duree) : estimee ? `${libelleDureeEstimee(estimee)} (estimée)` : 'Durée à vérifier'}</span>
+      {p.distanceKm !== null && <span>{`à ${formatDistance(p.distanceKm)}`}</span>}
+    </p>
+  );
+}
+
+function CartePropositon(props: { p: Proposition; taux: TauxChange[]; personnes: Personne[]; action: string; actionActive: boolean; onAction: () => void; surprise?: boolean; origine: string }) {
   const { p } = props;
   const l = p.lieu;
   const sources = resumeSources(l);
+  const estimee = dureeEstimee(l);
   const fort = p.avertissements.length > 0 || p.signalements.some((x) => x.fort);
   const ouvert = p.ouvert.etat === 'oui' ? { texte: 'Ouvert', classe: 'ok' } : p.ouvert.etat === 'non' ? { texte: 'Fermé', classe: 'alerte' } : null;
+  const categorie = l.categories[0];
   return (
     <article class="carte proposition">
       {props.surprise && <span class="etiquette">Idée tirée au hasard</span>}
       <a class="proposition-lien" href={lienLieu(l.id)}>
+        {categorie && <IconeApp nom={PICTO_CATEGORIE[categorie]} petite />}
         <span class="rang-texte">
           <span class="rang-titre">
             {l.nom}
@@ -56,6 +90,7 @@ function CartePropositon(props: { p: Proposition; taux: TauxChange[]; personnes:
           {ouvert && <span class={`etiquette ${ouvert.classe}`}>{ouvert.texte}</span>}
         </span>
       </a>
+      <ChiffresCarte p={p} taux={props.taux} origine={props.origine} />
       {props.actionActive && (
         <button type="button" class="bouton secondaire petit" onClick={props.onAction}>
           {props.action}
@@ -64,21 +99,17 @@ function CartePropositon(props: { p: Proposition; taux: TauxChange[]; personnes:
       <details class="plus-detail">
         <summary>Détails</summary>
         <div class="plus-detail-corps">
-          <span>
-            {l.duree ? `Durée : ${libelleDuree(l.duree)}` : 'Durée : '}
-            {!l.duree && <span class="attention-texte">à vérifier</span>}
-            {' · '}
-            {l.prix ? libellePrix(l.prix) : 'Prix : '}
-            {l.prix && libelleEuro(l.prix.min, l.prix.devise, props.taux) && ` (${libelleEuro(l.prix.min, l.prix.devise, props.taux)}${l.prix.max !== l.prix.min ? ` à ${libelleEuro(l.prix.max, l.prix.devise, props.taux)}` : ''})`}
-            {!l.prix && <span class="attention-texte">à vérifier</span>}
-            {l.prix && !l.prix.source.officielle && <span class="attention-texte"> (à vérifier)</span>}
-          </span>
           {l.prix && props.personnes.length > 0 && <PrixGroupe prix={l.prix} personnes={props.personnes} taux={props.taux} />}
+          {estimee && <span class="discret">Durée estimée : {estimee.base}.</span>}
           <div>
             <span class="discret">Ouvert à ce moment ? </span>
             <BadgeOuverture o={p.ouvert} />
           </div>
-          {p.distanceKm !== null && <span class="discret">À {formatDistance(p.distanceKm)} du logement (à vol d'oiseau)</span>}
+          {p.distanceKm !== null && (
+            <span class="discret">
+              À {formatDistance(p.distanceKm)} {props.origine} (à vol d'oiseau)
+            </span>
+          )}
           {l.incontournable && <span class="discret">Incontournable selon {l.incontournable.source.libelle}</span>}
           {l.public && <span class="discret">Pour qui : {l.public.texte}</span>}
           {p.affinites.length > 0 && <span class="discret">Mis en avant pour les {p.affinites.map((t) => LIBELLES_PLURIEL[t]).join(', ')} (priorités par catégorie, pas un avis sur le lieu).</span>}
@@ -134,6 +165,9 @@ export function QuoiFaire(props: { jour?: string; periode?: string; planbDe?: st
   const [transports, definirTransports] = useState<ModeTrajet[]>(donnees.reglages.transports);
   const [masquer, definirMasquer] = useState(false);
   const [limite, definirLimite] = useState(15); // nombre de lieux affichés ; « Voir plus » en ajoute 15
+  const [moi, definirMoi] = useState<Point | null>(null); // la position du téléphone, quand on touche « Autour de moi » (jamais enregistrée ni envoyée)
+  const [etatPosition, definirEtatPosition] = useState<'' | 'recherche' | 'refus' | 'indisponible'>('');
+  const [autreJour, definirAutreJour] = useState(false);
   const maj = (partiel: Partial<Demande>) => {
     definirSurprise(null);
     definirLimite(15);
@@ -141,7 +175,12 @@ export function QuoiFaire(props: { jour?: string; periode?: string; planbDe?: st
   };
 
   const jourOk = dateValide(demande.jour);
+  const aujourdhui = aujourdhuiIso();
+  const demain = ajouterJours(aujourdhui, 1);
+  // La date n'apparaît que pour « Un autre jour » (ou si le jour vient d'ailleurs, par exemple depuis le Programme)
+  const autreJourVisible = autreJour || (demande.jour !== '' && demande.jour !== aujourdhui && demande.jour !== demain);
   const depart = jourOk ? pointDeDepart(donnees, demande.jour) : null;
+  const origine = moi ? 'de ta position' : 'du logement';
   const vols = useMemo(() => fenetresVols(donnees), [donnees.vols, donnees.trajets, donnees.reglages]);
 
   // Qui : par défaut, les personnes présentes ce jour-là (aucune sans jour) ; en « Autre idée », les participants du créneau
@@ -149,12 +188,18 @@ export function QuoiFaire(props: { jour?: string; periode?: string; planbDe?: st
   const idsQui = quiChoisi ?? idsParDefaut;
   const personnesQui = useMemo(() => personnesDe(donnees, [], idsQui), [donnees.personnes, idsQui.join('|')]);
   const reglages = donnees.reglages;
-  const complet = { ...demande, budgetMax: nombreOuNull(budgetTxt), dureeMax: nombreOuNull(dureeTxt), depuis: depart?.point ?? null, personnes: personnesQui, aEviter, transports, trajetLongKm: reglages.trajetLongKm, masquerContraintes: masquer };
+  const complet = { ...demande, budgetMax: nombreOuNull(budgetTxt), dureeMax: nombreOuNull(dureeTxt), depuis: moi ?? depart?.point ?? null, personnes: personnesQui, aEviter, transports, trajetLongKm: reglages.trajetLongKm, masquerContraintes: masquer };
 
-  const toutes = useMemo(
-    () => filtrerLieux(lieux, complet, donnees.suiviLieux, vols),
-    [lieux, demande, budgetTxt, dureeTxt, depart, donnees.suiviLieux, vols, personnesQui, aEviter, transports, reglages.trajetLongKm, masquer],
-  );
+  // La météo du jour choisi (dans la ville demandée, sinon celle où l'on est ce jour-là) : s'il pleut, les lieux à l'abri passent d'abord
+  const cacheMeteo = useMeteo();
+  const nomVilleMeteo = demande.zone !== '' ? demande.zone : jourOk ? etapeDuJour(demande.jour, donnees.etapes)?.nom : undefined;
+  const meteoJour = jourOk ? meteoDuJour(cacheMeteo, nomVilleMeteo, demande.jour) : null;
+  const pluie = meteoJour !== null && pluieAnnoncee(meteoJour);
+  const pointMeteo = nomVilleMeteo ? pointMeteoDeLEtape(nomVilleMeteo) : null;
+  const toutes = useMemo(() => {
+    const trouves = filtrerLieux(lieux, complet, donnees.suiviLieux, vols);
+    return pluie && demande.tri === 'pertinence' ? abritesDAbord(trouves) : trouves;
+  }, [lieux, demande, budgetTxt, dureeTxt, depart, moi, donnees.suiviLieux, vols, personnesQui, aEviter, transports, reglages.trajetLongKm, masquer, pluie]);
   // Combien de lieux sont masqués parce qu'ils empêcheraient d'attraper un vol (pour le dire clairement)
   const filtreVols = jourOk && heureDeLaDemande(demande) !== '' && vols.length > 0;
   const masquesVol = useMemo(
@@ -171,6 +216,24 @@ export function QuoiFaire(props: { jour?: string; periode?: string; planbDe?: st
     const autres = candidats.filter((p) => p.lieu.id !== surprise);
     const choix = (autres.length > 0 ? autres : candidats)[Math.floor(Math.random() * (autres.length > 0 ? autres.length : candidats.length))];
     definirSurprise(choix.lieu.id);
+  }
+
+  // « Autour de moi » : la position vient du téléphone (il demande la permission) ; elle reste dans cet écran, rien n'est envoyé
+  function autourDeMoi() {
+    if (!('geolocation' in navigator)) {
+      definirEtatPosition('indisponible');
+      return;
+    }
+    definirEtatPosition('recherche');
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        definirMoi({ lat: pos.coords.latitude, lng: pos.coords.longitude });
+        definirEtatPosition('');
+        maj({ zone: '', tri: 'distance' });
+      },
+      () => definirEtatPosition('refus'),
+      { enableHighAccuracy: false, timeout: 15000, maximumAge: 60000 },
+    );
   }
 
   async function choisir(p: Proposition) {
@@ -261,9 +324,23 @@ export function QuoiFaire(props: { jour?: string; periode?: string; planbDe?: st
         <form class="formulaire" onSubmit={(e) => e.preventDefault()} noValidate>
           {!principal && (
             <>
-              <Champ etiquette="Quel jour ?">
-                <input type="date" value={demande.jour} onInput={(e) => maj({ jour: e.currentTarget.value })} />
-              </Champ>
+              <fieldset class="groupe">
+                <legend>Quel jour ?</legend>
+                <div class="chips" role="group" aria-label="Jour">
+                  {[
+                    { iso: aujourdhui, libelle: "Aujourd'hui" },
+                    { iso: demain, libelle: 'Demain' },
+                  ].map((j) => (
+                    <button type="button" key={j.iso} class={`chip${demande.jour === j.iso ? ' choisi' : ''}`} aria-pressed={demande.jour === j.iso} onClick={() => { definirAutreJour(false); maj({ jour: demande.jour === j.iso ? '' : j.iso }); }}>
+                      {j.libelle}
+                    </button>
+                  ))}
+                  <button type="button" class={`chip${autreJourVisible ? ' choisi' : ''}`} aria-pressed={autreJourVisible} onClick={() => { if (autreJourVisible) { definirAutreJour(false); maj({ jour: '' }); } else definirAutreJour(true); }}>
+                    Un autre jour
+                  </button>
+                </div>
+                {autreJourVisible && <input type="date" aria-label="Quel jour ?" value={demande.jour} onInput={(e) => maj({ jour: e.currentTarget.value })} />}
+              </fieldset>
               <div class="rangee-champs">
                 <Champ etiquette="Moment">
                   <select value={demande.periode} onChange={(e) => maj({ periode: e.currentTarget.value as Periode | '' })}>
@@ -310,24 +387,27 @@ export function QuoiFaire(props: { jour?: string; periode?: string; planbDe?: st
                     })}
                   </div>
                 )}
-                <div class="chips" role="group" aria-label="Personnes">
-                  {donnees.personnes.map((p) => {
-                    const choisi = idsQui.includes(p.id);
-                    return (
-                      <label key={p.id} class={`chip${choisi ? ' choisi' : ''}`}>
-                        <input
-                          type="checkbox"
-                          checked={choisi}
-                          onChange={() => {
-                            definirSurprise(null);
-                            definirQui(choisi ? idsQui.filter((id) => id !== p.id) : [...idsQui, p.id]);
-                          }}
-                        />
-                        <span>{p.prenom}</span>
-                      </label>
-                    );
-                  })}
-                </div>
+                <details class="plus-detail" open={quiChoisi !== null}>
+                  <summary>{quiChoisi === null ? `Choisir des personnes (${idsQui.length} présente${idsQui.length > 1 ? 's' : ''})` : `Personnes choisies : ${idsQui.length}`}</summary>
+                  <div class="chips" role="group" aria-label="Personnes">
+                    {donnees.personnes.map((p) => {
+                      const choisi = idsQui.includes(p.id);
+                      return (
+                        <label key={p.id} class={`chip${choisi ? ' choisi' : ''}`}>
+                          <input
+                            type="checkbox"
+                            checked={choisi}
+                            onChange={() => {
+                              definirSurprise(null);
+                              definirQui(choisi ? idsQui.filter((id) => id !== p.id) : [...idsQui, p.id]);
+                            }}
+                          />
+                          <span>{p.prenom}</span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                </details>
                 <p class="champ-aide">
                   {quiChoisi === null ? (jourOk || principal ? 'Par défaut : les personnes présentes ce jour-là.' : 'Choisis un jour, ou les personnes concernées, pour voir leurs contraintes.') : 'Choix manuel.'}{' '}
                   {quiChoisi !== null && (
@@ -391,20 +471,42 @@ export function QuoiFaire(props: { jour?: string; periode?: string; planbDe?: st
         </form>
       </Repli>
 
+      {meteoJour && (
+        <>
+          <MeteoJour meteo={meteoJour} majLe={pointMeteo ? cacheMeteo[pointMeteo.cle]?.chargeLe : undefined} />
+          {pluie && demande.tri === 'pertinence' && <p class="discret">Pluie annoncée ce jour-là : les lieux à l'abri passent en premier.</p>}
+        </>
+      )}
+
       <section aria-label="Résultats" class="pile">
-        <div class="rangee">
+        <div class="resultats-entete">
           <strong>
             {propositions.length} lieu{propositions.length > 1 ? 'x' : ''}
           </strong>
-          <button type="button" class="bouton secondaire petit" disabled={propositions.length === 0} onClick={tirerAuHasard}>
-            Surprends-moi
-          </button>
-          {tirage && (
-            <button type="button" class="bouton secondaire petit" onClick={() => definirSurprise(null)}>
-              Voir toute la liste
+          <div class="boutons-ligne">
+            <button type="button" class="bouton secondaire petit" disabled={propositions.length === 0} onClick={tirerAuHasard}>
+              Surprends-moi
             </button>
-          )}
+            <button type="button" class="bouton secondaire petit" disabled={etatPosition === 'recherche'} onClick={autourDeMoi}>
+              {etatPosition === 'recherche' ? 'Je te cherche…' : 'Autour de moi'}
+            </button>
+            {tirage && (
+              <button type="button" class="bouton secondaire petit" onClick={() => definirSurprise(null)}>
+                Voir toute la liste
+              </button>
+            )}
+          </div>
         </div>
+        {moi && (
+          <p class="discret">
+            Distances depuis ta position, à vol d'oiseau (elle reste sur ce téléphone, rien n'est envoyé).{' '}
+            <button type="button" class="bouton secondaire petit" onClick={() => { definirMoi(null); maj({}); }}>
+              Revenir au logement
+            </button>
+          </p>
+        )}
+        {etatPosition === 'refus' && <p class="attention-texte">Position non disponible : autorise la localisation pour Safari (Réglages de l'iPhone, Confidentialité, Service de localisation), puis réessaie.</p>}
+        {etatPosition === 'indisponible' && <p class="attention-texte">Ce téléphone ne donne pas sa position à l'app.</p>}
         {filtreVols && masquesVol > 0 && (
           <p class="attention-texte">
             {masquesVol} lieu{masquesVol > 1 ? 'x sont masqués' : ' est masqué'} : {masquesVol > 1 ? 'ils' : 'il'} t'empêcher{masquesVol > 1 ? 'aient' : 'ait'} d'attraper un de tes vols (trajet vers l'aéroport compris). Change l'heure ou le jour pour les revoir.
@@ -419,7 +521,9 @@ export function QuoiFaire(props: { jour?: string; periode?: string; planbDe?: st
                 {reglages.rythme.activitesMax !== null ? ` sur ${reglages.rythme.activitesMax} souhaitée${reglages.rythme.activitesMax > 1 ? 's' : ''} (rythme réglé).` : '. Aucune limite réglée.'}
               </p>
             )}
-            {depart ? (
+            {moi ? (
+              <p class="discret">Distances calculées depuis ta position, à vol d'oiseau.</p>
+            ) : depart ? (
               <p class="discret">Distances calculées depuis « {depart.nom} », à vol d'oiseau.</p>
             ) : (
               <p class="discret">{jourOk ? 'Aucun logement avec des coordonnées ce jour-là : les distances ne sont pas affichées.' : 'Choisis un jour pour voir les distances depuis ton logement.'}</p>
@@ -435,7 +539,7 @@ export function QuoiFaire(props: { jour?: string; periode?: string; planbDe?: st
           </section>
         )}
         {affichees.map((p) => (
-          <CartePropositon key={p.lieu.id} p={p} taux={reglages.tauxChange} personnes={personnesQui} action={actionLibelle} actionActive={actionActive} surprise={tirage !== undefined} onAction={() => void choisir(p)} />
+          <CartePropositon key={p.lieu.id} p={p} taux={reglages.tauxChange} personnes={personnesQui} action={actionLibelle} actionActive={actionActive} surprise={tirage !== undefined} onAction={() => void choisir(p)} origine={origine} />
         ))}
       </section>
 

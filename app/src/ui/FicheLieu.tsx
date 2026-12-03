@@ -7,6 +7,7 @@ import { LIBELLES_CATEGORIE, LIBELLES_MODE, LIBELLES_PERIODE, PERIODES } from '.
 import { libelleEuro } from '../lib/budget.ts';
 import { deviseDuJour } from '../lib/creneaux.ts';
 import { personnesDe } from '../lib/profils.ts';
+import { dureeEstimee, libelleDureeEstimee } from '../lib/dureeEstimee.ts';
 import { creneauDepuisLieu, faitsAVerifier, fraicheurLieu, lieuxDeLaZone, ouvertA, ouvertLe } from '../lib/lieux.ts';
 import { liensCartes, lienSur } from '../lib/sejour.ts';
 import { aujourdhuiIso, dateValide, formatDateIso, heureValide } from '../lib/temps.ts';
@@ -206,7 +207,20 @@ export function FicheLieu(props: { id: string }) {
           source={l.prix?.source}
           etiquetteNonConfirme="À vérifier (source secondaire)"
         />
-        <Fait titre="Durée de la visite" valeur={l.duree ? libelleDuree(l.duree) : null} note={l.duree?.estimee ? `Estimée : ${l.duree.base}` : l.duree?.base || undefined} source={l.duree?.source} />
+        {l.duree || !dureeEstimee(l) ? (
+          <Fait titre="Durée de la visite" valeur={l.duree ? libelleDuree(l.duree) : null} note={l.duree?.estimee ? `Estimée : ${l.duree.base}` : l.duree?.base || undefined} source={l.duree?.source} />
+        ) : (
+          // Pas de durée publiée : une estimation, toujours dite « estimée » avec sa base
+          <Fait
+            titre="Durée de la visite"
+            valeur={
+              <>
+                {libelleDureeEstimee(dureeEstimee(l)!)} <span class="etiquette attention">Estimée</span>
+              </>
+            }
+            note={`Aucune source ne donne la durée : ${dureeEstimee(l)!.base}. À vérifier.`}
+          />
+        )}
         <Fait
           titre="Réservation"
           valeur={

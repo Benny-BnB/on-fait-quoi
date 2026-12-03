@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import type { Donnees, Tache } from '../data/types.ts';
 import { REGLAGES_PAR_DEFAUT } from '../data/defauts.ts';
+import { normaliser } from '../data/store.ts';
 import { aDesRubriques, debutVoyage, delaiRelatif, descriptionDates, estEnRetard, groupeUrgence, grouperParRubrique, grouperTaches, joursDeRetard, progression, proposerEcheances, rubriquesUtilisees, tachesFaites } from './taches.ts';
 
 const AUJOURDHUI = '2027-03-10';
@@ -95,7 +96,7 @@ test('textes de délai', () => {
 });
 
 function donnees(partiel: Partial<Donnees>): Donnees {
-  return { vols: [], compteurs: [], reglages: REGLAGES_PAR_DEFAUT, etapes: [], logements: [], trajets: [], taches: [], personnes: [], creneaux: [], joursPlan: [], groupes: [], lieuxPerso: [], suiviLieux: [], pratiquePerso: [], ...partiel };
+  return { vols: [], compteurs: [], reglages: REGLAGES_PAR_DEFAUT, etapes: [], logements: [], trajets: [], taches: [], personnes: [], creneaux: [], joursPlan: [], groupes: [], lieuxPerso: [], suiviLieux: [], pratiquePerso: [], depenses: [], ...partiel };
 }
 
 const volTest = (id: string, date: string, extra: Record<string, unknown> = {}) => ({
@@ -188,3 +189,26 @@ test('échéances proposées : départ demain ou déjà passé, tout se fait auj
   assert.deepEqual(proposerEcheances(taches, '2027-03-10', '2027-03-05').map((x) => x.echeance), ['2027-03-10', '2027-03-10']);
   assert.deepEqual(proposerEcheances([tache('c', { titre: 'Billet' })], '2027-03-10', '').map((x) => x.echeance), ['2027-03-12']);
 });
+
+test('des tâches à moitié remplies (ancienne version ou saisie à la main) sont complétées au chargement : les écrans les trient sans planter ; sans titre, la tâche est écartée', () => {
+  const brut = {
+    taches: [
+      { id: 'a', titre: 'Tâche A', liste: 'reste-a-faire', dateSouhaitee: '2027-03-01' },
+      { id: 'b', titre: 'Tâche B', liste: 'a-emporter', fait: true },
+      { id: 'c', titre: 'Tâche C', liste: 'inconnue', echeance: '2027-03-05', note: 'Une note' },
+      { id: 'd', liste: 'reste-a-faire' },
+    ],
+  } as unknown as Partial<Donnees>;
+  const { taches } = normaliser(brut);
+  assert.deepEqual(taches.map((t) => t.id), ['a', 'b', 'c']);
+  for (const t of taches) {
+    for (const cle of ['dateSouhaitee', 'echeance', 'faitLe', 'note', 'lien'] as const) assert.equal(typeof t[cle], 'string', `${t.id} : ${cle}`);
+    assert.equal(typeof t.fait, 'boolean');
+  }
+  assert.equal(taches[2]?.liste, 'reste-a-faire');
+  assert.equal(taches[2]?.note, 'Une note', 'ce qui était renseigné est gardé');
+  // le tri et la liste des tâches faites passent sans erreur
+  assert.equal(grouperTaches(taches, AUJOURDHUI, DEBUT).flatMap((g) => g.taches).length, 2);
+  assert.deepEqual(tachesFaites(taches).map((t) => t.id), ['b']);
+});
+

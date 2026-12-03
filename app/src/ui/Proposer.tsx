@@ -6,6 +6,7 @@ import type { Periode, TauxChange } from '../data/types.ts';
 import { LIBELLES_PERIODE } from '../data/types.ts';
 import { libelleEuro } from '../lib/budget.ts';
 import { deviseDuJour } from '../lib/creneaux.ts';
+import { dureeEstimee, libelleDureeEstimee } from '../lib/dureeEstimee.ts';
 import { creneauDepuisLieu, pointDeDepart } from '../lib/lieux.ts';
 import type { Proposition } from '../lib/lieux.ts';
 import { aleatoireAvecGraine, classerSuggestions, correspondAuType, humeurDesTypes, melanger, raisonsDeLaProposition, TYPES_ENVIE } from '../lib/suggestion.ts';
@@ -200,10 +201,10 @@ function CarteIdee(props: { x: Proposition; rang: number; total: number; periode
       <h3 class="proposer-titre">
         <a href={lienLieu(l.id)}>{l.nom}</a>
       </h3>
-      <p class="discret">{[l.quartier, x.distanceKm !== null ? `à ${x.distanceKm < 1 ? 'moins de 1' : x.distanceKm.toFixed(1).replace('.', ',')} km du logement` : ''].filter((t) => t !== '').join(' · ')}</p>
+      {l.quartier !== '' && <p class="discret">{l.quartier}</p>}
       <p class={`fiche-idee-ouverture ${x.ouvert.etat}`}>{x.ouvert.etat === 'oui' ? x.ouvert.detail : 'Horaires à vérifier'}</p>
       <p class="proposer-chiffres">
-        {l.duree ? `Durée ${libelleDuree(l.duree)}` : 'Durée à vérifier'}
+        {l.duree ? `Durée ${libelleDuree(l.duree)}` : dureeEstimee(l) ? `Durée ${libelleDureeEstimee(dureeEstimee(l)!)} (estimée)` : 'Durée à vérifier'}
         {' · '}
         {l.prix ? `${libellePrix(l.prix)}${euro ? ` (${euro})` : ''}` : 'Prix à vérifier'}
       </p>

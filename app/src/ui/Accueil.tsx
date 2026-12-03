@@ -62,13 +62,14 @@ export function Accueil() {
   }
 
   // Un widget : rien (null) s'il n'y a rien à montrer pour l'instant
-  const widget = (id: IdContenu) => {
+  const widget = (id: IdContenu, grand = false) => {
+    const g = grand ? ' grand' : '';
     switch (id) {
       case 'programme':
         return (
-          <div class="widget-groupe" key={id}>
+          <div class={`widget-groupe${g}`} key={id}>
             {jourCible ? (
-              <WidgetJour jour={jourCible} enCours={jourCible === aujourdhui} numero={numero} lieu={villeDuJourCible?.nom ?? ''} lignes={lignes} href={lienJour(jourCible)} />
+              <WidgetJour jour={jourCible} enCours={jourCible === aujourdhui} numero={numero} lieu={villeDuJourCible?.nom ?? ''} lignes={lignes} href={lienJour(jourCible)} grand={grand} />
             ) : (
               <a class="widget widget-jour" href="#/planning">
                 <span class="widget-jour-suite">Programme</span>
@@ -80,7 +81,7 @@ export function Accueil() {
         );
       case 'horloge':
         return (
-          <div class="widget-groupe" key={id}>
+          <div class={`widget-groupe${g}`} key={id}>
             <WidgetHorloge
               maintenant={maintenant}
               fuseau={villeIci ? zoneIci : FUSEAU_MAISON}
@@ -93,14 +94,14 @@ export function Accueil() {
         );
       case 'valise':
         return aDesTachesValise ? (
-          <div class="widget-groupe" key={id}>
+          <div class={`widget-groupe${g}`} key={id}>
             <WidgetProgression picto="valise" nombre={valise.faites} sur={valise.total} legende="prêtes dans la valise" ratio={valise.total > 0 ? valise.faites / valise.total : 0} href="#/taches/emporter" />
             <span class="widget-nom">Valise</span>
           </div>
         ) : null;
       case 'afaire':
         return aDesTachesAFaire ? (
-          <div class="widget-groupe" key={id}>
+          <div class={`widget-groupe${g}`} key={id}>
             <WidgetProgression
               picto="afaire"
               nombre={aFaire.enRetard > 0 ? aFaire.enRetard : aFaire.restantes}
@@ -165,7 +166,7 @@ export function Accueil() {
       const r = raccourciDe(e.id);
       return r ? <Raccourci key={e.id} {...r} /> : null;
     }
-    return widget(e.id);
+    return widget(e.id, e.grand === true);
   });
   const vide = blocs.every((b) => b === null);
 

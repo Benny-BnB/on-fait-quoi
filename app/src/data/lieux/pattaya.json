@@ -1473,7 +1473,18 @@
       "incontournable": null,
       "description": "Aquarium avec un tunnel de 100 m où passent requins, raies et poissons tropicaux (guide).",
       "duree": null,
-      "prix": null,
+      "prix": {
+        "min": 550,
+        "max": 550,
+        "devise": "THB",
+        "note": "Adulte : 550 THB, appliqué aux enfants de plus de 131 cm. Enfant de 91 à 130 cm : 320 THB. Le site ne distingue pas Thaïlandais et étrangers.",
+        "source": {
+          "lien": "https://underwaterworldpattaya.com/",
+          "libelle": "Site du Underwater World Pattaya (sans date de mise à jour)",
+          "consulteLe": "2026-12-03",
+          "officielle": true
+        }
+      },
       "horaires": {
         "nature": "ouverture",
         "jours": {
@@ -1521,13 +1532,13 @@
           ]
         },
         "fermetures": [],
-        "derniereEntree": "",
-        "note": "Horaires affichés par Google Maps le 22/11/2026 (renseignés par l'établissement ou ses clients) : à confirmer, surtout pendant les fêtes de fin d'année.",
+        "derniereEntree": "17:30",
+        "note": "Ouvert tous les jours de 9:00 à 18:00, dernière entrée à 17:30 (site du parc, sans date). À confirmer pendant les fêtes de fin d'année.",
         "source": {
-          "lien": "https://www.google.com/maps/place/Underwater+World+Pattaya/@12.896693,100.896062,17z/data=!3m1!4b1!4m6!3m5!1s0x3102942c85ccddd1:0x4fe63d30f2bd8e1!8m2!3d12.896693!4d100.896062!16s%2Fg%2F120lqrfg",
-          "libelle": "Google Maps (fiche du lieu)",
-          "consulteLe": "2026-11-22",
-          "officielle": false
+          "lien": "https://underwaterworldpattaya.com/",
+          "libelle": "Site du Underwater World Pattaya (sans date de mise à jour)",
+          "consulteLe": "2026-12-03",
+          "officielle": true
         }
       },
       "reservation": null,
@@ -1537,8 +1548,8 @@
       "attention": [],
       "acces": [],
       "lienOfficiel": "https://underwaterworldpattaya.com/",
-      "verifieLe": "2026-11-22",
-      "notes": "Description d'après un guide de voyage (résultat de recherche, source secondaire). Prix à vérifier : aucune source de prix lue. Position, adresse et horaires : fiche Google Maps (source secondaire)."
+      "verifieLe": "2026-12-03",
+      "notes": "Prix et horaires : site du parc. Position et adresse : fiche Google Maps (source secondaire). Description d'après un guide de voyage (source secondaire)."
     },
     {
       "id": "pat-khao-kheow-open-zoo",
@@ -1569,7 +1580,18 @@
       "incontournable": null,
       "description": "Zoo en plein air avec safari et nourrissage des animaux, option de safari de nuit selon un guide ; compter environ 3 heures.",
       "duree": null,
-      "prix": null,
+      "prix": {
+        "min": 310,
+        "max": 310,
+        "devise": "THB",
+        "note": "Indicatif : adulte 310 THB, enfant 110 THB. La page parle de prix indicatifs d'un partenaire de réservation ; le prix final, les taxes et les conditions sont confirmés sur la page de réservation avant le paiement.",
+        "source": {
+          "lien": "https://khaokheowopenzoo.com/",
+          "libelle": "khaokheowopenzoo.com (tarifs « guides » d'un partenaire de réservation ; site non confirmé comme officiel)",
+          "consulteLe": "2026-12-03",
+          "officielle": false
+        }
+      },
       "horaires": {
         "nature": "ouverture",
         "jours": {
@@ -1633,8 +1655,8 @@
       "attention": [],
       "acces": [],
       "lienOfficiel": "https://khaokheowopenzoo.com/",
-      "verifieLe": "2026-11-22",
-      "notes": "Description d'après un guide de voyage (résultat de recherche, source secondaire). Hors de Pattaya même (Si Racha) : prévoir le trajet. Prix à vérifier : aucune source de prix lue. Position, adresse et horaires : fiche Google Maps (source secondaire)."
+      "verifieLe": "2026-12-03",
+      "notes": "Hors de Pattaya même (Si Racha) : prévoir le trajet. Prix indicatifs d'un partenaire de réservation, à confirmer avant d'y aller. Horaires : fiche Google Maps (la page ci-dessus annonce aussi 8:00 à 17:00, à confirmer à la réservation). Description d'après un guide de voyage (source secondaire). Position et adresse : fiche Google Maps (source secondaire)."
     },
     {
       "id": "pat-viewpoint-khao-phra-tamnak",

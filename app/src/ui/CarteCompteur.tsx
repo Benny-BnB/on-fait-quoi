@@ -7,11 +7,27 @@ import { decomposer, formatDateHeureDansFuseau, formatDateIso, formatDureeMin, n
 
 const deux = (n: number): string => String(n).padStart(2, '0');
 
-function Chiffre(props: { valeur: string; unite: string }) {
+const pluriel = (n: number, mot: string): string => (n === 1 ? mot : `${mot}s`);
+
+function Chiffre(props: { valeur: string; nombre: number; mot: string }) {
   return (
     <div class="chiffre">
       <span class="chiffre-valeur">{props.valeur}</span>
-      <span class="chiffre-unite">{props.unite}</span>
+      <span class="chiffre-unite">{pluriel(props.nombre, props.mot)}</span>
+    </div>
+  );
+}
+
+// Le compte à rebours : jours, heures, minutes, secondes (au singulier quand il n'y en a qu'un)
+export function Decompte(props: { d: ReturnType<typeof decomposer> }) {
+  const { d } = props;
+  const lu = `${d.jours} ${pluriel(d.jours, 'jour')}, ${d.heures} ${pluriel(d.heures, 'heure')}, ${d.minutes} ${pluriel(d.minutes, 'minute')}`;
+  return (
+    <div class="chiffres" role="timer" aria-label={lu}>
+      <Chiffre valeur={String(d.jours)} nombre={d.jours} mot="jour" />
+      <Chiffre valeur={deux(d.heures)} nombre={d.heures} mot="heure" />
+      <Chiffre valeur={deux(d.minutes)} nombre={d.minutes} mot="minute" />
+      <Chiffre valeur={deux(d.secondes)} nombre={d.secondes} mot="seconde" />
     </div>
   );
 }
@@ -60,14 +76,7 @@ export function CarteCompteur(props: { compteur: Compteur; donnees: Donnees; mai
     return (
       <a class="carte carte-lien compteur" href={props.compact.href} aria-label={compteur.libelle}>
         <h2 class="compteur-titre">{compteur.libelle}</h2>
-        {d && (
-          <div class="chiffres" role="timer" aria-label={`${d.jours} jours, ${d.heures} heures, ${d.minutes} minutes`}>
-            <Chiffre valeur={String(d.jours)} unite="jours" />
-            <Chiffre valeur={deux(d.heures)} unite="heures" />
-            <Chiffre valeur={deux(d.minutes)} unite="minutes" />
-            <Chiffre valeur={deux(d.secondes)} unite="secondes" />
-          </div>
-        )}
+        {d && <Decompte d={d} />}
         {r.etat === 'passe' && <p class="compteur-etat">Heure atteinte</p>}
         {r.etat === 'aucun-vol' && <p class="compteur-etat">Aucun vol à venir.</p>}
         {r.etat === 'invalide' && <p class="compteur-etat attention">{r.raison}</p>}
@@ -81,18 +90,7 @@ export function CarteCompteur(props: { compteur: Compteur; donnees: Donnees; mai
     <section class="carte compteur" aria-label={compteur.libelle}>
       <h2 class="compteur-titre">{compteur.libelle}</h2>
 
-      {d && (
-        <div
-          class="chiffres"
-          role="timer"
-          aria-label={`${d.jours} jours, ${d.heures} heures, ${d.minutes} minutes`}
-        >
-          <Chiffre valeur={String(d.jours)} unite="jours" />
-          <Chiffre valeur={deux(d.heures)} unite="heures" />
-          <Chiffre valeur={deux(d.minutes)} unite="minutes" />
-          <Chiffre valeur={deux(d.secondes)} unite="secondes" />
-        </div>
-      )}
+      {d && <Decompte d={d} />}
       {r.etat === 'passe' && <p class="compteur-etat">Heure atteinte</p>}
       {r.etat === 'aucun-vol' && <p class="compteur-etat">Aucun vol à venir.</p>}
       {r.etat === 'invalide' && <p class="compteur-etat attention">{r.raison}</p>}

@@ -3,10 +3,12 @@ import { useBoite } from '../data/boite.ts';
 import { aEnvoyer } from '../lib/boite.ts';
 import type { IdContenu } from '../lib/accueil.ts';
 import { aujourdhuiIso } from '../lib/temps.ts';
+import { avantLeDepart } from '../lib/depart.ts';
 import { debutVoyage, progression } from '../lib/taches.ts';
 import type { Progression } from '../lib/taches.ts';
 import { logementDuJour } from '../lib/rentrer.ts';
 import { langueDuJour, urlTraduction } from '../lib/traduction.ts';
+import { useControle } from './controle.ts';
 import { PICTO_DE } from './contenusAccueil.ts';
 import { IconeApp, Picto } from './Pictos.tsx';
 import type { NomPicto } from './Pictos.tsx';
@@ -57,6 +59,7 @@ export type ContexteAccueil = {
 export function useRaccourcis(jourCible?: string): ContexteAccueil {
   const { donnees } = useStore();
   const dansLaBoite = aEnvoyer(useBoite()).length;
+  const { aRegler } = useControle();
   const aujourdhui = aujourdhuiIso();
   const debut = debutVoyage(donnees);
   const valise = progression(donnees.taches.filter((t) => t.liste === 'a-emporter'), aujourdhui, debut);
@@ -97,7 +100,7 @@ export function useRaccourcis(jourCible?: string): ContexteAccueil {
       case 'budget':
         return { href: '#/budget', nom: 'Budget', picto: 'budget' };
       case 'controle':
-        return { href: '#/controle', nom: 'Avant départ', picto: 'controle' };
+        return { href: '#/controle', nom: 'Contrôle', picto: 'controle', badge: aRegler > 0 ? aRegler : undefined, alerte: aRegler > 0 && avantLeDepart(donnees, Date.now()) };
       case 'plus':
         return { href: '#/reglages', nom: 'Plus', picto: 'reglages' };
       default:

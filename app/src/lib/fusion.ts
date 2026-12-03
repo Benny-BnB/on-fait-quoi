@@ -59,6 +59,7 @@ export function fusionner(actuel: Donnees, fichier: Partial<Donnees>): Donnees {
       ? [...base.suiviLieux.filter((s) => !fichier.suiviLieux?.some((e) => e.lieuId === s.lieuId)), ...fichier.suiviLieux]
       : base.suiviLieux,
     pratiquePerso: fichier.pratiquePerso ? fusionnerListe(base.pratiquePerso, fichier.pratiquePerso) : base.pratiquePerso,
+    depenses: fichier.depenses ? fusionnerListe(base.depenses, fichier.depenses) : base.depenses,
   };
 }
 
@@ -75,6 +76,7 @@ const SECTIONS_FUSION: { cle: keyof Donnees; libelle: string; nom: (x: never) =>
   { cle: 'creneaux', libelle: 'Créneaux du planning', nom: (x: { titre: string; jour: string }) => `${x.titre} (${x.jour})` },
   { cle: 'lieuxPerso', libelle: 'Lieux ajoutés', nom: (x: { nom: string }) => x.nom },
   { cle: 'pratiquePerso', libelle: 'Fiches Pratique ajoutées', nom: (x: { titre: string }) => x.titre },
+  { cle: 'depenses', libelle: 'Dépenses', nom: (x: { libelle: string; jour: string }) => `${x.libelle || 'Dépense'} (${x.jour})` },
 ] as { cle: keyof Donnees; libelle: string; nom: (x: never) => string }[];
 
 export function comparerFusion(actuel: Donnees, fichier: Partial<Donnees>): LigneFusion[] {

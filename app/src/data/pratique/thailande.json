@@ -92,15 +92,15 @@
    "zone": "Thaïlande",
    "rubrique": "formalites",
    "titre": "Sécurité en Thaïlande : avis du SPF",
-   "resume": "Résumé de la page « Dernière mise à jour en Thaïlande » du SPF Affaires étrangères (04/09/2026).",
+   "resume": "Résumé de la page « Dernière mise à jour en Thaïlande » du SPF Affaires étrangères : version du 04/09/2026 lue le 12/11/2026, complétée par la version du 18/11/2026 lue le 03/12/2026.",
    "faits": [
     {
      "libelle": "Situation",
      "valeur": "Le SPF écrit que la situation sécuritaire s'est améliorée mais reste imprévisible, et que des incidents ponctuels peuvent se produire.",
      "source": {
       "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/derniere-mise-jour-en-thailande",
-      "libelle": "SPF Affaires étrangères (Belgique) : « Dernière mise à jour en Thaïlande », 04/09/2026",
-      "consulteLe": "2026-11-12",
+      "libelle": "SPF Affaires étrangères (Belgique) : « Dernière mise à jour en Thaïlande », 18/11/2026",
+      "consulteLe": "2026-12-03",
       "officielle": true
      }
     },
@@ -109,8 +109,8 @@
      "valeur": "Tout voyage est déconseillé dans les districts frontaliers avec le Cambodge (provinces de Ubon Ratchathani, Si Sa Ket, Surin, Buriram, Sa Kaeo, Chanthaburi et Trat). Voyages déconseillés, sauf s'ils sont indispensables, dans les provinces de Narathiwat, Yala et Pattani et dans les districts de Chana, Na Thawi, Thepa et Saba Yoi (Songkhla). La frontière avec le Myanmar est aussi mentionnée.",
      "source": {
       "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/derniere-mise-jour-en-thailande",
-      "libelle": "SPF Affaires étrangères (Belgique) : « Dernière mise à jour en Thaïlande », 04/09/2026",
-      "consulteLe": "2026-11-12",
+      "libelle": "SPF Affaires étrangères (Belgique) : « Dernière mise à jour en Thaïlande », 18/11/2026",
+      "consulteLe": "2026-12-03",
       "officielle": true
      }
     },
@@ -123,21 +123,166 @@
       "consulteLe": "2026-11-12",
       "officielle": true
      }
+    },
+    {
+     "libelle": "Reste du pays",
+     "valeur": "Le SPF écrit qu'il est généralement possible de voyager dans la plus grande partie de la Thaïlande en sécurité, avec les précautions habituelles. Une vigilance accrue est requise dans les districts non frontaliers des provinces citées pour la frontière avec le Cambodge. Inscription sur Travellers Online « très fortement » recommandée.",
+     "source": {
+      "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/derniere-mise-jour-en-thailande",
+      "libelle": "SPF Affaires étrangères (Belgique) : « Dernière mise à jour en Thaïlande », 18/11/2026",
+      "consulteLe": "2026-12-03",
+      "officielle": true
+     }
+    },
+    {
+     "libelle": "El Niño",
+     "valeur": "Le SPF annonce des températures plus élevées et des sécheresses plus longues en 2026 et 2027, et des pluies plus fortes en 2027 qui pourraient aggraver les inondations, surtout dans le nord.",
+     "source": {
+      "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/derniere-mise-jour-en-thailande",
+      "libelle": "SPF Affaires étrangères (Belgique) : « Dernière mise à jour en Thaïlande », 18/11/2026",
+      "consulteLe": "2026-12-03",
+      "officielle": true
+     }
     }
    ],
    "aVerifier": [
     "Compare cette liste de provinces avec les lieux de ton voyage : l'app ne le fait pas pour toi.",
-    "Page du 04/09/2026 : relire la version à jour avant le départ."
+    "Le SPF a mis la page à jour le 18/11/2026 : « Situation » et « Zones déconseillées » ont été relues le 03/12/2026 ; « Recommandations » (armée, ambassade, Tourism Authority) vient de la version du 04/09/2026 et n'a pas été revérifiée.",
+    "Relis la page à jour juste avant le départ."
    ],
    "liens": [
     {
      "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/derniere-mise-jour-en-thailande",
-     "libelle": "SPF Affaires étrangères (Belgique) : « Dernière mise à jour en Thaïlande », 04/09/2026",
-     "consulteLe": "2026-11-12",
+     "libelle": "SPF Affaires étrangères (Belgique) : « Dernière mise à jour en Thaïlande », 18/11/2026",
+     "consulteLe": "2026-12-03",
      "officielle": true
     }
    ],
-   "verifieLe": "2026-11-12",
+   "verifieLe": "2026-12-03",
+   "notes": ""
+  },
+  {
+   "id": "th-regles-locales",
+   "zone": "Thaïlande",
+   "rubrique": "formalites",
+   "titre": "Règles locales en Thaïlande : ce que dit le SPF",
+   "resume": "Résumé de la page « Législation locale en Thaïlande » du SPF Affaires étrangères (mise à jour du 18/11/2026). L'app n'ajoute rien à ce que la page écrit.",
+   "faits": [
+    {
+     "libelle": "Si on a un problème",
+     "valeur": "Le SPF écrit que des infractions punies légèrement en Occident peuvent être lourdement poursuivies en Thaïlande, avec une interdiction de quitter le pays en attendant le procès. En cas d'arrestation, demander à avoir un contact avec l'ambassade.",
+     "source": {
+      "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+      "libelle": "SPF Affaires étrangères (Belgique) : « Législation locale en Thaïlande », mise à jour du 18/11/2026",
+      "consulteLe": "2026-12-03",
+      "officielle": true
+     }
+    },
+    {
+     "libelle": "Séjour légal",
+     "valeur": "Dépasser la durée de séjour autorisée coûte 500 baht par jour (maximum 20 000 baht), avec une détention et des frais de rapatriement possibles. Au-delà de 90 jours de dépassement, une interdiction de revenir de 1 à 10 ans est possible.",
+     "source": {
+      "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+      "libelle": "SPF Affaires étrangères (Belgique) : « Législation locale en Thaïlande », mise à jour du 18/11/2026",
+      "consulteLe": "2026-12-03",
+      "officielle": true
+     }
+    },
+    {
+     "libelle": "Drogues et cannabis",
+     "valeur": "Toute possession ou consommation de drogue, même en très petite quantité, est passible de peines très sévères (le SPF cite de nombreuses années de prison, la réclusion à perpétuité, voire la peine de mort). La consommation récréative de cannabis est illégale ; fumer dans un lieu public est interdit (amende de 25 000 bahts, soit 650 € selon le SPF). L'exportation de cannabis est interdite.",
+     "source": {
+      "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+      "libelle": "SPF Affaires étrangères (Belgique) : « Législation locale en Thaïlande », mise à jour du 18/11/2026",
+      "consulteLe": "2026-12-03",
+      "officielle": true
+     }
+    },
+    {
+     "libelle": "Cigarette électronique et plages",
+     "valeur": "La cigarette électronique est interdite et les autorités sont très strictes à ce sujet. Fumer sur les plages publiques est passible d'un an de prison et d'une amende allant jusqu'à 100 000 bahts (environ 3 000 € selon le SPF). La procédure se termine en général par une amende, mais la personne ne peut pas quitter le pays tant que l'affaire est en cours.",
+     "source": {
+      "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+      "libelle": "SPF Affaires étrangères (Belgique) : « Législation locale en Thaïlande », mise à jour du 18/11/2026",
+      "consulteLe": "2026-12-03",
+      "officielle": true
+     }
+    },
+    {
+     "libelle": "Alcool",
+     "valeur": "La vente d'alcool est interdite de minuit à 11 h et pendant les fêtes bouddhistes. Depuis le 08/11/2025, la consommation l'est aussi à ces heures, sauf dans les hôtels, lieux de loisir et lieux touristiques qui ont la licence. Amende de 10 000 bahts (environ 270 € selon le SPF) ou plus.",
+     "source": {
+      "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+      "libelle": "SPF Affaires étrangères (Belgique) : « Législation locale en Thaïlande », mise à jour du 18/11/2026",
+      "consulteLe": "2026-12-03",
+      "officielle": true
+     }
+    },
+    {
+     "libelle": "Temples et habits",
+     "valeur": "Dans les temples et les palais royaux, les shorts, les manches courtes et parfois les sandales ne sont pas admis. On enlève ses chaussures en entrant dans un temple ou chez quelqu'un.",
+     "source": {
+      "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+      "libelle": "SPF Affaires étrangères (Belgique) : « Législation locale en Thaïlande », mise à jour du 18/11/2026",
+      "consulteLe": "2026-12-03",
+      "officielle": true
+     }
+    },
+    {
+     "libelle": "Usages à respecter",
+     "valeur": "Montrer la plante des pieds à quelqu'un est très insultant, et la diriger vers une statue de Bouddha très offensant. Éviter de toucher la tête des enfants. Il est interdit aux femmes de toucher les moines bouddhistes.",
+     "source": {
+      "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+      "libelle": "SPF Affaires étrangères (Belgique) : « Législation locale en Thaïlande », mise à jour du 18/11/2026",
+      "consulteLe": "2026-12-03",
+      "officielle": true
+     }
+    },
+    {
+     "libelle": "Famille royale et hymne",
+     "valeur": "Le SPF décrit un très grand respect envers la famille royale et une réglementation sévère sur le crime de lèse-majesté : des étrangers ont été condamnés à de lourdes peines de prison. L'hymne est joué chaque jour dans les lieux publics ; on s'arrête ou on se lève en général en signe de respect.",
+     "source": {
+      "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+      "libelle": "SPF Affaires étrangères (Belgique) : « Législation locale en Thaïlande », mise à jour du 18/11/2026",
+      "consulteLe": "2026-12-03",
+      "officielle": true
+     }
+    },
+    {
+     "libelle": "Avis en ligne",
+     "valeur": "Le SPF conseille de ne pas publier d'avis négatifs en ligne sur des hôtels, restaurants, etc. : les lois sur la diffamation sont très larges, et on ne peut pas quitter le pays pendant l'enquête.",
+     "source": {
+      "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+      "libelle": "SPF Affaires étrangères (Belgique) : « Législation locale en Thaïlande », mise à jour du 18/11/2026",
+      "consulteLe": "2026-12-03",
+      "officielle": true
+     }
+    },
+    {
+     "libelle": "Photos, drones et achats",
+     "valeur": "Photographier des installations militaires est interdit ; montrer du respect quand on photographie quelqu'un (un petit paiement est parfois demandé sur les sites touristiques). L'usage de drones est strictement réglementé. L'exportation de statues de Bouddha est strictement interdite et l'ivoire est punissable. Les contrefaçons peuvent être confisquées avec une amende de 50 à 20 000 € au retour en Belgique. Les vols en magasin peuvent mener à 6 mois à 1 an de prison ferme.",
+     "source": {
+      "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+      "libelle": "SPF Affaires étrangères (Belgique) : « Législation locale en Thaïlande », mise à jour du 18/11/2026",
+      "consulteLe": "2026-12-03",
+      "officielle": true
+     }
+    }
+   ],
+   "aVerifier": [
+    "Ce résumé n'est pas un avis juridique : relis la page du SPF (mise à jour du 18/11/2026) avant de partir, les règles et les montants changent.",
+    "Drones : le SPF écrit seulement « strictement réglementé » ; les règles exactes ne sont pas lues ici.",
+    "Prises électriques et pourboires : aucune source officielle lue, donc rien n'est affirmé ici."
+   ],
+   "liens": [
+    {
+     "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+     "libelle": "SPF Affaires étrangères (Belgique) : « Législation locale en Thaïlande », mise à jour du 18/11/2026",
+     "consulteLe": "2026-12-03",
+     "officielle": true
+    }
+   ],
+   "verifieLe": "2026-12-03",
    "notes": ""
   },
   {
@@ -185,12 +330,6 @@
     {
      "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/informations-pratiques-pour-la-thailande",
      "libelle": "SPF Affaires étrangères (Belgique) : « Informations pratiques pour la Thaïlande », mise à jour du 04/09/2026",
-     "consulteLe": "2026-11-12",
-     "officielle": true
-    },
-    {
-     "lien": "https://www.thailand.go.th/issue-focus-detail/009_152",
-     "libelle": "Portail du gouvernement thaïlandais : numéros utiles pendant un séjour (page non exploitable à la consultation)",
      "consulteLe": "2026-11-12",
      "officielle": true
     }

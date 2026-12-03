@@ -37,7 +37,7 @@ test('la base Pratique est valide, sans doublon ; chaque fait a un lien https, u
       assert.match(s.consulteLe, /^\d{4}-\d{2}-\d{2}$/);
       assert.equal(typeof s.officielle, 'boolean');
     }
-    assert.match(f.verifieLe, /^2026-1(1-1\d|2-0[12])$/, `${f.titre} : date de vérification`);
+    assert.match(f.verifieLe, /^2026-1(1-1\d|2-0[123])$/, `${f.titre} : date de vérification`);
   }
 });
 
@@ -172,8 +172,8 @@ test("la base publique couvre des étapes par le nom ou le pays : Thaïlande, vi
   ];
   const groupes = grouperPratique(base, nomsEtapes);
   assert.deepEqual(groupes.map((g) => g.titre), ['Dubaï', 'Krabi', 'Bangkok', 'Railay', 'Pattaya']);
-  // les fiches « Thaïlande » (6) sont sous la première étape du pays, ici Krabi ; chaque ville a sa fiche de transfert, Pattaya a aussi celle de Tomorrowland
-  assert.deepEqual(groupes.map((g) => g.fiches.length), [8, 7, 1, 1, 2]);
+  // les fiches « Thaïlande » (7) sont sous la première étape du pays, ici Krabi ; chaque ville a sa fiche de transfert, Pattaya a aussi celle de Tomorrowland
+  assert.deepEqual(groupes.map((g) => g.fiches.length), [9, 8, 1, 1, 2]);
 });
 
 // ---------- Transferts thaïlandais (étape 10) ----------
@@ -276,3 +276,31 @@ test("Tomorrowland Thailand : dates et lieu viennent de l'Office du tourisme de 
   // aucun prix dans cette fiche : rien à sourcer
   assert.ok(!f.faits.some((x) => /\d\s?(THB|baht|฿|€|AED)/i.test(x.valeur)));
 });
+
+test('règles locales du SPF : une fiche par pays, tout vient de la page officielle « Législation locale », avec sa date, et ce qui n\'a pas été lu reste « à vérifier »', () => {
+  for (const [id, zone, date] of [['th-regles-locales', 'Thaïlande', '18/11/2026'], ['ae-regles-locales', 'Émirats arabes unis', '05/08/2026']] as const) {
+    const f = fiche(id);
+    assert.equal(f.zone, zone);
+    assert.equal(f.rubrique, 'formalites');
+    assert.ok(f.faits.length >= 5);
+    for (const x of f.faits) {
+      assert.equal(x.source.officielle, true, `${id} : ${x.libelle}`);
+      assert.match(x.source.lien, /^https:\/\/diplomatie\.belgium\.be\/.+legislation-locale/);
+      assert.ok(x.source.libelle.includes(date), `${id} : date de la page dans la source`);
+    }
+    assert.ok(f.aVerifier.some((x) => /pas un avis juridique/.test(x)), 'dit que ce n\'est pas un avis juridique');
+    assert.ok(f.aVerifier.some((x) => /pourboires/.test(x)), 'prises et pourboires : aucune source lue, donc rien d\'affirmé');
+    assert.ok(!f.faits.some((x) => /pourboire|\bprises? (électriques?|de courant)|voltage/i.test(x.valeur)), 'aucun pourboire ni prise affirmé');
+  }
+});
+
+test('la fiche de sécurité de la Thaïlande distingue ce qui a été relu le 03/12/2026 (page du SPF du 18/11/2026) de ce qui date de la version du 04/09/2026', () => {
+  const f = fiche('th-securite');
+  const parLibelle = (l: string) => f.faits.find((x) => x.libelle === l);
+  assert.match(parLibelle('Zones déconseillées')?.source.libelle ?? '', /18\/11\/2026/);
+  assert.match(parLibelle('Recommandations')?.source.libelle ?? '', /04\/09\/2026/);
+  assert.ok(parLibelle('Reste du pays'));
+  assert.ok(parLibelle('El Niño'));
+  assert.ok(f.aVerifier.some((x) => /n'a pas été revérifiée/.test(x)));
+});
+

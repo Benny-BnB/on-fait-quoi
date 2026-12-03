@@ -2,9 +2,10 @@ import { useMemo } from 'preact/hooks';
 import { tousLesLieux } from '../data/lieux-publics.ts';
 import { toutesLesFichesPratique } from '../data/pratique-publique.ts';
 import { useStore } from '../data/store.ts';
-import { JOURS_FICHE_ANCIENNE, fichesARelire, pointsControle, type FicheARelire } from '../lib/controle.ts';
+import { JOURS_FICHE_ANCIENNE, fichesARelire, type FicheARelire } from '../lib/controle.ts';
 import { aujourdhuiIso } from '../lib/temps.ts';
 import { Page } from './commun.tsx';
+import { useControle } from './controle.ts';
 import { EtatApp, Ligne } from './EtatApp.tsx';
 import { lienFichePratique, lienLieu, lienPartage } from './routeur.ts';
 
@@ -41,11 +42,11 @@ function ListeFiches(props: { titre: string; aide?: string; fiches: FicheARelire
 
 // Dernière vérification avant le départ. Rien ici ne modifie les données.
 export function Controle() {
-  const { donnees, meta } = useStore();
+  const { donnees } = useStore();
   const aujourdhui = aujourdhuiIso();
   const lieux = useMemo(() => tousLesLieux(donnees), [donnees]);
   const pratique = useMemo(() => toutesLesFichesPratique(donnees), [donnees]);
-  const points = useMemo(() => pointsControle(donnees, lieux, pratique, meta, aujourdhui), [donnees, lieux, pratique, meta, aujourdhui]);
+  const { points, aRegler } = useControle();
   const fiches = useMemo(() => fichesARelire(donnees, lieux, pratique, aujourdhui), [donnees, lieux, pratique, aujourdhui]);
   const avis = fiches.filter((f) => f.avisOfficiel);
   const autres = fiches.filter((f) => !f.avisOfficiel);
@@ -54,6 +55,7 @@ export function Controle() {
     <Page titre="Avant le départ" retour={{ href: '#/', libelle: 'Accueil' }}>
       <section class="carte">
         <h2>À contrôler une dernière fois</h2>
+        <p class={`verdict ${aRegler === 0 ? 'ok' : 'attention'}`}>{aRegler === 0 ? 'Tout est en ordre.' : aRegler === 1 ? '1 chose à régler.' : `${aRegler} choses à régler.`}</p>
         <ul class="lignes">
           {points.map((p) => (
             <Ligne key={p.cle} titre={p.titre} valeur={p.detail} niveau={p.niveau === 'info' ? 'neutre' : p.niveau} aide={undefined} />

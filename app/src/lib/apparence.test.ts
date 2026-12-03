@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { APPARENCE_PAR_DEFAUT, CLE_STOCKAGE, FONDS, STYLES, ecrireApparence, lireApparence, normaliserApparence, teinteDe } from './apparence.ts';
+import { APPARENCE_PAR_DEFAUT, CLE_STOCKAGE, COEFFICIENT_TAILLE, FONDS, STYLES, TAILLES, ecrireApparence, lireApparence, normaliserApparence, teinteDe } from './apparence.ts';
 
 function memoire(contenu: Record<string, string> = {}) {
   return {
@@ -13,7 +13,7 @@ function memoire(contenu: Record<string, string> = {}) {
 }
 
 test('par défaut : transparent sombre graphite, fond lune', () => {
-  assert.deepEqual(APPARENCE_PAR_DEFAUT, { style: 'graphite', fond: 'lune' });
+  assert.deepEqual(APPARENCE_PAR_DEFAUT, { style: 'graphite', fond: 'lune', taille: 'normale' });
   assert.deepEqual(lireApparence(memoire()), APPARENCE_PAR_DEFAUT);
 });
 
@@ -21,8 +21,8 @@ test('un choix écrit est relu à l\'identique, pour chaque style et chaque fond
   for (const style of STYLES) {
     for (const fond of FONDS) {
       const m = memoire();
-      assert.equal(ecrireApparence(m, { style, fond }), true);
-      assert.deepEqual(lireApparence(m), { style, fond });
+      assert.equal(ecrireApparence(m, { style, fond, taille: 'normale' }), true);
+      assert.deepEqual(lireApparence(m), { style, fond, taille: 'normale' });
     }
   }
 });
@@ -31,8 +31,8 @@ test('un réglage abîmé ou inconnu retombe sur la valeur de départ, sans plan
   assert.deepEqual(lireApparence(memoire({ [CLE_STOCKAGE]: 'pas du json' })), APPARENCE_PAR_DEFAUT);
   assert.deepEqual(lireApparence(memoire({ [CLE_STOCKAGE]: '{"style":"rose","fond":42}' })), APPARENCE_PAR_DEFAUT);
   assert.deepEqual(normaliserApparence(null), APPARENCE_PAR_DEFAUT);
-  assert.deepEqual(normaliserApparence({ style: 'clair' }), { style: 'clair', fond: 'lune' });
-  assert.deepEqual(normaliserApparence({ fond: 'ville' }), { style: 'graphite', fond: 'ville' });
+  assert.deepEqual(normaliserApparence({ style: 'clair' }), { style: 'clair', fond: 'lune', taille: 'normale' });
+  assert.deepEqual(normaliserApparence({ fond: 'ville' }), { style: 'graphite', fond: 'ville', taille: 'normale' });
 });
 
 test('mémoire absente ou refusée : on ne plante pas', () => {
@@ -128,4 +128,14 @@ test('le texte reste lisible sur le verre, même posé sur la partie la plus cla
       assert.ok(contraste(texte, verre) >= 4.5, `${teinte} ${nom} sur le verre : contraste ${contraste(texte, verre).toFixed(2)} < 4,5`);
     }
   }
+});
+
+test('la taille du texte : relue à l\'identique, une valeur inconnue retombe sur « normale »', () => {
+  for (const taille of TAILLES) {
+    const m = memoire();
+    ecrireApparence(m, { ...APPARENCE_PAR_DEFAUT, taille });
+    assert.equal(lireApparence(m).taille, taille);
+  }
+  assert.equal(normaliserApparence({ taille: 'gigantesque' }).taille, 'normale');
+  assert.ok(COEFFICIENT_TAILLE.normale < COEFFICIENT_TAILLE.grande && COEFFICIENT_TAILLE.grande < COEFFICIENT_TAILLE['tres-grande']);
 });

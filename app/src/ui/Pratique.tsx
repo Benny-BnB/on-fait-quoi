@@ -13,6 +13,8 @@ import { Fait, LigneSource } from './AffichageLieu.tsx';
 import { BoutonConfirme, Champ, Page } from './commun.tsx';
 import { aller, lienFichePratique, lienModifierFichePratique, lienNouvelleFichePratique, lienPratique } from './routeur.ts';
 
+const FAITS_PAR_CARTE = 4;
+
 // Ce qui compte le plus d'abord : les règles d'entrée et la sécurité, puis les numéros utiles
 const ORDRE_RUBRIQUES: RubriquePratique[] = ['formalites', 'urgences', 'trajets', 'transport-local', 'argent', 'telephone'];
 const rang = (f: FichePratique): number => ORDRE_RUBRIQUES.indexOf(f.rubrique);
@@ -136,14 +138,15 @@ export function FichePratiqueEcran(props: { id: string }) {
         )}
       </section>
 
-      {f.faits.length > 0 && (
-        <section class="carte">
-          <h2>Ce que disent les sources</h2>
-          {f.faits.map((x) => (
+      {/* Les faits sont répartis en cartes de quatre au plus : une carte très haute et floue s'affiche mal sur certains navigateurs */}
+      {Array.from({ length: Math.ceil(f.faits.length / FAITS_PAR_CARTE) }, (_, i) => (
+        <section class="carte" key={i}>
+          <h2>{i === 0 ? 'Ce que disent les sources' : 'Ce que disent les sources (suite)'}</h2>
+          {f.faits.slice(i * FAITS_PAR_CARTE, (i + 1) * FAITS_PAR_CARTE).map((x) => (
             <Fait key={`${x.libelle}:${x.valeur}`} titre={x.libelle} valeur={x.valeur} source={x.source} etiquetteNonConfirme="Source secondaire : à confirmer" />
           ))}
         </section>
-      )}
+      ))}
 
       {f.liens.length > 0 && (
         <section class="carte">

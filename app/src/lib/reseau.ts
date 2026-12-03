@@ -39,6 +39,12 @@ export function automatiqueAutorise(reseau: Reseau, wifiSeulement: boolean): boo
   return !wifiSeulement || reseau === 'wifi';
 }
 
+// Ce qui ne pèse presque rien (le taux de change du jour : quelques Ko) peut se faire sans Wi-Fi : le coût en données,
+// même à l'étranger, est négligeable, et sans cela un iPhone (qui ne dit jamais s'il est en Wi-Fi) n'aurait jamais de taux à jour.
+export function legerAutorise(reseau: Reseau): boolean {
+  return reseau !== 'hors-ligne';
+}
+
 const CLE_PREF = 'on-fait-quoi:wifi-seulement';
 
 // La restriction est une préférence de ce téléphone (pas une donnée du voyage) : active par défaut

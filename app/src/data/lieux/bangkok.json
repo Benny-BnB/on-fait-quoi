@@ -5793,13 +5793,13 @@
           ]
         },
         "fermetures": [],
-        "derniereEntree": "",
-        "note": "Horaires affichés par Google Maps le 22/11/2026 (renseignés par l'établissement ou ses clients) : à confirmer, surtout pendant les fêtes de fin d'année.",
+        "derniereEntree": "19:00",
+        "note": "Ouvert tous les jours de 10:00 à 20:00, dernière entrée à 19:00 (site officiel). Fermeture plus tôt certains jours : lire l'avis sur la page avant d'y aller.",
         "source": {
-          "lien": "https://www.google.com/maps/place/SEA+LIFE+Bangkok/@13.746799,100.5350071,18z/data=!3m1!4b1!4m6!3m5!1s0x30e29ecde53c821f:0xdd059f2a7a0bc650!8m2!3d13.7459351!4d100.5352057!16s%2Fm%2F0c3ympw",
-          "libelle": "Google Maps (fiche du lieu)",
-          "consulteLe": "2026-11-22",
-          "officielle": false
+          "lien": "https://www.visitsealife.com/bangkok/plan/before-you-visit/opening-hours/",
+          "libelle": "Site officiel de SEA LIFE Bangkok, page « Horaires d'ouverture » (sans date de mise à jour)",
+          "consulteLe": "2026-12-03",
+          "officielle": true
         }
       },
       "reservation": null,
@@ -5809,8 +5809,8 @@
       "attention": [],
       "acces": [],
       "lienOfficiel": "https://www.visitsealife.com/bangkok/",
-      "verifieLe": "2026-11-22",
-      "notes": "Description d'après un guide de voyage (résultat de recherche, source secondaire). Un guide donne 990 à 1 290 THB : site peu établi, non retenu. Prix à vérifier : aucune source de prix lue. Position, adresse et horaires : fiche Google Maps (source secondaire)."
+      "verifieLe": "2026-12-03",
+      "notes": "Prix à vérifier : les tarifs affichés sur le site officiel sont réservés aux résidents de Thaïlande, le tarif visiteur n'a pas été lu (un guide donne 990 à 1 290 THB : site peu établi, non retenu). Réserver en ligne est annoncé moins cher que sur place. Position et adresse : fiche Google Maps (source secondaire)."
     },
     {
       "id": "bkk-kidzania",
@@ -5889,54 +5889,54 @@
           "lundi": [
             {
               "ouvre": "10:00",
-              "ferme": "19:00"
+              "ferme": "20:00"
             }
           ],
           "mardi": [
             {
               "ouvre": "10:00",
-              "ferme": "19:00"
+              "ferme": "20:00"
             }
           ],
           "mercredi": [
             {
               "ouvre": "10:00",
-              "ferme": "19:00"
+              "ferme": "20:00"
             }
           ],
           "jeudi": [
             {
               "ouvre": "10:00",
-              "ferme": "19:00"
+              "ferme": "20:00"
             }
           ],
           "vendredi": [
             {
               "ouvre": "10:00",
-              "ferme": "19:00"
+              "ferme": "20:00"
             }
           ],
           "samedi": [
             {
               "ouvre": "10:00",
-              "ferme": "19:00"
+              "ferme": "20:00"
             }
           ],
           "dimanche": [
             {
               "ouvre": "10:00",
-              "ferme": "19:00"
+              "ferme": "20:00"
             }
           ]
         },
         "fermetures": [],
-        "derniereEntree": "",
-        "note": "Horaires affichés par Google Maps le 22/11/2026 (renseignés par l'établissement ou ses clients) : à confirmer, surtout pendant les fêtes de fin d'année.",
+        "derniereEntree": "19:00",
+        "note": "Ouvert de 10:00 à 20:00, dernière entrée à 19:00 (site officiel ; les jours de la semaine ne sont pas précisés sur cette page).",
         "source": {
-          "lien": "https://www.google.com/maps/place/Madame+Tussauds+BANGKOK/@13.746418,100.531671,17z/data=!3m1!4b1!4m6!3m5!1s0x30e29ecd6402071d:0x73f83d10c6a04468!8m2!3d13.746418!4d100.531671!16s%2Fg%2F11jgf48x5",
-          "libelle": "Google Maps (fiche du lieu)",
-          "consulteLe": "2026-11-22",
-          "officielle": false
+          "lien": "https://www.madametussauds.com/bangkok/",
+          "libelle": "Site officiel de Madame Tussauds Bangkok, page d'accueil (sans date de mise à jour)",
+          "consulteLe": "2026-12-03",
+          "officielle": true
         }
       },
       "reservation": null,
@@ -5946,8 +5946,8 @@
       "attention": [],
       "acces": [],
       "lienOfficiel": "https://www.madametussauds.com/bangkok/",
-      "verifieLe": "2026-11-22",
-      "notes": "Description d'après un guide de voyage (résultat de recherche, source secondaire). Prix à vérifier : aucune source de prix lue. Position, adresse et horaires : fiche Google Maps (source secondaire)."
+      "verifieLe": "2026-12-03",
+      "notes": "Prix à vérifier : les tarifs affichés sur le site officiel sont réservés aux résidents de Thaïlande, le tarif visiteur n'a pas été lu. Billets en ligne ni échangeables ni remboursables, selon le site. Position et adresse : fiche Google Maps (source secondaire)."
     },
     {
       "id": "bkk-safari-world",
@@ -6513,7 +6513,7 @@
       "public": null,
       "attention": [],
       "acces": [],
-      "lienOfficiel": "https://watben5.com/",
+      "lienOfficiel": "",
       "verifieLe": "2026-11-22",
       "notes": "Prix à vérifier : aucune source de prix lue. Position, adresse et horaires : fiche Google Maps (source secondaire)."
     },
@@ -6629,7 +6629,34 @@
       "incontournable": null,
       "description": "Musée d'histoire de la Thaïlande près de Wat Pho (catégorie Google Maps).",
       "duree": null,
-      "prix": null,
+      "prix": {
+        "min": 100,
+        "max": 100,
+        "devise": "THB",
+        "note": "Adulte (Thaïlandais ou étranger) : 100 THB. Étudiant de 15 ans et plus : 50 THB. Entrée gratuite : moins de 15 ans, 60 ans et plus, moines, personnes handicapées, guides agréés. Groupes de 20 personnes et plus : 50 THB (adulte), 25 THB (étudiant).",
+        "tarifs": [
+          {
+            "libelle": "Moins de 15 ans (gratuit)",
+            "ageMin": null,
+            "ageMax": 14,
+            "min": 0,
+            "max": 0
+          },
+          {
+            "libelle": "60 ans et plus (gratuit)",
+            "ageMin": 60,
+            "ageMax": null,
+            "min": 0,
+            "max": 0
+          }
+        ],
+        "source": {
+          "lien": "https://museumsiam.org/museumsiam-visit.php",
+          "libelle": "Site officiel du Museum Siam, page « Visit » (en thaï, sans date de mise à jour)",
+          "consulteLe": "2026-12-03",
+          "officielle": true
+        }
+      },
       "horaires": {
         "nature": "ouverture",
         "jours": {
@@ -6673,12 +6700,12 @@
         },
         "fermetures": [],
         "derniereEntree": "",
-        "note": "Horaires affichés par Google Maps le 22/11/2026 (renseignés par l'établissement ou ses clients) : à confirmer, surtout pendant les fêtes de fin d'année.",
+        "note": "Ouvert du mardi au dimanche, de 10:00 à 18:00 ; fermé le lundi (site officiel, page en thaï, sans date). À confirmer pendant les fêtes de fin d'année.",
         "source": {
-          "lien": "https://www.google.com/maps/place/Mus%C3%A9e+du+Siam/@13.744147,100.494137,17z/data=!3m1!4b1!4m6!3m5!1s0x30e29904e60c66bb:0x2d5ff22f7bc5bea0!8m2!3d13.744147!4d100.494137!16s%2Fm%2F0zdjzkr",
-          "libelle": "Google Maps (fiche du lieu)",
-          "consulteLe": "2026-11-22",
-          "officielle": false
+          "lien": "https://museumsiam.org/museumsiam-visit.php",
+          "libelle": "Site officiel du Museum Siam, page « Visit » (en thaï, sans date de mise à jour)",
+          "consulteLe": "2026-12-03",
+          "officielle": true
         }
       },
       "reservation": null,
@@ -6688,8 +6715,8 @@
       "attention": [],
       "acces": [],
       "lienOfficiel": "https://museumsiam.org/",
-      "verifieLe": "2026-11-22",
-      "notes": "Prix à vérifier : aucune source de prix lue. Position, adresse et horaires : fiche Google Maps (source secondaire)."
+      "verifieLe": "2026-12-03",
+      "notes": "Prix et horaires : site officiel (page en thaï). Position et adresse : fiche Google Maps (source secondaire)."
     },
     {
       "id": "bkk-wat-mangkon-kamalawat",

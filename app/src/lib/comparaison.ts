@@ -18,6 +18,7 @@ export const SECTIONS: { cle: keyof Donnees; libelle: string }[] = [
   { cle: 'lieuxPerso', libelle: 'Lieux ajoutés' },
   { cle: 'suiviLieux', libelle: 'Envies et notes sur les lieux' },
   { cle: 'pratiquePerso', libelle: 'Fiches Pratique ajoutées' },
+  { cle: 'depenses', libelle: 'Dépenses' },
   { cle: 'compteurs', libelle: 'Compteurs' },
   { cle: 'reglages', libelle: 'Réglages' },
 ];

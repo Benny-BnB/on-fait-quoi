@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { aujourdhuiIso } from './lib/temps.ts';
 import { VILLE_PAR_DEFAUT, momentDeLaJournee, villeDuMoment } from './lib/villes.ts';
 import { appliquerVille } from './ui/ambiance.ts';
@@ -6,7 +6,10 @@ import { chargerDonnees, useStore } from './data/store.ts';
 import { demanderStockagePersistant } from './data/stockage.ts';
 import { ACompleter } from './ui/ACompleter.tsx';
 import { Accueil } from './ui/Accueil.tsx';
+import { actualiserTauxSiBesoin } from './ui/actualiserTaux.ts';
 import { Budget } from './ui/Budget.tsx';
+import { Depenses } from './ui/Depenses.tsx';
+import { actualiserMeteoSiBesoin } from './ui/meteo.ts';
 import { Controle } from './ui/Controle.tsx';
 import { Partage } from './ui/Partage.tsx';
 import { Recu } from './ui/Recu.tsx';
@@ -74,6 +77,23 @@ export function App() {
     void chargerDonnees();
     void demanderStockagePersistant(); // demande au téléphone de ne pas effacer les données tout seul
   }, []);
+
+  // Le taux de change du jour et la météo des prochains jours sont préparés à l'ouverture, pour être là sans Internet
+  const donneesRef = useRef(donnees);
+  donneesRef.current = donnees;
+  useEffect(() => {
+    if (!charge) return;
+    const essayer = () => {
+      void actualiserTauxSiBesoin(donneesRef.current);
+      void actualiserMeteoSiBesoin(donneesRef.current);
+    };
+    essayer();
+    const siVisible = () => {
+      if (document.visibilityState === 'visible') essayer();
+    };
+    document.addEventListener('visibilitychange', siVisible);
+    return () => document.removeEventListener('visibilitychange', siVisible);
+  }, [charge]);
 
   let page;
   if (!charge) {
@@ -185,6 +205,9 @@ export function App() {
         break;
       case 'outils':
         page = <Outils />;
+        break;
+      case 'depenses':
+        page = <Depenses />;
         break;
       case 'rentrer':
         page = <Rentrer />;

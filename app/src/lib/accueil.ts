@@ -11,15 +11,16 @@ export type Contenu = {
   modes: readonly ModeAffichage[]; // les façons de l'afficher (le premier est celui de départ)
   taille: TailleWidget; // la place que prend son widget
   detail: string; // une phrase pour l'écran de réglage
+  grand?: true; // son widget peut aussi s'afficher en grand (toute la largeur)
 };
 
 export const CONTENUS = [
-  { id: 'programme', nom: 'Programme', modes: ['icone', 'widget'], taille: 'carre', detail: 'Les jours du voyage ; en widget : le jour et ses prochaines choses' },
+  { id: 'programme', nom: 'Programme', modes: ['icone', 'widget'], taille: 'carre', grand: true, detail: 'Les jours du voyage ; en widget : le jour et ses prochaines choses' },
   { id: 'idees', nom: 'Idées', modes: ['icone'], taille: 'carre', detail: 'Quoi faire, où manger, où se poser' },
   { id: 'ajouter', nom: 'Ajouter', modes: ['icone'], taille: 'carre', detail: 'Photo, lien, texte ou demande à envoyer' },
   { id: 'rentrer', nom: 'Rentrer', modes: ['icone'], taille: 'carre', detail: 'Retrouver le chemin du logement' },
-  { id: 'valise', nom: 'Valise', modes: ['icone', 'widget'], taille: 'carre', detail: 'La liste de ce qu\'il faut emporter' },
-  { id: 'afaire', nom: 'À faire', modes: ['icone', 'widget'], taille: 'carre', detail: 'Ce qu\'il reste à préparer' },
+  { id: 'valise', nom: 'Valise', modes: ['icone', 'widget'], taille: 'carre', grand: true, detail: 'La liste de ce qu\'il faut emporter' },
+  { id: 'afaire', nom: 'À faire', modes: ['icone', 'widget'], taille: 'carre', grand: true, detail: 'Ce qu\'il reste à préparer' },
   { id: 'change', nom: 'Change', modes: ['icone'], taille: 'carre', detail: 'Convertir un prix, heures, traduction' },
   { id: 'traduire', nom: 'Traduire', modes: ['icone'], taille: 'carre', detail: 'Ouvre le traducteur dans la langue du jour' },
   { id: 'vols', nom: 'Vols', modes: ['icone'], taille: 'carre', detail: 'Vols et trajets' },
@@ -28,7 +29,7 @@ export const CONTENUS = [
   { id: 'partager', nom: 'Partager', modes: ['icone'], taille: 'carre', detail: 'Agenda, envoi du programme' },
   { id: 'personnes', nom: 'Personnes', modes: ['icone'], taille: 'carre', detail: 'Les voyageurs et les groupes' },
   { id: 'budget', nom: 'Budget', modes: ['icone'], taille: 'carre', detail: 'Les dépenses du voyage' },
-  { id: 'controle', nom: 'Avant départ', modes: ['icone'], taille: 'carre', detail: 'Ce qu\'il reste à vérifier avant de partir' },
+  { id: 'controle', nom: 'Contrôle', modes: ['icone'], taille: 'carre', detail: 'Ce qu\'il reste à vérifier avant de partir' },
   { id: 'plus', nom: 'Plus', modes: ['icone'], taille: 'carre', detail: 'Les réglages' },
   { id: 'horloge', nom: 'Horloge', modes: ['widget'], taille: 'carre', detail: 'L\'heure là où l\'on est, avec les secondes' },
   { id: 'maintenant', nom: 'Et maintenant ?', modes: ['widget'], taille: 'large', detail: 'La prochaine chose à décider' },
@@ -44,7 +45,7 @@ export const contenuDe = (id: string): Contenu | undefined => parId.get(id);
 const estContenu = (id: unknown): id is IdContenu => typeof id === 'string' && parId.has(id);
 
 // Un contenu, posé directement sur l'accueil, ou un dossier qui en regroupe plusieurs (toujours en icônes)
-export type ElementContenu = { type: 'contenu'; id: IdContenu; mode: ModeAffichage };
+export type ElementContenu = { type: 'contenu'; id: IdContenu; mode: ModeAffichage; grand?: true }; // grand : un widget sur toute la largeur
 export type ElementDossier = { type: 'dossier'; id: string; nom: string; contenus: IdContenu[] };
 export type Element = ElementContenu | ElementDossier;
 
@@ -54,23 +55,43 @@ export type Accueil = { elements: Element[]; masques: IdContenu[] };
 export const NOM_DOSSIER_PAR_DEFAUT = 'Dossier';
 export const LONGUEUR_MAX_NOM = 24;
 
-// L'accueil de départ : « Et maintenant ? », toutes les icônes, la recherche, les comptes à rebours et les heures. L'horloge attend, masquée.
+// L'accueil de départ : « Et maintenant ? », les icônes du voyage (les moins utiles rangées en dossiers),
+// puis les comptes à rebours, les heures et la recherche. L'horloge attend, masquée.
 const MASQUES_AU_DEPART: readonly string[] = ['horloge'];
+
+type PlaceDeDepart = IdContenu | { dossier: string; nom: string; contenus: readonly IdContenu[] };
+const ORDRE_DE_DEPART: readonly PlaceDeDepart[] = [
+  'maintenant',
+  'programme',
+  'idees',
+  'ajouter',
+  'rentrer',
+  'valise',
+  'afaire',
+  { dossier: 'voyage', nom: 'Voyage', contenus: ['controle', 'vols', 'logements', 'infos'] },
+  { dossier: 'outils', nom: 'Outils', contenus: ['change', 'traduire', 'partager', 'budget'] },
+  'personnes',
+  'plus',
+  'compteurs',
+  'heures',
+  'recherche',
+];
 
 function modeDeDepart(c: Contenu): ModeAffichage {
   return c.modes[0] ?? 'icone';
 }
 
 function accueilDeDepart(): Accueil {
-  const visibles = CONTENUS.filter((c) => !MASQUES_AU_DEPART.includes(c.id));
-  // Les widgets « larges » ouvrent ou ferment l'écran, les icônes sont au milieu
-  const haut = visibles.filter((c) => c.id === 'maintenant');
-  const icones = visibles.filter((c) => c.modes[0] === 'icone');
-  const bas = visibles.filter((c) => c.modes[0] === 'widget' && c.id !== 'maintenant');
-  return {
-    elements: [...haut, ...icones, ...bas].map((c) => ({ type: 'contenu', id: c.id, mode: modeDeDepart(c) })),
-    masques: CONTENUS.filter((c) => MASQUES_AU_DEPART.includes(c.id)).map((c) => c.id),
-  };
+  const elements: Element[] = [];
+  for (const p of ORDRE_DE_DEPART) {
+    if (typeof p === 'string') {
+      const c = parId.get(p);
+      if (c) elements.push({ type: 'contenu', id: p, mode: modeDeDepart(c) });
+    } else {
+      elements.push({ type: 'dossier', id: p.dossier, nom: p.nom, contenus: [...p.contenus] });
+    }
+  }
+  return { elements, masques: CONTENUS.filter((c) => MASQUES_AU_DEPART.includes(c.id)).map((c) => c.id) };
 }
 
 export const ACCUEIL_PAR_DEFAUT: Accueil = accueilDeDepart();
@@ -101,7 +122,8 @@ export function normaliserAccueil(brut: unknown): Accueil {
       if (!c) continue;
       const mode = (c.modes as readonly unknown[]).includes(r.mode) ? (r.mode as ModeAffichage) : modeDeDepart(c);
       vus.add(r.id);
-      elements.push({ type: 'contenu', id: r.id, mode });
+      // « grand » ne vaut que pour un widget dont le contenu sait s'afficher en grand
+      elements.push(r.grand === true && mode === 'widget' && c.grand ? { type: 'contenu', id: r.id, mode, grand: true } : { type: 'contenu', id: r.id, mode });
     } else if (r.type === 'dossier' && typeof r.id === 'string' && r.id !== '' && !idsDossiers.has(r.id)) {
       idsDossiers.add(r.id);
       const contenus: IdContenu[] = [];
@@ -183,6 +205,13 @@ export function afficherEn(a: Accueil, id: IdContenu, mode: ModeAffichage): Accu
   const elements = [...accueil.elements];
   elements.splice(position < 0 ? elements.length : position, 0, { type: 'contenu', id, mode });
   return { ...accueil, elements };
+}
+
+// Un widget en grand (toute la largeur) ou en petit ; sans effet pour une icône ou un contenu qui ne le permet pas
+export function definirGrand(a: Accueil, id: IdContenu, grand: boolean): Accueil {
+  const c = parId.get(id);
+  if (!c || !c.grand) return a;
+  return { ...a, elements: a.elements.map((e) => (e.type === 'contenu' && e.id === id && e.mode === 'widget' ? (grand ? { ...e, grand: true as const } : { type: 'contenu' as const, id: e.id, mode: e.mode }) : e)) };
 }
 
 // Remet un contenu masqué : dans son mode de départ

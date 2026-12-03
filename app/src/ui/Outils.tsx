@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
+import { DepenseRapide } from './Depenses.tsx';
+import { Phrases } from './Phrases.tsx';
 import { useStore } from '../data/store.ts';
 import type { Donnees } from '../data/types.ts';
 import { convertir, libelleTaux } from '../lib/budget.ts';
@@ -7,7 +9,7 @@ import { ecartHeures, heureChez, horlogesDuVoyage, libelleEcart } from '../lib/h
 import { useMaintenant } from '../lib/horloge.ts';
 import { LANGUES, langueDuJour, urlTraduction } from '../lib/traduction.ts';
 import { aujourdhuiIso, formatDateIso } from '../lib/temps.ts';
-import { automatiqueAutorise, lireWifiSeulement, reseauActuel } from '../lib/reseau.ts';
+import { legerAutorise, reseauActuel } from '../lib/reseau.ts';
 import { actualiserTaux, devisesDuVoyage, tauxAActualiser } from './actualiserTaux.ts';
 import { Page } from './commun.tsx';
 
@@ -45,7 +47,7 @@ export function Change() {
 
   // À l'ouverture, si le taux manque ou date de plus de deux jours, on le met à jour tout seul (une seule tentative)
   useEffect(() => {
-    if (dejaEssaye.current || !tauxAActualiser(donnees) || !automatiqueAutorise(reseauActuel(), lireWifiSeulement())) return;
+    if (dejaEssaye.current || !tauxAActualiser(donnees) || !legerAutorise(reseauActuel())) return;
     dejaEssaye.current = true;
     void majTaux();
   }, []);
@@ -93,7 +95,7 @@ export function Change() {
       )}
       {(!t || etat === 'echec' || tauxAActualiser(donnees)) && etat !== 'en-cours' && (
         <button type="button" class="bouton secondaire petit" onClick={() => void majTaux()}>
-          {t ? 'Mettre à jour le taux (en Wi-Fi)' : 'Récupérer le taux du jour'}
+          {t ? 'Mettre à jour le taux' : 'Récupérer le taux du jour'}
         </button>
       )}
       {etat === 'echec' && <p class="discret">Pas de connexion : le dernier taux connu reste utilisé.</p>}
@@ -156,8 +158,10 @@ export function Outils() {
   return (
     <Page titre="Outils" retour={{ href: '#/reglages', libelle: 'Plus' }}>
       <Change />
+      <DepenseRapide />
       <Heures donnees={donnees} maintenant={maintenant} />
       <Traduire donnees={donnees} />
+      <Phrases donnees={donnees} />
     </Page>
   );
 }
