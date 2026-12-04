@@ -3689,3 +3689,31 @@ button.chip {
     transform: none;
   }
 }
+
+/* Tenue et Que prendre : le jour avec ses flèches, et deux liens côte à côte */
+.jour-choix {
+  display: grid;
+  grid-template-columns: 52px 1fr 52px;
+  align-items: center;
+  gap: 8px;
+}
+
+.jour-choix .bouton {
+  justify-content: center;
+  text-align: center;
+}
+
+.jour-choix-date {
+  text-align: center;
+  font-weight: 600;
+  text-transform: capitalize;
+  color: inherit;
+  text-decoration: none;
+}
+
+.rangee-liens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0;
+}

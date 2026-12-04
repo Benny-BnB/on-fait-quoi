@@ -38,6 +38,8 @@ import { Navigation } from './ui/Navigation.tsx';
 import { Outils } from './ui/Outils.tsx';
 import { Boite } from './ui/Boite.tsx';
 import { Besoin } from './ui/Besoin.tsx';
+import { QuePrendre } from './ui/QuePrendre.tsx';
+import { Tenue } from './ui/Tenue.tsx';
 import { Rentrer } from './ui/Rentrer.tsx';
 import { Planning } from './ui/Planning.tsx';
 import { QuoiFaire } from './ui/QuoiFaire.tsx';
@@ -222,6 +224,12 @@ export function App() {
         break;
       case 'besoin':
         page = <Besoin />;
+        break;
+      case 'tenue':
+        page = <Tenue jour={route.jour} />;
+        break;
+      case 'sac':
+        page = <QuePrendre jour={route.jour} />;
         break;
       case 'boite':
         page = <Boite />;

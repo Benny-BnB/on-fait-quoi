@@ -79,6 +79,10 @@ export function useRaccourcis(jourCible?: string): ContexteAccueil {
         return logementDuJour(donnees, aujourdhui) ? { href: '#/rentrer', nom: 'Rentrer', picto: 'rentrer' } : null;
       case 'besoin':
         return { href: '#/besoin', nom: 'Besoin de…', picto: 'besoin' };
+      case 'tenue':
+        return { href: '#/tenue', nom: 'Tenue', picto: 'tenue' };
+      case 'sac':
+        return { href: '#/que-prendre', nom: 'Que prendre', picto: 'sac' };
       case 'valise':
         return aDesTachesValise ? { href: '#/taches/emporter', nom: 'Valise', picto: 'valise', badge: valise.total > 0 ? `${valise.faites}/${valise.total}` : undefined } : null;
       case 'afaire':

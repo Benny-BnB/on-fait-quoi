@@ -417,6 +417,12 @@ export function Planning(props: { jourInitial?: string }) {
           </details>
         )}
 
+        <a class="bouton lien" href={`#/tenue/${choisi}`}>
+          Quelle tenue ce jour-là ? ›
+        </a>
+        <a class="bouton lien" href={`#/que-prendre/${choisi}`}>
+          Que prendre dans le sac ? ›
+        </a>
         <a class="bouton lien" href={lienNouveauCreneau(choisi)}>
           Ajouter avec une heure précise ›
         </a>

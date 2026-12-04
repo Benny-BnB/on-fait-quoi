@@ -82,6 +82,14 @@ export function Jour(props: { jour: string }) {
       {etapes.length > 0 && <p class="discret">{etapes.map((e) => e.nom).join(' → ')}</p>}
 
       {meteo && <MeteoJour meteo={meteo} majLe={villeMeteo ? cacheMeteo[villeMeteo.cle]?.chargeLe : undefined} />}
+      <p class="rangee-liens">
+        <a class="lien-discret" href={`#/tenue/${jour}`}>
+          Quelle tenue ? ›
+        </a>
+        <a class="lien-discret" href={`#/que-prendre/${jour}`}>
+          Que prendre dans le sac ? ›
+        </a>
+      </p>
       {villeMeteo && cacheMeteo[villeMeteo.cle] && <MeteoHeures ville={cacheMeteo[villeMeteo.cle]!} jour={jour} />}
       {villeMeteo && cacheMeteo[villeMeteo.cle] && <MareesJour ville={cacheMeteo[villeMeteo.cle]!} jour={jour} />}
 

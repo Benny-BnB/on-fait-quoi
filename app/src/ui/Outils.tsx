@@ -11,7 +11,7 @@ import { LANGUES, langueDuJour, urlTraduction } from '../lib/traduction.ts';
 import { aujourdhuiIso, formatDateIso } from '../lib/temps.ts';
 import { legerAutorise, reseauActuel } from '../lib/reseau.ts';
 import { actualiserTaux, devisesDuVoyage, tauxAActualiser } from './actualiserTaux.ts';
-import { Page } from './commun.tsx';
+import { Page, Rang } from './commun.tsx';
 
 // « 1234,5 » ou « 1 234.5 » -> 1234.5 ; null si ce n'est pas un nombre
 function lireMontant(texte: string): number | null {
@@ -157,6 +157,10 @@ export function Outils() {
   const maintenant = useMaintenant();
   return (
     <Page titre="Outils" retour={{ href: '#/reglages', libelle: 'Plus' }}>
+      <div class="liste">
+        <Rang href="#/tenue" titre="Tenue" detail="Quoi mettre, choisi dans ta valise selon la météo" picto="tenue" />
+        <Rang href="#/que-prendre" titre="Que prendre ?" detail="Le contenu du sac selon le programme du jour" picto="sac" />
+      </div>
       <Change />
       <DepenseRapide />
       <Heures donnees={donnees} maintenant={maintenant} />
