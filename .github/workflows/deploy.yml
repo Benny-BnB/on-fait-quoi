@@ -6,6 +6,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch: # permet aussi de relancer à la main depuis l'onglet Actions
+  schedule:
+    - cron: '17 4 * * *' # chaque jour : le site est reconstruit à l'identique et la veille des avis officiels (SPF) est rafraîchie
 
 permissions:
   contents: read
@@ -37,8 +39,15 @@ jobs:
         working-directory: app
 
       - name: Fabriquer le site
-        run: npm run build
+        run: |
+          export BUILD_ISO="$(git log -1 --format=%cI)"
+          npm run build
         working-directory: app
+
+      - name: Veille des avis officiels (date de mise à jour des pages du SPF, sans rien modifier d'autre)
+        run: node scripts/veille-spf.mjs dist/veille.json
+        working-directory: app
+        continue-on-error: true # une panne de cette veille ne doit jamais empêcher de publier le site
 
       - name: Contrôle de sécurité (aucun fichier privé dans le site publié)
         run: |

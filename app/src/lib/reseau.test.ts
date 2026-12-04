@@ -2,7 +2,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { actionAutorisee, automatiqueAutorise, etatReseau, legerAutorise } from './reseau.ts';
+import { actionAutorisee, automatiqueAutorise, ecrireWifiSeulement, etatReseau, legerAutorise, lireWifiSeulement } from './reseau.ts';
 
 test('le réseau se lit sur la connexion du navigateur ; sans information (iPhone), il est « inconnu »', () => {
   assert.equal(etatReseau(false, { type: 'wifi' }), 'hors-ligne');
@@ -41,4 +41,23 @@ test('une mise à jour légère (le taux de change) se fait partout sauf hors li
   assert.equal(legerAutorise('mobile'), true);
   assert.equal(legerAutorise('inconnu'), true);
   assert.equal(legerAutorise('hors-ligne'), false);
+});
+
+test('par défaut (forfait 5G illimité) rien n\'est limité au Wi-Fi ; la limite est un choix retenu sur ce téléphone', () => {
+  const memoire = new Map<string, string>();
+  const g = globalThis as unknown as { window?: unknown };
+  const avant = g.window;
+  g.window = { localStorage: { getItem: (k: string) => memoire.get(k) ?? null, setItem: (k: string, v: string) => void memoire.set(k, v) } };
+  try {
+    assert.equal(lireWifiSeulement(), false, 'rien de choisi : pas de limite');
+    ecrireWifiSeulement(true);
+    assert.equal(lireWifiSeulement(), true);
+    ecrireWifiSeulement(false);
+    assert.equal(lireWifiSeulement(), false);
+    // sans limite, l'app agit partout où il y a du réseau, même quand le téléphone ne dit pas lequel (iPhone)
+    assert.equal(automatiqueAutorise('inconnu', lireWifiSeulement()), true);
+    assert.equal(actionAutorisee('mobile', lireWifiSeulement(), false).ok, true);
+  } finally {
+    g.window = avant;
+  }
 });

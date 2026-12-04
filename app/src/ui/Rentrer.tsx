@@ -1,6 +1,7 @@
 import { useState } from 'preact/hooks';
 import { useStore } from '../data/store.ts';
-import { lienAppel, liensItineraire, logementDuJour } from '../lib/rentrer.ts';
+import { deviseDuJour } from '../lib/creneaux.ts';
+import { appliVtcDuPays, lienAppel, liensItineraire, logementDuJour } from '../lib/rentrer.ts';
 import { aujourdhuiIso } from '../lib/temps.ts';
 import { Page } from './commun.tsx';
 import { lienLogement } from './routeur.ts';
@@ -22,6 +23,7 @@ export function Rentrer() {
   const liens = liensItineraire(l);
   const local = (l.adresseLocale ?? '').trim();
   const appel = lienAppel(l.telephone);
+  const vtc = appliVtcDuPays(deviseDuJour(donnees, aujourdhuiIso()), l);
   const texte = [l.nom, local, l.adresse].filter((x) => x.trim() !== '').join('\n');
   async function copier() {
     try {
@@ -44,6 +46,11 @@ export function Rentrer() {
         <a class="bouton secondaire" href={liens.google} target="_blank" rel="noopener noreferrer">
           Ouvrir dans Google Maps
         </a>
+        {vtc.map((a) => (
+          <a key={a.id} class="bouton secondaire" href={a.href} target="_blank" rel="noopener noreferrer">
+            {a.libelle}
+          </a>
+        ))}
         {appel && (
           <a class="bouton secondaire" href={appel}>
             Appeler le logement
@@ -55,6 +62,11 @@ export function Rentrer() {
         <a class="lien-discret" href={lienLogement(l.id)}>
           Modifier la fiche du logement ›
         </a>
+        {vtc.map((a) => (
+          <p key={a.id} class="discret">
+            {a.aide}
+          </p>
+        ))}
         {local === '' && <p class="discret">Astuce : ajoute l'adresse en écriture locale dans la fiche du logement, elle s'affichera ici en grand pour le chauffeur.</p>}
         {l.gps === null && <p class="discret">Sans position GPS, les cartes cherchent par le nom et l'adresse : vérifie le résultat avant de partir.</p>}
       </section>

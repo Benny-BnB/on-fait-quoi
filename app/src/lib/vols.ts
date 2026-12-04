@@ -87,3 +87,15 @@ export function resoudre(c: Compteur, donnees: Donnees, maintenantMs: number): C
   const cibleMs = instant - decalage;
   return { etat: cibleMs > maintenantMs ? 'actif' : 'passe', cibleMs };
 }
+
+// Le code de suivi d'un vol : « XX 100 » → « XX100 ». Deux caractères de compagnie (dont au moins une lettre) ou trois lettres, puis 1 à 4 chiffres. Sinon null.
+export function identifiantVol(numero: string): string | null {
+  const t = numero.replace(/[\s-]/g, '').toUpperCase();
+  return /^(?:[A-Z][A-Z0-9]|[0-9][A-Z]|[A-Z]{3})\d{1,4}[A-Z]?$/.test(t) ? t : null;
+}
+
+// « Suivre ce vol » : la page publique de FlightAware pour ce numéro. Rien n'est envoyé par l'app : le numéro de vol ne part que quand on touche le lien.
+export function lienSuiviVol(numero: string): string | null {
+  const id = identifiantVol(numero);
+  return id ? `https://www.flightaware.com/live/flight/${id}` : null;
+}

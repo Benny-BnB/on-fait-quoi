@@ -10,6 +10,7 @@ import { actualiserTauxSiBesoin } from './ui/actualiserTaux.ts';
 import { Budget } from './ui/Budget.tsx';
 import { Depenses } from './ui/Depenses.tsx';
 import { actualiserMeteoSiBesoin } from './ui/meteo.ts';
+import { actualiserVeilleSiBesoin } from './ui/veille.ts';
 import { Controle } from './ui/Controle.tsx';
 import { Partage } from './ui/Partage.tsx';
 import { Recu } from './ui/Recu.tsx';
@@ -36,6 +37,7 @@ import { Fond } from './ui/Fond.tsx';
 import { Navigation } from './ui/Navigation.tsx';
 import { Outils } from './ui/Outils.tsx';
 import { Boite } from './ui/Boite.tsx';
+import { Besoin } from './ui/Besoin.tsx';
 import { Rentrer } from './ui/Rentrer.tsx';
 import { Planning } from './ui/Planning.tsx';
 import { QuoiFaire } from './ui/QuoiFaire.tsx';
@@ -86,13 +88,19 @@ export function App() {
     const essayer = () => {
       void actualiserTauxSiBesoin(donneesRef.current);
       void actualiserMeteoSiBesoin(donneesRef.current);
+      void actualiserVeilleSiBesoin();
     };
     essayer();
     const siVisible = () => {
       if (document.visibilityState === 'visible') essayer();
     };
     document.addEventListener('visibilitychange', siVisible);
-    return () => document.removeEventListener('visibilitychange', siVisible);
+    // Tant que l'app reste ouverte, on revérifie tous les quarts d'heure (la prévision n'est rechargée que si elle a plus de 30 minutes)
+    const minuteur = window.setInterval(siVisible, 15 * 60_000);
+    return () => {
+      document.removeEventListener('visibilitychange', siVisible);
+      window.clearInterval(minuteur);
+    };
   }, [charge]);
 
   let page;
@@ -211,6 +219,9 @@ export function App() {
         break;
       case 'rentrer':
         page = <Rentrer />;
+        break;
+      case 'besoin':
+        page = <Besoin />;
         break;
       case 'boite':
         page = <Boite />;

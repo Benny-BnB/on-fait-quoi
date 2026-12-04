@@ -16,10 +16,12 @@ import { logementDuJour } from '../lib/rentrer.ts';
 import { etapeDuJour, villeDuJour } from '../lib/villes.ts';
 import { useVille } from './ambiance.ts';
 import { AjoutRapide } from './AjoutRapide.tsx';
+import { CarteJour } from './CarteJour.tsx';
 import { ChoixParticipants } from './ChoixParticipants.tsx';
 import { Page, Repli } from './commun.tsx';
 import { LigneImpose, LigneLibre, ResumeTotaux } from './LignesPlanning.tsx';
 import { MeteoJour } from './MeteoJour.tsx';
+import { MareesJour, MeteoHeures } from './MeteoHeures.tsx';
 import { useMeteo } from './meteo.ts';
 import { lienJour, lienNouveauCreneau, lienProgramme, lienSource } from './routeur.ts';
 
@@ -80,6 +82,8 @@ export function Jour(props: { jour: string }) {
       {etapes.length > 0 && <p class="discret">{etapes.map((e) => e.nom).join(' → ')}</p>}
 
       {meteo && <MeteoJour meteo={meteo} majLe={villeMeteo ? cacheMeteo[villeMeteo.cle]?.chargeLe : undefined} />}
+      {villeMeteo && cacheMeteo[villeMeteo.cle] && <MeteoHeures ville={cacheMeteo[villeMeteo.cle]!} jour={jour} />}
+      {villeMeteo && cacheMeteo[villeMeteo.cle] && <MareesJour ville={cacheMeteo[villeMeteo.cle]!} jour={jour} />}
 
       {alertesJour.length > 0 && (
         <details class="message attention" aria-label="À surveiller ce jour">
@@ -142,6 +146,8 @@ export function Jour(props: { jour: string }) {
           </div>
         </div>
       )}
+
+      {itineraire && <CarteJour itineraire={itineraire} />}
 
       <a class="lien-discret" href={lienNouveauCreneau(jour)}>
         Ajouter avec une heure précise ›

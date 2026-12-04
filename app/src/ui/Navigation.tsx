@@ -12,7 +12,7 @@ const ONGLETS: { cle: Onglet; href: string; libelle: string; picto: NomPicto }[]
 ];
 
 function ongletActif(route: Route): Onglet {
-  if (route.nom === 'accueil' || route.nom === 'accueil-dossier' || route.nom === 'accueil-modifier' || route.nom === 'accueil-dossier-modifier' || route.nom === 'rentrer' || route.nom === 'boite' || route.nom === 'compteurs' || route.nom === 'compteur' || route.nom === 'a-completer') return 'accueil';
+  if (route.nom === 'accueil' || route.nom === 'accueil-dossier' || route.nom === 'accueil-modifier' || route.nom === 'accueil-dossier-modifier' || route.nom === 'rentrer' || route.nom === 'besoin' || route.nom === 'boite' || route.nom === 'compteurs' || route.nom === 'compteur' || route.nom === 'a-completer') return 'accueil';
   if (route.nom === 'planning' || route.nom === 'jour' || route.nom === 'creneau') return 'programme';
   if (route.nom === 'quoi-faire' || route.nom === 'lieu' || route.nom === 'lieu-form') return 'idees';
   return 'plus';

@@ -14,12 +14,13 @@ export function devisesDuVoyage(d: Donnees): string[] {
   return [...new Set([...etapes, ...d.reglages.tauxChange.map((t) => t.devise)])].filter((x) => /^[A-Z]{3}$/.test(x) && x !== 'EUR');
 }
 
-// Vrai s'il manque un taux ou s'il date de plus de deux jours
-export function tauxAActualiser(d: Donnees): boolean {
+// Vrai s'il manque un taux ou s'il a plus de « toleranceJours » jours. Par défaut 0 : le taux doit être d'aujourd'hui (la source en publie un par jour
+// et l'app se met à jour à chaque ouverture). Le bouton « Mettre à jour » ne s'affiche qu'au-delà de 2 jours : la source peut avoir un jour de retard sur la date locale.
+export function tauxAActualiser(d: Donnees, toleranceJours = 0): boolean {
   const aujourdhui = aujourdhuiIso();
   return devisesDuVoyage(d).some((devise) => {
     const t = d.reglages.tauxChange.find((x) => x.devise === devise);
-    return !t || joursEntre(t.date, aujourdhui) > 2;
+    return !t || joursEntre(t.date, aujourdhui) > toleranceJours;
   });
 }
 
@@ -32,11 +33,11 @@ export async function actualiserTaux(d: Donnees): Promise<{ ok: true; devises: s
   return { ok: true, devises: r.taux.map((t) => t.devise), date: r.taux[0]?.date ?? '', manquantes: r.manquantes };
 }
 
-// À l'ouverture de l'app et quand on y revient : si un taux manque ou date de plus de deux jours, on le met à jour tout seul,
-// au plus une fois par heure. Les taux sont alors prêts même sans Internet, quand on en a besoin sur place.
+// À l'ouverture de l'app et quand on y revient : si un taux manque ou n'est pas d'aujourd'hui, on le met à jour tout seul,
+// au plus une fois toutes les 30 minutes. Les taux sont alors prêts même sans Internet, quand on en a besoin sur place.
 let dernierEssaiMs = 0;
 export async function actualiserTauxSiBesoin(d: Donnees): Promise<void> {
-  if (Date.now() - dernierEssaiMs < 3_600_000) return;
+  if (Date.now() - dernierEssaiMs < 1_800_000) return;
   if (!tauxAActualiser(d) || !legerAutorise(reseauActuel())) return;
   dernierEssaiMs = Date.now();
   await actualiserTaux(d);

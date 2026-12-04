@@ -7,6 +7,7 @@ export const PICTO_DE: Record<IdContenu, NomPicto> = {
   idees: 'idees',
   ajouter: 'boite',
   rentrer: 'rentrer',
+  besoin: 'besoin',
   valise: 'valise',
   afaire: 'afaire',
   change: 'change',

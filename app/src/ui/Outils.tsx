@@ -45,7 +45,7 @@ export function Change() {
     definirEtat(r.ok ? '' : 'echec');
   }
 
-  // À l'ouverture, si le taux manque ou date de plus de deux jours, on le met à jour tout seul (une seule tentative)
+  // À l'ouverture, si le taux manque ou n'est pas d'aujourd'hui, on le met à jour tout seul (une seule tentative)
   useEffect(() => {
     if (dejaEssaye.current || !tauxAActualiser(donnees) || !legerAutorise(reseauActuel())) return;
     dejaEssaye.current = true;
@@ -93,7 +93,7 @@ export function Change() {
       ) : (
         <p class="discret">{etat === 'en-cours' ? 'Recherche du taux du jour…' : `Pas encore de taux pour ${devise}.`}</p>
       )}
-      {(!t || etat === 'echec' || tauxAActualiser(donnees)) && etat !== 'en-cours' && (
+      {(!t || etat === 'echec' || tauxAActualiser(donnees, 2)) && etat !== 'en-cours' && (
         <button type="button" class="bouton secondaire petit" onClick={() => void majTaux()}>
           {t ? 'Mettre à jour le taux' : 'Récupérer le taux du jour'}
         </button>

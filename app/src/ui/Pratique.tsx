@@ -12,6 +12,7 @@ import { aujourdhuiIso, formatDateIso } from '../lib/temps.ts';
 import { Fait, LigneSource } from './AffichageLieu.tsx';
 import { BoutonConfirme, Champ, Page } from './commun.tsx';
 import { aller, lienFichePratique, lienModifierFichePratique, lienNouvelleFichePratique, lienPratique } from './routeur.ts';
+import { AvisOfficiels } from './AvisOfficiels.tsx';
 
 const FAITS_PAR_CARTE = 4;
 
@@ -46,6 +47,7 @@ export function Pratique(props: { etapeId?: string }) {
 
   return (
     <Page titre="Pratique" retour={{ href: '#/reglages', libelle: 'Plus' }}>
+      <AvisOfficiels />
       {ERREURS_BASE_PRATIQUE.length > 0 && (
         <div class="message erreur" role="alert">
           <strong>Certaines fiches Pratique sont refusées par le contrôle des sources :</strong>

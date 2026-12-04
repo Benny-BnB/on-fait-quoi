@@ -1,6 +1,6 @@
-// Réseau : l'app ne se connecte pas toute seule en données mobiles à l'étranger.
-// Un iPhone ne dit jamais au navigateur s'il est en Wi-Fi ou en données mobiles (pas d'API) : dans ce cas on le dit,
-// et on demande à la personne de confirmer qu'elle est en Wi-Fi avant d'envoyer ou de chercher une mise à jour.
+// Réseau. Par défaut l'app se connecte librement (forfait 5G illimité sur place) ; la personne peut choisir de la limiter au Wi-Fi.
+// Quand cette limite est choisie : un iPhone ne dit jamais au navigateur s'il est en Wi-Fi ou en données mobiles (pas d'API),
+// alors on le dit, et on demande de confirmer qu'on est en Wi-Fi avant d'envoyer ou de chercher une mise à jour.
 
 export type Reseau = 'hors-ligne' | 'wifi' | 'mobile' | 'inconnu';
 export type ConnexionLike = { type?: string } | null | undefined;
@@ -32,8 +32,8 @@ export function actionAutorisee(reseau: Reseau, wifiSeulement: boolean, confirme
     : { ok: false, raison: 'Ton téléphone ne dit pas s\'il est en Wi-Fi : confirme que tu y es connecté.', demanderConfirmation: true };
 }
 
-// Ce que l'app fait sans qu'on le lui demande (chercher une nouvelle version, rafraîchir les taux) :
-// seulement si le Wi-Fi est certain, ou si la restriction est levée.
+// Ce que l'app fait sans qu'on le lui demande (chercher une nouvelle version) :
+// partout où il y a du réseau tant que la restriction au Wi-Fi n'est pas choisie ; sinon seulement si le Wi-Fi est certain.
 export function automatiqueAutorise(reseau: Reseau, wifiSeulement: boolean): boolean {
   if (reseau === 'hors-ligne') return false;
   return !wifiSeulement || reseau === 'wifi';
@@ -47,12 +47,13 @@ export function legerAutorise(reseau: Reseau): boolean {
 
 const CLE_PREF = 'on-fait-quoi:wifi-seulement';
 
-// La restriction est une préférence de ce téléphone (pas une donnée du voyage) : active par défaut
+// La restriction au Wi-Fi est une préférence de ce téléphone (pas une donnée du voyage) : levée par défaut (5G illimitée),
+// à cocher dans Plus › État de l'app si on veut économiser ses données.
 export function lireWifiSeulement(): boolean {
   try {
-    return window.localStorage.getItem(CLE_PREF) !== '0';
+    return window.localStorage.getItem(CLE_PREF) === '1';
   } catch {
-    return true;
+    return false;
   }
 }
 

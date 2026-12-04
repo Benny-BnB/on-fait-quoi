@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import type { Compteur, Donnees, Vol } from '../data/types.ts';
 import { REGLAGES_PAR_DEFAUT } from '../data/defauts.ts';
-import { dureeVolMin, instantArriveeAeroport, instantDepart, prochainVol, resoudre, volsTries } from './vols.ts';
+import { dureeVolMin, identifiantVol, instantArriveeAeroport, instantDepart, lienSuiviVol, prochainVol, resoudre, volsTries } from './vols.ts';
 
 function creerVol(id: string, numero: string, depart: [string, string, string], arrivee: [string, string, string], extra: Partial<Vol> = {}): Vol {
   return {
@@ -99,4 +99,22 @@ test('compteur sur une date libre', () => {
 
 test('aucun vol à venir', () => {
   assert.equal(resoudre(compteur({ type: 'prochain-vol' }), donnees, instantDepart(interieur) + 1).etat, 'aucun-vol');
+});
+
+test('le code de suivi d\'un vol est nettoyé ; ce qui n\'a pas la forme d\'un numéro de vol ne donne aucun lien', () => {
+  assert.equal(identifiantVol('XX100'), 'XX100');
+  assert.equal(identifiantVol(' xx 100 '), 'XX100');
+  assert.equal(identifiantVol('9X-12'), '9X12');
+  assert.equal(identifiantVol('XYZ1234'), 'XYZ1234');
+  assert.equal(identifiantVol('XX100A'), 'XX100A');
+  assert.equal(identifiantVol('12345'), null, 'pas de compagnie');
+  assert.equal(identifiantVol('XX'), null);
+  assert.equal(identifiantVol(''), null);
+  assert.equal(identifiantVol('XX10000'), null);
+  assert.equal(identifiantVol('../x'), null);
+});
+
+test('« Suivre ce vol » ouvre la page publique de FlightAware avec seulement le numéro du vol', () => {
+  assert.equal(lienSuiviVol('XX 100'), 'https://www.flightaware.com/live/flight/XX100');
+  assert.equal(lienSuiviVol('pas un vol'), null);
 });

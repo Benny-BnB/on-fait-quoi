@@ -1,6 +1,7 @@
 import { useState } from 'preact/hooks';
 import { nouvelId } from '../data/defauts.ts';
 import { estLieuPerso, LIEUX_PUBLICS, trouverLieu } from '../data/lieux-publics.ts';
+import { photoDuLieu } from '../data/photos-publiques.ts';
 import { enregistrerCreneau, modifierSuiviLieu, supprimerLieuPerso, useStore } from '../data/store.ts';
 import type { Lieu, Periode, SouhaitLieu } from '../data/types.ts';
 import { LIBELLES_CATEGORIE, LIBELLES_MODE, LIBELLES_PERIODE, PERIODES } from '../data/types.ts';
@@ -13,6 +14,7 @@ import { liensCartes, lienSur } from '../lib/sejour.ts';
 import { aujourdhuiIso, dateValide, formatDateIso, heureValide } from '../lib/temps.ts';
 import { BadgeOuverture, Fait, libelleDuree, libellePrix, PrixGroupe, TableauHoraires } from './AffichageLieu.tsx';
 import { BoutonConfirme, Champ, Page, Repli } from './commun.tsx';
+import { PhotoLieu } from './PhotoLieu.tsx';
 import { aller, lienJour, lienModifierLieu, lienQuoiFaire } from './routeur.ts';
 
 // Jour proposé pour ajouter le lieu au planning : aujourd'hui s'il est dans une étape de la zone du lieu, sinon le début de la prochaine
@@ -162,6 +164,7 @@ export function FicheLieu(props: { id: string }) {
 
   return (
     <Page titre={l.nom} retour={{ href: lienQuoiFaire(), libelle: 'Idées' }}>
+      {photoDuLieu(l.id) && <PhotoLieu photo={photoDuLieu(l.id)!} nom={l.nom} />}
       <section class="carte">
         <p class="discret">
           {[l.zone, l.quartier].filter((x) => x !== '').join(' · ')}

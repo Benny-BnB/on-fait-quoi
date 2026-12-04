@@ -384,6 +384,110 @@ summary:active {
   gap: 10px;
 }
 
+.carte-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #d9dde3;
+}
+
+.carte-fond {
+  fill: #d9dde3;
+}
+
+.carte-trace {
+  stroke: #e0534a;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 2 8;
+  opacity: 0.9;
+}
+
+.carte-repere {
+  fill: #e0534a;
+  stroke: #fff;
+  stroke-width: 3;
+}
+
+.carte-numero {
+  fill: #fff;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.carte-logement {
+  fill: #2a6df4;
+  stroke: #fff;
+  stroke-width: 3;
+}
+
+.carte-logement-pic {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.carte-liste {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.carte-liste li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.carte-puce {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #e0534a;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.carte-puce.logement {
+  background: #2a6df4;
+}
+
+.photo-lieu {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+
+.photo-lieu img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 320px;
+  object-fit: cover;
+  border-radius: 18px;
+  background: var(--accent-pale);
+}
+
+.photo-lieu figcaption {
+  font-size: calc(12px * var(--ta, 1));
+}
+
+.vol-bloc {
+  display: grid;
+  gap: 2px;
+}
+
 .lien-discret {
   display: inline-flex;
   align-items: center;
@@ -719,6 +823,10 @@ fieldset.groupe legend {
 
 .message.erreur {
   background: color-mix(in srgb, var(--alerte) 10%, var(--carte));
+}
+
+.avis-officiel {
+  border-left: 4px solid var(--alerte);
 }
 
 .message.ok {
@@ -3349,6 +3457,41 @@ button.chip {
 
 .meteo-texte .discret {
   font-size: calc(13px * var(--ta, 1));
+}
+
+.meteo-reperes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(54px, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.meteo-reperes li {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 8px 2px;
+  border-radius: 12px;
+  background: var(--accent-pale);
+  font-size: calc(14px * var(--ta, 1));
+}
+
+.meteo-repere-heure {
+  font-weight: 600;
+}
+
+.meteo-repere-pluie {
+  min-height: 1.2em;
+  font-size: calc(12px * var(--ta, 1));
+}
+
+.meteo-details {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding-left: 18px;
 }
 
 .itineraire-jour {

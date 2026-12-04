@@ -7,9 +7,15 @@ import { normaliserTexte } from './texte.ts';
 
 export const SOURCE_METEO = { libelle: 'Open-Meteo (open-meteo.com)', lien: 'https://open-meteo.com' };
 export const JOURS_DE_PREVISION = 16;
+// Prévision heure par heure : les 48 prochaines heures seulement (la pluie « dans une heure » n'a de sens que de près)
+export const HEURES_DE_PREVISION = 48;
 
 export type JourMeteo = { jour: string; code: number; tMax: number; tMin: number; pluiePct: number | null };
-export type MeteoVille = { chargeLe: number; jours: JourMeteo[] };
+// Une heure de prévision (heure locale de la ville, « 2030-01-10T15:00 »)
+export type HeureMeteo = { heure: string; code: number; temp: number; ressenti: number | null; pluiePct: number | null; pluieMm: number | null; uv: number | null; vent: number | null };
+// Le niveau de la mer, heure par heure (marées, indicatif)
+export type PointMaree = { heure: string; niveau: number };
+export type MeteoVille = { chargeLe: number; jours: JourMeteo[]; heures?: HeureMeteo[]; decalageS?: number; marees?: PointMaree[] };
 export type CacheMeteo = Record<string, MeteoVille>;
 
 // Le centre des villes que l'app connaît (coordonnées publiques). Le premier mot reconnu dans le nom de l'étape décide ;
@@ -37,10 +43,27 @@ export function urlMeteo(p: { lat: number; lng: number }): string {
     latitude: String(p.lat),
     longitude: String(p.lng),
     daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max',
+    hourly: 'temperature_2m,apparent_temperature,precipitation_probability,precipitation,weather_code,uv_index,wind_speed_10m',
     timezone: 'auto',
     forecast_days: String(JOURS_DE_PREVISION),
+    forecast_hours: String(HEURES_DE_PREVISION),
   });
   return `https://api.open-meteo.com/v1/forecast?${q.toString()}`;
+}
+
+// Les marées : seulement pour les villes de bord de mer à grande marée (Krabi, Railay). Hauteur de la mer, 3 jours, en mètres.
+export const VILLES_A_MAREE = ['railay', 'krabi'];
+export const SOURCE_MAREES = { libelle: 'Open-Meteo Marine (open-meteo.com)', lien: 'https://open-meteo.com/en/docs/marine-weather-api' };
+
+export function urlMarees(p: { lat: number; lng: number }): string {
+  const q = new URLSearchParams({
+    latitude: String(p.lat),
+    longitude: String(p.lng),
+    hourly: 'sea_level_height_msl',
+    timezone: 'auto',
+    forecast_days: '3',
+  });
+  return `https://marine-api.open-meteo.com/v1/marine?${q.toString()}`;
 }
 
 const nombre = (x: unknown): number | null => (typeof x === 'number' && Number.isFinite(x) ? x : null);
@@ -69,6 +92,149 @@ export function lireMeteo(brut: unknown): JourMeteo[] | null {
   return res.length > 0 ? res : null;
 }
 
+const HEURE_ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/;
+
+// Les heures de la réponse : une heure sans temps ni température est écartée, jamais complétée
+export function lireHeures(brut: unknown): HeureMeteo[] {
+  if (typeof brut !== 'object' || brut === null) return [];
+  const hourly = (brut as Record<string, unknown>).hourly;
+  if (typeof hourly !== 'object' || hourly === null) return [];
+  const h = hourly as Record<string, unknown>;
+  if (!Array.isArray(h.time)) return [];
+  const tab = (cle: string): unknown[] => (Array.isArray(h[cle]) ? (h[cle] as unknown[]) : []);
+  const codes = tab('weather_code');
+  const temps = tab('temperature_2m');
+  const ressentis = tab('apparent_temperature');
+  const pcts = tab('precipitation_probability');
+  const mms = tab('precipitation');
+  const uvs = tab('uv_index');
+  const vents = tab('wind_speed_10m');
+  const res: HeureMeteo[] = [];
+  h.time.forEach((t, i) => {
+    const code = nombre(codes[i]);
+    const temp = nombre(temps[i]);
+    if (typeof t !== 'string' || !HEURE_ISO.test(t) || code === null || temp === null) return;
+    res.push({ heure: t, code, temp, ressenti: nombre(ressentis[i]), pluiePct: nombre(pcts[i]), pluieMm: nombre(mms[i]), uv: nombre(uvs[i]), vent: nombre(vents[i]) });
+  });
+  return res;
+}
+
+// L'écart entre l'heure de la ville et l'heure universelle, en secondes (donné par la source)
+export function lireDecalage(brut: unknown): number | null {
+  if (typeof brut !== 'object' || brut === null) return null;
+  const d = nombre((brut as Record<string, unknown>).utc_offset_seconds);
+  return d !== null && Math.abs(d) <= 18 * 3600 ? d : null;
+}
+
+export function lireMarees(brut: unknown): PointMaree[] {
+  if (typeof brut !== 'object' || brut === null) return [];
+  const hourly = (brut as Record<string, unknown>).hourly;
+  if (typeof hourly !== 'object' || hourly === null) return [];
+  const h = hourly as Record<string, unknown>;
+  if (!Array.isArray(h.time) || !Array.isArray(h.sea_level_height_msl)) return [];
+  const res: PointMaree[] = [];
+  h.time.forEach((t, i) => {
+    const niveau = nombre((h.sea_level_height_msl as unknown[])[i]);
+    if (typeof t === 'string' && HEURE_ISO.test(t) && niveau !== null) res.push({ heure: t, niveau });
+  });
+  return res;
+}
+
+// Toute la réponse de la prévision : les jours, et si la source les donne les heures et le décalage horaire de la ville
+export function lireReponseMeteo(brut: unknown): { jours: JourMeteo[]; heures: HeureMeteo[]; decalageS: number | null } | null {
+  const jours = lireMeteo(brut);
+  if (!jours) return null;
+  return { jours, heures: lireHeures(brut), decalageS: lireDecalage(brut) };
+}
+
+// L'heure qu'il est dans la ville de la météo (« 2030-01-10T15:42 »), d'après l'horloge du téléphone et l'écart donné par la source
+export function heureDeLaVille(maintenantMs: number, decalageS: number): string {
+  return new Date(maintenantMs + decalageS * 1000).toISOString().slice(0, 16);
+}
+
+export const jourDeLHeure = (heure: string): string => heure.slice(0, 10);
+export const libelleHeure = (heure: string): string => `${Number(heure.slice(11, 13))} h`;
+
+// Une heure de pluie : de la pluie mesurable (0,5 mm et plus), ou un temps d'averses ou d'orage, ou une forte probabilité avec un peu d'eau
+export function heurePluvieuse(h: HeureMeteo): boolean {
+  const mm = h.pluieMm ?? 0;
+  if (mm >= 0.5) return true;
+  const t = tempsDuCode(h.code).temps;
+  if ((t === 'orage' || (t === 'pluie' && h.code >= 61)) && mm > 0) return true;
+  return (h.pluiePct ?? 0) >= 70 && mm >= 0.1;
+}
+
+export type PluieProche = { dansH: number; heure: string; enCours: boolean; orage: boolean };
+
+// Le nombre d'heures entre l'heure courante de la ville et une heure de prévision (les deux sans fuseau, comparées entre elles)
+function ecartHeures(depuis: string, jusqua: string): number {
+  return Math.round((Date.parse(`${jusqua.slice(0, 13)}:00:00Z`) - Date.parse(`${depuis.slice(0, 13)}:00:00Z`)) / 3_600_000);
+}
+
+// La prochaine pluie dans les prochaines heures (6 par défaut), ou null. « enCours » : il pleut déjà à l'heure courante.
+export function prochainePluie(heures: HeureMeteo[], maintenantVille: string, horizonH = 6): PluieProche | null {
+  for (const h of heures) {
+    const dansH = ecartHeures(maintenantVille, h.heure);
+    if (dansH < 0 || dansH > horizonH || !heurePluvieuse(h)) continue;
+    return { dansH, heure: h.heure, enCours: dansH === 0, orage: tempsDuCode(h.code).temps === 'orage' };
+  }
+  return null;
+}
+
+// Une phrase : « Pluie prévue en ce moment », « Pluie annoncée vers 15 h (dans 2 h) » (une prévision, pas une mesure)
+export function phrasePluieProche(p: PluieProche): string {
+  const quoi = p.orage ? 'Orage' : 'Pluie';
+  if (p.enCours) return p.orage ? 'Orage prévu en ce moment' : 'Pluie prévue en ce moment';
+  return `${quoi} annoncé${p.orage ? '' : 'e'} vers ${libelleHeure(p.heure)} (dans ${p.dansH} h)`;
+}
+
+export function heureCourante(heures: HeureMeteo[], maintenantVille: string): HeureMeteo | null {
+  const courante = maintenantVille.slice(0, 13);
+  return heures.find((h) => h.heure.slice(0, 13) === courante) ?? null;
+}
+
+export function heuresDuJour(heures: HeureMeteo[], jour: string): HeureMeteo[] {
+  return heures.filter((h) => jourDeLHeure(h.heure) === jour);
+}
+
+// Quelques repères dans la journée plutôt que 24 lignes : 8 h, 11 h, 14 h, 17 h, 20 h (seulement ceux que la prévision connaît)
+export function reperesDuJour(heures: HeureMeteo[], jour: string): HeureMeteo[] {
+  const voulues = new Set(['08', '11', '14', '17', '20']);
+  return heuresDuJour(heures, jour).filter((h) => voulues.has(h.heure.slice(11, 13)));
+}
+
+export type NiveauUV = { niveau: 'faible' | 'modéré' | 'élevé' | 'très élevé' | 'extrême'; conseil: string };
+
+// L'échelle de l'Organisation mondiale de la santé
+export function niveauUV(uv: number): NiveauUV {
+  if (uv < 3) return { niveau: 'faible', conseil: 'Pas de protection particulière.' };
+  if (uv < 6) return { niveau: 'modéré', conseil: 'Crème solaire, lunettes, chapeau aux heures du milieu de journée.' };
+  if (uv < 8) return { niveau: 'élevé', conseil: 'Crème solaire, chapeau et ombre entre 11 h et 15 h.' };
+  if (uv < 11) return { niveau: 'très élevé', conseil: 'Crème solaire indice 50, chapeau, éviter le plein soleil entre 11 h et 15 h.' };
+  return { niveau: 'extrême', conseil: 'Éviter le soleil en milieu de journée ; crème solaire indice 50, chapeau, vêtements couvrants.' };
+}
+
+export function uvMaxDuJour(heures: HeureMeteo[], jour: string): number | null {
+  const uvs = heuresDuJour(heures, jour).map((h) => h.uv).filter((x): x is number => x !== null);
+  return uvs.length > 0 ? Math.max(...uvs) : null;
+}
+
+export type ExtremeMaree = { genre: 'haute' | 'basse'; heure: string; niveau: number };
+
+// Les pleines et basses mers d'un jour : les sommets et creux de la courbe horaire (précision d'environ une heure)
+export function extremesMaree(points: PointMaree[], jour: string): ExtremeMaree[] {
+  const res: ExtremeMaree[] = [];
+  for (let i = 1; i < points.length - 1; i++) {
+    const p = points[i]!;
+    if (jourDeLHeure(p.heure) !== jour) continue;
+    const avant = points[i - 1]!.niveau;
+    const apres = points[i + 1]!.niveau;
+    if (p.niveau > avant && p.niveau >= apres) res.push({ genre: 'haute', heure: p.heure, niveau: p.niveau });
+    else if (p.niveau < avant && p.niveau <= apres) res.push({ genre: 'basse', heure: p.heure, niveau: p.niveau });
+  }
+  return res;
+}
+
 export type Temps = 'soleil' | 'nuageux' | 'brouillard' | 'pluie' | 'orage' | 'neige';
 
 // Les codes météo internationaux (WMO) utilisés par la source
@@ -93,7 +259,8 @@ export function pluieAnnoncee(j: JourMeteo): boolean {
   return t === 'pluie' || t === 'orage' || (j.pluiePct !== null && j.pluiePct >= 60);
 }
 
-export const ageMaxMeteoMs = 3 * 3_600_000;
+// La prévision se rafraîchit à chaque ouverture si elle a plus de 30 minutes (5G illimitée : la requête ne pèse que quelques Ko)
+export const ageMaxMeteoMs = 30 * 60_000;
 
 // La prévision d'un jour pour une étape, si le cache en a une
 export function meteoDuJour(cache: CacheMeteo, nomEtape: string | undefined, jour: string): JourMeteo | null {
@@ -115,12 +282,47 @@ export function lireCache(texte: string | null): CacheMeteo {
       const o = v as Record<string, unknown>;
       const jours = lireMeteo({ daily: reconstruire(o.jours) });
       const chargeLe = nombre(o.chargeLe);
-      if (jours && chargeLe !== null) res[cle] = { chargeLe, jours };
+      if (!jours || chargeLe === null) continue;
+      const ville: MeteoVille = { chargeLe, jours };
+      const heures = heuresDuCache(o.heures);
+      if (heures.length > 0) ville.heures = heures;
+      const decalage = nombre(o.decalageS);
+      if (decalage !== null) ville.decalageS = decalage;
+      const marees = mareesDuCache(o.marees);
+      if (marees.length > 0) ville.marees = marees;
+      res[cle] = ville;
     }
     return res;
   } catch {
     return {};
   }
+}
+
+// Les heures et les marées gardées dans le téléphone : on ne garde que ce qui a la bonne forme
+function heuresDuCache(brut: unknown): HeureMeteo[] {
+  if (!Array.isArray(brut)) return [];
+  const res: HeureMeteo[] = [];
+  for (const x of brut) {
+    if (typeof x !== 'object' || x === null) continue;
+    const o = x as Record<string, unknown>;
+    const code = nombre(o.code);
+    const temp = nombre(o.temp);
+    if (typeof o.heure !== 'string' || !HEURE_ISO.test(o.heure) || code === null || temp === null) continue;
+    res.push({ heure: o.heure, code, temp, ressenti: nombre(o.ressenti), pluiePct: nombre(o.pluiePct), pluieMm: nombre(o.pluieMm), uv: nombre(o.uv), vent: nombre(o.vent) });
+  }
+  return res;
+}
+
+function mareesDuCache(brut: unknown): PointMaree[] {
+  if (!Array.isArray(brut)) return [];
+  const res: PointMaree[] = [];
+  for (const x of brut) {
+    if (typeof x !== 'object' || x === null) continue;
+    const o = x as Record<string, unknown>;
+    const niveau = nombre(o.niveau);
+    if (typeof o.heure === 'string' && HEURE_ISO.test(o.heure) && niveau !== null) res.push({ heure: o.heure, niveau });
+  }
+  return res;
 }
 
 function reconstruire(jours: unknown): Record<string, unknown[]> {

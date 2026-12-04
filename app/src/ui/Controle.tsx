@@ -8,6 +8,7 @@ import { Page } from './commun.tsx';
 import { useControle } from './controle.ts';
 import { EtatApp, Ligne } from './EtatApp.tsx';
 import { lienFichePratique, lienLieu, lienPartage } from './routeur.ts';
+import { AvisOfficiels } from './AvisOfficiels.tsx';
 
 function ageFiche(f: FicheARelire): string {
   if (f.jours === null) return 'Jamais vérifiée';
@@ -53,6 +54,7 @@ export function Controle() {
 
   return (
     <Page titre="Avant le départ" retour={{ href: '#/', libelle: 'Accueil' }}>
+      <AvisOfficiels />
       <section class="carte">
         <h2>À contrôler une dernière fois</h2>
         <p class={`verdict ${aRegler === 0 ? 'ok' : 'attention'}`}>{aRegler === 0 ? 'Tout est en ordre.' : aRegler === 1 ? '1 chose à régler.' : `${aRegler} choses à régler.`}</p>

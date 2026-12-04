@@ -41,7 +41,7 @@ function texteHorsLigne(etat: EtatHorsLigne): { valeur: string; niveau: Niveau; 
   }
 }
 
-// Mises à jour de l'app : jamais en données mobiles sans que tu le décides
+// Mises à jour de l'app : automatiques par défaut ; on peut les limiter au Wi-Fi
 function MisesAJour() {
   const [wifiSeulement, definirWifiSeulement] = useState<boolean>(() => lireWifiSeulement());
   const [confirme, definirConfirme] = useState(false);
@@ -55,7 +55,7 @@ function MisesAJour() {
   return (
     <section class="carte">
       <h2>Mises à jour</h2>
-      <p class="discret">Réseau : {LIBELLE_RESEAU[reseau]}. Les nouveautés se téléchargent quand tu le décides, de préférence le soir en Wi-Fi.</p>
+      <p class="discret">Réseau : {LIBELLE_RESEAU[reseau]}. Les nouveautés s'installent toutes seules quand tu ouvres l'app avec du réseau (quelques centaines de Ko).</p>
       <label class="interrupteur">
         <input
           type="checkbox"
@@ -65,7 +65,7 @@ function MisesAJour() {
             ecrireWifiSeulement(e.currentTarget.checked);
           }}
         />
-        <span>Seulement en Wi-Fi (l'app ne cherche rien toute seule en données mobiles)</span>
+        <span>Seulement en Wi-Fi (option pour économiser tes données : l'app ne cherche rien toute seule en données mobiles)</span>
       </label>
       {wifiSeulement && reseau === 'inconnu' && (
         <label class="interrupteur">
@@ -80,7 +80,7 @@ function MisesAJour() {
       {etat === 'prete' && <p class="message ok">Une nouvelle version est prête : touche « Mettre à jour » en haut de l'écran.</p>}
       {etat === 'a-jour' && <p class="message info">Tu as déjà la dernière version.</p>}
       {etat === 'indisponible' && <p class="message info">Impossible de chercher pour l'instant (hors connexion, ou l'app n'est pas installée).</p>}
-      <p class="discret">Pour aller plus loin : sur iPhone, tu peux aussi couper les données en itinérance (Réglages, Données cellulaires, Options des données cellulaires).</p>
+      <p class="discret">Si ton forfait n'était pas illimité, tu pourrais aussi couper les données en itinérance (Réglages, Données cellulaires, Options des données cellulaires).</p>
     </section>
   );
 }

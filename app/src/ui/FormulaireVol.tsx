@@ -5,7 +5,7 @@ import { enregistrerVol, supprimerVol, useStore } from '../data/store.ts';
 import type { Aeroport, Vol } from '../data/types.ts';
 import { LIBELLES_PORTEE, LIBELLES_STATUT, PORTEES, STATUTS_VOL } from '../data/types.ts';
 import { dateValide, formatDureeMin, formatUtc, fuseauValide, heureValide, listeFuseaux } from '../lib/temps.ts';
-import { dureeVolMin, instantDepart } from '../lib/vols.ts';
+import { dureeVolMin, instantDepart, lienSuiviVol } from '../lib/vols.ts';
 import { BoutonConfirme, Champ, ListeErreurs, Page } from './commun.tsx';
 import { aller } from './routeur.ts';
 import { TrajetsDuVol } from './TrajetsDuVol.tsx';
@@ -180,6 +180,14 @@ function Editeur(props: { initial: Vol; nouveau: boolean }) {
 
   return (
     <Page titre={props.nouveau ? 'Nouveau vol' : `Vol ${props.initial.numero}`} retour={{ href: '#/vols', libelle: 'Vols et trajets' }}>
+      {!props.nouveau && lienSuiviVol(props.initial.numero) && (
+        <section class="carte">
+          <a class="bouton secondaire" href={lienSuiviVol(props.initial.numero) ?? '#'} target="_blank" rel="noopener noreferrer">
+            Suivre ce vol en direct
+          </a>
+          <p class="discret">Ouvre la page publique de FlightAware (retards, porte, position de l'avion). Seul le numéro du vol est utilisé.</p>
+        </section>
+      )}
       <form class="formulaire" onSubmit={enregistrer} noValidate>
         <ListeErreurs erreurs={tentative ? tousProblemes : []} />
 

@@ -37,3 +37,32 @@ export function liensItineraire(l: Pick<Logement, 'nom' | 'adresse' | 'gps'>): L
   }
   return { plans: `https://maps.apple.com/?q=${recherche}`, google: `https://www.google.com/maps/search/?api=1&query=${recherche}` };
 }
+
+export type AppliVtc = { id: 'uber' | 'grab'; libelle: string; href: string; avecDestination: boolean; aide: string };
+
+// L'appli de VTC du pays : Grab en Thaïlande (Uber n'y opère plus depuis 2018), Uber aux Émirats. Selon la monnaie du jour ; rien si le pays n'est pas connu.
+// Uber s'ouvre avec le logement comme destination (le départ est la position du téléphone) ; Grab s'ouvre sans destination : son lien
+// pour préremplir l'arrivée n'est pas documenté, alors on ne le devine pas.
+export function appliVtcDuPays(devise: string, l: Pick<Logement, 'nom' | 'adresse' | 'gps'>): AppliVtc[] {
+  if (devise === 'THB') {
+    return [{ id: 'grab', libelle: 'Ouvrir Grab', href: 'grab://open', avecDestination: false, aide: "Grab s'ouvre sans destination : copie l'adresse avec le bouton ci-dessous, puis colle-la dans Grab." }];
+  }
+  if (devise === 'AED') {
+    return [{ id: 'uber', libelle: 'Commander avec Uber', href: lienUber(l), avecDestination: true, aide: "Uber s'ouvre avec le logement comme destination : vérifie l'adresse avant de valider." }];
+  }
+  return [];
+}
+
+// Lien officiel d'Uber (https://developer.uber.com/docs/riders/ride-requests/tutorials/deep-links/introduction) : départ = position du téléphone,
+// arrivée = le logement (coordonnées si on les a, sinon l'adresse). Rien n'est envoyé par l'app : c'est un simple lien.
+export function lienUber(l: Pick<Logement, 'nom' | 'adresse' | 'gps'>): string {
+  const q = new URLSearchParams({ action: 'setPickup', pickup: 'my_location' });
+  if (l.gps) {
+    q.set('dropoff[latitude]', String(l.gps.lat));
+    q.set('dropoff[longitude]', String(l.gps.lng));
+  } else if (l.adresse.trim() !== '') {
+    q.set('dropoff[formatted_address]', l.adresse.trim());
+  }
+  if (l.nom.trim() !== '') q.set('dropoff[nickname]', l.nom.trim());
+  return `https://m.uber.com/ul/?${q.toString()}`;
+}

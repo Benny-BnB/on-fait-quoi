@@ -1,10 +1,10 @@
-// La météo des prochains jours, gardée dans ce téléphone (pas dans les données du voyage) pour être lisible sans Internet.
-// Mise à jour discrète à l'ouverture et au retour dans l'app, au plus toutes les 3 heures et par ville ; la requête est minuscule
-// (quelques Ko), donc permise même sans Wi-Fi (voir legerAutorise).
+// La météo des prochains jours (et des 48 prochaines heures), gardée dans ce téléphone (pas dans les données du voyage) pour être lisible
+// sans Internet. Mise à jour discrète à l'ouverture et au retour dans l'app, quand elle a plus de 30 minutes, par ville ; la requête est
+// minuscule (quelques Ko), donc permise même sans Wi-Fi (voir legerAutorise). Pour Krabi et Railay, les marées sont chargées en même temps.
 
 import { useEffect, useState } from 'preact/hooks';
 import type { Donnees } from '../data/types.ts';
-import { ageMaxMeteoMs, lireCache, lireMeteo, pointMeteoDeLEtape, urlMeteo } from '../lib/meteo.ts';
+import { VILLES_A_MAREE, ageMaxMeteoMs, lireCache, lireMarees, lireReponseMeteo, pointMeteoDeLEtape, urlMarees, urlMeteo } from '../lib/meteo.ts';
 import type { CacheMeteo } from '../lib/meteo.ts';
 import { legerAutorise, reseauActuel } from '../lib/reseau.ts';
 import { ajouterJours } from '../lib/sejour.ts';
@@ -45,24 +45,40 @@ export function useMeteo(): CacheMeteo {
   return cache;
 }
 
-async function charger(cle: string, lat: number, lng: number): Promise<void> {
+// Une petite requête JSON, avec un délai maximum ; null si elle échoue (pas de connexion, erreur de la source)
+async function chargerJson(url: string): Promise<unknown> {
   const controle = new AbortController();
   const minuteur = setTimeout(() => controle.abort(), 10000);
   try {
-    const reponse = await fetch(urlMeteo({ lat, lng }), { signal: controle.signal });
-    if (!reponse.ok) return;
-    const jours = lireMeteo(await reponse.json());
-    if (!jours) return;
-    cache = { ...cache, [cle]: { chargeLe: Date.now(), jours } };
-    enregistrer();
+    const reponse = await fetch(url, { signal: controle.signal });
+    return reponse.ok ? ((await reponse.json()) as unknown) : null;
   } catch {
-    // pas de connexion : on garde la dernière météo connue
+    return null;
   } finally {
     clearTimeout(minuteur);
   }
 }
 
-// Les villes du voyage dont un jour tombe dans les 16 prochains jours, et dont la météo manque ou date de plus de 3 heures
+async function charger(cle: string, lat: number, lng: number): Promise<void> {
+  const [prevision, maree] = await Promise.all([chargerJson(urlMeteo({ lat, lng })), VILLES_A_MAREE.includes(cle) ? chargerJson(urlMarees({ lat, lng })) : Promise.resolve(null)]);
+  const tout = prevision ? lireReponseMeteo(prevision) : null;
+  if (!tout) return; // pas de connexion : on garde la dernière météo connue
+  const marees = maree ? lireMarees(maree) : [];
+  const gardees = cache[cle]?.marees;
+  cache = {
+    ...cache,
+    [cle]: {
+      chargeLe: Date.now(),
+      jours: tout.jours,
+      ...(tout.heures.length > 0 ? { heures: tout.heures } : {}),
+      ...(tout.decalageS !== null ? { decalageS: tout.decalageS } : {}),
+      ...(marees.length > 0 ? { marees } : gardees ? { marees: gardees } : {}),
+    },
+  };
+  enregistrer();
+}
+
+// Les villes du voyage dont un jour tombe dans les 16 prochains jours, et dont la météo manque ou date de plus de 30 minutes
 export async function actualiserMeteoSiBesoin(d: Donnees): Promise<void> {
   if (!legerAutorise(reseauActuel())) return;
   const aujourdhui = aujourdhuiIso();
@@ -74,7 +90,7 @@ export async function actualiserMeteoSiBesoin(d: Donnees): Promise<void> {
     const p = pointMeteoDeLEtape(e.nom);
     if (!p) continue;
     const recent = cache[p.cle] && maintenant - cache[p.cle]!.chargeLe < ageMaxMeteoMs;
-    const essaye = maintenant - (dernierEssai.get(p.cle) ?? 0) < 600_000;
+    const essaye = maintenant - (dernierEssai.get(p.cle) ?? 0) < 300_000;
     if (!recent && !essaye) aFaire.set(p.cle, p);
   }
   for (const [cle] of aFaire) dernierEssai.set(cle, maintenant);

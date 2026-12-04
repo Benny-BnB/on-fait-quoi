@@ -10,8 +10,9 @@ export default defineConfig({
   // "./" = chemins relatifs : l'app marche quel que soit le nom du dépôt GitHub
   base: './',
   define: {
-    // Date et heure de fabrication, affichées dans l'app pour vérifier la version installée
-    __BUILD_ISO__: JSON.stringify(new Date().toISOString()),
+    // Date et heure de fabrication, affichées dans l'app pour vérifier la version installée. Sur GitHub, la variable BUILD_ISO donne la date du dernier
+    // changement de code : la reconstruction quotidienne (veille des avis officiels) donne alors exactement le même site, sans « mise à jour » pour rien.
+    __BUILD_ISO__: JSON.stringify(process.env.BUILD_ISO || new Date().toISOString()),
   },
   plugins: [
     preact(),
@@ -41,6 +42,14 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,webmanifest,json}'],
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,
+        // Les photos de lieux (Wikimedia) déjà vues restent disponibles sans connexion : 60 photos au plus, gardées 60 jours
+        runtimeCaching: [
+          {
+            urlPattern: /^https:\/\/(thumb|upload)\.wikimedia\.org\//,
+            handler: 'CacheFirst',
+            options: { cacheName: 'photos-lieux', expiration: { maxEntries: 60, maxAgeSeconds: 60 * 24 * 3600 }, cacheableResponse: { statuses: [200] } },
+          },
+        ],
       },
     }),
   ],

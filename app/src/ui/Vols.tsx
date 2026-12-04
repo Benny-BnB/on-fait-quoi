@@ -1,7 +1,7 @@
 import { useStore } from '../data/store.ts';
 import type { Donnees, Vol } from '../data/types.ts';
 import { LIBELLES_STATUT } from '../data/types.ts';
-import { dureeVolMin, instantArriveeAeroport, instantDepart, volsTries } from '../lib/vols.ts';
+import { dureeVolMin, instantArriveeAeroport, instantDepart, lienSuiviVol, volsTries } from '../lib/vols.ts';
 import { formatDateHeureDansFuseau, formatDateIso } from '../lib/temps.ts';
 import { Page } from './commun.tsx';
 import { lienVol } from './routeur.ts';
@@ -14,31 +14,39 @@ function CarteVol(props: { vol: Vol; donnees: Donnees; maintenant: number; proch
   const passe = valide && depart <= props.maintenant;
   const actif = valide && !passe && v.statut !== 'annule';
 
+  const suivi = actif ? lienSuiviVol(v.numero) : null;
   return (
-    <a class={`carte carte-lien vol-carte${passe || v.statut === 'annule' ? ' estompee' : ''}`} href={lienVol(v.id)}>
-      <div class="vol-entete">
-        <span class="vol-trajet">
-          {v.depart.code} → {v.arrivee.code}
-        </span>
-        <span class="etiquettes">
-          {passe && <span class="etiquette">Passé</span>}
-          {v.statut !== 'confirme' && <span class="etiquette attention">{LIBELLES_STATUT[v.statut]}</span>}
-          {!v.pourMoi && <span class="etiquette">Autre personne</span>}
-        </span>
-      </div>
-      <div class="discret">
-        {v.numero}
-        {v.compagnie && ` · ${v.compagnie}`}
-      </div>
-      <div>
-        {formatDateIso(v.depart.date)} · {v.depart.heure} → {v.arrivee.heure}
-      </div>
-      {actif && v.pourMoi && props.prochain && (
-        <div class="discret">
-          À l'aéroport avant {formatDateHeureDansFuseau(instantArriveeAeroport(v, props.donnees.reglages), v.depart.fuseau)}
+    <div class="vol-bloc">
+      <a class={`carte carte-lien vol-carte${passe || v.statut === 'annule' ? ' estompee' : ''}`} href={lienVol(v.id)}>
+        <div class="vol-entete">
+          <span class="vol-trajet">
+            {v.depart.code} → {v.arrivee.code}
+          </span>
+          <span class="etiquettes">
+            {passe && <span class="etiquette">Passé</span>}
+            {v.statut !== 'confirme' && <span class="etiquette attention">{LIBELLES_STATUT[v.statut]}</span>}
+            {!v.pourMoi && <span class="etiquette">Autre personne</span>}
+          </span>
         </div>
+        <div class="discret">
+          {v.numero}
+          {v.compagnie && ` · ${v.compagnie}`}
+        </div>
+        <div>
+          {formatDateIso(v.depart.date)} · {v.depart.heure} → {v.arrivee.heure}
+        </div>
+        {actif && v.pourMoi && props.prochain && (
+          <div class="discret">
+            À l'aéroport avant {formatDateHeureDansFuseau(instantArriveeAeroport(v, props.donnees.reglages), v.depart.fuseau)}
+          </div>
+        )}
+      </a>
+      {suivi && (
+        <a class="lien-discret" href={suivi} target="_blank" rel="noopener noreferrer">
+          Suivre ce vol en direct ›
+        </a>
       )}
-    </a>
+    </div>
   );
 }
 

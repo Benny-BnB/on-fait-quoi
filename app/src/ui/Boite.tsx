@@ -108,7 +108,7 @@ export function Boite() {
       await ajouterALaBoite(nouvelElement(nouvelId('info'), texte, ids, new Date()), reduites);
       definirTexte('');
       definirPhotos([]);
-      definirMessage('Gardé dans la boîte, même sans connexion. Tu pourras tout envoyer ce soir en Wi-Fi.');
+      definirMessage('Gardé dans la boîte, même sans connexion. Tu pourras tout envoyer dès que tu as du réseau.');
     } catch {
       definirMessage("Impossible de garder cette photo ici. Essaie avec le texte seulement, ou une autre photo.");
     } finally {
