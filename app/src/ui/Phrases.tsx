@@ -5,6 +5,7 @@ import { aujourdhuiIso } from '../lib/temps.ts';
 import { AVERTISSEMENT_PHRASES, LANGUES_PHRASES, NOMS_LANGUES_PHRASES, NOTE_POLITESSE, PHRASES } from '../lib/phrases.ts';
 import type { LanguePhrases, Phrase } from '../lib/phrases.ts';
 import { Repli } from './commun.tsx';
+import { BoutonsVoix } from './Voix.tsx';
 
 // Phrases utiles, lisibles sans Internet. Touche une phrase pour l'afficher en grand et la montrer.
 export function Phrases(props: { donnees: Donnees }) {
@@ -43,6 +44,7 @@ export function Phrases(props: { donnees: Donnees }) {
           <p class="phrase-plein-local" dir="auto">{grande[langue].local}</p>
           <p class="phrase-plein-prono">{grande[langue].prononciation}</p>
           {grande.note?.[langue] && <p class="discret">{grande.note[langue]}</p>}
+          <BoutonsVoix phrase={grande} langue={langue} />
           <button type="button" class="bouton" onClick={() => definirGrande(null)}>
             Fermer
           </button>

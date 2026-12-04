@@ -3564,6 +3564,31 @@ button.chip {
   overflow-wrap: anywhere;
 }
 
+.voix {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+
+.voix .boutons-ligne {
+  justify-content: center;
+}
+
+.adresse-grande {
+  margin: 0;
+  font-size: calc(22px * var(--ta, 1));
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.alertes-jour ul {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  padding-left: 0;
+}
+
 .phrase-plein-prono {
   margin: 0;
   font-size: calc(22px * var(--ta, 1));

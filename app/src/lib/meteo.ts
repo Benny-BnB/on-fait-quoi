@@ -2,6 +2,8 @@
 // Seules les coordonnées du centre d'une ville sont envoyées (jamais une donnée personnelle ni une date du voyage).
 // Une prévision ne va pas au-delà de 16 jours : au-delà, l'app n'affiche rien plutôt que d'inventer.
 
+import type { PointAir, PointVague } from './airmer.ts';
+import { airDuCache, vaguesDuCache } from './airmer.ts';
 import type { Proposition } from './lieux.ts';
 import { normaliserTexte } from './texte.ts';
 
@@ -15,7 +17,7 @@ export type JourMeteo = { jour: string; code: number; tMax: number; tMin: number
 export type HeureMeteo = { heure: string; code: number; temp: number; ressenti: number | null; pluiePct: number | null; pluieMm: number | null; uv: number | null; vent: number | null };
 // Le niveau de la mer, heure par heure (marées, indicatif)
 export type PointMaree = { heure: string; niveau: number };
-export type MeteoVille = { chargeLe: number; jours: JourMeteo[]; heures?: HeureMeteo[]; decalageS?: number; marees?: PointMaree[] };
+export type MeteoVille = { chargeLe: number; jours: JourMeteo[]; heures?: HeureMeteo[]; decalageS?: number; marees?: PointMaree[]; air?: PointAir[]; vagues?: PointVague[] };
 export type CacheMeteo = Record<string, MeteoVille>;
 
 // Le centre des villes que l'app connaît (coordonnées publiques). Le premier mot reconnu dans le nom de l'étape décide ;
@@ -290,6 +292,10 @@ export function lireCache(texte: string | null): CacheMeteo {
       if (decalage !== null) ville.decalageS = decalage;
       const marees = mareesDuCache(o.marees);
       if (marees.length > 0) ville.marees = marees;
+      const air = airDuCache(o.air);
+      if (air.length > 0) ville.air = air;
+      const vagues = vaguesDuCache(o.vagues);
+      if (vagues.length > 0) ville.vagues = vagues;
       res[cle] = ville;
     }
     return res;

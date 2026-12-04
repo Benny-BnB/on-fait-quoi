@@ -79,6 +79,8 @@ export function useRaccourcis(jourCible?: string): ContexteAccueil {
         return logementDuJour(donnees, aujourdhui) ? { href: '#/rentrer', nom: 'Rentrer', picto: 'rentrer' } : null;
       case 'besoin':
         return { href: '#/besoin', nom: 'Besoin de…', picto: 'besoin' };
+      case 'position':
+        return { href: '#/ou-suis-je', nom: 'Où suis-je ?', picto: 'position' };
       case 'tenue':
         return { href: '#/tenue', nom: 'Tenue', picto: 'tenue' };
       case 'sac':

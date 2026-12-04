@@ -28,6 +28,9 @@ export function Besoin() {
           </section>
         );
       })}
+      <a class="lien-discret" href="#/ou-suis-je">
+        Où suis-je ? Ta position et l'adresse à montrer à un chauffeur ›
+      </a>
       {fiche !== '' && (
         <a class="lien-discret" href={lienFichePratique(fiche)}>
           Numéros et conseils en cas d'urgence ›

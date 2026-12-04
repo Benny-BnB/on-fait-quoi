@@ -14,6 +14,7 @@ import { CarteCompteur } from './CarteCompteur.tsx';
 import { EtMaintenant } from './EtMaintenant.tsx';
 import { Page } from './commun.tsx';
 import { AvisOfficiels } from './AvisOfficiels.tsx';
+import { AlertesAccueil } from './AirMer.tsx';
 import { PluieProche } from './PluieProche.tsx';
 import { Picto } from './Pictos.tsx';
 import { Raccourci, RaccourciDossier, pastilleDossier, useRaccourcis } from './Raccourcis.tsx';
@@ -176,6 +177,7 @@ export function Accueil() {
     <Page titre="On fait quoi ?" titreCache>
       <AvisOfficiels compact />
       {jours.includes(aujourdhui) && <PluieProche donnees={donnees} maintenant={maintenant} jour={aujourdhui} />}
+      {jours.includes(aujourdhui) && <AlertesAccueil donnees={donnees} jour={aujourdhui} />}
       <div class="ecran-accueil">{blocs}</div>
       {vide && <p class="note">Il n'y a rien à afficher pour l'instant. Touche « Personnaliser l'accueil » pour choisir ce que tu veux voir.</p>}
 

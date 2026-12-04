@@ -4,6 +4,7 @@
 
 import { useEffect, useState } from 'preact/hooks';
 import type { Donnees } from '../data/types.ts';
+import { VILLES_A_VAGUES, lireAir, lireVagues, urlAir, urlVagues } from '../lib/airmer.ts';
 import { VILLES_A_MAREE, ageMaxMeteoMs, lireCache, lireMarees, lireReponseMeteo, pointMeteoDeLEtape, urlMarees, urlMeteo } from '../lib/meteo.ts';
 import type { CacheMeteo } from '../lib/meteo.ts';
 import { legerAutorise, reseauActuel } from '../lib/reseau.ts';
@@ -60,11 +61,19 @@ async function chargerJson(url: string): Promise<unknown> {
 }
 
 async function charger(cle: string, lat: number, lng: number): Promise<void> {
-  const [prevision, maree] = await Promise.all([chargerJson(urlMeteo({ lat, lng })), VILLES_A_MAREE.includes(cle) ? chargerJson(urlMarees({ lat, lng })) : Promise.resolve(null)]);
+  const point = { lat, lng };
+  const [prevision, maree, air, vagues] = await Promise.all([
+    chargerJson(urlMeteo(point)),
+    VILLES_A_MAREE.includes(cle) ? chargerJson(urlMarees(point)) : Promise.resolve(null),
+    chargerJson(urlAir(point)),
+    VILLES_A_VAGUES.includes(cle) ? chargerJson(urlVagues(point)) : Promise.resolve(null),
+  ]);
   const tout = prevision ? lireReponseMeteo(prevision) : null;
   if (!tout) return; // pas de connexion : on garde la dernière météo connue
   const marees = maree ? lireMarees(maree) : [];
-  const gardees = cache[cle]?.marees;
+  const pointsAir = air ? lireAir(air) : [];
+  const pointsVagues = vagues ? lireVagues(vagues) : [];
+  const avant = cache[cle];
   cache = {
     ...cache,
     [cle]: {
@@ -72,7 +81,10 @@ async function charger(cle: string, lat: number, lng: number): Promise<void> {
       jours: tout.jours,
       ...(tout.heures.length > 0 ? { heures: tout.heures } : {}),
       ...(tout.decalageS !== null ? { decalageS: tout.decalageS } : {}),
-      ...(marees.length > 0 ? { marees } : gardees ? { marees: gardees } : {}),
+      // Une source qui ne répond pas ne fait pas perdre ce qui était déjà connu
+      ...(marees.length > 0 ? { marees } : avant?.marees ? { marees: avant.marees } : {}),
+      ...(pointsAir.length > 0 ? { air: pointsAir } : avant?.air ? { air: avant.air } : {}),
+      ...(pointsVagues.length > 0 ? { vagues: pointsVagues } : avant?.vagues ? { vagues: avant.vagues } : {}),
     },
   };
   enregistrer();

@@ -23,6 +23,7 @@ export type NomPicto =
   | 'budget'
   | 'rentrer'
   | 'besoin'
+  | 'position'
   | 'tenue'
   | 'sac'
   | 'reglages'
@@ -133,6 +134,13 @@ const GLYPHES: Record<NomPicto, ComponentChildren> = {
     </>
   ),
   rentrer: <path d="M4 11l8-7 8 7v9H4zM10 20v-5.5h4V20" />,
+  position: (
+    <>
+      <circle cx="12" cy="12" r="3.2" />
+      <circle cx="12" cy="12" r="7.4" />
+      <path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3" />
+    </>
+  ),
   tenue: <path d="M8.6 4L3.5 7l1.9 3.9 2.6-1.1V20h8V9.8l2.6 1.1L20.5 7l-5.1-3c-.5 1.4-1.9 2.3-3.4 2.3S9.1 5.4 8.6 4z" />,
   sac: (
     <>
@@ -265,6 +273,7 @@ export const TEINTES: Record<NomPicto, string> = {
   budget: '#3a9d5d',
   rentrer: '#d8683a',
   besoin: '#2a9d8f',
+  position: '#3b82f6',
   tenue: '#9b5de5',
   sac: '#c9862b',
   reglages: '#8e8e93',

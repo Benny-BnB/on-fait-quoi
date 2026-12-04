@@ -158,6 +158,7 @@ export function Outils() {
   return (
     <Page titre="Outils" retour={{ href: '#/reglages', libelle: 'Plus' }}>
       <div class="liste">
+        <Rang href="#/ou-suis-je" titre="Où suis-je ?" detail="Ta position et l'adresse à montrer à un chauffeur" picto="position" />
         <Rang href="#/tenue" titre="Tenue" detail="Quoi mettre, choisi dans ta valise selon la météo" picto="tenue" />
         <Rang href="#/que-prendre" titre="Que prendre ?" detail="Le contenu du sac selon le programme du jour" picto="sac" />
       </div>

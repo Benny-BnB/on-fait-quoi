@@ -15,6 +15,7 @@ import { meteoDuJour, pointMeteoDeLEtape } from '../lib/meteo.ts';
 import { logementDuJour } from '../lib/rentrer.ts';
 import { etapeDuJour, villeDuJour } from '../lib/villes.ts';
 import { useVille } from './ambiance.ts';
+import { AirMerJour, AlertesDuJour } from './AirMer.tsx';
 import { AjoutRapide } from './AjoutRapide.tsx';
 import { CarteJour } from './CarteJour.tsx';
 import { ChoixParticipants } from './ChoixParticipants.tsx';
@@ -81,6 +82,7 @@ export function Jour(props: { jour: string }) {
     <Page titre={`${jourSemaine(jour)} ${formatDateIso(jour)}`} retour={{ href: lienProgramme(jour), libelle: 'Programme' }}>
       {etapes.length > 0 && <p class="discret">{etapes.map((e) => e.nom).join(' → ')}</p>}
 
+      {villeMeteo && <AlertesDuJour ville={cacheMeteo[villeMeteo.cle]} jour={jour} />}
       {meteo && <MeteoJour meteo={meteo} majLe={villeMeteo ? cacheMeteo[villeMeteo.cle]?.chargeLe : undefined} />}
       <p class="rangee-liens">
         <a class="lien-discret" href={`#/tenue/${jour}`}>
@@ -92,6 +94,7 @@ export function Jour(props: { jour: string }) {
       </p>
       {villeMeteo && cacheMeteo[villeMeteo.cle] && <MeteoHeures ville={cacheMeteo[villeMeteo.cle]!} jour={jour} />}
       {villeMeteo && cacheMeteo[villeMeteo.cle] && <MareesJour ville={cacheMeteo[villeMeteo.cle]!} jour={jour} />}
+      {villeMeteo && cacheMeteo[villeMeteo.cle] && <AirMerJour ville={cacheMeteo[villeMeteo.cle]!} jour={jour} />}
 
       {alertesJour.length > 0 && (
         <details class="message attention" aria-label="À surveiller ce jour">
