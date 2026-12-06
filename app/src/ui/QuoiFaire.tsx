@@ -9,6 +9,7 @@ import { dureeEstimee, libelleDureeEstimee } from '../lib/dureeEstimee.ts';
 import { formatMontant } from '../lib/format.ts';
 import { ajouterJours } from '../lib/sejour.ts';
 import { libelleEuro } from '../lib/budget.ts';
+import { SOURCE_CARTE_LICENCES, SOURCE_REGLES_CANNABIS, TEXTE_REGLE_CANNABIS, TEXTE_VERIFIER_LICENCE, TITRE_REGLE_CANNABIS } from '../lib/cannabis.ts';
 import { alternatifDe, creerAlternative, deviseDuJour, participantsEffectifs, periodeEffective } from '../lib/creneaux.ts';
 import { groupeComplet, idsPresentsLe, personnesDe } from '../lib/profils.ts';
 import { activitesDuJour } from '../lib/rythme.ts';
@@ -511,6 +512,23 @@ export function QuoiFaire(props: { jour?: string; periode?: string; planbDe?: st
           <p class="attention-texte">
             {masquesVol} lieu{masquesVol > 1 ? 'x sont masqués' : ' est masqué'} : {masquesVol > 1 ? 'ils' : 'il'} t'empêcher{masquesVol > 1 ? 'aient' : 'ait'} d'attraper un de tes vols (trajet vers l'aéroport compris). Change l'heure ou le jour pour les revoir.
           </p>
+        )}
+        {demande.categories.includes('cannabis') && (
+          <div class="message attention" role="status">
+            <strong>{TITRE_REGLE_CANNABIS}.</strong>
+            <span>{TEXTE_REGLE_CANNABIS}</span>
+            <span>{TEXTE_VERIFIER_LICENCE}</span>
+            <span class="discret">
+              Sources :{' '}
+              <a href={SOURCE_REGLES_CANNABIS.lien} target="_blank" rel="noopener noreferrer">
+                {SOURCE_REGLES_CANNABIS.libelle}
+              </a>{' '}
+              ·{' '}
+              <a href={SOURCE_CARTE_LICENCES.lien} target="_blank" rel="noopener noreferrer">
+                {SOURCE_CARTE_LICENCES.libelle}
+              </a>
+            </span>
+          </div>
         )}
         <details class="a-savoir">
           <summary>À savoir sur ces résultats</summary>

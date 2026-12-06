@@ -5,7 +5,7 @@ import { donneesVides, personneVide } from '../data/defauts.ts';
 import type { Creneau, Donnees, Lieu, Personne } from '../data/types.ts';
 import { alertesContraintes, toutesLesAlertes } from './alertes.ts';
 import { accesLieu, aEviterLieu, contraintesLieu } from './contraintes.ts';
-import { demandeVide, filtrerLieux, validerFichierLieux } from './lieux.ts';
+import { demandeVide, estSurDemande, filtrerLieux, validerFichierLieux } from './lieux.ts';
 
 const base: Lieu[] = ['bangkok', 'pattaya'].flatMap((zone) => {
   const r = validerFichierLieux(JSON.parse(readFileSync(new URL(`../data/lieux/${zone}.json`, import.meta.url), 'utf8')));
@@ -121,13 +121,14 @@ test('transports acceptés : signalé seulement si la source donne un accès et 
 test('propositions : contraintes signalées avec la raison, masquées seulement sur demande', () => {
   const demande = { ...demandeVide(), personnes: [alex, charlie] };
   const toutes = filtrerLieux(base, demande, [], []);
-  assert.equal(toutes.length, base.length, 'signalées, pas masquées');
+  const visibles = base.filter((l) => !estSurDemande(l)).length; // les boutiques de cannabis ne se montrent que sur demande
+  assert.equal(toutes.length, visibles, 'signalées, pas masquées');
   assert.ok(toutes.find((p) => p.lieu.id === 'bkk-chatuchak')!.signalements.some((s) => s.fort));
   const masque = filtrerLieux(base, { ...demande, masquerContraintes: true }, [], []).map((p) => p.lieu.id);
   assert.ok(!masque.includes('bkk-chatuchak') && !masque.includes('bkk-yaowarat'));
   assert.ok(masque.includes('bkk-view-arun'), 'seuls les lieux qui contredisent clairement sont masqués');
   const sansContrainte = filtrerLieux(base, { ...demandeVide(), masquerContraintes: true }, [], []);
-  assert.equal(sansContrainte.length, base.length, 'sans personne ni réglage, rien n\'est masqué');
+  assert.equal(sansContrainte.length, visibles, 'sans personne ni réglage, rien n\'est masqué');
   const transport = filtrerLieux(base, { ...demandeVide(), transports: ['taxi'], masquerContraintes: true }, [], []).map((p) => p.lieu.id);
   assert.ok(!transport.includes('bkk-yaowarat') && !transport.includes('bkk-chatuchak') && !transport.includes('bkk-grand-palace'));
 });

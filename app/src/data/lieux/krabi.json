@@ -2314,6 +2314,1270 @@
       "notes": "Information d'une lecture partielle de la page du guide : à vérifier avant d'y aller. Le guide donne « 900-1,500 baht » (déjeuner, transfert et assurance en général compris). Prix, durée, mer et sécurité : à vérifier auprès de l'agence.",
       "id": "krb-excursion-iles-phi-phi",
       "nom": "Excursion aux îles Phi Phi depuis Ao Nang"
+    },
+    {
+      "zone": "Krabi",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Ao Nang",
+      "adresse": "1st Floor, No. 182 Moo 3, Ao Nang Sub district, Mueang Krabi District, Krabi, 81180",
+      "gps": {
+        "lat": 8.0403814,
+        "lng": 98.8177225,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Let's+Relax+Spa+-+Centara+Anda+Dhevi+Krabi/@8.0403814,98.8174248,21z/data=!4m7!3m6!1s0x3051bf04a1f3b36f:0xf65660790d904df4!8m2!3d8.0403814!4d98.8177225!15sChVMZXQncyBSZWxheCBTcGEgS3JhYmkiA4gBAZIBB2RheV9zcGGqAXEKDS9nLzExZHhkbHB0M3QKDS9nLzExaDE1eHdreGgQASoTIg9sZXQncyByZWxheCBzcGEoNTIfEAEiG9dNLCuYIlo7Xp-N-VPYY5ZwkfNSN6BG5mJAijIZEAIiFWxldCdzIHJlbGF4IHNwYSBrcmFiaeABAA!16s%2Fg%2F11lf3gx2mx",
+          "libelle": "Google Maps (lien donné par la page officielle du salon)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "bien-etre"
+      ],
+      "etiquettes": [
+        "massage thaï",
+        "massage",
+        "spa",
+        "massage des pieds"
+      ],
+      "incontournable": null,
+      "description": "Salon de massage et de spa d'une chaîne thaïlandaise : massage thaï, massage des pieds, massage à l'huile chaude, compresses aux herbes.",
+      "duree": null,
+      "prix": {
+        "min": 350,
+        "max": 5100,
+        "devise": "THB",
+        "note": "Selon le soin et la durée, tarifs de la page du salon : par exemple massage thaï 2 h 1 300 THB, massage des pieds 1 h 875 THB. Prix par personne.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/krabi-centara-anda-dhevi",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa Centara Anda Dhevi (Ao Nang))",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires de la page officielle du salon : tous les jours de 10 h à 23 h. Un salon de centre commercial ou d'hôtel peut fermer certains jours fériés : à confirmer.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/krabi-centara-anda-dhevi",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa Centara Anda Dhevi (Ao Nang))",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "reservation": {
+        "necessaire": null,
+        "lien": "https://letsrelaxspa.com/branches/krabi-centara-anda-dhevi",
+        "note": "La page du salon a une rubrique « Booking ». Pas d'information sur l'obligation de réserver.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/krabi-centara-anda-dhevi",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa Centara Anda Dhevi (Ao Nang))",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "tenue": null,
+      "interieur": "interieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://letsrelaxspa.com/branches/krabi-centara-anda-dhevi",
+      "verifieLe": "2026-12-06",
+      "notes": "Téléphone du salon (page officielle) : +66 8 8685 6196. Position : lien Google Maps de la page officielle.",
+      "id": "krb-massage-lets-relax-centara-anda-dhevi",
+      "nom": "Let's Relax Spa Centara Anda Dhevi (Ao Nang)"
+    },
+    {
+      "zone": "Krabi",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Ao Nang",
+      "adresse": "1st Floor, No. 981 Moo 2, Ao Nang Subdistrict, Mueang Krabi District, Krabi, 81180",
+      "gps": {
+        "lat": 8.0295586,
+        "lng": 98.8257934,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Let's+Relax+Spa+-+Centara+Ao+Nang+Beach+Krabi/@8.03497,98.8165974,16z/data=!4m7!3m6!1s0x3051c169523c8c3b:0xbaa6ba4f6ed1f2cc!8m2!3d8.0295586!4d98.8257934!15sCiVMZXQncyBSZWxheCBTcGEgQ2VudGFyYSBBbyBOYW5nIGtyYWJpIgOIAQFaJyIlbGV0J3MgcmVsYXggc3BhIGNlbnRhcmEgYW8gbmFuZyBrcmFiaZIBB2RheV9zcGHgAQA!16s%2Fg%2F11w9h9xs_k",
+          "libelle": "Google Maps (lien donné par la page officielle du salon)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "bien-etre"
+      ],
+      "etiquettes": [
+        "massage thaï",
+        "massage",
+        "spa",
+        "massage des pieds"
+      ],
+      "incontournable": null,
+      "description": "Salon de massage et de spa d'une chaîne thaïlandaise : massage thaï, massage des pieds, massage à l'huile chaude, compresses aux herbes.",
+      "duree": null,
+      "prix": {
+        "min": 350,
+        "max": 5100,
+        "devise": "THB",
+        "note": "Selon le soin et la durée, tarifs de la page du salon : par exemple massage thaï 2 h 1 300 THB, massage des pieds 1 h 875 THB. Prix par personne.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/krabi-centara-ao-nang",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa Centara Ao Nang Beach)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires de la page officielle du salon : tous les jours de 10 h à 23 h. Un salon de centre commercial ou d'hôtel peut fermer certains jours fériés : à confirmer.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/krabi-centara-ao-nang",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa Centara Ao Nang Beach)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "reservation": {
+        "necessaire": null,
+        "lien": "https://letsrelaxspa.com/branches/krabi-centara-ao-nang",
+        "note": "La page du salon a une rubrique « Booking ». Pas d'information sur l'obligation de réserver.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/krabi-centara-ao-nang",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa Centara Ao Nang Beach)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "tenue": null,
+      "interieur": "interieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://letsrelaxspa.com/branches/krabi-centara-ao-nang",
+      "verifieLe": "2026-12-06",
+      "notes": "Téléphone du salon (page officielle) : +66 8 8685 4975. Position : lien Google Maps de la page officielle.",
+      "id": "krb-massage-lets-relax-centara-ao-nang",
+      "nom": "Let's Relax Spa Centara Ao Nang Beach"
+    },
+    {
+      "zone": "Krabi",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Ao Nang (près du marché de nuit)",
+      "adresse": "79, Landmark, 45, Ao Nang, Mueang Krabi District, Krabi 81000, Thaïlande",
+      "gps": {
+        "lat": 8.0428407,
+        "lng": 98.8106314,
+        "source": {
+          "lien": "https://www.google.com/maps/place/The+WeedLand+-+Premium+Cannabis+%26+Weed+Dispensary/@8.0428407,98.8106314,17z/data=!3m1!4b1!4m6!3m5!1s0x3051bfa66bd638cd:0x88331b2aaa4508ce!8m2!3d8.0428407!4d98.8106314!16s%2Fg%2F11s8w953mc",
+          "libelle": "Google Maps (fiche du lieu, lien donné par le guide)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "cannabis"
+      ],
+      "etiquettes": [
+        "boutique de cannabis",
+        "cannabis médical",
+        "adultes seulement"
+      ],
+      "incontournable": null,
+      "description": "Boutique de cannabis près du marché de nuit d'Ao Nang, ouverte fin 2022 d'après le guide, aux murs vert foncé.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "11:00",
+              "ferme": "23:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "11:00",
+              "ferme": "23:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "11:00",
+              "ferme": "23:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "11:00",
+              "ferme": "23:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "11:00",
+              "ferme": "23:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "11:00",
+              "ferme": "23:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "11:00",
+              "ferme": "23:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires annoncés par un guide de The Thaiger du 22 mai 2025 (Krabi) : ils peuvent avoir changé depuis. À confirmer avant d'y aller.",
+        "source": {
+          "lien": "https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-krabi",
+          "libelle": "The Thaiger, « Best weed shops in Krabi [2025] » (22 mai 2025)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Adultes seulement (20 ans et plus). Usage médical uniquement : achat sur ordonnance d'un professionnel de santé thaïlandais agréé, auprès d'un distributeur titulaire d'une licence ; fumer dans un lieu public est interdit (amende de 25 000 bahts et 3 mois de prison).",
+        "source": {
+          "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+          "libelle": "SPF Affaires étrangères de Belgique, « Législation locale en Thaïlande » (mis à jour le 18/11/2026)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-06",
+      "notes": "Source : guide de The Thaiger du 22 mai 2025 (Krabi) (https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-krabi). Un guide ne prouve ni que la boutique existe encore, ni qu'elle a sa licence. Avant d'y aller, cherche-la sur MC-GIS (carte officielle des boutiques autorisées, lancée en avril 2026).",
+      "id": "krb-cannabis-the-weedland",
+      "nom": "The WeedLand (Ao Nang)"
+    },
+    {
+      "zone": "Krabi",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Ao Nang (près de l'embarcadère de Hat Noppharat Thara)",
+      "adresse": "1221 1, Ao Nang, Mueang Krabi District, Krabi 81000, Thaïlande",
+      "gps": {
+        "lat": 8.0408798,
+        "lng": 98.836426,
+        "source": {
+          "lien": "https://www.google.com/maps/place/WHITE+LILY+cannabis+dispensary+%26+weed+shop+aonang+delivery/@8.0408798,98.836426,17z/data=!3m1!4b1!4m6!3m5!1s0x3051bf1db9310e09:0x13ac2388bf38f4cd!8m2!3d8.0408798!4d98.836426!16s%2Fg%2F11tjy81xsc",
+          "libelle": "Google Maps (fiche du lieu, lien donné par le guide)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "cannabis"
+      ],
+      "etiquettes": [
+        "boutique de cannabis",
+        "cannabis médical",
+        "adultes seulement"
+      ],
+      "incontournable": null,
+      "description": "Boutique de cannabis près de l'embarcadère de Hat Noppharat Thara, avec plus de 40 variétés et un service de livraison, selon le guide.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "07:00",
+              "ferme": "23:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "07:00",
+              "ferme": "23:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "07:00",
+              "ferme": "23:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "07:00",
+              "ferme": "23:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "07:00",
+              "ferme": "23:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "07:00",
+              "ferme": "23:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "07:00",
+              "ferme": "23:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires annoncés par un guide de The Thaiger du 22 mai 2025 (Krabi) : ils peuvent avoir changé depuis. À confirmer avant d'y aller.",
+        "source": {
+          "lien": "https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-krabi",
+          "libelle": "The Thaiger, « Best weed shops in Krabi [2025] » (22 mai 2025)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Adultes seulement (20 ans et plus). Usage médical uniquement : achat sur ordonnance d'un professionnel de santé thaïlandais agréé, auprès d'un distributeur titulaire d'une licence ; fumer dans un lieu public est interdit (amende de 25 000 bahts et 3 mois de prison).",
+        "source": {
+          "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+          "libelle": "SPF Affaires étrangères de Belgique, « Législation locale en Thaïlande » (mis à jour le 18/11/2026)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-06",
+      "notes": "Source : guide de The Thaiger du 22 mai 2025 (Krabi) (https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-krabi). Un guide ne prouve ni que la boutique existe encore, ni qu'elle a sa licence. Avant d'y aller, cherche-la sur MC-GIS (carte officielle des boutiques autorisées, lancée en avril 2026).",
+      "id": "krb-cannabis-white-lily",
+      "nom": "White Lily (Ao Nang)"
+    },
+    {
+      "zone": "Krabi",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Ao Nang",
+      "adresse": "1021, T, 2, Ao Nang, Muang District, Krabi 81000, Thaïlande",
+      "gps": {
+        "lat": 8.0418287,
+        "lng": 98.8392217,
+        "source": {
+          "lien": "https://www.google.com/maps/place/WEED+SHOP+BOYS/@8.0418287,98.8392217,17z/data=!3m1!4b1!4m6!3m5!1s0x305195d453db6277:0x8772ae7671007ce0!8m2!3d8.0418287!4d98.8392217!16s%2Fg%2F11ln79tjln",
+          "libelle": "Google Maps (fiche du lieu, lien donné par le guide)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "cannabis"
+      ],
+      "etiquettes": [
+        "boutique de cannabis",
+        "cannabis médical",
+        "adultes seulement"
+      ],
+      "incontournable": null,
+      "description": "Boutique de cannabis qui est aussi barbier et salon de tatouage, avec livraison gratuite, selon le guide.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "11:00",
+              "ferme": "23:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "11:00",
+              "ferme": "23:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "11:00",
+              "ferme": "23:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "11:00",
+              "ferme": "23:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "11:00",
+              "ferme": "23:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "11:00",
+              "ferme": "23:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "11:00",
+              "ferme": "23:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires annoncés par un guide de The Thaiger du 22 mai 2025 (Krabi) : ils peuvent avoir changé depuis. À confirmer avant d'y aller.",
+        "source": {
+          "lien": "https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-krabi",
+          "libelle": "The Thaiger, « Best weed shops in Krabi [2025] » (22 mai 2025)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Adultes seulement (20 ans et plus). Usage médical uniquement : achat sur ordonnance d'un professionnel de santé thaïlandais agréé, auprès d'un distributeur titulaire d'une licence ; fumer dans un lieu public est interdit (amende de 25 000 bahts et 3 mois de prison).",
+        "source": {
+          "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+          "libelle": "SPF Affaires étrangères de Belgique, « Législation locale en Thaïlande » (mis à jour le 18/11/2026)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-06",
+      "notes": "Source : guide de The Thaiger du 22 mai 2025 (Krabi) (https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-krabi). Un guide ne prouve ni que la boutique existe encore, ni qu'elle a sa licence. Avant d'y aller, cherche-la sur MC-GIS (carte officielle des boutiques autorisées, lancée en avril 2026).",
+      "id": "krb-cannabis-weed-shop-boys",
+      "nom": "Weed Shop Boys (Ao Nang)"
+    },
+    {
+      "zone": "Krabi",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Ao Nang (à quelques minutes du centre)",
+      "adresse": "831, Ao Nang, Krabi 81000, Thaïlande",
+      "gps": {
+        "lat": 8.0691361,
+        "lng": 98.8591659,
+        "source": {
+          "lien": "https://www.google.com/maps/place/CANNAZON+cannabis+farm+%26+weed+dispensary/@8.0691361,98.8591659,17z/data=!3m1!4b1!4m6!3m5!1s0x305195970ff294f3:0xc76b50ee0c9ce51!8m2!3d8.0691361!4d98.8591659!16s%2Fg%2F11vxqn1d_t",
+          "libelle": "Google Maps (fiche du lieu, lien donné par le guide)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "cannabis"
+      ],
+      "etiquettes": [
+        "boutique de cannabis",
+        "cannabis médical",
+        "adultes seulement"
+      ],
+      "incontournable": null,
+      "description": "Ferme de cannabis et boutique à quelques minutes d'Ao Nang, avec visite de la serre, selon le guide.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "09:30",
+              "ferme": "18:30"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "09:30",
+              "ferme": "18:30"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "09:30",
+              "ferme": "18:30"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "09:30",
+              "ferme": "18:30"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "09:30",
+              "ferme": "18:30"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "09:30",
+              "ferme": "18:30"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "09:30",
+              "ferme": "18:30"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires annoncés par un guide de The Thaiger du 22 mai 2025 (Krabi) : ils peuvent avoir changé depuis. À confirmer avant d'y aller.",
+        "source": {
+          "lien": "https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-krabi",
+          "libelle": "The Thaiger, « Best weed shops in Krabi [2025] » (22 mai 2025)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Adultes seulement (20 ans et plus). Usage médical uniquement : achat sur ordonnance d'un professionnel de santé thaïlandais agréé, auprès d'un distributeur titulaire d'une licence ; fumer dans un lieu public est interdit (amende de 25 000 bahts et 3 mois de prison).",
+        "source": {
+          "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+          "libelle": "SPF Affaires étrangères de Belgique, « Législation locale en Thaïlande » (mis à jour le 18/11/2026)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-06",
+      "notes": "Source : guide de The Thaiger du 22 mai 2025 (Krabi) (https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-krabi). Un guide ne prouve ni que la boutique existe encore, ni qu'elle a sa licence. Avant d'y aller, cherche-la sur MC-GIS (carte officielle des boutiques autorisées, lancée en avril 2026).",
+      "id": "krb-cannabis-cannazon",
+      "nom": "Cannazon (ferme et boutique, Ao Nang)"
+    },
+    {
+      "zone": "Krabi",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Krabi Town (Pak Nam, près du marché de nuit)",
+      "adresse": "13, Pak Nam, Tambon Pak Nam, Mueang Krabi District, Krabi 81000, Thaïlande",
+      "gps": {
+        "lat": 8.0646372,
+        "lng": 98.9168682,
+        "source": {
+          "lien": "https://www.google.com/maps/place/OG-98+Cannabis+Shop+(Weed)/@8.0646372,98.9168682,17z/data=!3m1!4b1!4m6!3m5!1s0x305195e7a98108ff:0x7e94b631a4fc34c6!8m2!3d8.0646372!4d98.9168682!16s%2Fg%2F11wqnyr4wv",
+          "libelle": "Google Maps (fiche du lieu, lien donné par le guide)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "cannabis"
+      ],
+      "etiquettes": [
+        "boutique de cannabis",
+        "cannabis médical",
+        "adultes seulement"
+      ],
+      "incontournable": null,
+      "description": "Boutique de cannabis près du marché de nuit de Krabi Town, avec petit billard et décor coloré, selon le guide.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "01:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "01:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "01:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "01:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "01:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "01:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "08:00",
+              "ferme": "01:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires annoncés par un guide de The Thaiger du 22 mai 2025 (Krabi) : ils peuvent avoir changé depuis. À confirmer avant d'y aller.",
+        "source": {
+          "lien": "https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-krabi",
+          "libelle": "The Thaiger, « Best weed shops in Krabi [2025] » (22 mai 2025)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Adultes seulement (20 ans et plus). Usage médical uniquement : achat sur ordonnance d'un professionnel de santé thaïlandais agréé, auprès d'un distributeur titulaire d'une licence ; fumer dans un lieu public est interdit (amende de 25 000 bahts et 3 mois de prison).",
+        "source": {
+          "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+          "libelle": "SPF Affaires étrangères de Belgique, « Législation locale en Thaïlande » (mis à jour le 18/11/2026)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-06",
+      "notes": "Source : guide de The Thaiger du 22 mai 2025 (Krabi) (https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-krabi). Un guide ne prouve ni que la boutique existe encore, ni qu'elle a sa licence. Avant d'y aller, cherche-la sur MC-GIS (carte officielle des boutiques autorisées, lancée en avril 2026).",
+      "id": "krb-cannabis-og-98",
+      "nom": "OG-98 Cannabis Shop (Krabi Town)"
+    },
+    {
+      "zone": "Krabi",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Mueang Krabi",
+      "adresse": "136/38, Mueang Krabi District, Krabi 81000, Thaïlande",
+      "gps": {
+        "lat": 8.1043834,
+        "lng": 98.911466,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Lady+Weed+Shop/@8.1043834,98.911466,17z/data=!3m1!4b1!4m6!3m5!1s0x305193fe823e7d53:0xcd95770f71e0b437!8m2!3d8.1043834!4d98.911466!16s%2Fg%2F11lzs0vdh0",
+          "libelle": "Google Maps (fiche du lieu, lien donné par le guide)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "cannabis"
+      ],
+      "etiquettes": [
+        "boutique de cannabis",
+        "cannabis médical",
+        "adultes seulement"
+      ],
+      "incontournable": null,
+      "description": "Boutique de cannabis tenue par une mère et sa fille, selon le guide.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "jeudi": [
+            {
+              "ouvre": "08:30",
+              "ferme": "24:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "08:30",
+              "ferme": "23:30"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "23:30"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "09:00",
+              "ferme": "23:00"
+            }
+          ],
+          "lundi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "23:30"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "00:30"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "23:30"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires annoncés par un guide de The Thaiger du 22 mai 2025 (Krabi) : ils peuvent avoir changé depuis. À confirmer avant d'y aller.",
+        "source": {
+          "lien": "https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-krabi",
+          "libelle": "The Thaiger, « Best weed shops in Krabi [2025] » (22 mai 2025)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Adultes seulement (20 ans et plus). Usage médical uniquement : achat sur ordonnance d'un professionnel de santé thaïlandais agréé, auprès d'un distributeur titulaire d'une licence ; fumer dans un lieu public est interdit (amende de 25 000 bahts et 3 mois de prison).",
+        "source": {
+          "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+          "libelle": "SPF Affaires étrangères de Belgique, « Législation locale en Thaïlande » (mis à jour le 18/11/2026)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-06",
+      "notes": "Source : guide de The Thaiger du 22 mai 2025 (Krabi) (https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-krabi). Un guide ne prouve ni que la boutique existe encore, ni qu'elle a sa licence. Avant d'y aller, cherche-la sur MC-GIS (carte officielle des boutiques autorisées, lancée en avril 2026).",
+      "id": "krb-cannabis-lady-weed-shop",
+      "nom": "Lady Weed Shop (Krabi)"
+    },
+    {
+      "zone": "Krabi",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Khlong Muang (Nong Thale)",
+      "adresse": "427/3 Nhongtalay, Nong Thale, Mueang Krabi District, Krabi 81180, Thaïlande",
+      "gps": {
+        "lat": 8.0524812,
+        "lng": 98.764298,
+        "source": {
+          "lien": "https://www.google.com/maps/place/HIGH-BRO+Cannabis+Dispensary+%26+Weed+shop/@8.0524812,98.7617231,17z/data=!4m6!3m5!1s0x3051bf0001bf79c7:0xb5506b2f6db4782b!8m2!3d8.0524812!4d98.764298!16s%2Fg%2F11sj0mwnck",
+          "libelle": "Google Maps (fiche du lieu, lien donné par le guide)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "cannabis"
+      ],
+      "etiquettes": [
+        "boutique de cannabis",
+        "cannabis médical",
+        "adultes seulement"
+      ],
+      "incontournable": null,
+      "description": "Boutique de cannabis décontractée à Khlong Muang, selon le guide.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "jeudi": [
+            {
+              "ouvre": "12:00",
+              "ferme": "24:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "12:00",
+              "ferme": "24:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "12:00",
+              "ferme": "01:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "13:00",
+              "ferme": "22:30"
+            }
+          ],
+          "lundi": [
+            {
+              "ouvre": "12:00",
+              "ferme": "24:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "12:00",
+              "ferme": "22:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "15:00",
+              "ferme": "24:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires annoncés par un guide de The Thaiger du 22 mai 2025 (Krabi) : ils peuvent avoir changé depuis. À confirmer avant d'y aller.",
+        "source": {
+          "lien": "https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-krabi",
+          "libelle": "The Thaiger, « Best weed shops in Krabi [2025] » (22 mai 2025)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Adultes seulement (20 ans et plus). Usage médical uniquement : achat sur ordonnance d'un professionnel de santé thaïlandais agréé, auprès d'un distributeur titulaire d'une licence ; fumer dans un lieu public est interdit (amende de 25 000 bahts et 3 mois de prison).",
+        "source": {
+          "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+          "libelle": "SPF Affaires étrangères de Belgique, « Législation locale en Thaïlande » (mis à jour le 18/11/2026)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-06",
+      "notes": "Source : guide de The Thaiger du 22 mai 2025 (Krabi) (https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-krabi). Un guide ne prouve ni que la boutique existe encore, ni qu'elle a sa licence. Avant d'y aller, cherche-la sur MC-GIS (carte officielle des boutiques autorisées, lancée en avril 2026).",
+      "id": "krb-cannabis-high-bro",
+      "nom": "High-Bro Cannabis (Khlong Muang)"
+    },
+    {
+      "zone": "Krabi",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Ao Nang (Landmark, Bamboo Hut Village)",
+      "adresse": "79/45 3, Ao Nang Landmark, Bamboo Hut Village Landmark, Ao Nang, Krabi 81180, Thaïlande",
+      "gps": {
+        "lat": 8.0419596,
+        "lng": 98.812772,
+        "source": {
+          "lien": "https://www.google.com/maps/place/The+Hub+%E2%80%93+Cannabis+%26+Vegetarian+Caf%C3%A9+Ao+Nang/@8.0419596,98.812772,17z/data=!3m1!4b1!4m6!3m5!1s0x3051bfdc1c22e091:0xb24d282a55ef321b!8m2!3d8.0419596!4d98.812772!16s%2Fg%2F11vlvzp0l_",
+          "libelle": "Google Maps (fiche du lieu, lien donné par le guide)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "cannabis"
+      ],
+      "etiquettes": [
+        "boutique de cannabis",
+        "cannabis médical",
+        "adultes seulement"
+      ],
+      "incontournable": null,
+      "description": "Café végétarien et boutique de cannabis à Ao Nang, avec jeux de société et peinture, selon le guide.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "01:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "01:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "01:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "01:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "01:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "01:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "10:00",
+              "ferme": "01:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires annoncés par un guide de The Thaiger du 22 mai 2025 (Krabi) : ils peuvent avoir changé depuis. À confirmer avant d'y aller.",
+        "source": {
+          "lien": "https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-krabi",
+          "libelle": "The Thaiger, « Best weed shops in Krabi [2025] » (22 mai 2025)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Adultes seulement (20 ans et plus). Usage médical uniquement : achat sur ordonnance d'un professionnel de santé thaïlandais agréé, auprès d'un distributeur titulaire d'une licence ; fumer dans un lieu public est interdit (amende de 25 000 bahts et 3 mois de prison).",
+        "source": {
+          "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+          "libelle": "SPF Affaires étrangères de Belgique, « Législation locale en Thaïlande » (mis à jour le 18/11/2026)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-06",
+      "notes": "Source : guide de The Thaiger du 22 mai 2025 (Krabi) (https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-krabi). Un guide ne prouve ni que la boutique existe encore, ni qu'elle a sa licence. Avant d'y aller, cherche-la sur MC-GIS (carte officielle des boutiques autorisées, lancée en avril 2026).",
+      "id": "krb-cannabis-the-hub",
+      "nom": "The Hub – Cannabis & Vegetarian Café (Ao Nang)"
+    },
+    {
+      "zone": "Krabi",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Ao Nang (à environ 3 km de la plage)",
+      "adresse": "528, Ao Nang, Krabi 81000, Thaïlande",
+      "gps": {
+        "lat": 8.0503558,
+        "lng": 98.8381864,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Cannakin+Aonang/@8.0503558,98.8381864,17z/data=!3m1!4b1!4m6!3m5!1s0x305195209f109af3:0xf1e9a3cd6bb63d22!8m2!3d8.0503558!4d98.8381864!16s%2Fg%2F11tczv721c",
+          "libelle": "Google Maps (fiche du lieu, lien donné par le guide)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "cannabis"
+      ],
+      "etiquettes": [
+        "boutique de cannabis",
+        "cannabis médical",
+        "adultes seulement"
+      ],
+      "incontournable": null,
+      "description": "Restaurant thaï et boutique de cannabis dans un jardin, à environ 3 km de la plage d'Ao Nang, selon le guide.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "samedi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "21:30"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "09:00",
+              "ferme": "21:30"
+            }
+          ],
+          "lundi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "21:30"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "21:30"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "21:30"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "22:30"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "22:30"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires annoncés par un guide de The Thaiger du 22 mai 2025 (Krabi) : ils peuvent avoir changé depuis. À confirmer avant d'y aller.",
+        "source": {
+          "lien": "https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-krabi",
+          "libelle": "The Thaiger, « Best weed shops in Krabi [2025] » (22 mai 2025)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Adultes seulement (20 ans et plus). Usage médical uniquement : achat sur ordonnance d'un professionnel de santé thaïlandais agréé, auprès d'un distributeur titulaire d'une licence ; fumer dans un lieu public est interdit (amende de 25 000 bahts et 3 mois de prison).",
+        "source": {
+          "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+          "libelle": "SPF Affaires étrangères de Belgique, « Législation locale en Thaïlande » (mis à jour le 18/11/2026)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-06",
+      "notes": "Source : guide de The Thaiger du 22 mai 2025 (Krabi) (https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-krabi). Un guide ne prouve ni que la boutique existe encore, ni qu'elle a sa licence. Avant d'y aller, cherche-la sur MC-GIS (carte officielle des boutiques autorisées, lancée en avril 2026).",
+      "id": "krb-cannabis-cannakin-aonang",
+      "nom": "Cannakin Aonang"
+    },
+    {
+      "zone": "Krabi",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Krabi Town (Pak Nam, Khongkha Road)",
+      "adresse": "6 Pak Nam, Tambon Pak Nam, Mueang Krabi District, Krabi 81000, Thaïlande",
+      "gps": {
+        "lat": 8.0631113,
+        "lng": 98.9181847,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Cannabis%E2%80%99s+Super+Shop+Krabi+Town/@8.0631113,98.9181847,17z/data=!3m1!4b1!4m6!3m5!1s0x305195b897331c63:0x6f385ca65fbd0b41!8m2!3d8.0631113!4d98.9181847!16s%2Fg%2F11tt8d9nw8",
+          "libelle": "Google Maps (fiche du lieu, lien donné par le guide)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "cannabis"
+      ],
+      "etiquettes": [
+        "boutique de cannabis",
+        "cannabis médical",
+        "adultes seulement"
+      ],
+      "incontournable": null,
+      "description": "Boutique de cannabis de Krabi Town avec cannabis de sa propre ferme, un bar et un grand billard, selon le guide.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires annoncés par un guide de The Thaiger du 22 mai 2025 (Krabi) : ils peuvent avoir changé depuis. À confirmer avant d'y aller.",
+        "source": {
+          "lien": "https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-krabi",
+          "libelle": "The Thaiger, « Best weed shops in Krabi [2025] » (22 mai 2025)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Adultes seulement (20 ans et plus). Usage médical uniquement : achat sur ordonnance d'un professionnel de santé thaïlandais agréé, auprès d'un distributeur titulaire d'une licence ; fumer dans un lieu public est interdit (amende de 25 000 bahts et 3 mois de prison).",
+        "source": {
+          "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+          "libelle": "SPF Affaires étrangères de Belgique, « Législation locale en Thaïlande » (mis à jour le 18/11/2026)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-06",
+      "notes": "Source : guide de The Thaiger du 22 mai 2025 (Krabi) (https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-krabi). Un guide ne prouve ni que la boutique existe encore, ni qu'elle a sa licence. Avant d'y aller, cherche-la sur MC-GIS (carte officielle des boutiques autorisées, lancée en avril 2026).",
+      "id": "krb-cannabis-super-shop-krabi-town",
+      "nom": "Cannabis's Super Shop (Krabi Town)"
     }
   ]
 }

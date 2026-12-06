@@ -309,6 +309,7 @@ export const CATEGORIES = [
   'bien-etre',
   'spots',
   'famille',
+  'cannabis',
 ] as const;
 export type Categorie = (typeof CATEGORIES)[number];
 
@@ -325,6 +326,7 @@ export const LIBELLES_CATEGORIE: Record<Categorie, string> = {
   'bien-etre': 'Bien-être',
   spots: 'Spots et photo',
   famille: 'En famille et événements',
+  cannabis: 'Cannabis médical (sur demande)',
 };
 
 // Mise en garde sourcée sur un lieu, utilisée pour « À éviter ce jour » (foule, chaleur, activité extrême)

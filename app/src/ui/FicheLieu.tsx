@@ -9,7 +9,8 @@ import { libelleEuro } from '../lib/budget.ts';
 import { deviseDuJour } from '../lib/creneaux.ts';
 import { personnesDe } from '../lib/profils.ts';
 import { dureeEstimee, libelleDureeEstimee } from '../lib/dureeEstimee.ts';
-import { creneauDepuisLieu, faitsAVerifier, fraicheurLieu, lieuxDeLaZone, ouvertA, ouvertLe } from '../lib/lieux.ts';
+import { SOURCE_CARTE_LICENCES, SOURCE_REGLES_CANNABIS, TEXTE_REGLE_CANNABIS, TEXTE_VERIFIER_LICENCE, TITRE_REGLE_CANNABIS } from '../lib/cannabis.ts';
+import { creneauDepuisLieu, estSurDemande, faitsAVerifier, fraicheurLieu, lieuxDeLaZone, ouvertA, ouvertLe } from '../lib/lieux.ts';
 import { liensCartes, lienSur } from '../lib/sejour.ts';
 import { aujourdhuiIso, dateValide, formatDateIso, heureValide } from '../lib/temps.ts';
 import { BadgeOuverture, Fait, libelleDuree, libellePrix, PrixGroupe, TableauHoraires } from './AffichageLieu.tsx';
@@ -178,6 +179,23 @@ export function FicheLieu(props: { id: string }) {
           {l.interieur !== '' && <span class="etiquette">{l.interieur === 'interieur' ? 'À l’intérieur' : l.interieur === 'exterieur' ? 'En extérieur' : 'Intérieur et extérieur'}</span>}
         </span>
         {l.description !== '' && <p>{l.description}</p>}
+        {estSurDemande(l) && (
+          <div class="message attention" role="status">
+            <strong>{TITRE_REGLE_CANNABIS}.</strong>
+            <span>{TEXTE_REGLE_CANNABIS}</span>
+            <span>{TEXTE_VERIFIER_LICENCE}</span>
+            <span class="discret">
+              Sources :{' '}
+              <a href={SOURCE_REGLES_CANNABIS.lien} target="_blank" rel="noopener noreferrer">
+                {SOURCE_REGLES_CANNABIS.libelle}
+              </a>{' '}
+              ·{' '}
+              <a href={SOURCE_CARTE_LICENCES.lien} target="_blank" rel="noopener noreferrer">
+                {SOURCE_CARTE_LICENCES.libelle}
+              </a>
+            </span>
+          </div>
+        )}
         {aVerifier.length > 0 && (
           <div class="message attention" role="status">
             <strong>À vérifier : {aVerifier.join(', ')}.</strong>

@@ -15,4 +15,5 @@ export const PICTO_CATEGORIE: Record<Categorie, NomPicto> = {
   'bien-etre': 'cat-bien-etre',
   spots: 'cat-spots',
   famille: 'cat-famille',
+  cannabis: 'cat-cannabis',
 };

@@ -9201,6 +9201,3714 @@
       "notes": "Information d'une lecture partielle de la page du guide : à vérifier avant d'y aller. Le guide donne samedi et dimanche 07:00-17:00, entrée gratuite. Ouvert seulement le week-end.",
       "id": "bkk-marche-flottant-taling-chan",
       "nom": "Marché flottant de Taling Chan (week-end)"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Ekkamai (Watthana)",
+      "adresse": "2nd Floor, Park Lane Community Mall, Ekkamai Road, Khwang Klong toey Neua Subdistrict, Khet Wattana District, Bangkok 10110",
+      "gps": {
+        "lat": 13.7231825,
+        "lng": 100.5837141,
+        "source": {
+          "lien": "https://www.google.com/maps/place/%E0%B9%80%E0%B8%A5%E0%B9%87%E0%B8%97%E0%B8%AA%E0%B9%8C+%E0%B8%A3%E0%B8%B5%E0%B9%81%E0%B8%A5%E0%B8%81%E0%B8%8B%E0%B9%8C+%E0%B8%AA%E0%B8%9B%E0%B8%B2+%E0%B9%80%E0%B8%AD%E0%B8%81%E0%B8%A1%E0%B8%B1%E0%B8%A2/@13.7239311,100.5829663,19z/data=!4m6!3m5!1s0x30e29fafb7260d1f:0x1201ff79f1cc56a0!8m2!3d13.7231825!4d100.5837141!16s%2Fg%2F11ck4czqwr",
+          "libelle": "Google Maps (lien donné par la page officielle du salon)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "bien-etre"
+      ],
+      "etiquettes": [
+        "massage thaï",
+        "massage",
+        "spa",
+        "massage des pieds"
+      ],
+      "incontournable": null,
+      "description": "Salon de massage et de spa d'une chaîne thaïlandaise : massage thaï, massage des pieds, massage à l'huile chaude, compresses aux herbes.",
+      "duree": null,
+      "prix": {
+        "min": 350,
+        "max": 5100,
+        "devise": "THB",
+        "note": "Selon le soin et la durée, tarifs de la page du salon : par exemple massage thaï 2 h 1 300 THB, massage des pieds 1 h 875 THB. Prix par personne.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/bangkok-ekkamai",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa Ekkamai (Park Lane))",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires de la page officielle du salon : tous les jours de 10 h à minuit. Un salon de centre commercial ou d'hôtel peut fermer certains jours fériés : à confirmer.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/bangkok-ekkamai",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa Ekkamai (Park Lane))",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "reservation": {
+        "necessaire": null,
+        "lien": "https://letsrelaxspa.com/branches/bangkok-ekkamai",
+        "note": "La page du salon a une rubrique « Booking ». Pas d'information sur l'obligation de réserver.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/bangkok-ekkamai",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa Ekkamai (Park Lane))",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "tenue": null,
+      "interieur": "interieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://letsrelaxspa.com/branches/bangkok-ekkamai",
+      "verifieLe": "2026-12-06",
+      "notes": "Téléphone du salon (page officielle) : +66 9 5364 8402 , +66 2382 1133. Position : lien Google Maps de la page officielle.",
+      "id": "bkk-massage-lets-relax-ekkamai",
+      "nom": "Let's Relax Spa Ekkamai (Park Lane)"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Samyan (Rama IV)",
+      "adresse": "M Floor, Mandarin Hotel 662 Rama IV Road(Samyan) District, Bangkok, 10500",
+      "gps": {
+        "lat": 13.7331022,
+        "lng": 100.5270852,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Let's+Relax+Spa+-+Mandarin+Hotel/@13.7329557,100.5275545,20z/data=!4m6!3m5!1s0x30e298d50c74504f:0x71b07f3557ad39df!8m2!3d13.7331022!4d100.5270852!16s%2Fg%2F11c5t38r_m",
+          "libelle": "Google Maps (lien donné par la page officielle du salon)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "bien-etre"
+      ],
+      "etiquettes": [
+        "massage thaï",
+        "massage",
+        "spa",
+        "massage des pieds"
+      ],
+      "incontournable": null,
+      "description": "Salon de massage et de spa d'une chaîne thaïlandaise : massage thaï, massage des pieds, massage à l'huile chaude, compresses aux herbes.",
+      "duree": null,
+      "prix": {
+        "min": 350,
+        "max": 5100,
+        "devise": "THB",
+        "note": "Selon le soin et la durée, tarifs de la page du salon : par exemple massage thaï 2 h 1 300 THB, massage des pieds 1 h 875 THB. Prix par personne.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/bangkok-mandarin",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa Mandarin (Samyan))",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires de la page officielle du salon : tous les jours de 10 h à 23 h. Un salon de centre commercial ou d'hôtel peut fermer certains jours fériés : à confirmer.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/bangkok-mandarin",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa Mandarin (Samyan))",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "reservation": {
+        "necessaire": null,
+        "lien": "https://letsrelaxspa.com/branches/bangkok-mandarin",
+        "note": "La page du salon a une rubrique « Booking ». Pas d'information sur l'obligation de réserver.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/bangkok-mandarin",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa Mandarin (Samyan))",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "tenue": null,
+      "interieur": "interieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://letsrelaxspa.com/branches/bangkok-mandarin",
+      "verifieLe": "2026-12-06",
+      "notes": "Téléphone du salon (page officielle) : +66 6 4187 6586 , +66 2633 3359. Position : lien Google Maps de la page officielle.",
+      "id": "bkk-massage-lets-relax-mandarin",
+      "nom": "Let's Relax Spa Mandarin (Samyan)"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Pathumwan (MBK Center)",
+      "adresse": "444 MBK Center 5th Floor, Phayathai Road, Wan Mai, Pathumwan District, Bangkok 10330",
+      "gps": {
+        "lat": 13.7455381,
+        "lng": 100.5302168,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Let's+Relax+Spa+-+MBK+Center/@13.7455542,100.5298342,19z/data=!4m6!3m5!1s0x30e29fe08d14466f:0xc386f027d0c46d2c!8m2!3d13.7455381!4d100.5302168!16s%2Fg%2F11h3fsbzkw",
+          "libelle": "Google Maps (lien donné par la page officielle du salon)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "bien-etre"
+      ],
+      "etiquettes": [
+        "massage thaï",
+        "massage",
+        "spa",
+        "massage des pieds"
+      ],
+      "incontournable": null,
+      "description": "Salon de massage et de spa d'une chaîne thaïlandaise : massage thaï, massage des pieds, massage à l'huile chaude, compresses aux herbes.",
+      "duree": null,
+      "prix": {
+        "min": 350,
+        "max": 5100,
+        "devise": "THB",
+        "note": "Selon le soin et la durée, tarifs de la page du salon : par exemple massage thaï 2 h 1 300 THB, massage des pieds 1 h 875 THB. Prix par personne.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/bangkok-mbk",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa MBK Center)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires de la page officielle du salon : tous les jours de 10 h à 23 h. Un salon de centre commercial ou d'hôtel peut fermer certains jours fériés : à confirmer.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/bangkok-mbk",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa MBK Center)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "reservation": {
+        "necessaire": null,
+        "lien": "https://letsrelaxspa.com/branches/bangkok-mbk",
+        "note": "La page du salon a une rubrique « Booking ». Pas d'information sur l'obligation de réserver.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/bangkok-mbk",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa MBK Center)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "tenue": null,
+      "interieur": "interieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://letsrelaxspa.com/branches/bangkok-mbk",
+      "verifieLe": "2026-12-06",
+      "notes": "Téléphone du salon (page officielle) : +66 6 4187 8148 , +66 2003 1653. Position : lien Google Maps de la page officielle.",
+      "id": "bkk-massage-lets-relax-mbk",
+      "nom": "Let's Relax Spa MBK Center"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Pathumwan (Siam Square)",
+      "adresse": "6th Fl 388 Siam Square 1 Bld., Room SS6032., Phraram 1 Rd., Pathumwan District, Bangkok 10330",
+      "gps": {
+        "lat": 13.7452314,
+        "lng": 100.534294,
+        "source": {
+          "lien": "https://www.google.com/maps/place/%E0%B9%80%E0%B8%A5%E0%B9%87%E0%B8%97%E0%B8%AA%E0%B9%8C+%E0%B8%A3%E0%B8%B5%E0%B9%81%E0%B8%A5%E0%B8%81%E0%B8%8B%E0%B9%8C+%E0%B8%AA%E0%B8%9B%E0%B8%B2+%E0%B8%AA%E0%B8%A2%E0%B8%B2%E0%B8%A1%E0%B8%AA%E0%B9%81%E0%B8%84%E0%B8%A7%E0%B8%A3%E0%B9%8C+%E0%B8%A7%E0%B8%B1%E0%B8%99/@13.7454706,100.5339839,19z/data=!3m1!5s0x30e29ed212906d61:0x7c36b9e87bb6e463!4m6!3m5!1s0x30e29ed26d5a6911:0xeeda2fdfb5fc75c5!8m2!3d13.7452314!4d100.534294!16s%2Fg%2F1yfh_kmt2",
+          "libelle": "Google Maps (lien donné par la page officielle du salon)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "bien-etre"
+      ],
+      "etiquettes": [
+        "massage thaï",
+        "massage",
+        "spa",
+        "massage des pieds"
+      ],
+      "incontournable": null,
+      "description": "Salon de massage et de spa d'une chaîne thaïlandaise : massage thaï, massage des pieds, massage à l'huile chaude, compresses aux herbes.",
+      "duree": null,
+      "prix": {
+        "min": 350,
+        "max": 5100,
+        "devise": "THB",
+        "note": "Selon le soin et la durée, tarifs de la page du salon : par exemple massage thaï 2 h 1 300 THB, massage des pieds 1 h 875 THB. Prix par personne.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/bangkok-siam-square-1",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa Siam Square One)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires de la page officielle du salon : tous les jours de 10 h à 23 h. Un salon de centre commercial ou d'hôtel peut fermer certains jours fériés : à confirmer.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/bangkok-siam-square-1",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa Siam Square One)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "reservation": {
+        "necessaire": null,
+        "lien": "https://letsrelaxspa.com/branches/bangkok-siam-square-1",
+        "note": "La page du salon a une rubrique « Booking ». Pas d'information sur l'obligation de réserver.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/bangkok-siam-square-1",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa Siam Square One)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "tenue": null,
+      "interieur": "interieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://letsrelaxspa.com/branches/bangkok-siam-square-1",
+      "verifieLe": "2026-12-06",
+      "notes": "Téléphone du salon (page officielle) : +66 9 5364 8275 , +66 2252 2228. Position : lien Google Maps de la page officielle.",
+      "id": "bkk-massage-lets-relax-siam-square-1",
+      "nom": "Let's Relax Spa Siam Square One"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Sathon (Soi Suan Phlu)",
+      "adresse": "7/24 Soi Suanplu, Thung Maha Mek Subdistrict, Sathon District, Bangkok 10120",
+      "gps": {
+        "lat": 13.7222193,
+        "lng": 100.5373297,
+        "source": {
+          "lien": "https://www.google.com/maps/place/%E0%B9%80%E0%B8%A5%E0%B9%87%E0%B8%97%E0%B8%AA%E0%B9%8C+%E0%B8%A3%E0%B8%B5%E0%B9%81%E0%B8%A5%E0%B8%81%E0%B8%8B%E0%B9%8C+%E0%B8%AA%E0%B8%9B%E0%B8%B2+%E0%B8%AA%E0%B8%A7%E0%B8%99%E0%B8%9E%E0%B8%A5%E0%B8%B9/@13.7226503,100.5362719,18z/data=!4m6!3m5!1s0x30e29f31c5718b25:0xa03633887fb1bccc!8m2!3d13.7222193!4d100.5373297!16s%2Fg%2F11bwnxy0h7",
+          "libelle": "Google Maps (lien donné par la page officielle du salon)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "bien-etre"
+      ],
+      "etiquettes": [
+        "massage thaï",
+        "massage",
+        "spa",
+        "massage des pieds"
+      ],
+      "incontournable": null,
+      "description": "Salon de massage et de spa d'une chaîne thaïlandaise : massage thaï, massage des pieds, massage à l'huile chaude, compresses aux herbes.",
+      "duree": null,
+      "prix": {
+        "min": 350,
+        "max": 5100,
+        "devise": "THB",
+        "note": "Selon le soin et la durée, tarifs de la page du salon : par exemple massage thaï 2 h 1 300 THB, massage des pieds 1 h 875 THB. Prix par personne.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/bangkok-suanplu",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa Suan Phlu)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires de la page officielle du salon : tous les jours de 10 h à minuit. Un salon de centre commercial ou d'hôtel peut fermer certains jours fériés : à confirmer.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/bangkok-suanplu",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa Suan Phlu)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "reservation": {
+        "necessaire": null,
+        "lien": "https://letsrelaxspa.com/branches/bangkok-suanplu",
+        "note": "La page du salon a une rubrique « Booking ». Pas d'information sur l'obligation de réserver.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/bangkok-suanplu",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa Suan Phlu)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "tenue": null,
+      "interieur": "interieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://letsrelaxspa.com/branches/bangkok-suanplu",
+      "verifieLe": "2026-12-06",
+      "notes": "Téléphone du salon (page officielle) : +66 9 5206 8498 , +66 2679 4454. Position : lien Google Maps de la page officielle.",
+      "id": "bkk-massage-lets-relax-suanplu",
+      "nom": "Let's Relax Spa Suan Phlu"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Watthana (Phrom Phong)",
+      "adresse": "Soi Sukhumvit 39 (Phrom Phong), Khlong Tan Nuea Sub-district, Watthana District, Bangkok 10110",
+      "gps": {
+        "lat": 13.7423045,
+        "lng": 100.5726994,
+        "source": {
+          "lien": "https://www.google.com/maps/place/%E0%B9%80%E0%B8%A5%E0%B9%87%E0%B8%97%E0%B8%AA%E0%B9%8C+%E0%B8%A3%E0%B8%B5%E0%B9%81%E0%B8%A5%E0%B8%81%E0%B8%8B%E0%B9%8C+%E0%B8%AA%E0%B8%9B%E0%B8%B2+%E0%B8%AA%E0%B8%B8%E0%B8%82%E0%B8%B8%E0%B8%A1%E0%B8%A7%E0%B8%B4%E0%B8%97+39/@13.7424032,100.5727343,20z/data=!4m6!3m5!1s0x30e29ef84578d951:0x1eedbaae63234583!8m2!3d13.7423045!4d100.5726994!16s%2Fg%2F1hf2vv54_",
+          "libelle": "Google Maps (lien donné par la page officielle du salon)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "bien-etre"
+      ],
+      "etiquettes": [
+        "massage thaï",
+        "massage",
+        "spa",
+        "massage des pieds"
+      ],
+      "incontournable": null,
+      "description": "Salon de massage et de spa d'une chaîne thaïlandaise : massage thaï, massage des pieds, massage à l'huile chaude, compresses aux herbes.",
+      "duree": null,
+      "prix": {
+        "min": 350,
+        "max": 5100,
+        "devise": "THB",
+        "note": "Selon le soin et la durée, tarifs de la page du salon : par exemple massage thaï 2 h 1 300 THB, massage des pieds 1 h 875 THB. Prix par personne.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/bangkok-sukhumvit-39",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa Sukhumvit 39)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires de la page officielle du salon : tous les jours de 10 h à minuit. Un salon de centre commercial ou d'hôtel peut fermer certains jours fériés : à confirmer.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/bangkok-sukhumvit-39",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa Sukhumvit 39)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "reservation": {
+        "necessaire": null,
+        "lien": "https://letsrelaxspa.com/branches/bangkok-sukhumvit-39",
+        "note": "La page du salon a une rubrique « Booking ». Pas d'information sur l'obligation de réserver.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/bangkok-sukhumvit-39",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa Sukhumvit 39)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "tenue": null,
+      "interieur": "interieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://letsrelaxspa.com/branches/bangkok-sukhumvit-39",
+      "verifieLe": "2026-12-06",
+      "notes": "Téléphone du salon (page officielle) : +66 9 5364 8271 , +66 2662 6935. Position : lien Google Maps de la page officielle.",
+      "id": "bkk-massage-lets-relax-sukhumvit-39",
+      "nom": "Let's Relax Spa Sukhumvit 39"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Watthana (Asok)",
+      "adresse": "6th Floor Hollywood Terminal 21 Shopping mall 2, 88 Sukhumvit Soi 19 (Wattana) Sukhumvit Road North Klongtoei Subdistrict, Wattana District, Bangkok 10110",
+      "gps": {
+        "lat": 13.7377582,
+        "lng": 100.5607174,
+        "source": {
+          "lien": "https://www.google.com/maps/place/%E0%B9%80%E0%B8%A5%E0%B9%87%E0%B8%97%E0%B8%AA%E0%B9%8C+%E0%B8%A3%E0%B8%B5%E0%B9%81%E0%B8%A5%E0%B8%81%E0%B8%8B%E0%B9%8C+%E0%B8%AA%E0%B8%9B%E0%B8%B2+%E0%B9%80%E0%B8%97%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%A1%E0%B8%B4%E0%B8%99%E0%B8%B1%E0%B8%A5+21+%E0%B8%AD%E0%B9%82%E0%B8%A8%E0%B8%81/@13.737446,100.5604264,19z/data=!3m1!5s0x30e29ee39e4ffe63:0xdb78b1e08d5ea73!4m6!3m5!1s0x30e29ee39d968443:0x4d0f552aeb131ad!8m2!3d13.7377582!4d100.5607174!16s%2Fg%2F1hdz3lcz8",
+          "libelle": "Google Maps (lien donné par la page officielle du salon)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "bien-etre"
+      ],
+      "etiquettes": [
+        "massage thaï",
+        "massage",
+        "spa",
+        "massage des pieds"
+      ],
+      "incontournable": null,
+      "description": "Salon de massage et de spa d'une chaîne thaïlandaise : massage thaï, massage des pieds, massage à l'huile chaude, compresses aux herbes.",
+      "duree": null,
+      "prix": {
+        "min": 350,
+        "max": 5100,
+        "devise": "THB",
+        "note": "Selon le soin et la durée, tarifs de la page du salon : par exemple massage thaï 2 h 1 300 THB, massage des pieds 1 h 875 THB. Prix par personne.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/bangkok-terminal-21-asok",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa Terminal 21 (Asok))",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires de la page officielle du salon : tous les jours de 10 h à minuit. Un salon de centre commercial ou d'hôtel peut fermer certains jours fériés : à confirmer.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/bangkok-terminal-21-asok",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa Terminal 21 (Asok))",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "reservation": {
+        "necessaire": null,
+        "lien": "https://letsrelaxspa.com/branches/bangkok-terminal-21-asok",
+        "note": "La page du salon a une rubrique « Booking ». Pas d'information sur l'obligation de réserver.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/bangkok-terminal-21-asok",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa Terminal 21 (Asok))",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "tenue": null,
+      "interieur": "interieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://letsrelaxspa.com/branches/bangkok-terminal-21-asok",
+      "verifieLe": "2026-12-06",
+      "notes": "Téléphone du salon (page officielle) : +66 9 5364 8272 , +66 2108 0555. Position : lien Google Maps de la page officielle.",
+      "id": "bkk-massage-lets-relax-terminal-21-asok",
+      "nom": "Let's Relax Spa Terminal 21 (Asok)"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Ratchathewi (Pratunam)",
+      "adresse": "559 The Berkeley Hotel, Pratunam, 10 Floor, Ratchaprarop Road, Kwang Makkasan Subdistrict, Khet Ratchathewee District Bangkok 10400",
+      "gps": {
+        "lat": 13.7503589,
+        "lng": 100.5420759,
+        "source": {
+          "lien": "https://www.google.com/maps/place/%E0%B9%80%E0%B8%A5%E0%B9%87%E0%B8%97%E0%B8%AA%E0%B9%8C+%E0%B8%A3%E0%B8%B5%E0%B9%81%E0%B8%A5%E0%B8%81%E0%B8%8B%E0%B9%8C+%E0%B8%AA%E0%B8%9B%E0%B8%B2+%E0%B9%80%E0%B8%94%E0%B8%AD%E0%B8%B0+%E0%B9%80%E0%B8%9A%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B9%80%E0%B8%84%E0%B8%A5%E0%B8%B5%E0%B8%A2%E0%B9%8C+%E0%B9%82%E0%B8%AE%E0%B9%80%E0%B8%95%E0%B9%87%E0%B8%A5+%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%95%E0%B8%B9%E0%B8%99%E0%B9%89%E0%B8%B3/@13.7501426,100.541978,20.31z/data=!4m6!3m5!1s0x30e29ec5c4133f17:0x72779f97425c8f60!8m2!3d13.7503589!4d100.5420759!16s%2Fg%2F11c605cfvd",
+          "libelle": "Google Maps (lien donné par la page officielle du salon)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "bien-etre"
+      ],
+      "etiquettes": [
+        "massage thaï",
+        "massage",
+        "spa",
+        "massage des pieds"
+      ],
+      "incontournable": null,
+      "description": "Salon de massage et de spa d'une chaîne thaïlandaise : massage thaï, massage des pieds, massage à l'huile chaude, compresses aux herbes.",
+      "duree": null,
+      "prix": {
+        "min": 350,
+        "max": 5100,
+        "devise": "THB",
+        "note": "Selon le soin et la durée, tarifs de la page du salon : par exemple massage thaï 2 h 1 300 THB, massage des pieds 1 h 875 THB. Prix par personne.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/bangkok-the-berkeley-pratunam",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa The Berkeley (Pratunam))",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires de la page officielle du salon : tous les jours de 10 h à minuit. Un salon de centre commercial ou d'hôtel peut fermer certains jours fériés : à confirmer.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/bangkok-the-berkeley-pratunam",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa The Berkeley (Pratunam))",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "reservation": {
+        "necessaire": null,
+        "lien": "https://letsrelaxspa.com/branches/bangkok-the-berkeley-pratunam",
+        "note": "La page du salon a une rubrique « Booking ». Pas d'information sur l'obligation de réserver.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/bangkok-the-berkeley-pratunam",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa The Berkeley (Pratunam))",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "tenue": null,
+      "interieur": "interieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://letsrelaxspa.com/branches/bangkok-the-berkeley-pratunam",
+      "verifieLe": "2026-12-06",
+      "notes": "Téléphone du salon (page officielle) : +66 2309 9999. Position : lien Google Maps de la page officielle.",
+      "id": "bkk-massage-lets-relax-the-berkeley-pratunam",
+      "nom": "Let's Relax Spa The Berkeley (Pratunam)"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Din Daeng (Ratchadaphisek)",
+      "adresse": "The Street, 3rd Floor, 139 Ratchadapisek Rd.Subdistrict, Dindaeng District, Bangkok 10400",
+      "gps": {
+        "lat": 13.7704658,
+        "lng": 100.5722695,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Let's+Relax+Spa+-+The+Street+Ratchada/@13.7705396,100.5721354,21z/data=!4m6!3m5!1s0x30e29e87011ddfc3:0xafe7fedf164e9ba0!8m2!3d13.7704658!4d100.5722695!16s%2Fg%2F1yhbl8db2",
+          "libelle": "Google Maps (lien donné par la page officielle du salon)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "bien-etre"
+      ],
+      "etiquettes": [
+        "massage thaï",
+        "massage",
+        "spa",
+        "massage des pieds"
+      ],
+      "incontournable": null,
+      "description": "Salon de massage et de spa d'une chaîne thaïlandaise : massage thaï, massage des pieds, massage à l'huile chaude, compresses aux herbes.",
+      "duree": null,
+      "prix": {
+        "min": 350,
+        "max": 5100,
+        "devise": "THB",
+        "note": "Selon le soin et la durée, tarifs de la page du salon : par exemple massage thaï 2 h 1 300 THB, massage des pieds 1 h 875 THB. Prix par personne.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/bangkok-the-street",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa The Street (Ratchada))",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires de la page officielle du salon : tous les jours de 10 h à minuit. Un salon de centre commercial ou d'hôtel peut fermer certains jours fériés : à confirmer.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/bangkok-the-street",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa The Street (Ratchada))",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "reservation": {
+        "necessaire": null,
+        "lien": "https://letsrelaxspa.com/branches/bangkok-the-street",
+        "note": "La page du salon a une rubrique « Booking ». Pas d'information sur l'obligation de réserver.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/bangkok-the-street",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa The Street (Ratchada))",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "tenue": null,
+      "interieur": "interieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://letsrelaxspa.com/branches/bangkok-the-street",
+      "verifieLe": "2026-12-06",
+      "notes": "Téléphone du salon (page officielle) : +66 9 5206 8499 , +66 2121 1818. Position : lien Google Maps de la page officielle.",
+      "id": "bkk-massage-lets-relax-the-street",
+      "nom": "Let's Relax Spa The Street (Ratchada)"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Khaosan Road (Phra Nakhon)",
+      "adresse": "259 Khaosan Rd, Talat Yot, Phra Nakhon, Bangkok 10200, Thaïlande",
+      "gps": null,
+      "categories": [
+        "cannabis"
+      ],
+      "etiquettes": [
+        "boutique de cannabis",
+        "cannabis médical",
+        "adultes seulement"
+      ],
+      "incontournable": null,
+      "description": "Boutique de cannabis de Khaosan Road. Le guide indique des consultations médicales sur place et des produits premium approuvés par la FDA.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "12:00",
+              "ferme": "04:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "12:00",
+              "ferme": "04:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "12:00",
+              "ferme": "04:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "12:00",
+              "ferme": "04:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "12:00",
+              "ferme": "04:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "12:00",
+              "ferme": "04:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "12:00",
+              "ferme": "04:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires annoncés par un guide de The Thaiger du 8 août 2025 (Khaosan Road) : ils peuvent avoir changé depuis. À confirmer avant d'y aller.",
+        "source": {
+          "lien": "https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-khaosan-road",
+          "libelle": "The Thaiger, « Best weed shops in Khaosan Road, Bangkok [2025] » (8 août 2025)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Adultes seulement (20 ans et plus). Usage médical uniquement : achat sur ordonnance d'un professionnel de santé thaïlandais agréé, auprès d'un distributeur titulaire d'une licence ; fumer dans un lieu public est interdit (amende de 25 000 bahts et 3 mois de prison).",
+        "source": {
+          "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+          "libelle": "SPF Affaires étrangères de Belgique, « Législation locale en Thaïlande » (mis à jour le 18/11/2026)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-06",
+      "notes": "Source : guide de The Thaiger du 8 août 2025 (Khaosan Road) (https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-khaosan-road). Un guide ne prouve ni que la boutique existe encore, ni qu'elle a sa licence. Avant d'y aller, cherche-la sur MC-GIS (carte officielle des boutiques autorisées, lancée en avril 2026). Position GPS non trouvée : repère-la avec l'adresse.",
+      "id": "bkk-cannabis-weeden-khaosan",
+      "nom": "WeedeN (Khaosan Road)"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Khaosan Road (Ram Buttri, Phra Nakhon)",
+      "adresse": "Rambuttri Village Hotel, Ram Buttri Aly, Chana Songkhram, Phra Nakhon, Bangkok 10200, Thaïlande",
+      "gps": {
+        "lat": 13.7615414,
+        "lng": 100.4961119,
+        "source": {
+          "lien": "https://www.google.com/maps/place/King+Cannabis+-+(Weed+Shop+Khaosan+Dispensary)/@13.7615414,100.4961119,1228m/data=!3m2!1e3!4b1!4m6!3m5!1s0x30e299d1f093e88d:0x347bcb01d164844!8m2!3d13.7615414!4d100.4961119!16s%2Fg%2F11sf6w7wb7",
+          "libelle": "Google Maps (fiche du lieu, lien donné par le guide)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "cannabis"
+      ],
+      "etiquettes": [
+        "boutique de cannabis",
+        "cannabis médical",
+        "adultes seulement"
+      ],
+      "incontournable": null,
+      "description": "Boutique de cannabis près de Khaosan Road : cannabis cultivé par la maison, prix annoncés corrects et salon décontracté, selon le guide.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "01:30"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "01:30"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "01:30"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "01:30"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "01:30"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "01:30"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "09:00",
+              "ferme": "01:30"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires annoncés par un guide de The Thaiger du 8 août 2025 (Khaosan Road) : ils peuvent avoir changé depuis. À confirmer avant d'y aller.",
+        "source": {
+          "lien": "https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-khaosan-road",
+          "libelle": "The Thaiger, « Best weed shops in Khaosan Road, Bangkok [2025] » (8 août 2025)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Adultes seulement (20 ans et plus). Usage médical uniquement : achat sur ordonnance d'un professionnel de santé thaïlandais agréé, auprès d'un distributeur titulaire d'une licence ; fumer dans un lieu public est interdit (amende de 25 000 bahts et 3 mois de prison).",
+        "source": {
+          "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+          "libelle": "SPF Affaires étrangères de Belgique, « Législation locale en Thaïlande » (mis à jour le 18/11/2026)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-06",
+      "notes": "Source : guide de The Thaiger du 8 août 2025 (Khaosan Road) (https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-khaosan-road). Un guide ne prouve ni que la boutique existe encore, ni qu'elle a sa licence. Avant d'y aller, cherche-la sur MC-GIS (carte officielle des boutiques autorisées, lancée en avril 2026).",
+      "id": "bkk-cannabis-king-cannabis-khaosan",
+      "nom": "King Cannabis (Khaosan, Rambuttri)"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Khaosan Road (Phra Nakhon)",
+      "adresse": "249 Khaosan Rd, Talat Yot, Phra Nakhon, Bangkok 10200, Thaïlande",
+      "gps": {
+        "lat": 13.7585558,
+        "lng": 100.4982073,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Thai+Cannabis+Club+-+Khaosan/@13.7585558,100.4982073,1228m/data=!3m2!1e3!4b1!4m6!3m5!1s0x30e2990dfed4b2e7:0x1298fda34467331a!8m2!3d13.7585558!4d100.4982073!16s%2Fg%2F11sstmvzkh",
+          "libelle": "Google Maps (fiche du lieu, lien donné par le guide)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "cannabis"
+      ],
+      "etiquettes": [
+        "boutique de cannabis",
+        "cannabis médical",
+        "adultes seulement"
+      ],
+      "incontournable": null,
+      "description": "Boutique de cannabis de Khaosan Road, d'une enseigne présente dans toute la Thaïlande ; petite boutique avec une carte étendue, selon le guide.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "00:00",
+              "ferme": "24:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "00:00",
+              "ferme": "24:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "00:00",
+              "ferme": "24:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "00:00",
+              "ferme": "24:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "00:00",
+              "ferme": "24:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "00:00",
+              "ferme": "24:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "00:00",
+              "ferme": "24:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires annoncés par un guide de The Thaiger du 8 août 2025 (Khaosan Road) : ils peuvent avoir changé depuis. À confirmer avant d'y aller.",
+        "source": {
+          "lien": "https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-khaosan-road",
+          "libelle": "The Thaiger, « Best weed shops in Khaosan Road, Bangkok [2025] » (8 août 2025)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Adultes seulement (20 ans et plus). Usage médical uniquement : achat sur ordonnance d'un professionnel de santé thaïlandais agréé, auprès d'un distributeur titulaire d'une licence ; fumer dans un lieu public est interdit (amende de 25 000 bahts et 3 mois de prison).",
+        "source": {
+          "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+          "libelle": "SPF Affaires étrangères de Belgique, « Législation locale en Thaïlande » (mis à jour le 18/11/2026)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-06",
+      "notes": "Source : guide de The Thaiger du 8 août 2025 (Khaosan Road) (https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-khaosan-road). Un guide ne prouve ni que la boutique existe encore, ni qu'elle a sa licence. Avant d'y aller, cherche-la sur MC-GIS (carte officielle des boutiques autorisées, lancée en avril 2026).",
+      "id": "bkk-cannabis-thai-cannabis-club-khaosan",
+      "nom": "Thai Cannabis Club (Khaosan)"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Khaosan Road (Phra Nakhon)",
+      "adresse": "277 Khaosan Rd, Taladyord, Pranakorn, Bangkok 10200, Thaïlande",
+      "gps": {
+        "lat": 13.7582968,
+        "lng": 100.4987355,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Khaosan+Kush+Club+Bar+%26+Dispensary+Khaosan+Weed+Shop/@13.7582968,100.4987355,1228m/data=!3m2!1e3!4b1!4m6!3m5!1s0x30e299e873d9fde3:0x3e3609cacf46dd08!8m2!3d13.7582968!4d100.4987355!16s%2Fg%2F11kj7zv5jy",
+          "libelle": "Google Maps (fiche du lieu, lien donné par le guide)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "cannabis"
+      ],
+      "etiquettes": [
+        "boutique de cannabis",
+        "cannabis médical",
+        "adultes seulement"
+      ],
+      "incontournable": null,
+      "description": "Boutique de cannabis de Khaosan Road, éclairée en violet, avec des variétés cultivées en Thaïlande, selon le guide.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "06:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "06:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "06:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "06:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "06:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "06:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "10:00",
+              "ferme": "06:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires annoncés par un guide de The Thaiger du 8 août 2025 (Khaosan Road) : ils peuvent avoir changé depuis. À confirmer avant d'y aller.",
+        "source": {
+          "lien": "https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-khaosan-road",
+          "libelle": "The Thaiger, « Best weed shops in Khaosan Road, Bangkok [2025] » (8 août 2025)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Adultes seulement (20 ans et plus). Usage médical uniquement : achat sur ordonnance d'un professionnel de santé thaïlandais agréé, auprès d'un distributeur titulaire d'une licence ; fumer dans un lieu public est interdit (amende de 25 000 bahts et 3 mois de prison).",
+        "source": {
+          "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+          "libelle": "SPF Affaires étrangères de Belgique, « Législation locale en Thaïlande » (mis à jour le 18/11/2026)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-06",
+      "notes": "Source : guide de The Thaiger du 8 août 2025 (Khaosan Road) (https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-khaosan-road). Un guide ne prouve ni que la boutique existe encore, ni qu'elle a sa licence. Avant d'y aller, cherche-la sur MC-GIS (carte officielle des boutiques autorisées, lancée en avril 2026).",
+      "id": "bkk-cannabis-khaosan-kush-club",
+      "nom": "Khaosan Kush Club Bar & Dispensary"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Phra Nakhon (Chakrabongse Rd, près de Khaosan Road)",
+      "adresse": "46 Chakrabongse Rd, Khwaeng Talat Yot, Khet Phra Nakhon, Bangkok 10200, Thaïlande",
+      "gps": {
+        "lat": 13.7592935,
+        "lng": 100.4954578,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Jesson%E2%80%99s+Weed+Wholesale/@13.7593837,100.4953441,17z/data=!4m6!3m5!1s0x30e2993cd6b6e68f:0xedeb1b44eb4413a6!8m2!3d13.7592935!4d100.4954578!16s%2Fg%2F11w2b670fc",
+          "libelle": "Google Maps (fiche du lieu, lien donné par le guide)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "cannabis"
+      ],
+      "etiquettes": [
+        "boutique de cannabis",
+        "cannabis médical",
+        "adultes seulement"
+      ],
+      "incontournable": null,
+      "description": "Boutique de cannabis près de Khaosan Road, aux prix serrés, avec un coin détente et un espace de jeux, selon le guide.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "00:00",
+              "ferme": "24:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "00:00",
+              "ferme": "24:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "00:00",
+              "ferme": "24:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "00:00",
+              "ferme": "24:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "00:00",
+              "ferme": "24:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "00:00",
+              "ferme": "24:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "00:00",
+              "ferme": "24:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires annoncés par un guide de The Thaiger du 8 août 2025 (Khaosan Road) : ils peuvent avoir changé depuis. À confirmer avant d'y aller.",
+        "source": {
+          "lien": "https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-khaosan-road",
+          "libelle": "The Thaiger, « Best weed shops in Khaosan Road, Bangkok [2025] » (8 août 2025)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Adultes seulement (20 ans et plus). Usage médical uniquement : achat sur ordonnance d'un professionnel de santé thaïlandais agréé, auprès d'un distributeur titulaire d'une licence ; fumer dans un lieu public est interdit (amende de 25 000 bahts et 3 mois de prison).",
+        "source": {
+          "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+          "libelle": "SPF Affaires étrangères de Belgique, « Législation locale en Thaïlande » (mis à jour le 18/11/2026)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-06",
+      "notes": "Source : guide de The Thaiger du 8 août 2025 (Khaosan Road) (https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-khaosan-road). Un guide ne prouve ni que la boutique existe encore, ni qu'elle a sa licence. Avant d'y aller, cherche-la sur MC-GIS (carte officielle des boutiques autorisées, lancée en avril 2026).",
+      "id": "bkk-cannabis-jessons-weed",
+      "nom": "Jesson's Weed Wholesale (Khaosan)"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Khlong Toei (Sukhumvit Soi 20)",
+      "adresse": "392, 32 Sukhumvit 20 Alley, Khlong Toei, Bangkok 10110, Thaïlande",
+      "gps": {
+        "lat": 13.7338523,
+        "lng": 100.5634858,
+        "source": {
+          "lien": "https://www.google.com/maps/place/WEED+4+LESS/@13.7338523,100.5634858,17z/data=!3m1!4b1!4m6!3m5!1s0x30e29f8121cf6c77:0xc20f8fef0bb297d9!8m2!3d13.7338523!4d100.5634858!16s%2Fg%2F11ty0t38v0",
+          "libelle": "Google Maps (fiche du lieu, lien donné par le guide)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "cannabis"
+      ],
+      "etiquettes": [
+        "boutique de cannabis",
+        "cannabis médical",
+        "adultes seulement"
+      ],
+      "incontournable": null,
+      "description": "Boutique de cannabis de Sukhumvit, axée sur l'information des débutants et l'usage responsable, selon le guide.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "01:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "01:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "01:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "01:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "01:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "01:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "08:00",
+              "ferme": "01:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires annoncés par un guide de The Thaiger du 24 avril 2025 (Sukhumvit) : ils peuvent avoir changé depuis. À confirmer avant d'y aller.",
+        "source": {
+          "lien": "https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-sukhumvit",
+          "libelle": "The Thaiger, « Best weed shops in Sukhumvit [2025] » (24 avril 2025)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Adultes seulement (20 ans et plus). Usage médical uniquement : achat sur ordonnance d'un professionnel de santé thaïlandais agréé, auprès d'un distributeur titulaire d'une licence ; fumer dans un lieu public est interdit (amende de 25 000 bahts et 3 mois de prison).",
+        "source": {
+          "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+          "libelle": "SPF Affaires étrangères de Belgique, « Législation locale en Thaïlande » (mis à jour le 18/11/2026)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-06",
+      "notes": "Source : guide de The Thaiger du 24 avril 2025 (Sukhumvit) (https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-sukhumvit). Un guide ne prouve ni que la boutique existe encore, ni qu'elle a sa licence. Avant d'y aller, cherche-la sur MC-GIS (carte officielle des boutiques autorisées, lancée en avril 2026).",
+      "id": "bkk-cannabis-weed-4-less",
+      "nom": "Weed 4 Less (Sukhumvit 20)"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Khlong Toei (Sukhumvit Soi 22, face à EmSphere)",
+      "adresse": "12/3 Sukhumvit Alley 22, Khlong Toei, Bangkok 10110, Thaïlande",
+      "gps": {
+        "lat": 13.7320577,
+        "lng": 100.5650066,
+        "source": {
+          "lien": "https://www.google.com/maps/place/LV+Cannabis+Boutique+BKK+-+Weed+Dispensary+in+Bangkok/@13.7320577,100.5650066,17z/data=!3m1!4b1!4m6!3m5!1s0x30e29f5903e05c67:0xb6dce77885c92572!8m2!3d13.7320577!4d100.5650066!16s%2Fg%2F11sbkxrqms",
+          "libelle": "Google Maps (fiche du lieu, lien donné par le guide)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "cannabis"
+      ],
+      "etiquettes": [
+        "boutique de cannabis",
+        "cannabis médical",
+        "adultes seulement"
+      ],
+      "incontournable": null,
+      "description": "Boutique de cannabis face à EmSphere, avec salons VIP, jeux et consoles, selon le guide. Même adresse que Four Twenty (The Loft Sukhumvit 22) dans le guide.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "00:00",
+              "ferme": "24:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "00:00",
+              "ferme": "24:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "00:00",
+              "ferme": "24:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "00:00",
+              "ferme": "24:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "00:00",
+              "ferme": "24:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "00:00",
+              "ferme": "24:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "00:00",
+              "ferme": "24:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires annoncés par un guide de The Thaiger du 24 avril 2025 (Sukhumvit) : ils peuvent avoir changé depuis. À confirmer avant d'y aller.",
+        "source": {
+          "lien": "https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-sukhumvit",
+          "libelle": "The Thaiger, « Best weed shops in Sukhumvit [2025] » (24 avril 2025)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Adultes seulement (20 ans et plus). Usage médical uniquement : achat sur ordonnance d'un professionnel de santé thaïlandais agréé, auprès d'un distributeur titulaire d'une licence ; fumer dans un lieu public est interdit (amende de 25 000 bahts et 3 mois de prison).",
+        "source": {
+          "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+          "libelle": "SPF Affaires étrangères de Belgique, « Législation locale en Thaïlande » (mis à jour le 18/11/2026)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-06",
+      "notes": "Source : guide de The Thaiger du 24 avril 2025 (Sukhumvit) (https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-sukhumvit). Un guide ne prouve ni que la boutique existe encore, ni qu'elle a sa licence. Avant d'y aller, cherche-la sur MC-GIS (carte officielle des boutiques autorisées, lancée en avril 2026).",
+      "id": "bkk-cannabis-lv-cannabis-sukhumvit-22",
+      "nom": "LV Cannabis Boutique (Sukhumvit 22)"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Khlong Tan Nuea (Sukhumvit Soi 33/1, près de Phrom Phong)",
+      "adresse": "Ellsie Boutique Mall, 595/22 Soi Sukhumvit 33/1, Khlong Tan Nuea, Watthana, Bangkok 10110, Thaïlande",
+      "gps": null,
+      "categories": [
+        "cannabis"
+      ],
+      "etiquettes": [
+        "boutique de cannabis",
+        "cannabis médical",
+        "adultes seulement"
+      ],
+      "incontournable": null,
+      "description": "Boutique de cannabis à une minute de la BTS Phrom Phong et d'EmQuartier, selon le guide.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "22:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "22:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "22:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "22:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "22:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "22:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "10:00",
+              "ferme": "22:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires annoncés par un guide de The Thaiger du 24 avril 2025 (Sukhumvit) : ils peuvent avoir changé depuis. À confirmer avant d'y aller.",
+        "source": {
+          "lien": "https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-sukhumvit",
+          "libelle": "The Thaiger, « Best weed shops in Sukhumvit [2025] » (24 avril 2025)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Adultes seulement (20 ans et plus). Usage médical uniquement : achat sur ordonnance d'un professionnel de santé thaïlandais agréé, auprès d'un distributeur titulaire d'une licence ; fumer dans un lieu public est interdit (amende de 25 000 bahts et 3 mois de prison).",
+        "source": {
+          "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+          "libelle": "SPF Affaires étrangères de Belgique, « Législation locale en Thaïlande » (mis à jour le 18/11/2026)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-06",
+      "notes": "Source : guide de The Thaiger du 24 avril 2025 (Sukhumvit) (https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-sukhumvit). Un guide ne prouve ni que la boutique existe encore, ni qu'elle a sa licence. Avant d'y aller, cherche-la sur MC-GIS (carte officielle des boutiques autorisées, lancée en avril 2026). Position GPS non trouvée : repère-la avec l'adresse.",
+      "id": "bkk-cannabis-cannabis-x-sukhumvit-33",
+      "nom": "Cannabis X (Ellsie Mall, Sukhumvit 33/1)"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Phra Khanong (Sukhumvit Soi 50, près de la BTS On Nut)",
+      "adresse": "The Beacon Place, 12 Sukhumvit 50 Aly, Phra Khanong, Khlong Toei, Bangkok 10260, Thaïlande",
+      "gps": {
+        "lat": 13.7059855,
+        "lng": 100.5987513,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Stash+BKK+%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%81%E0%B8%B1%E0%B8%8D%E0%B8%8A%E0%B8%B2+Weed+%E5%A4%A7%E9%BA%BB+%EC%82%BC+%E3%83%9E%E3%83%AA%E3%83%95%E3%82%A1%E3%83%8A+marijuana+%D0%BC%D0%B0%D1%80%D0%B8%D1%85%D1%83%D0%B0%D0%BD%D0%B0+kratom/@13.7059855,100.5987513,17z/data=!3m1!4b1!4m6!3m5!1s0x30e29fc96d0ff3fd:0x8b146c7d5032ab45!8m2!3d13.7059855!4d100.5987513!16s%2Fg%2F11tcdbgdys",
+          "libelle": "Google Maps (fiche du lieu, lien donné par le guide)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "cannabis"
+      ],
+      "etiquettes": [
+        "boutique de cannabis",
+        "cannabis médical",
+        "adultes seulement"
+      ],
+      "incontournable": null,
+      "description": "Boutique de cannabis près de la BTS On Nut, avec une quarantaine de variétés exposées en bocaux, selon le guide.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "02:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "02:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "02:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "02:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "02:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "09:00",
+              "ferme": "02:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "09:00",
+              "ferme": "02:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires annoncés par un guide de The Thaiger du 24 avril 2025 (Sukhumvit) : ils peuvent avoir changé depuis. À confirmer avant d'y aller.",
+        "source": {
+          "lien": "https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-sukhumvit",
+          "libelle": "The Thaiger, « Best weed shops in Sukhumvit [2025] » (24 avril 2025)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Adultes seulement (20 ans et plus). Usage médical uniquement : achat sur ordonnance d'un professionnel de santé thaïlandais agréé, auprès d'un distributeur titulaire d'une licence ; fumer dans un lieu public est interdit (amende de 25 000 bahts et 3 mois de prison).",
+        "source": {
+          "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+          "libelle": "SPF Affaires étrangères de Belgique, « Législation locale en Thaïlande » (mis à jour le 18/11/2026)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-06",
+      "notes": "Source : guide de The Thaiger du 24 avril 2025 (Sukhumvit) (https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-sukhumvit). Un guide ne prouve ni que la boutique existe encore, ni qu'elle a sa licence. Avant d'y aller, cherche-la sur MC-GIS (carte officielle des boutiques autorisées, lancée en avril 2026).",
+      "id": "bkk-cannabis-stash-bkk",
+      "nom": "Stash BKK (Sukhumvit 50)"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Khlong Toei (Ratchadaphisek, près de la BTS Asok)",
+      "adresse": "8-8/1-2 Ratchadaphisek Rd, Khlong Toei, Bangkok 10110, Thaïlande",
+      "gps": {
+        "lat": 13.7355021,
+        "lng": 100.5609332,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Royal+Queen+Seeds+Thailand+Dispensary+%E0%B8%81%E0%B8%B1%E0%B8%8D%E0%B8%8A%E0%B8%B2+%E5%A4%A7%E9%BA%BB%E5%BA%97+%E3%82%AB%E3%83%8A%E3%83%93%E3%82%B9+%EB%8C%80%EB%A7%88%EC%B4%88+%D0%BA%D0%BE%D0%BD%D0%BE%D0%BF%D0%BB%D1%8F+%D9%82%D9%86%D8%A8+%D8%AD%D8%B4%D9%8A%D8%B4+Marijuana+Weed+Ganja+Dispensary+Shop%E2%80%AD/@13.7355021,100.5609332,17z/data=!3m1!4b1!4m6!3m5!1s0x30e29ff1f794bedd:0x7fde05539485abb1!8m2!3d13.7355021!4d100.5609332!16s%2Fg%2F11s46ry7w5",
+          "libelle": "Google Maps (fiche du lieu, lien donné par le guide)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "cannabis"
+      ],
+      "etiquettes": [
+        "boutique de cannabis",
+        "cannabis médical",
+        "adultes seulement"
+      ],
+      "incontournable": null,
+      "description": "Boutique de cannabis et de graines près d'Asok, avec plus de 100 variétés, selon le guide.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "01:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "01:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "01:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "01:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "01:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "01:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "10:00",
+              "ferme": "01:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires annoncés par un guide de The Thaiger du 24 avril 2025 (Sukhumvit) : ils peuvent avoir changé depuis. À confirmer avant d'y aller.",
+        "source": {
+          "lien": "https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-sukhumvit",
+          "libelle": "The Thaiger, « Best weed shops in Sukhumvit [2025] » (24 avril 2025)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Adultes seulement (20 ans et plus). Usage médical uniquement : achat sur ordonnance d'un professionnel de santé thaïlandais agréé, auprès d'un distributeur titulaire d'une licence ; fumer dans un lieu public est interdit (amende de 25 000 bahts et 3 mois de prison).",
+        "source": {
+          "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+          "libelle": "SPF Affaires étrangères de Belgique, « Législation locale en Thaïlande » (mis à jour le 18/11/2026)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-06",
+      "notes": "Source : guide de The Thaiger du 24 avril 2025 (Sukhumvit) (https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-sukhumvit). Un guide ne prouve ni que la boutique existe encore, ni qu'elle a sa licence. Avant d'y aller, cherche-la sur MC-GIS (carte officielle des boutiques autorisées, lancée en avril 2026).",
+      "id": "bkk-cannabis-royal-queen-seeds",
+      "nom": "Royal Queen Seeds (Asok)"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Khlong Toei (Sukhumvit Soi 22)",
+      "adresse": "12/3 Sukhumvit Alley 22, Khlong Toei, Bangkok 10110, Thaïlande",
+      "gps": {
+        "lat": 13.7321093,
+        "lng": 100.5650199,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Four+Twenty+Dispensary+-+The+Loft+Sukhumvit+22/@13.7321093,100.5650199,17z/data=!3m1!4b1!4m6!3m5!1s0x30e29fedb1963517:0x584fc0a87d7a4892!8m2!3d13.7321093!4d100.5650199!16s%2Fg%2F11t2_m85b3",
+          "libelle": "Google Maps (fiche du lieu, lien donné par le guide)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "cannabis"
+      ],
+      "etiquettes": [
+        "boutique de cannabis",
+        "cannabis médical",
+        "adultes seulement"
+      ],
+      "incontournable": null,
+      "description": "Boutique de cannabis connue, avec un étage qui accueille des soirées (humour, DJ, événements), selon le guide.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "02:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "02:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "02:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "02:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "02:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "02:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "10:00",
+              "ferme": "02:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires annoncés par un guide de The Thaiger du 24 avril 2025 (Sukhumvit) : ils peuvent avoir changé depuis. À confirmer avant d'y aller.",
+        "source": {
+          "lien": "https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-sukhumvit",
+          "libelle": "The Thaiger, « Best weed shops in Sukhumvit [2025] » (24 avril 2025)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Adultes seulement (20 ans et plus). Usage médical uniquement : achat sur ordonnance d'un professionnel de santé thaïlandais agréé, auprès d'un distributeur titulaire d'une licence ; fumer dans un lieu public est interdit (amende de 25 000 bahts et 3 mois de prison).",
+        "source": {
+          "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+          "libelle": "SPF Affaires étrangères de Belgique, « Législation locale en Thaïlande » (mis à jour le 18/11/2026)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-06",
+      "notes": "Source : guide de The Thaiger du 24 avril 2025 (Sukhumvit) (https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-sukhumvit). Un guide ne prouve ni que la boutique existe encore, ni qu'elle a sa licence. Avant d'y aller, cherche-la sur MC-GIS (carte officielle des boutiques autorisées, lancée en avril 2026).",
+      "id": "bkk-cannabis-four-twenty-sukhumvit-22",
+      "nom": "Four Twenty (The Loft, Sukhumvit 22)"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Khlong Toei (Setthi Thawi Sap)",
+      "adresse": "1246 Setthi Thawi Sap 1 Alley, Khlong Toei, Bangkok 10110, Thaïlande",
+      "gps": {
+        "lat": 13.7242989,
+        "lng": 100.5633782,
+        "source": {
+          "lien": "https://www.google.com/maps/place/High+Maa-Lai+Dispensary+-+%E0%B9%84%E0%B8%AE%E0%B8%99%E0%B9%8C%E0%B8%A1%E0%B9%89%E0%B8%B2%E0%B8%A5%E0%B8%B2%E0%B8%A2/@13.7242989,100.5633782,17z/data=!3m1!4b1!4m6!3m5!1s0x30e29fe821e344f9:0x7d7b1534f868d43!8m2!3d13.7242989!4d100.5633782!16s%2Fg%2F11ty4rl9q2",
+          "libelle": "Google Maps (fiche du lieu, lien donné par le guide)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "cannabis"
+      ],
+      "etiquettes": [
+        "boutique de cannabis",
+        "cannabis médical",
+        "adultes seulement"
+      ],
+      "incontournable": null,
+      "description": "Petite boutique de cannabis colorée, avec cocktails, selon le guide.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "17:00",
+              "ferme": "23:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "17:00",
+              "ferme": "23:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "17:00",
+              "ferme": "23:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "17:00",
+              "ferme": "23:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "17:00",
+              "ferme": "23:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "13:00",
+              "ferme": "23:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "13:00",
+              "ferme": "23:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires annoncés par un guide de The Thaiger du 24 avril 2025 (Sukhumvit) : ils peuvent avoir changé depuis. À confirmer avant d'y aller.",
+        "source": {
+          "lien": "https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-sukhumvit",
+          "libelle": "The Thaiger, « Best weed shops in Sukhumvit [2025] » (24 avril 2025)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Adultes seulement (20 ans et plus). Usage médical uniquement : achat sur ordonnance d'un professionnel de santé thaïlandais agréé, auprès d'un distributeur titulaire d'une licence ; fumer dans un lieu public est interdit (amende de 25 000 bahts et 3 mois de prison).",
+        "source": {
+          "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+          "libelle": "SPF Affaires étrangères de Belgique, « Législation locale en Thaïlande » (mis à jour le 18/11/2026)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-06",
+      "notes": "Source : guide de The Thaiger du 24 avril 2025 (Sukhumvit) (https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-sukhumvit). Un guide ne prouve ni que la boutique existe encore, ni qu'elle a sa licence. Avant d'y aller, cherche-la sur MC-GIS (carte officielle des boutiques autorisées, lancée en avril 2026).",
+      "id": "bkk-cannabis-high-maa-lai",
+      "nom": "High Maa-Lai Dispensary"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Khlong Tan (Sukhumvit)",
+      "adresse": "Terminal Building, 2/17-19, 24 Sukhumvit Rd, Khlong Tan, Khlong Toei, Bangkok 10110, Thaïlande",
+      "gps": {
+        "lat": 13.7298329,
+        "lng": 100.5694299,
+        "source": {
+          "lien": "https://www.google.com/maps/place/All+Time+High+Cannabis+Dispensary+-+Weed+Store/@13.7298329,100.5694299,17z/data=!3m1!4b1!4m6!3m5!1s0x30e29fc5cdfef4c3:0xd952ed17b4502a3b!8m2!3d13.7298329!4d100.5694299!16s%2Fg%2F11t9m4h904",
+          "libelle": "Google Maps (fiche du lieu, lien donné par le guide)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "cannabis"
+      ],
+      "etiquettes": [
+        "boutique de cannabis",
+        "cannabis médical",
+        "adultes seulement"
+      ],
+      "incontournable": null,
+      "description": "Boutique de cannabis à l'ambiance d'appartement, avec lumière chaude et fauteuils, selon le guide.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "12:00",
+              "ferme": "22:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "12:00",
+              "ferme": "22:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "12:00",
+              "ferme": "22:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "12:00",
+              "ferme": "22:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "12:00",
+              "ferme": "22:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "12:00",
+              "ferme": "22:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "12:00",
+              "ferme": "22:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires annoncés par un guide de The Thaiger du 24 avril 2025 (Sukhumvit) : ils peuvent avoir changé depuis. À confirmer avant d'y aller.",
+        "source": {
+          "lien": "https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-sukhumvit",
+          "libelle": "The Thaiger, « Best weed shops in Sukhumvit [2025] » (24 avril 2025)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Adultes seulement (20 ans et plus). Usage médical uniquement : achat sur ordonnance d'un professionnel de santé thaïlandais agréé, auprès d'un distributeur titulaire d'une licence ; fumer dans un lieu public est interdit (amende de 25 000 bahts et 3 mois de prison).",
+        "source": {
+          "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+          "libelle": "SPF Affaires étrangères de Belgique, « Législation locale en Thaïlande » (mis à jour le 18/11/2026)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-06",
+      "notes": "Source : guide de The Thaiger du 24 avril 2025 (Sukhumvit) (https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-sukhumvit). Un guide ne prouve ni que la boutique existe encore, ni qu'elle a sa licence. Avant d'y aller, cherche-la sur MC-GIS (carte officielle des boutiques autorisées, lancée en avril 2026).",
+      "id": "bkk-cannabis-all-time-high",
+      "nom": "All Time High (Sukhumvit)"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Phra Khanong (Sukhumvit Soi 50, près de la BTS On Nut)",
+      "adresse": "The Beacon Place, 12 Sukhumvit 50 Aly, Phra Khanong, Khlong Toei, Bangkok 10260, Thaïlande",
+      "gps": {
+        "lat": 13.7064582,
+        "lng": 100.5987764,
+        "source": {
+          "lien": "https://www.google.com/maps/place/HollyWeed+On+Nut+Cannabis+-+Weed+Dispensary/@13.7064582,100.5987764,17z/data=!3m1!4b1!4m6!3m5!1s0x30e29f843c52a679:0x14c222d09d4aa418!8m2!3d13.7064582!4d100.5987764!16s%2Fg%2F11tc1kt1yb",
+          "libelle": "Google Maps (fiche du lieu, lien donné par le guide)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "cannabis"
+      ],
+      "etiquettes": [
+        "boutique de cannabis",
+        "cannabis médical",
+        "adultes seulement"
+      ],
+      "incontournable": null,
+      "description": "Petite boutique de cannabis près de la BTS On Nut, avec beaucoup d'accessoires, selon le guide.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "mardi": "ferme"
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires annoncés par un guide de The Thaiger du 24 avril 2025 (Sukhumvit) : ils peuvent avoir changé depuis. À confirmer avant d'y aller.",
+        "source": {
+          "lien": "https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-sukhumvit",
+          "libelle": "The Thaiger, « Best weed shops in Sukhumvit [2025] » (24 avril 2025)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Adultes seulement (20 ans et plus). Usage médical uniquement : achat sur ordonnance d'un professionnel de santé thaïlandais agréé, auprès d'un distributeur titulaire d'une licence ; fumer dans un lieu public est interdit (amende de 25 000 bahts et 3 mois de prison).",
+        "source": {
+          "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+          "libelle": "SPF Affaires étrangères de Belgique, « Législation locale en Thaïlande » (mis à jour le 18/11/2026)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-06",
+      "notes": "Source : guide de The Thaiger du 24 avril 2025 (Sukhumvit) (https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-sukhumvit). Un guide ne prouve ni que la boutique existe encore, ni qu'elle a sa licence. Avant d'y aller, cherche-la sur MC-GIS (carte officielle des boutiques autorisées, lancée en avril 2026).",
+      "id": "bkk-cannabis-hollyweed-on-nut",
+      "nom": "HollyWeed On Nut"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Khlong Tan Nuea (Sukhumvit)",
+      "adresse": "571 Sukhumvit Rd, Khlong Tan Nuea, Watthana, Bangkok 10110, Thaïlande",
+      "gps": {
+        "lat": 13.7328756,
+        "lng": 100.5665743,
+        "source": {
+          "lien": "https://www.google.com/maps/place/THE+DISPENSARY+Sukhumvit+%5BWeed,+Cannabis,+%E5%A4%A7%E9%BA%BB,+%E9%85%8D%E8%8D%AF%E5%BA%97,+%E3%82%A6%E3%82%A3%E3%83%BC%E3%83%89,+%E3%81%9F%E3%81%84%E3%81%BE,+%E3%82%84%E3%81%A3%E3%81%8D%E3%82%87%E3%81%8F,+%E3%81%A8%E3%82%8A%E3%81%82%E3%81%A4%E3%81%8B%E3%81%84%E3%81%98%E3%82%87,+%D7%A0%D7%90%D7%91%D7%99%D7%A1,+%D7%97%D7%A0%D7%95%D7%AA+%D7%A7%D7%A0%D7%90%D7%91%D7%99%D7%A1+%5D%E2%80%AD/@13.7328756,100.5665743,17z/data=!3m1!4b1!4m6!3m5!1s0x30e29fb9d3c05f91:0xd035d2af8308e578!8m2!3d13.7328756!4d100.5665743!16s%2Fg%2F11tjxlnpgp",
+          "libelle": "Google Maps (fiche du lieu, lien donné par le guide)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "cannabis"
+      ],
+      "etiquettes": [
+        "boutique de cannabis",
+        "cannabis médical",
+        "adultes seulement"
+      ],
+      "incontournable": null,
+      "description": "Boutique de cannabis d'une enseigne présente dans plusieurs villes, à l'allure de pharmacie claire et minimaliste, selon le guide.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "22:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "22:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "22:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "22:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "22:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "22:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "10:00",
+              "ferme": "22:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires annoncés par un guide de The Thaiger du 24 avril 2025 (Sukhumvit) : ils peuvent avoir changé depuis. À confirmer avant d'y aller.",
+        "source": {
+          "lien": "https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-sukhumvit",
+          "libelle": "The Thaiger, « Best weed shops in Sukhumvit [2025] » (24 avril 2025)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Adultes seulement (20 ans et plus). Usage médical uniquement : achat sur ordonnance d'un professionnel de santé thaïlandais agréé, auprès d'un distributeur titulaire d'une licence ; fumer dans un lieu public est interdit (amende de 25 000 bahts et 3 mois de prison).",
+        "source": {
+          "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+          "libelle": "SPF Affaires étrangères de Belgique, « Législation locale en Thaïlande » (mis à jour le 18/11/2026)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-06",
+      "notes": "Source : guide de The Thaiger du 24 avril 2025 (Sukhumvit) (https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-sukhumvit). Un guide ne prouve ni que la boutique existe encore, ni qu'elle a sa licence. Avant d'y aller, cherche-la sur MC-GIS (carte officielle des boutiques autorisées, lancée en avril 2026).",
+      "id": "bkk-cannabis-the-dispensary-sukhumvit",
+      "nom": "The Dispensary (Sukhumvit)"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Thonglor (Khlong Tan Nuea)",
+      "adresse": "13, Seenspace Thonglor, 2nd Floor, 251/1 Thonglor, Khlong Tan Nuea, Watthana, Bangkok 10110, Thaïlande",
+      "gps": {
+        "lat": 13.7333951,
+        "lng": 100.5813359,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Stoned+%26+Co.+Bangkok+-+Thonglor/@13.7333951,100.5813359,17z/data=!3m1!4b1!4m6!3m5!1s0x30e29f25805881bb:0xd291ec23450a4532!8m2!3d13.7333951!4d100.5813359!16s%2Fg%2F11ss7r0112",
+          "libelle": "Google Maps (fiche du lieu, lien donné par le guide)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "cannabis"
+      ],
+      "etiquettes": [
+        "boutique de cannabis",
+        "cannabis médical",
+        "adultes seulement"
+      ],
+      "incontournable": null,
+      "description": "Boutique de cannabis au 2e étage de Seenspace Thonglor, mêlant vêtements de rue et lounge avec balcon, selon le guide.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "dimanche": [
+            {
+              "ouvre": "10:00",
+              "ferme": "02:00"
+            }
+          ],
+          "lundi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "02:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "02:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "02:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "02:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "03:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "03:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires annoncés par un guide de The Thaiger du 9 avril 2025 (Thonglor) : ils peuvent avoir changé depuis. À confirmer avant d'y aller.",
+        "source": {
+          "lien": "https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-thonglor",
+          "libelle": "The Thaiger, « Best weed shops in Thonglor [2025] » (9 avril 2025)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Adultes seulement (20 ans et plus). Usage médical uniquement : achat sur ordonnance d'un professionnel de santé thaïlandais agréé, auprès d'un distributeur titulaire d'une licence ; fumer dans un lieu public est interdit (amende de 25 000 bahts et 3 mois de prison).",
+        "source": {
+          "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+          "libelle": "SPF Affaires étrangères de Belgique, « Législation locale en Thaïlande » (mis à jour le 18/11/2026)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-06",
+      "notes": "Source : guide de The Thaiger du 9 avril 2025 (Thonglor) (https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-thonglor). Un guide ne prouve ni que la boutique existe encore, ni qu'elle a sa licence. Avant d'y aller, cherche-la sur MC-GIS (carte officielle des boutiques autorisées, lancée en avril 2026).",
+      "id": "bkk-cannabis-stoned-and-co-thonglor",
+      "nom": "Stoned & Co (Seenspace Thonglor)"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Thonglor (Khlong Tan Nuea)",
+      "adresse": "Major Tower, Soi Thonglor 10, Khlong Tan Nuea, Khlong Toei, Bangkok 10110, Thaïlande",
+      "gps": {
+        "lat": 13.7321419,
+        "lng": 100.5831138,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Four+Twenty+Dispensary+-+Thong+Lor/@13.7321419,100.5831138,17z/data=!3m1!4b1!4m6!3m5!1s0x30e29f8ba2e83981:0x8a6328be64921dd6!8m2!3d13.7321419!4d100.5831138!16s%2Fg%2F11tjc14knz",
+          "libelle": "Google Maps (fiche du lieu, lien donné par le guide)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "cannabis"
+      ],
+      "etiquettes": [
+        "boutique de cannabis",
+        "cannabis médical",
+        "adultes seulement"
+      ],
+      "incontournable": null,
+      "description": "Boutique de cannabis de Thonglor, d'une enseigne connue ; fiches d'information sur chaque variété, selon le guide.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "02:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "02:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "02:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "02:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "02:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "02:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "10:00",
+              "ferme": "02:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires annoncés par un guide de The Thaiger du 9 avril 2025 (Thonglor) : ils peuvent avoir changé depuis. À confirmer avant d'y aller.",
+        "source": {
+          "lien": "https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-thonglor",
+          "libelle": "The Thaiger, « Best weed shops in Thonglor [2025] » (9 avril 2025)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Adultes seulement (20 ans et plus). Usage médical uniquement : achat sur ordonnance d'un professionnel de santé thaïlandais agréé, auprès d'un distributeur titulaire d'une licence ; fumer dans un lieu public est interdit (amende de 25 000 bahts et 3 mois de prison).",
+        "source": {
+          "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+          "libelle": "SPF Affaires étrangères de Belgique, « Législation locale en Thaïlande » (mis à jour le 18/11/2026)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-06",
+      "notes": "Source : guide de The Thaiger du 9 avril 2025 (Thonglor) (https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-thonglor). Un guide ne prouve ni que la boutique existe encore, ni qu'elle a sa licence. Avant d'y aller, cherche-la sur MC-GIS (carte officielle des boutiques autorisées, lancée en avril 2026).",
+      "id": "bkk-cannabis-four-twenty-thonglor",
+      "nom": "Four Twenty (Thonglor 10, Major Tower)"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Thonglor (Khlong Tan Nuea)",
+      "adresse": "999 Sukhumvit Rd, Khlong Tan Nuea, Watthana, Bangkok 10110, Thaïlande",
+      "gps": {
+        "lat": 13.7245345,
+        "lng": 100.5784007,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Trippy+Nation+Dispensary+-+Thonglor/@13.7245345,100.5784007,17z/data=!3m1!4b1!4m6!3m5!1s0x30e29f5819e89ee5:0xd3b5c0974ed31d02!8m2!3d13.7245345!4d100.5784007!16s%2Fg%2F11tjz3kzm6",
+          "libelle": "Google Maps (fiche du lieu, lien donné par le guide)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "cannabis"
+      ],
+      "etiquettes": [
+        "boutique de cannabis",
+        "cannabis médical",
+        "adultes seulement"
+      ],
+      "incontournable": null,
+      "description": "Boutique de cannabis aux murs blancs relevés d'orange et de violet, selon le guide.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "00:00",
+              "ferme": "24:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "00:00",
+              "ferme": "24:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "00:00",
+              "ferme": "24:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "00:00",
+              "ferme": "24:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "00:00",
+              "ferme": "24:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "00:00",
+              "ferme": "24:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "00:00",
+              "ferme": "24:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires annoncés par un guide de The Thaiger du 9 avril 2025 (Thonglor) : ils peuvent avoir changé depuis. À confirmer avant d'y aller.",
+        "source": {
+          "lien": "https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-thonglor",
+          "libelle": "The Thaiger, « Best weed shops in Thonglor [2025] » (9 avril 2025)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Adultes seulement (20 ans et plus). Usage médical uniquement : achat sur ordonnance d'un professionnel de santé thaïlandais agréé, auprès d'un distributeur titulaire d'une licence ; fumer dans un lieu public est interdit (amende de 25 000 bahts et 3 mois de prison).",
+        "source": {
+          "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+          "libelle": "SPF Affaires étrangères de Belgique, « Législation locale en Thaïlande » (mis à jour le 18/11/2026)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-06",
+      "notes": "Source : guide de The Thaiger du 9 avril 2025 (Thonglor) (https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-thonglor). Un guide ne prouve ni que la boutique existe encore, ni qu'elle a sa licence. Avant d'y aller, cherche-la sur MC-GIS (carte officielle des boutiques autorisées, lancée en avril 2026).",
+      "id": "bkk-cannabis-trippy-nation-thonglor",
+      "nom": "Trippy Nation (Thonglor)"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Thonglor (Sukhumvit Soi 49)",
+      "adresse": "108/4-5 Sukhumvit 49, Khlong Tan Nuea, Watthana, Bangkok 10110, Thaïlande",
+      "gps": {
+        "lat": 13.7345244,
+        "lng": 100.5771314,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Choo+Choo+Hemp+Weed+Shop+%7C+Sukhumvit+49+-+Thonglor/@13.7345244,100.5771314,17z/data=!3m1!4b1!4m6!3m5!1s0x30e29f3d0f67d76d:0xa9685f4113fe2ce4!8m2!3d13.7345244!4d100.5771314!16s%2Fg%2F11s96hztfl",
+          "libelle": "Google Maps (fiche du lieu, lien donné par le guide)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "cannabis"
+      ],
+      "etiquettes": [
+        "boutique de cannabis",
+        "cannabis médical",
+        "adultes seulement"
+      ],
+      "incontournable": null,
+      "description": "Boutique de cannabis de Thonglor, selon le guide.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "01:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "01:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "01:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "01:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "01:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "01:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "10:00",
+              "ferme": "01:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires annoncés par un guide de The Thaiger du 9 avril 2025 (Thonglor) : ils peuvent avoir changé depuis. À confirmer avant d'y aller.",
+        "source": {
+          "lien": "https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-thonglor",
+          "libelle": "The Thaiger, « Best weed shops in Thonglor [2025] » (9 avril 2025)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Adultes seulement (20 ans et plus). Usage médical uniquement : achat sur ordonnance d'un professionnel de santé thaïlandais agréé, auprès d'un distributeur titulaire d'une licence ; fumer dans un lieu public est interdit (amende de 25 000 bahts et 3 mois de prison).",
+        "source": {
+          "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+          "libelle": "SPF Affaires étrangères de Belgique, « Législation locale en Thaïlande » (mis à jour le 18/11/2026)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-06",
+      "notes": "Source : guide de The Thaiger du 9 avril 2025 (Thonglor) (https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-thonglor). Un guide ne prouve ni que la boutique existe encore, ni qu'elle a sa licence. Avant d'y aller, cherche-la sur MC-GIS (carte officielle des boutiques autorisées, lancée en avril 2026).",
+      "id": "bkk-cannabis-choo-choo-hemp",
+      "nom": "Choo Choo Hemp Weed Shop (Sukhumvit 49)"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Thonglor (Soi Thong Lo 10)",
+      "adresse": "113, 3 Soi Thong Lo 10, Khlong Tan Nuea, Watthana, Bangkok 10110, Thaïlande",
+      "gps": {
+        "lat": 13.7312293,
+        "lng": 100.5851378,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Bang+Flora+Dispensary/@13.7312293,100.5851378,17z/data=!3m1!4b1!4m6!3m5!1s0x30e29f4b4b262159:0x42325e9eedd6dd34!8m2!3d13.7312293!4d100.5851378!16s%2Fg%2F11wr3mxfrb",
+          "libelle": "Google Maps (fiche du lieu, lien donné par le guide)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "cannabis"
+      ],
+      "etiquettes": [
+        "boutique de cannabis",
+        "cannabis médical",
+        "adultes seulement"
+      ],
+      "incontournable": null,
+      "description": "Boutique de cannabis récente de Thonglor, d'une équipe qui dit venir de Humboldt (Californie), selon le guide.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "13:00",
+              "ferme": "03:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "13:00",
+              "ferme": "03:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "13:00",
+              "ferme": "03:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "13:00",
+              "ferme": "03:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "13:00",
+              "ferme": "03:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "13:00",
+              "ferme": "03:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "13:00",
+              "ferme": "03:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires annoncés par un guide de The Thaiger du 9 avril 2025 (Thonglor) : ils peuvent avoir changé depuis. À confirmer avant d'y aller.",
+        "source": {
+          "lien": "https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-thonglor",
+          "libelle": "The Thaiger, « Best weed shops in Thonglor [2025] » (9 avril 2025)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Adultes seulement (20 ans et plus). Usage médical uniquement : achat sur ordonnance d'un professionnel de santé thaïlandais agréé, auprès d'un distributeur titulaire d'une licence ; fumer dans un lieu public est interdit (amende de 25 000 bahts et 3 mois de prison).",
+        "source": {
+          "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+          "libelle": "SPF Affaires étrangères de Belgique, « Législation locale en Thaïlande » (mis à jour le 18/11/2026)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-06",
+      "notes": "Source : guide de The Thaiger du 9 avril 2025 (Thonglor) (https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-thonglor). Un guide ne prouve ni que la boutique existe encore, ni qu'elle a sa licence. Avant d'y aller, cherche-la sur MC-GIS (carte officielle des boutiques autorisées, lancée en avril 2026).",
+      "id": "bkk-cannabis-bang-flora",
+      "nom": "Bang Flora Dispensary (Thonglor 10)"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Thonglor (près de la BTS Thong Lo)",
+      "adresse": "53 Waterford Pk Aly, Khlong Tan Nuea, Watthana, Bangkok 10110, Thaïlande",
+      "gps": {
+        "lat": 13.72519,
+        "lng": 100.5777381,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Medlab+Dispensary+(Sukhumvit+53,+Thonglor+BTS)/@13.72519,100.5777381,17z/data=!3m1!4b1!4m6!3m5!1s0x30e29f27a107078f:0x6a4fea2ad694aed6!8m2!3d13.72519!4d100.5777381!16s%2Fg%2F11khcjchy8",
+          "libelle": "Google Maps (fiche du lieu, lien donné par le guide)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "cannabis"
+      ],
+      "etiquettes": [
+        "boutique de cannabis",
+        "cannabis médical",
+        "adultes seulement"
+      ],
+      "incontournable": null,
+      "description": "Boutique de cannabis rouge, près de la BTS Thong Lo, selon le guide.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "15:00",
+              "ferme": "02:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "15:00",
+              "ferme": "02:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "15:00",
+              "ferme": "02:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "15:00",
+              "ferme": "02:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "15:00",
+              "ferme": "02:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "15:00",
+              "ferme": "02:00"
+            }
+          ],
+          "dimanche": "ferme"
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires annoncés par un guide de The Thaiger du 9 avril 2025 (Thonglor) : ils peuvent avoir changé depuis. À confirmer avant d'y aller.",
+        "source": {
+          "lien": "https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-thonglor",
+          "libelle": "The Thaiger, « Best weed shops in Thonglor [2025] » (9 avril 2025)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Adultes seulement (20 ans et plus). Usage médical uniquement : achat sur ordonnance d'un professionnel de santé thaïlandais agréé, auprès d'un distributeur titulaire d'une licence ; fumer dans un lieu public est interdit (amende de 25 000 bahts et 3 mois de prison).",
+        "source": {
+          "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+          "libelle": "SPF Affaires étrangères de Belgique, « Législation locale en Thaïlande » (mis à jour le 18/11/2026)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-06",
+      "notes": "Source : guide de The Thaiger du 9 avril 2025 (Thonglor) (https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-thonglor). Un guide ne prouve ni que la boutique existe encore, ni qu'elle a sa licence. Avant d'y aller, cherche-la sur MC-GIS (carte officielle des boutiques autorisées, lancée en avril 2026).",
+      "id": "bkk-cannabis-medlab-thonglor",
+      "nom": "Medlab Dispensary (Thonglor)"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Thonglor (au-dessus de Ramen Tenyo)",
+      "adresse": "Ramen Tenyo, 2nd Floor 56/8 Thonglor, Khlong Tan Nuea, Watthana, Bangkok 10110, Thaïlande",
+      "gps": {
+        "lat": 13.724862,
+        "lng": 100.5795736,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Bong+Party+x+Bangkok+Exotics/@13.7312293,100.5851378,17z/data=!4m6!3m5!1s0x30e29f1b56a80839:0x507963803a0cf630!8m2!3d13.724862!4d100.5795736!16s%2Fg%2F11w95t8hc9",
+          "libelle": "Google Maps (fiche du lieu, lien donné par le guide)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "cannabis"
+      ],
+      "etiquettes": [
+        "boutique de cannabis",
+        "cannabis médical",
+        "adultes seulement"
+      ],
+      "incontournable": null,
+      "description": "Boutique de cannabis au 2e étage d'un restaurant de ramen, selon le guide.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "02:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "02:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "02:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "02:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "02:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "02:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "10:00",
+              "ferme": "02:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires annoncés par un guide de The Thaiger du 9 avril 2025 (Thonglor) : ils peuvent avoir changé depuis. À confirmer avant d'y aller.",
+        "source": {
+          "lien": "https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-thonglor",
+          "libelle": "The Thaiger, « Best weed shops in Thonglor [2025] » (9 avril 2025)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Adultes seulement (20 ans et plus). Usage médical uniquement : achat sur ordonnance d'un professionnel de santé thaïlandais agréé, auprès d'un distributeur titulaire d'une licence ; fumer dans un lieu public est interdit (amende de 25 000 bahts et 3 mois de prison).",
+        "source": {
+          "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+          "libelle": "SPF Affaires étrangères de Belgique, « Législation locale en Thaïlande » (mis à jour le 18/11/2026)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-06",
+      "notes": "Source : guide de The Thaiger du 9 avril 2025 (Thonglor) (https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-thonglor). Un guide ne prouve ni que la boutique existe encore, ni qu'elle a sa licence. Avant d'y aller, cherche-la sur MC-GIS (carte officielle des boutiques autorisées, lancée en avril 2026).",
+      "id": "bkk-cannabis-bong-party-bangkok-exotics",
+      "nom": "Bong Party x Bangkok Exotics (Thonglor)"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Thonglor (Khlong Tan Nuea)",
+      "adresse": "440 6 Thonglor, Khlong Tan Nuea, Watthana, Bangkok 10110, Thaïlande",
+      "gps": {
+        "lat": 13.7339341,
+        "lng": 100.5827549,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Marley%E2%80%99s+bar+%26+caf%C3%A9/@13.7339341,100.5827549,17z/data=!3m1!4b1!4m6!3m5!1s0x30e29f19b5d4c615:0x18108024f4255e3e!8m2!3d13.7339341!4d100.5827549!16s%2Fg%2F11tfcrjwrc",
+          "libelle": "Google Maps (fiche du lieu, lien donné par le guide)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "cannabis"
+      ],
+      "etiquettes": [
+        "boutique de cannabis",
+        "cannabis médical",
+        "adultes seulement"
+      ],
+      "incontournable": null,
+      "description": "Boutique de cannabis avec bar et café, à l'esprit « coffee shop d'Amsterdam », selon le guide.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "12:00",
+              "ferme": "03:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "12:00",
+              "ferme": "03:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "12:00",
+              "ferme": "03:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "12:00",
+              "ferme": "03:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "12:00",
+              "ferme": "03:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "12:00",
+              "ferme": "03:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "12:00",
+              "ferme": "03:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires annoncés par un guide de The Thaiger du 9 avril 2025 (Thonglor) : ils peuvent avoir changé depuis. À confirmer avant d'y aller.",
+        "source": {
+          "lien": "https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-thonglor",
+          "libelle": "The Thaiger, « Best weed shops in Thonglor [2025] » (9 avril 2025)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Adultes seulement (20 ans et plus). Usage médical uniquement : achat sur ordonnance d'un professionnel de santé thaïlandais agréé, auprès d'un distributeur titulaire d'une licence ; fumer dans un lieu public est interdit (amende de 25 000 bahts et 3 mois de prison).",
+        "source": {
+          "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+          "libelle": "SPF Affaires étrangères de Belgique, « Législation locale en Thaïlande » (mis à jour le 18/11/2026)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-06",
+      "notes": "Source : guide de The Thaiger du 9 avril 2025 (Thonglor) (https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-thonglor). Un guide ne prouve ni que la boutique existe encore, ni qu'elle a sa licence. Avant d'y aller, cherche-la sur MC-GIS (carte officielle des boutiques autorisées, lancée en avril 2026).",
+      "id": "bkk-cannabis-marleys-bar-cafe",
+      "nom": "Marley's Bar and Café (Thonglor)"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Thonglor (Civic Park Building)",
+      "adresse": "63 Room A5, Civic Park Building, 13 Thonglor, Khlong Tan Nuea, Watthana, Bangkok 10110, Thaïlande",
+      "gps": {
+        "lat": 13.734307,
+        "lng": 100.5789852,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Green+Lab+Thonglor/@13.734307,100.5789852,17z/data=!3m1!4b1!4m6!3m5!1s0x30e29f5e4a1102fb:0x668818efb37c7d27!8m2!3d13.734307!4d100.5789852!16s%2Fg%2F11vwp1csj0",
+          "libelle": "Google Maps (fiche du lieu, lien donné par le guide)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "cannabis"
+      ],
+      "etiquettes": [
+        "boutique de cannabis",
+        "cannabis médical",
+        "adultes seulement"
+      ],
+      "incontournable": null,
+      "description": "Boutique de cannabis ouverte en 2024 d'après le guide, qui la rattache à un spécialiste thaïlandais du cannabis médical.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "12:00",
+              "ferme": "24:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "22:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "10:00",
+              "ferme": "22:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires annoncés par un guide de The Thaiger du 9 avril 2025 (Thonglor) : ils peuvent avoir changé depuis. À confirmer avant d'y aller.",
+        "source": {
+          "lien": "https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-thonglor",
+          "libelle": "The Thaiger, « Best weed shops in Thonglor [2025] » (9 avril 2025)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Adultes seulement (20 ans et plus). Usage médical uniquement : achat sur ordonnance d'un professionnel de santé thaïlandais agréé, auprès d'un distributeur titulaire d'une licence ; fumer dans un lieu public est interdit (amende de 25 000 bahts et 3 mois de prison).",
+        "source": {
+          "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+          "libelle": "SPF Affaires étrangères de Belgique, « Législation locale en Thaïlande » (mis à jour le 18/11/2026)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-06",
+      "notes": "Source : guide de The Thaiger du 9 avril 2025 (Thonglor) (https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-thonglor). Un guide ne prouve ni que la boutique existe encore, ni qu'elle a sa licence. Avant d'y aller, cherche-la sur MC-GIS (carte officielle des boutiques autorisées, lancée en avril 2026).",
+      "id": "bkk-cannabis-green-lab-thonglor",
+      "nom": "Green Lab (Thonglor)"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Thonglor (Sukhumvit Soi 49)",
+      "adresse": "106, 1 Sukhumvit 49, Khlong Tan Nuea, Watthana, Bangkok 10110, Thaïlande",
+      "gps": {
+        "lat": 13.7342943,
+        "lng": 100.5771538,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Eden+Dispensary+%26+Cafe+-+Thonglor/@13.7342943,100.5771538,17z/data=!4m6!3m5!1s0x30e29f00381ad61d:0x35e57347f88d87b5!8m2!3d13.7342943!4d100.5771538!16s%2Fg%2F11w3lp3dls",
+          "libelle": "Google Maps (fiche du lieu, lien donné par le guide)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "cannabis"
+      ],
+      "etiquettes": [
+        "boutique de cannabis",
+        "cannabis médical",
+        "adultes seulement"
+      ],
+      "incontournable": null,
+      "description": "Boutique de cannabis avec café, selon le guide.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "20:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "20:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "20:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "20:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "20:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "12:00",
+              "ferme": "20:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "12:00",
+              "ferme": "20:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires annoncés par un guide de The Thaiger du 9 avril 2025 (Thonglor) : ils peuvent avoir changé depuis. À confirmer avant d'y aller.",
+        "source": {
+          "lien": "https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-thonglor",
+          "libelle": "The Thaiger, « Best weed shops in Thonglor [2025] » (9 avril 2025)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Adultes seulement (20 ans et plus). Usage médical uniquement : achat sur ordonnance d'un professionnel de santé thaïlandais agréé, auprès d'un distributeur titulaire d'une licence ; fumer dans un lieu public est interdit (amende de 25 000 bahts et 3 mois de prison).",
+        "source": {
+          "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+          "libelle": "SPF Affaires étrangères de Belgique, « Législation locale en Thaïlande » (mis à jour le 18/11/2026)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-06",
+      "notes": "Source : guide de The Thaiger du 9 avril 2025 (Thonglor) (https://thethaiger.com/guides/cannabis/featured-dispensaries/best-weed-shops-in-thonglor). Un guide ne prouve ni que la boutique existe encore, ni qu'elle a sa licence. Avant d'y aller, cherche-la sur MC-GIS (carte officielle des boutiques autorisées, lancée en avril 2026).",
+      "id": "bkk-cannabis-eden-thonglor",
+      "nom": "Eden Dispensary & Cafe (Thonglor)"
+    },
+    {
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Phra Nakhon (Wat Pho)",
+      "adresse": "Wat Pho, 2 Sanam Chai Road, Phra Borom Maha Ratchawang, Phra Nakhon, Bangkok 10200, Thaïlande",
+      "gps": {
+        "lat": 13.7463456,
+        "lng": 100.4927381,
+        "source": {
+          "lien": "https://www.openstreetmap.org/relation/11169995",
+          "libelle": "OpenStreetMap (position de Wat Pho : l'emplacement exact du service de massage n'est pas donné)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "bien-etre",
+        "culture"
+      ],
+      "etiquettes": [
+        "massage thaï",
+        "massage",
+        "massage des pieds",
+        "traditionnel"
+      ],
+      "incontournable": null,
+      "description": "Service de massage thaï de l'école de médecine traditionnelle de Wat Pho, dans le temple connu pour son Bouddha couché.",
+      "duree": null,
+      "prix": {
+        "min": 340,
+        "max": 1360,
+        "devise": "THB",
+        "note": "Massage thaï ou des pieds 30/60/120 min : 340/520/1 040 THB ; massage thaï au baume 60/120 min : 680/1 360 THB ; à l'huile de plai 60/120 min : 620/1 240 THB. Prix par personne.",
+        "source": {
+          "lien": "https://watpho.com/en/contact/plan",
+          "libelle": "Wat Pho, page officielle « Visit plan » (Wat Po Thai Traditional Medical School, Thai Massage Service)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "19:30"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "19:30"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "19:30"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "19:30"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "19:30"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "08:00",
+              "ferme": "19:30"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "08:00",
+              "ferme": "19:30"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires du service de massage donnés par la page officielle : 8 h à 19 h 30.",
+        "source": {
+          "lien": "https://watpho.com/en/contact/plan",
+          "libelle": "Wat Pho, page officielle « Visit plan » (Wat Po Thai Traditional Medical School, Thai Massage Service)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "mixte",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://watpho.com/en/contact/plan",
+      "verifieLe": "2026-12-06",
+      "notes": "Contact (page officielle) : +66 2 662 3533, +66 2 622 3551. Site du service de massage : watpomassage.com. L'entrée du temple est payante (300 THB d'après la page officielle) ; ce prix est celui de la visite du temple, pas du massage. Tenue correcte demandée dans le temple. Position GPS : celle du temple.",
+      "id": "bkk-wat-pho-massage",
+      "nom": "Wat Pho : massage thaï traditionnel (école de médecine traditionnelle)"
     }
   ]
 }

@@ -7,6 +7,7 @@ import { validerImport } from '../data/validation.ts';
 import {
   aCategorie,
   alertesLieux,
+  estSurDemande,
   creneauDepuisLieu,
   fenetresVols,
   pointDeDepart,
@@ -69,7 +70,7 @@ test('chaque fait de la base a un lien https, une date de consultation et un sta
       assert.match(s.consulteLe, /^\d{4}-\d{2}-\d{2}$/);
       assert.equal(typeof s.officielle, 'boolean');
     }
-    assert.match(l.verifieLe, /^2026-1(1-(1[123]|22)|2-0[123])$/, `${l.nom} : date de vérification`);
+    assert.match(l.verifieLe, /^2026-1(1-(1[123]|22)|2-0[1236])$/, `${l.nom} : date de vérification`);
   }
 });
 
@@ -83,9 +84,9 @@ test("la base publique ne contient aucun souhait ni note personnelle (le dépôt
 });
 
 test("un prix de source secondaire n'est jamais présenté comme confirmé : seuls les prix officiels sont marqués vérifiés", () => {
-  const officiels = base.filter((l) => l.prix?.source.officielle).map((l) => l.id);
-  // Grand Palace (site officiel), festival et spectacles (communiqué de l'Office du tourisme de Thaïlande), Thip Samai, Museum Siam et Underwater World Pattaya (sites officiels), puis Dubaï (dont le marché festif de Madinat Jumeirah et Wafi City, pages officielles)
-  assert.deepEqual(officiels, ['bkk-grand-palace', 'bkk-vijit-chao-phraya-2026', 'bkk-vijit-drones-wat-arun', 'bkk-vijit-pont-du-memorial', 'bkk-thip-samai', 'bkk-museum-siam', 'dxb-miracle-garden', 'dxb-safari-park', 'dxb-dubai-frame', 'dxb-burj-khalifa', 'dxb-legoland', 'dxb-wild-wadi', 'dxb-garden-glow', 'dxb-dxb-winter-festival', 'dxb-brunch-noel-solara', 'dxb-brunch-noel-prime68', 'dxb-noel-kitchen6', 'dxb-marche-festif-madinat-jumeirah-2026', 'dxb-wafi-festive-memories-2026', 'pat-underwater-world']);
+  const officiels = base.filter((l) => l.prix?.source.officielle).map((l) => l.id).sort();
+  // Les salons Let's Relax et le massage de Wat Pho (pages officielles, 06/12/2026) ; Grand Palace (site officiel), festival et spectacles (communiqué de l'Office du tourisme de Thaïlande), Thip Samai, Museum Siam et Underwater World Pattaya (sites officiels), puis Dubaï (dont le marché festif de Madinat Jumeirah et Wafi City, pages officielles)
+  assert.deepEqual(officiels, ['bkk-grand-palace', 'bkk-vijit-chao-phraya-2026', 'bkk-vijit-drones-wat-arun', 'bkk-vijit-pont-du-memorial', 'bkk-thip-samai', 'bkk-museum-siam', 'bkk-wat-pho-massage', 'dxb-miracle-garden', 'dxb-safari-park', 'dxb-dubai-frame', 'dxb-burj-khalifa', 'dxb-legoland', 'dxb-wild-wadi', 'dxb-garden-glow', 'dxb-dxb-winter-festival', 'dxb-brunch-noel-solara', 'dxb-brunch-noel-prime68', 'dxb-noel-kitchen6', 'dxb-marche-festif-madinat-jumeirah-2026', 'dxb-wafi-festive-memories-2026', 'pat-underwater-world', ...base.filter((l) => /^(bkk|krb|pat)-massage-lets-relax-/.test(l.id)).map((l) => l.id)].sort());
   // un guide, un blog ou un revendeur n'est jamais déclaré officiel
   for (const l of base) if (l.prix?.source.officielle) assert.ok(!/guide|blog|revendeur/i.test(l.prix.source.libelle), `${l.nom} : source du prix`);
 });
@@ -134,7 +135,7 @@ test('Dubaï : Global Village ferme à 01:00 du jeudi au samedi et à minuit les
 // ---------- Base de Krabi et Railay (étape 10) ----------
 
 test("Krabi et Railay : 29 fiches, Railay à part ; aucune source officielle lue (pages du tourisme thaïlandais refusées), donc rien n'est présenté comme vérifié", () => {
-  const krabi = base.filter((l) => l.id.startsWith('krb-'));
+  const krabi = base.filter((l) => l.id.startsWith('krb-') && !l.id.startsWith('krb-massage-') && !l.id.startsWith('krb-cannabis-')); // les salons de massage et les boutiques de cannabis ajoutés le 06/12 ont leurs propres tests
   assert.equal(krabi.length, 29);
   assert.deepEqual(krabi.filter((l) => l.zone === 'Railay').map((l) => l.id), ['krb-railay-beach', 'krb-phra-nang-beach', 'krb-railay-lagoon-viewpoint', 'krb-kayak-railay-phra-nang', 'krb-tonsai-beach']);
   assert.equal(krabi.filter((l) => l.zone === 'Krabi').length, 24);
@@ -143,7 +144,7 @@ test("Krabi et Railay : 29 fiches, Railay à part ; aucune source officielle lue
     for (const s of [l.duree?.source, l.prix?.source, l.horaires?.source, l.public?.source, l.tenue?.source]) if (s) assert.equal(s.officielle, false, `${l.nom} : source secondaire`);
   }
   // « Krabi (étape) » ne ramène pas les lieux de Railay, et inversement
-  assert.equal(lieuxDeLaZone(base, 'Krabi').length, 24);
+  assert.equal(lieuxDeLaZone(base, 'Krabi').length, 24 + 2 + 10, '24 fiches d\'origine, 2 salons Let\'s Relax, 10 boutiques de cannabis');
   assert.equal(lieuxDeLaZone(base, 'Railay Beach').length, 5);
 });
 
@@ -414,10 +415,11 @@ test("Pattaya : le parc aquatique de Na Chom Thian porte son nom actuel (Google 
   assert.ok(base.filter((l) => l.zone === 'Pattaya').length >= 19);
 });
 
-test('chaque lieu de la base a une position sauf sept, et jamais une adresse de revendeur comme site officiel', () => {
+test('chaque lieu de la base a une position sauf dix, et jamais une adresse de revendeur comme site officiel', () => {
   const sans = base.filter((l) => l.gps === null).map((l) => l.id);
   // les nouvelles : le festival de shopping se tient dans toute la ville, la piste cyclable suit toute la plage, la ferme aux serpents n'a qu'une adresse
-  assert.deepEqual(sans.sort(), ['auh-qasr-al-watan', 'bkk-ferme-aux-serpents', 'bkk-supanniga-tha-tien', 'dxb-dubai-shopping-festival-2026', 'krb-quatre-iles', 'krb-railay-lagoon-viewpoint', 'pat-piste-cyclable-jomtien']);
+  // et trois boutiques de cannabis dont la fiche du guide n'a pas de lien de carte
+  assert.deepEqual(sans.sort(), ['auh-qasr-al-watan', 'bkk-cannabis-cannabis-x-sukhumvit-33', 'bkk-cannabis-weeden-khaosan', 'bkk-ferme-aux-serpents', 'bkk-supanniga-tha-tien', 'dxb-dubai-shopping-festival-2026', 'krb-quatre-iles', 'krb-railay-lagoon-viewpoint', 'pat-cannabis-ganjahub', 'pat-piste-cyclable-jomtien']);
   for (const l of base) {
     assert.ok(!/klook|getyourguide|viator|bit\.ly|ticket-advance|tripadvisor/i.test(l.lienOfficiel), `${l.nom} : lien officiel`);
     assert.ok(!/[?&](utm_|igsh|mibextid|fbclid|gclid)/i.test(l.lienOfficiel), `${l.nom} : paramètre de suivi`);
@@ -592,7 +594,7 @@ test('catégories : « incontournables » = cité par un guide nommé', () => {
 test("les lieux d'une étape : « Bangkok (centre) » ramène les lieux de Bangkok, « Pattaya » ceux de Pattaya, une ville sans fiche aucun", () => {
   const bangkok = base.filter((l) => l.zone === 'Bangkok');
   const pattaya = base.filter((l) => l.zone === 'Pattaya');
-  assert.ok(bangkok.length === 102 && pattaya.length === 29);
+  assert.ok(bangkok.length === 102 + 9 + 1 + 25 && pattaya.length === 29 + 6 + 7, 'avec les salons Let\'s Relax, Wat Pho massage et les boutiques de cannabis');
   assert.deepEqual(lieuxDeLaZone(base, 'Bangkok (centre)').map((l) => l.id), bangkok.map((l) => l.id));
   assert.deepEqual(lieuxDeLaZone(base, 'Pattaya').map((l) => l.id), pattaya.map((l) => l.id));
   assert.equal(lieuxDeLaZone(base, 'Ville sans fiche').length, 0);
@@ -676,7 +678,7 @@ const suivis: SuiviLieu[] = [{ lieuId: 'bkk-view-arun', souhait: 'prioritaire', 
 
 test('demande vide : tout Bangkok, les lieux souhaités en premier, jamais de filtre caché', () => {
   const r = filtrerLieux(base, demandeVide(), suivis, []);
-  assert.equal(r.length, base.length);
+  assert.equal(r.length, base.filter((l) => !estSurDemande(l)).length, 'toutes les fiches, sauf les boutiques de cannabis (sur demande)');
   assert.equal(r[0].lieu.id, 'bkk-view-arun');
   assert.equal(r[0].souhait, 'prioritaire');
 });
@@ -729,11 +731,12 @@ test("jamais de proposition qui empêche d'attraper un vol", () => {
 test('tri par distance depuis le logement : le plus proche d\'abord, les lieux sans GPS à la fin', () => {
   const depuis = lieu('bkk-wat-pho').gps!;
   const r = filtrerLieux(base, { ...demandeVide(), depuis, tri: 'distance' }, [], []);
-  assert.equal(r[0].lieu.id, 'bkk-wat-pho');
+  // la fiche du massage de Wat Pho a la même position que le temple : à égalité, elles se suivent
+  assert.deepEqual(r.slice(0, 2).map((p) => p.lieu.id).sort(), ['bkk-wat-pho', 'bkk-wat-pho-massage']);
   // les lieux voisins suivent, du plus proche au plus lointain (Wat Arun et ses fiches du festival partagent la même position)
-  const proches = r.slice(0, 8).map((p) => p.lieu.id);
-  for (const id of ['bkk-view-arun', 'bkk-grand-palace', 'bkk-wat-arun', 'bkk-museum-siam']) assert.ok(proches.includes(id), `${id} parmi les 8 plus proches de Wat Pho`);
-  const km = r.slice(0, 8).map((p) => p.distanceKm ?? Infinity);
+  const proches = r.slice(0, 9).map((p) => p.lieu.id);
+  for (const id of ['bkk-view-arun', 'bkk-grand-palace', 'bkk-wat-arun', 'bkk-museum-siam']) assert.ok(proches.includes(id), `${id} parmi les 9 plus proches de Wat Pho`);
+  const km = r.slice(0, 9).map((p) => p.distanceKm ?? Infinity);
   assert.deepEqual(km, [...km].sort((a, b) => a - b), 'rangés du plus proche au plus lointain');
   // les fiches sans position (Supanniga Tha Tien, le tour des 4 îles…) sont toutes à la fin
   const sansPosition = r.filter((p) => p.distanceKm === null);

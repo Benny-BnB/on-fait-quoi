@@ -49,6 +49,7 @@ export type NomPicto =
   | 'cat-bien-etre'
   | 'cat-spots'
   | 'cat-famille'
+  | 'cat-cannabis'
   | 'meteo-soleil'
   | 'meteo-nuageux'
   | 'meteo-brouillard'
@@ -225,6 +226,7 @@ const GLYPHES: Record<NomPicto, ComponentChildren> = {
     </>
   ),
   'cat-famille': <path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7C10.5 4 7 4 8 6.5M12 7c1.5-3 5-3 4-.5" />,
+  'cat-cannabis': <path d="M12 21v-9M12 12c-3.6 0-5.8-2.4-6.2-6.2 3.8.1 6.2 2.5 6.2 6.2zM12 12c3.6 0 5.8-2.4 6.2-6.2-3.8.1-6.2 2.5-6.2 6.2z" />,
   'meteo-soleil': (
     <>
       <circle cx="12" cy="12" r="4" />
@@ -299,6 +301,7 @@ export const TEINTES: Record<NomPicto, string> = {
   'cat-bien-etre': '#14a3a0',
   'cat-spots': '#4f8cff',
   'cat-famille': '#a259f0',
+  'cat-cannabis': '#3f8f4a',
   'meteo-soleil': '#ff9f0a',
   'meteo-nuageux': '#8e8e93',
   'meteo-brouillard': '#8e8e93',

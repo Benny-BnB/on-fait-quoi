@@ -2578,6 +2578,1365 @@
       "notes": "Information d'une lecture partielle de la page du guide : à vérifier avant d'y aller. Le guide prévient que le chemin depuis le sommet n'est pas évident.",
       "id": "pat-parc-chaloemphrakiat",
       "nom": "Parc Chaloemphrakiat (jardins et sentiers)"
+    },
+    {
+      "zone": "Pattaya",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Pattaya Beach Road (Nong Prue)",
+      "adresse": "224/27-28 Beach Road Soi 12 Moo 10 Nong Prue Subdistrict, District, Bang Lamung District, Chonburi 20150",
+      "gps": {
+        "lat": 12.9316721,
+        "lng": 100.8795376,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Let's+Relax+Spa+-+Pattaya+Beach+Front/@12.9316721,100.8786399,18z/data=!3m1!4b1!4m6!3m5!1s0x31029756211ad431:0x5485302b3cb66b89!8m2!3d12.9316721!4d100.8795376!16s%2Fg%2F11ghp5q3wt",
+          "libelle": "Google Maps (lien donné par la page officielle du salon)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "bien-etre"
+      ],
+      "etiquettes": [
+        "massage thaï",
+        "massage",
+        "spa",
+        "massage des pieds"
+      ],
+      "incontournable": null,
+      "description": "Salon de massage et de spa d'une chaîne thaïlandaise : massage thaï, massage des pieds, massage à l'huile chaude, compresses aux herbes.",
+      "duree": null,
+      "prix": {
+        "min": 350,
+        "max": 5100,
+        "devise": "THB",
+        "note": "Selon le soin et la durée, tarifs de la page du salon : par exemple massage thaï 2 h 1 300 THB, massage des pieds 1 h 875 THB. Prix par personne.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/pattaya-beachfront",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa Pattaya Beachfront)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires de la page officielle du salon : tous les jours de 10 h à minuit. Un salon de centre commercial ou d'hôtel peut fermer certains jours fériés : à confirmer.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/pattaya-beachfront",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa Pattaya Beachfront)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "reservation": {
+        "necessaire": null,
+        "lien": "https://letsrelaxspa.com/branches/pattaya-beachfront",
+        "note": "La page du salon a une rubrique « Booking ». Pas d'information sur l'obligation de réserver.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/pattaya-beachfront",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa Pattaya Beachfront)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "tenue": null,
+      "interieur": "interieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://letsrelaxspa.com/branches/pattaya-beachfront",
+      "verifieLe": "2026-12-06",
+      "notes": "Téléphone du salon (page officielle) : +66 3364 1149. Position : lien Google Maps de la page officielle.",
+      "id": "pat-massage-lets-relax-beachfront",
+      "nom": "Let's Relax Spa Pattaya Beachfront"
+    },
+    {
+      "zone": "Pattaya",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Na Jomtien (Sattahip)",
+      "adresse": "Movenpick Siam Hotel Na Jomtien Pattaya ,No.55 Moo 2,Sukhumvit Road, Najomtien Subdistrict, Sattahip District ,Chonburi 20250",
+      "gps": {
+        "lat": 12.8332866,
+        "lng": 100.909047,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Let's+Relax+Spa+Movenpick+Siam+Hotel+Na+Jomtien+Pattaya+%E0%B9%80%E0%B8%A5%E0%B9%87%E0%B8%97%E0%B8%AA%E0%B9%8C+%E0%B8%A3%E0%B8%B5%E0%B9%81%E0%B8%A5%E0%B8%81%E0%B8%8B%E0%B9%8C+%E0%B8%AA%E0%B8%9B%E0%B8%B2+%E0%B9%82%E0%B8%A1%E0%B9%80%E0%B8%A7%E0%B8%99%E0%B8%9E%E0%B8%B4%E0%B8%84+%E0%B8%AA%E0%B8%A2%E0%B8%B2%E0%B8%A1+%E0%B9%82%E0%B8%AE%E0%B9%80%E0%B8%97%E0%B8%A5+%E0%B8%99%E0%B8%B2%E0%B8%88%E0%B8%AD%E0%B8%A1%E0%B9%80%E0%B8%97%E0%B8%B5%E0%B8%A2%E0%B8%99+%E0%B8%9E%E0%B8%B1%E0%B8%97%E0%B8%A2%E0%B8%B2/@12.8332866,100.8328293,13z/data=!4m7!3m6!1s0x31029303c6ed7037:0x3f06d6b6ec2d44ba!8m2!3d12.8332866!4d100.909047!15sChdMZXQncyBSZWxheCBTcGEgUGF0dGF5YSIDiAEBkgEDc3BhqgFkCg0vZy8xMWgxNXh3a3hoEAEqEyIPbGV0J3MgcmVsYXggc3BhKAAyHxABIhvuhJmWL6pme883IorcEiMCsnkIYys2RsA5xtIyGxACIhdsZXQncyByZWxheCBzcGEgcGF0dGF5YeABAA!16s%2Fg%2F11lh6f6rvy",
+          "libelle": "Google Maps (lien donné par la page officielle du salon)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "bien-etre"
+      ],
+      "etiquettes": [
+        "massage thaï",
+        "massage",
+        "spa",
+        "massage des pieds"
+      ],
+      "incontournable": null,
+      "description": "Salon de massage et de spa d'une chaîne thaïlandaise : massage thaï, massage des pieds, massage à l'huile chaude, compresses aux herbes.",
+      "duree": null,
+      "prix": {
+        "min": 350,
+        "max": 5100,
+        "devise": "THB",
+        "note": "Selon le soin et la durée, tarifs de la page du salon : par exemple massage thaï 2 h 1 300 THB, massage des pieds 1 h 875 THB. Prix par personne.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/pattaya-movenpick-siam-hotel-na-jomtien",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa Mövenpick Siam (Na Jomtien))",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires de la page officielle du salon : tous les jours de 10 h à 23 h. Un salon de centre commercial ou d'hôtel peut fermer certains jours fériés : à confirmer.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/pattaya-movenpick-siam-hotel-na-jomtien",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa Mövenpick Siam (Na Jomtien))",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "reservation": {
+        "necessaire": null,
+        "lien": "https://letsrelaxspa.com/branches/pattaya-movenpick-siam-hotel-na-jomtien",
+        "note": "La page du salon a une rubrique « Booking ». Pas d'information sur l'obligation de réserver.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/pattaya-movenpick-siam-hotel-na-jomtien",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa Mövenpick Siam (Na Jomtien))",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "tenue": null,
+      "interieur": "interieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://letsrelaxspa.com/branches/pattaya-movenpick-siam-hotel-na-jomtien",
+      "verifieLe": "2026-12-06",
+      "notes": "Téléphone du salon (page officielle) : +66 8 4149 1721. Position : lien Google Maps de la page officielle.",
+      "id": "pat-massage-lets-relax-movenpick-siam-hotel-na-jomtien",
+      "nom": "Let's Relax Spa Mövenpick Siam (Na Jomtien)"
+    },
+    {
+      "zone": "Pattaya",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Naklua (nord de Pattaya)",
+      "adresse": "240/9 Moo 5, Na Kluea Subdistrict, Bang Lamung district, Chonburi 20150",
+      "gps": {
+        "lat": 12.951277,
+        "lng": 100.8874651,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Let's+Relax+Spa+-+North+Pattaya/@12.9529861,100.8120621,13z/data=!4m7!3m6!1s0x3102bdfc3c8f4805:0x1149e969d709fea3!8m2!3d12.951277!4d100.8874651!15sChdMZXQncyBSZWxheCBTcGEgUGF0dGF5YSIDiAEBkgEDc3BhqgFkCg0vZy8xMWgxNXh3a3hoEAEqEyIPbGV0J3MgcmVsYXggc3BhKAAyHxABIhvuhJmWL6pme883IorcEiMCsnkIYys2RsA5xtIyGxACIhdsZXQncyByZWxheCBzcGEgcGF0dGF5YeABAA!16s%2Fg%2F1pztzyfnq",
+          "libelle": "Google Maps (lien donné par la page officielle du salon)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "bien-etre"
+      ],
+      "etiquettes": [
+        "massage thaï",
+        "massage",
+        "spa",
+        "massage des pieds"
+      ],
+      "incontournable": null,
+      "description": "Salon de massage et de spa d'une chaîne thaïlandaise : massage thaï, massage des pieds, massage à l'huile chaude, compresses aux herbes.",
+      "duree": null,
+      "prix": {
+        "min": 350,
+        "max": 5100,
+        "devise": "THB",
+        "note": "Selon le soin et la durée, tarifs de la page du salon : par exemple massage thaï 2 h 1 300 THB, massage des pieds 1 h 875 THB. Prix par personne.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/pattaya-north",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa Pattaya North)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires de la page officielle du salon : tous les jours de 10 h à minuit. Un salon de centre commercial ou d'hôtel peut fermer certains jours fériés : à confirmer.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/pattaya-north",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa Pattaya North)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "reservation": {
+        "necessaire": null,
+        "lien": "https://letsrelaxspa.com/branches/pattaya-north",
+        "note": "La page du salon a une rubrique « Booking ». Pas d'information sur l'obligation de réserver.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/pattaya-north",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa Pattaya North)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "tenue": null,
+      "interieur": "interieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://letsrelaxspa.com/branches/pattaya-north",
+      "verifieLe": "2026-12-06",
+      "notes": "Téléphone du salon (page officielle) : +66 9 5364 8277 , +66 3848 8591. Position : lien Google Maps de la page officielle.",
+      "id": "pat-massage-lets-relax-north",
+      "nom": "Let's Relax Spa Pattaya North"
+    },
+    {
+      "zone": "Pattaya",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Naklua (nord de Pattaya)",
+      "adresse": "7th Floor, Grande Centre Point Space Pattaya, 888 Moo 5, Naklua Subdistrict, Bang Lamung District, Chonburi 20150",
+      "gps": {
+        "lat": 12.9529861,
+        "lng": 100.8882798,
+        "source": {
+          "lien": "https://www.google.com/maps/place/%E0%B9%80%E0%B8%A5%E0%B9%87%E0%B8%97%E0%B8%AA%E0%B9%8C+%E0%B8%A3%E0%B8%B5%E0%B9%81%E0%B8%A5%E0%B8%81%E0%B8%8B%E0%B9%8C+%E0%B8%AD%E0%B8%AD%E0%B8%99%E0%B9%80%E0%B8%8B%E0%B9%87%E0%B8%99+%E0%B9%81%E0%B8%AD%E0%B8%99%E0%B8%94%E0%B9%8C+%E0%B8%AA%E0%B8%9B%E0%B8%B2+%E0%B8%9E%E0%B8%B1%E0%B8%97%E0%B8%A2%E0%B8%B2/@12.9529861,100.8120621,13z/data=!4m7!3m6!1s0x3102972113f63ca9:0xcfe16136236f5235!8m2!3d12.9529861!4d100.8882798!15sChdMZXQncyBSZWxheCBTcGEgUGF0dGF5YSIDiAEBWhkiF2xldCdzIHJlbGF4IHNwYSBwYXR0YXlhkgEDc3BhqgFkCg0vZy8xMWgxNXh3a3hoEAEqEyIPbGV0J3MgcmVsYXggc3BhKAAyHxABIhvuhJmWL6pme883IorcEiMCsnkIYys2RsA5xtIyGxACIhdsZXQncyByZWxheCBzcGEgcGF0dGF5YeABAA!16s%2Fg%2F11s4_5x0f6",
+          "libelle": "Google Maps (lien donné par la page officielle du salon)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "bien-etre"
+      ],
+      "etiquettes": [
+        "massage thaï",
+        "massage",
+        "spa",
+        "massage des pieds"
+      ],
+      "incontournable": null,
+      "description": "Salon de massage et de spa d'une chaîne thaïlandaise : massage thaï, massage des pieds, massage à l'huile chaude, compresses aux herbes.",
+      "duree": null,
+      "prix": {
+        "min": 350,
+        "max": 5100,
+        "devise": "THB",
+        "note": "Selon le soin et la durée, tarifs de la page du salon : par exemple massage thaï 2 h 1 300 THB, massage des pieds 1 h 875 THB. Prix par personne.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/pattaya-onsen-and-spa",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Onsen & Spa Pattaya (Grande Centre Point Space))",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires de la page officielle du salon : tous les jours de 10 h à minuit. Un salon de centre commercial ou d'hôtel peut fermer certains jours fériés : à confirmer.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/pattaya-onsen-and-spa",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Onsen & Spa Pattaya (Grande Centre Point Space))",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "reservation": {
+        "necessaire": null,
+        "lien": "https://letsrelaxspa.com/branches/pattaya-onsen-and-spa",
+        "note": "La page du salon a une rubrique « Booking ». Pas d'information sur l'obligation de réserver.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/pattaya-onsen-and-spa",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Onsen & Spa Pattaya (Grande Centre Point Space))",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "tenue": null,
+      "interieur": "interieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://letsrelaxspa.com/branches/pattaya-onsen-and-spa",
+      "verifieLe": "2026-12-06",
+      "notes": "Téléphone du salon (page officielle) : +66 9 3814 0391 , +66 3326 6144 , +66 3326 6145. Position : lien Google Maps de la page officielle.",
+      "id": "pat-massage-lets-relax-onsen-and-spa",
+      "nom": "Let's Relax Onsen & Spa Pattaya (Grande Centre Point Space)"
+    },
+    {
+      "zone": "Pattaya",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Naklua (Terminal 21 Pattaya)",
+      "adresse": "No. 777 1st Floor ,Room. SH-1054A,1054B Moo 6 Na Kluea Subdistrict, Bang Lamung district, Chonburi 20150",
+      "gps": {
+        "lat": 12.9499601,
+        "lng": 100.8889667,
+        "source": {
+          "lien": "https://www.google.com/maps/place/%E0%B9%80%E0%B8%A5%E0%B9%87%E0%B8%97%E0%B8%AA%E0%B9%8C+%E0%B8%A3%E0%B8%B5%E0%B9%81%E0%B8%A5%E0%B8%81%E0%B8%8B%E0%B9%8C+%E0%B8%AA%E0%B8%9B%E0%B8%B2+%E0%B9%80%E0%B8%97%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%A1%E0%B8%B4%E0%B8%99%E0%B8%AD%E0%B8%A5+21+%E0%B8%9E%E0%B8%B1%E0%B8%97%E0%B8%A2%E0%B8%B2/@12.9529861,100.8120621,13z/data=!4m7!3m6!1s0x3102bd240072296b:0xc352c4eb07895552!8m2!3d12.9499601!4d100.8889667!15sChdMZXQncyBSZWxheCBTcGEgUGF0dGF5YSIDiAEBkgEDc3BhqgFkCg0vZy8xMWgxNXh3a3hoEAEqEyIPbGV0J3MgcmVsYXggc3BhKAAyHxABIhvuhJmWL6pme883IorcEiMCsnkIYys2RsA5xtIyGxACIhdsZXQncyByZWxheCBzcGEgcGF0dGF5YeABAA!16s%2Fg%2F11ffm06kfn",
+          "libelle": "Google Maps (lien donné par la page officielle du salon)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "bien-etre"
+      ],
+      "etiquettes": [
+        "massage thaï",
+        "massage",
+        "spa",
+        "massage des pieds"
+      ],
+      "incontournable": null,
+      "description": "Salon de massage et de spa d'une chaîne thaïlandaise : massage thaï, massage des pieds, massage à l'huile chaude, compresses aux herbes.",
+      "duree": null,
+      "prix": {
+        "min": 350,
+        "max": 5100,
+        "devise": "THB",
+        "note": "Selon le soin et la durée, tarifs de la page du salon : par exemple massage thaï 2 h 1 300 THB, massage des pieds 1 h 875 THB. Prix par personne.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/pattaya-terminal21-grande-centre-point",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa Terminal 21 Pattaya)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires de la page officielle du salon : tous les jours de 10 h à minuit. Un salon de centre commercial ou d'hôtel peut fermer certains jours fériés : à confirmer.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/pattaya-terminal21-grande-centre-point",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa Terminal 21 Pattaya)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "reservation": {
+        "necessaire": null,
+        "lien": "https://letsrelaxspa.com/branches/pattaya-terminal21-grande-centre-point",
+        "note": "La page du salon a une rubrique « Booking ». Pas d'information sur l'obligation de réserver.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/pattaya-terminal21-grande-centre-point",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa Terminal 21 Pattaya)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "tenue": null,
+      "interieur": "interieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://letsrelaxspa.com/branches/pattaya-terminal21-grande-centre-point",
+      "verifieLe": "2026-12-06",
+      "notes": "Téléphone du salon (page officielle) : +66 9 5372 9984 , +66 3325 2329. Position : lien Google Maps de la page officielle.",
+      "id": "pat-massage-lets-relax-terminal21-grande-centre-point",
+      "nom": "Let's Relax Spa Terminal 21 Pattaya"
+    },
+    {
+      "zone": "Pattaya",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Na Jomtien (Sattahip)",
+      "adresse": "No 211,211/1,211/2 Veranda beach pattaya hotel, Building B,1st Floor, Moo 1, Najomtien Subdistrict, Sattahip District, Chonburi 20250",
+      "gps": {
+        "lat": 12.8594411,
+        "lng": 100.8971732,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Let's+Relax+Spa+-+Veranda+Resort/@12.8332866,100.8328293,13z/data=!4m7!3m6!1s0x310295fba4cc3b87:0x1248a503b619f130!8m2!3d12.8594411!4d100.8971732!15sChdMZXQncyBSZWxheCBTcGEgUGF0dGF5YSIDiAEBkgELbWFzc2FnZV9zcGGqAWQKDS9nLzExaDE1eHdreGgQASoTIg9sZXQncyByZWxheCBzcGEoADIfEAEiG-6EmZYvqmZ7zzciitwSIwKyeQhjKzZGwDnG0jIbEAIiF2xldCdzIHJlbGF4IHNwYSBwYXR0YXlh4AEA!16s%2Fg%2F11pd30m6cv",
+          "libelle": "Google Maps (lien donné par la page officielle du salon)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "bien-etre"
+      ],
+      "etiquettes": [
+        "massage thaï",
+        "massage",
+        "spa",
+        "massage des pieds"
+      ],
+      "incontournable": null,
+      "description": "Salon de massage et de spa d'une chaîne thaïlandaise : massage thaï, massage des pieds, massage à l'huile chaude, compresses aux herbes.",
+      "duree": null,
+      "prix": {
+        "min": 350,
+        "max": 5100,
+        "devise": "THB",
+        "note": "Selon le soin et la durée, tarifs de la page du salon : par exemple massage thaï 2 h 1 300 THB, massage des pieds 1 h 875 THB. Prix par personne.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/pattaya-veranda-resort-pattaya",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa Veranda (Na Jomtien))",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "10:00",
+              "ferme": "23:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires de la page officielle du salon : tous les jours de 10 h à 23 h. Un salon de centre commercial ou d'hôtel peut fermer certains jours fériés : à confirmer.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/pattaya-veranda-resort-pattaya",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa Veranda (Na Jomtien))",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "reservation": {
+        "necessaire": null,
+        "lien": "https://letsrelaxspa.com/branches/pattaya-veranda-resort-pattaya",
+        "note": "La page du salon a une rubrique « Booking ». Pas d'information sur l'obligation de réserver.",
+        "source": {
+          "lien": "https://letsrelaxspa.com/branches/pattaya-veranda-resort-pattaya",
+          "libelle": "Let's Relax Spa, page officielle du salon (Let's Relax Spa Veranda (Na Jomtien))",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "tenue": null,
+      "interieur": "interieur",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://letsrelaxspa.com/branches/pattaya-veranda-resort-pattaya",
+      "verifieLe": "2026-12-06",
+      "notes": "Téléphone du salon (page officielle) : +66 8 2016 5978 , +66 3313 6134. Position : lien Google Maps de la page officielle.",
+      "id": "pat-massage-lets-relax-veranda-resort-pattaya",
+      "nom": "Let's Relax Spa Veranda (Na Jomtien)"
+    },
+    {
+      "zone": "Pattaya",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Nong Prue (Pattaya 3rd Road)",
+      "adresse": "394/109 3rd Road, Moo 9, Nongprue, Banglamung, Pattaya, Chonburi 20150, Thaïlande",
+      "gps": {
+        "lat": 12.9293555,
+        "lng": 100.8888888,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Cannabalize/@12.9292553,100.8889621,20z/data=!4m5!3m4!1s0x3102958bd77f025f:0x2a874ec697185915!8m2!3d12.9293555!4d100.8888888",
+          "libelle": "Google Maps (fiche du lieu, lien donné par le guide)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "cannabis"
+      ],
+      "etiquettes": [
+        "boutique de cannabis",
+        "cannabis médical",
+        "adultes seulement"
+      ],
+      "incontournable": null,
+      "description": "Boutique de cannabis du centre de Pattaya, avec café offert à l'achat et espace détente, selon le guide (qui cite trois autres succursales à Pattaya : Tukcom, Jomtien Soi 7 et Nong Prue).",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "11:00",
+              "ferme": "01:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "11:00",
+              "ferme": "01:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "11:00",
+              "ferme": "01:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "11:00",
+              "ferme": "01:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "11:00",
+              "ferme": "01:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "11:00",
+              "ferme": "01:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "11:00",
+              "ferme": "01:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires annoncés par un guide de The Thaiger du 15 février 2023 (Pattaya) : ils peuvent avoir changé depuis. À confirmer avant d'y aller.",
+        "source": {
+          "lien": "https://thethaiger.com/guides/cannabis/where-you-can-get-cannabis-in-pattaya",
+          "libelle": "The Thaiger, « Where you can get high-quality cannabis in Pattaya » (15 février 2023)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Adultes seulement (20 ans et plus). Usage médical uniquement : achat sur ordonnance d'un professionnel de santé thaïlandais agréé, auprès d'un distributeur titulaire d'une licence ; fumer dans un lieu public est interdit (amende de 25 000 bahts et 3 mois de prison).",
+        "source": {
+          "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+          "libelle": "SPF Affaires étrangères de Belgique, « Législation locale en Thaïlande » (mis à jour le 18/11/2026)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-06",
+      "notes": "Source : guide de The Thaiger du 15 février 2023 (Pattaya) (https://thethaiger.com/guides/cannabis/where-you-can-get-cannabis-in-pattaya). Un guide ne prouve ni que la boutique existe encore, ni qu'elle a sa licence. Avant d'y aller, cherche-la sur MC-GIS (carte officielle des boutiques autorisées, lancée en avril 2026).",
+      "id": "pat-cannabis-cannabalize",
+      "nom": "Cannabalize (Pattaya 3rd Road)"
+    },
+    {
+      "zone": "Pattaya",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Na Chom Thian (Sattahip, sud de Pattaya)",
+      "adresse": "House of Benedict Pattaya, 91, 10 Moo 1, Na Chom Thian, Sattahip District, Chon Buri 20250, Thaïlande",
+      "gps": {
+        "lat": 12.8605525,
+        "lng": 100.9049112,
+        "source": {
+          "lien": "https://www.google.com/maps/place/MedLab+Dispensary+@House+of+Benedict+Pattaya/@12.8605525,100.9027225,17z/data=!3m1!4b1!4m5!3m4!1s0x3102952431677aeb:0x143b2be111c7fc4d!8m2!3d12.8605525!4d100.9049112",
+          "libelle": "Google Maps (fiche du lieu, lien donné par le guide)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "cannabis"
+      ],
+      "etiquettes": [
+        "boutique de cannabis",
+        "cannabis médical",
+        "adultes seulement"
+      ],
+      "incontournable": null,
+      "description": "Boutique de cannabis installée au House of Benedict (Na Jomtien), avec commande en ligne et livraison, selon le guide.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "11:00",
+              "ferme": "21:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "11:00",
+              "ferme": "21:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "11:00",
+              "ferme": "21:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "11:00",
+              "ferme": "21:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "11:00",
+              "ferme": "21:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "11:00",
+              "ferme": "21:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "11:00",
+              "ferme": "21:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires annoncés par un guide de The Thaiger du 15 février 2023 (Pattaya) : ils peuvent avoir changé depuis. À confirmer avant d'y aller.",
+        "source": {
+          "lien": "https://thethaiger.com/guides/cannabis/where-you-can-get-cannabis-in-pattaya",
+          "libelle": "The Thaiger, « Where you can get high-quality cannabis in Pattaya » (15 février 2023)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Adultes seulement (20 ans et plus). Usage médical uniquement : achat sur ordonnance d'un professionnel de santé thaïlandais agréé, auprès d'un distributeur titulaire d'une licence ; fumer dans un lieu public est interdit (amende de 25 000 bahts et 3 mois de prison).",
+        "source": {
+          "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+          "libelle": "SPF Affaires étrangères de Belgique, « Législation locale en Thaïlande » (mis à jour le 18/11/2026)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-06",
+      "notes": "Source : guide de The Thaiger du 15 février 2023 (Pattaya) (https://thethaiger.com/guides/cannabis/where-you-can-get-cannabis-in-pattaya). Un guide ne prouve ni que la boutique existe encore, ni qu'elle a sa licence. Avant d'y aller, cherche-la sur MC-GIS (carte officielle des boutiques autorisées, lancée en avril 2026).",
+      "id": "pat-cannabis-medlab-house-of-benedict",
+      "nom": "MedLab Dispensary (House of Benedict, Na Jomtien)"
+    },
+    {
+      "zone": "Pattaya",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Jomtien (Rompho Market)",
+      "adresse": "Rom Pho Market, Jomtien, 75/268, Nong Prue Subdistrict, Bang Lamung District, 20150, Thaïlande",
+      "gps": null,
+      "categories": [
+        "cannabis"
+      ],
+      "etiquettes": [
+        "boutique de cannabis",
+        "cannabis médical",
+        "adultes seulement"
+      ],
+      "incontournable": null,
+      "description": "Boutique et lounge de cannabis dans le marché de Rompho (Jomtien), ouverts en septembre 2022 d'après le guide.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "10:00",
+              "ferme": "24:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires annoncés par un guide de The Thaiger du 15 février 2023 (Pattaya) : ils peuvent avoir changé depuis. À confirmer avant d'y aller.",
+        "source": {
+          "lien": "https://thethaiger.com/guides/cannabis/where-you-can-get-cannabis-in-pattaya",
+          "libelle": "The Thaiger, « Where you can get high-quality cannabis in Pattaya » (15 février 2023)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Adultes seulement (20 ans et plus). Usage médical uniquement : achat sur ordonnance d'un professionnel de santé thaïlandais agréé, auprès d'un distributeur titulaire d'une licence ; fumer dans un lieu public est interdit (amende de 25 000 bahts et 3 mois de prison).",
+        "source": {
+          "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+          "libelle": "SPF Affaires étrangères de Belgique, « Législation locale en Thaïlande » (mis à jour le 18/11/2026)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-06",
+      "notes": "Source : guide de The Thaiger du 15 février 2023 (Pattaya) (https://thethaiger.com/guides/cannabis/where-you-can-get-cannabis-in-pattaya). Un guide ne prouve ni que la boutique existe encore, ni qu'elle a sa licence. Avant d'y aller, cherche-la sur MC-GIS (carte officielle des boutiques autorisées, lancée en avril 2026). Position GPS non trouvée : repère-la avec l'adresse.",
+      "id": "pat-cannabis-ganjahub",
+      "nom": "Ganjahub (Rompho Market, Jomtien)"
+    },
+    {
+      "zone": "Pattaya",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Centre de Pattaya (Pattaya Sai 2, Soi 17)",
+      "adresse": "504/9, Pattaya Sai 2 Soi 17, Pattaya City, Bang Lamung District, Chon Buri 20150, Thaïlande",
+      "gps": {
+        "lat": 12.9225537,
+        "lng": 100.8759903,
+        "source": {
+          "lien": "https://www.google.com/maps/place/World+Wide+Weed/@12.9225589,100.8717631,17z/data=!3m1!4b1!4m5!3m4!1s0x3102954598b5b36d:0xe41b25ba088e1380!8m2!3d12.9225537!4d100.8759903",
+          "libelle": "Google Maps (fiche du lieu, lien donné par le guide)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "cannabis"
+      ],
+      "etiquettes": [
+        "boutique de cannabis",
+        "cannabis médical",
+        "adultes seulement"
+      ],
+      "incontournable": null,
+      "description": "Boutique de cannabis sous la résidence Yensabai Condotel, avec un café à l'intérieur, selon le guide.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "22:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "22:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "22:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "22:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "22:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "22:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "10:00",
+              "ferme": "22:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires annoncés par un guide de The Thaiger du 15 février 2023 (Pattaya) : ils peuvent avoir changé depuis. À confirmer avant d'y aller.",
+        "source": {
+          "lien": "https://thethaiger.com/guides/cannabis/where-you-can-get-cannabis-in-pattaya",
+          "libelle": "The Thaiger, « Where you can get high-quality cannabis in Pattaya » (15 février 2023)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Adultes seulement (20 ans et plus). Usage médical uniquement : achat sur ordonnance d'un professionnel de santé thaïlandais agréé, auprès d'un distributeur titulaire d'une licence ; fumer dans un lieu public est interdit (amende de 25 000 bahts et 3 mois de prison).",
+        "source": {
+          "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+          "libelle": "SPF Affaires étrangères de Belgique, « Législation locale en Thaïlande » (mis à jour le 18/11/2026)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-06",
+      "notes": "Source : guide de The Thaiger du 15 février 2023 (Pattaya) (https://thethaiger.com/guides/cannabis/where-you-can-get-cannabis-in-pattaya). Un guide ne prouve ni que la boutique existe encore, ni qu'elle a sa licence. Avant d'y aller, cherche-la sur MC-GIS (carte officielle des boutiques autorisées, lancée en avril 2026).",
+      "id": "pat-cannabis-world-wide-weed",
+      "nom": "World Wide Weed (Pattaya Sai 2)"
+    },
+    {
+      "zone": "Pattaya",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Pattaya Sud (South Pattaya Road)",
+      "adresse": "594/14, South Pattaya Road, Nong Prue, Pattaya City, Bang Lamung District, Chon Buri 20150, Thaïlande",
+      "gps": {
+        "lat": 12.9264416,
+        "lng": 100.875278,
+        "source": {
+          "lien": "https://www.google.com/maps/place/The+Budtender+-+Ganja+Dispensary/@12.9264468,100.8730893,17z/data=!3m1!4b1!4m5!3m4!1s0x3102975354186fe7:0xdb6e5c15d2b0725f!8m2!3d12.9264416!4d100.875278",
+          "libelle": "Google Maps (fiche du lieu, lien donné par le guide)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "cannabis"
+      ],
+      "etiquettes": [
+        "boutique de cannabis",
+        "cannabis médical",
+        "adultes seulement"
+      ],
+      "incontournable": null,
+      "description": "Boutique de cannabis avec un coin lounge et jeux, commande par Line, Facebook ou Instagram, selon le guide.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "12:00",
+              "ferme": "24:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "12:00",
+              "ferme": "24:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "12:00",
+              "ferme": "24:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "12:00",
+              "ferme": "24:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "12:00",
+              "ferme": "24:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "12:00",
+              "ferme": "24:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "12:00",
+              "ferme": "24:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires annoncés par un guide de The Thaiger du 15 février 2023 (Pattaya) : ils peuvent avoir changé depuis. À confirmer avant d'y aller.",
+        "source": {
+          "lien": "https://thethaiger.com/guides/cannabis/where-you-can-get-cannabis-in-pattaya",
+          "libelle": "The Thaiger, « Where you can get high-quality cannabis in Pattaya » (15 février 2023)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Adultes seulement (20 ans et plus). Usage médical uniquement : achat sur ordonnance d'un professionnel de santé thaïlandais agréé, auprès d'un distributeur titulaire d'une licence ; fumer dans un lieu public est interdit (amende de 25 000 bahts et 3 mois de prison).",
+        "source": {
+          "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+          "libelle": "SPF Affaires étrangères de Belgique, « Législation locale en Thaïlande » (mis à jour le 18/11/2026)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-06",
+      "notes": "Source : guide de The Thaiger du 15 février 2023 (Pattaya) (https://thethaiger.com/guides/cannabis/where-you-can-get-cannabis-in-pattaya). Un guide ne prouve ni que la boutique existe encore, ni qu'elle a sa licence. Avant d'y aller, cherche-la sur MC-GIS (carte officielle des boutiques autorisées, lancée en avril 2026).",
+      "id": "pat-cannabis-the-budtender",
+      "nom": "The Budtender – Ganja Dispensary"
+    },
+    {
+      "zone": "Pattaya",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Centre de Pattaya (Pattaya Second Road, entre Soi 7 et 8)",
+      "adresse": "216/6, Pattaya Sai 2 Rd, Muang Pattaya, Bang Lamung District, Chon Buri 20150, Thaïlande",
+      "gps": {
+        "lat": 12.9353882,
+        "lng": 100.8856462,
+        "source": {
+          "lien": "https://www.google.com/maps/place/CANNABEACH+SHOP/@12.9353934,100.8834575,17z/data=!3m1!4b1!4m5!3m4!1s0x3102952b47a71fe1:0x2690e9ac8a745fd4!8m2!3d12.9353882!4d100.8856462",
+          "libelle": "Google Maps (fiche du lieu, lien donné par le guide)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "cannabis"
+      ],
+      "etiquettes": [
+        "boutique de cannabis",
+        "cannabis médical",
+        "adultes seulement"
+      ],
+      "incontournable": null,
+      "description": "Boutique de cannabis à 100 m du Central Festival, en face du showroom Isuzu, selon le guide.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": [
+            {
+              "ouvre": "13:00",
+              "ferme": "22:00"
+            }
+          ],
+          "mardi": [
+            {
+              "ouvre": "13:00",
+              "ferme": "22:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "13:00",
+              "ferme": "22:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "13:00",
+              "ferme": "22:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "13:00",
+              "ferme": "22:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "13:00",
+              "ferme": "22:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "13:00",
+              "ferme": "22:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires annoncés par un guide de The Thaiger du 15 février 2023 (Pattaya) : ils peuvent avoir changé depuis. À confirmer avant d'y aller.",
+        "source": {
+          "lien": "https://thethaiger.com/guides/cannabis/where-you-can-get-cannabis-in-pattaya",
+          "libelle": "The Thaiger, « Where you can get high-quality cannabis in Pattaya » (15 février 2023)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Adultes seulement (20 ans et plus). Usage médical uniquement : achat sur ordonnance d'un professionnel de santé thaïlandais agréé, auprès d'un distributeur titulaire d'une licence ; fumer dans un lieu public est interdit (amende de 25 000 bahts et 3 mois de prison).",
+        "source": {
+          "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+          "libelle": "SPF Affaires étrangères de Belgique, « Législation locale en Thaïlande » (mis à jour le 18/11/2026)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-06",
+      "notes": "Source : guide de The Thaiger du 15 février 2023 (Pattaya) (https://thethaiger.com/guides/cannabis/where-you-can-get-cannabis-in-pattaya). Un guide ne prouve ni que la boutique existe encore, ni qu'elle a sa licence. Avant d'y aller, cherche-la sur MC-GIS (carte officielle des boutiques autorisées, lancée en avril 2026).",
+      "id": "pat-cannabis-cannabeach",
+      "nom": "Cannabeach (Pattaya Second Road)"
+    },
+    {
+      "zone": "Pattaya",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Pattaya",
+      "adresse": "249/18, Pattaya City, Bang Lamung District, Chon Buri 20150, Thaïlande",
+      "gps": {
+        "lat": 12.9204424,
+        "lng": 100.8928394,
+        "source": {
+          "lien": "https://www.google.com/maps/place/Bongsai+Express:+Medical+Cannabis+Dispensary/@12.9204476,100.8906507,17z/data=!3m1!4b1!4m5!3m4!1s0x310295a189bd4fe5:0x1c01c4307d52315c!8m2!3d12.9204424!4d100.8928394",
+          "libelle": "Google Maps (fiche du lieu, lien donné par le guide)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "cannabis"
+      ],
+      "etiquettes": [
+        "boutique de cannabis",
+        "cannabis médical",
+        "adultes seulement"
+      ],
+      "incontournable": null,
+      "description": "Petite boutique de cannabis familiale de Pattaya, selon le guide ; une seconde adresse est donnée : Bongsai Shop, 236, Siam Country Club.",
+      "duree": null,
+      "prix": null,
+      "horaires": null,
+      "reservation": null,
+      "tenue": null,
+      "interieur": "interieur",
+      "public": {
+        "texte": "Adultes seulement (20 ans et plus). Usage médical uniquement : achat sur ordonnance d'un professionnel de santé thaïlandais agréé, auprès d'un distributeur titulaire d'une licence ; fumer dans un lieu public est interdit (amende de 25 000 bahts et 3 mois de prison).",
+        "source": {
+          "lien": "https://diplomatie.belgium.be/fr/pays/thailande/voyager-en-thailande-conseils-aux-voyageurs/legislation-locale-en-thailande",
+          "libelle": "SPF Affaires étrangères de Belgique, « Législation locale en Thaïlande » (mis à jour le 18/11/2026)",
+          "consulteLe": "2026-12-06",
+          "officielle": true
+        }
+      },
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "",
+      "verifieLe": "2026-12-06",
+      "notes": "Source : guide de The Thaiger du 15 février 2023 (Pattaya) (https://thethaiger.com/guides/cannabis/where-you-can-get-cannabis-in-pattaya). Horaires annoncés par le guide : 12h–21h ou 10h–19h selon la succursale ; fermé le vendredi (à confirmer sur place). Un guide ne prouve ni que la boutique existe encore, ni qu'elle a sa licence. Avant d'y aller, cherche-la sur MC-GIS (carte officielle des boutiques autorisées, lancée en avril 2026).",
+      "id": "pat-cannabis-bongsai-express",
+      "nom": "Bongsai Express (Pattaya)"
     }
   ]
 }

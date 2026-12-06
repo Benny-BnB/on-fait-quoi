@@ -23,6 +23,7 @@ export const DUREE_HABITUELLE: Record<Categorie, { minMin: number; maxMin: numbe
   'bien-etre': { minMin: 60, maxMin: 120 },
   spots: { minMin: 20, maxMin: 60 },
   famille: { minMin: 120, maxMin: 300 },
+  cannabis: { minMin: 15, maxMin: 60 },
 };
 
 // null quand une durée publiée existe (on la montre telle quelle) ou quand la fiche n'a aucune catégorie

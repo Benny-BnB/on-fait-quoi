@@ -412,6 +412,11 @@ export function aCategorie(l: Lieu, c: Categorie): boolean {
   return l.categories.includes(c) || (c === 'incontournables' && l.incontournable !== null);
 }
 
+// Les fiches « sur demande » (boutiques de cannabis médical) ne se montrent jamais d'elles-mêmes : ni dans la liste « surprends-moi »,
+// ni dans « Proposer », ni dans « Autour de moi ». Seul un choix explicite de la catégorie les fait apparaître.
+export const CATEGORIES_SUR_DEMANDE: readonly Categorie[] = ['cannabis'];
+export const estSurDemande = (l: Lieu): boolean => l.categories.some((c) => CATEGORIES_SUR_DEMANDE.includes(c));
+
 // Les lieux d'une étape : une étape nommée « Bangkok (centre) » ramène les lieux de la zone « Bangkok ». '' = toutes les zones.
 export function lieuxDeLaZone(lieux: Lieu[], nomEtape: string): Lieu[] {
   if (nomEtape.trim() === '') return lieux;
@@ -579,6 +584,7 @@ export function filtrerLieux(lieux: Lieu[], d: Demande, suivis: SuiviLieu[], vol
   const tranchesPresentes = [...new Set(d.personnes.map(trancheDe).filter((t): t is TrancheAge => t !== ''))];
   for (const lieu of lieuxDeLaZone(lieux, d.zone)) {
     if (d.categories.length > 0 && !d.categories.some((c) => aCategorie(lieu, c))) continue;
+    if (estSurDemande(lieu) && !lieu.categories.some((c) => CATEGORIES_SUR_DEMANDE.includes(c) && d.categories.includes(c))) continue;
     if (!correspondAuxMots(lieu, d.mots)) continue;
     if (d.budgetMax !== null && lieu.prix !== null && lieu.prix.min > d.budgetMax) continue;
     if (d.dureeMax !== null && lieu.duree !== null && lieu.duree.minMin > d.dureeMax) continue;
