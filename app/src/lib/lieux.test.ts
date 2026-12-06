@@ -594,7 +594,7 @@ test('catégories : « incontournables » = cité par un guide nommé', () => {
 test("les lieux d'une étape : « Bangkok (centre) » ramène les lieux de Bangkok, « Pattaya » ceux de Pattaya, une ville sans fiche aucun", () => {
   const bangkok = base.filter((l) => l.zone === 'Bangkok');
   const pattaya = base.filter((l) => l.zone === 'Pattaya');
-  assert.ok(bangkok.length === 102 + 9 + 1 + 25 && pattaya.length === 29 + 6 + 7, 'avec les salons Let\'s Relax, Wat Pho massage et les boutiques de cannabis');
+  assert.ok(bangkok.length === 102 + 9 + 1 + 25 + 1 && pattaya.length === 29 + 6 + 7, 'avec les salons Let\'s Relax, Wat Pho massage, les boutiques de cannabis et Hong Sieng Kong');
   assert.deepEqual(lieuxDeLaZone(base, 'Bangkok (centre)').map((l) => l.id), bangkok.map((l) => l.id));
   assert.deepEqual(lieuxDeLaZone(base, 'Pattaya').map((l) => l.id), pattaya.map((l) => l.id));
   assert.equal(lieuxDeLaZone(base, 'Ville sans fiche').length, 0);
@@ -1083,3 +1083,22 @@ test("Museum Siam et Underwater World : prix et horaires lus sur les pages du li
   assert.equal(lieu('bkk-madame-tussauds').horaires?.derniereEntree, '19:00');
 });
 
+
+test('Hong Sieng Kong (Talat Noi) : café-restaurant ouvert du mardi au dimanche de 10 h à 20 h, fermé le lundi ; la divergence avec l\'article de 2021 est dite, aucun prix inventé', () => {
+  const l = lieu('bkk-hong-sieng-kong');
+  assert.match(l.nom, /ฮงเซียงกง/, 'le nom thaï est dans la fiche (et cherchable)');
+  assert.ok(correspondAuxMots(l, 'ฮงเซียงกง'));
+  assert.ok(correspondAuxMots(l, 'hong sieng'));
+  assert.deepEqual(l.categories, ['nourriture']);
+  assert.equal(l.prix, null);
+  assert.equal(l.horaires?.jours.lundi, 'ferme');
+  assert.deepEqual(l.horaires?.jours.samedi, [{ ouvre: '10:00', ferme: '20:00' }]);
+  assert.equal(ouvertA(l, '2026-12-08', '19:00').etat, 'oui', 'mardi 19 h');
+  assert.equal(ouvertA(l, '2026-12-08', '21:00').etat, 'non');
+  assert.equal(ouvertLe(l, '2026-12-07').etat, 'non', 'lundi fermé');
+  assert.match(l.horaires!.note, /2021/);
+  assert.equal(l.horaires?.source.officielle, false);
+  assert.equal(l.gps?.source.officielle, false);
+  assert.ok(l.gps && Math.abs(l.gps.lat - 13.7347) < 0.001 && Math.abs(l.gps.lng - 100.5116) < 0.001);
+  assert.ok(lieuxDeLaZone([l], 'Bangkok (centre)').length === 1);
+});

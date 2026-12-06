@@ -12909,6 +12909,99 @@
       "notes": "Contact (page officielle) : +66 2 662 3533, +66 2 622 3551. Site du service de massage : watpomassage.com. L'entrée du temple est payante (300 THB d'après la page officielle) ; ce prix est celui de la visite du temple, pas du massage. Tenue correcte demandée dans le temple. Position GPS : celle du temple.",
       "id": "bkk-wat-pho-massage",
       "nom": "Wat Pho : massage thaï traditionnel (école de médecine traditionnelle)"
+    },
+    {
+      "id": "bkk-hong-sieng-kong",
+      "nom": "Hong Sieng Kong (ฮงเซียงกง)",
+      "zone": "Bangkok",
+      "fuseau": "Asia/Bangkok",
+      "quartier": "Talat Noi (Samphanthawong)",
+      "adresse": "734/736 Soi Wanit 2, Talat Noi, Samphanthawong, Bangkok 10100, Thaïlande",
+      "gps": {
+        "lat": 13.7347427,
+        "lng": 100.5115917,
+        "source": {
+          "lien": "https://www.openstreetmap.org/node/9329112618",
+          "libelle": "OpenStreetMap",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "categories": [
+        "nourriture"
+      ],
+      "etiquettes": [
+        "café",
+        "restaurant",
+        "vue sur le fleuve",
+        "Talat Noi",
+        "maison ancienne",
+        "galerie"
+      ],
+      "incontournable": null,
+      "description": "Café-restaurant au bord du fleuve Chao Phraya, à Talat Noi (quartier de Chinatown), installé dans d'anciennes maisons chinoises rénovées, avec décor ancien, galerie, antiquités et terrasse sur l'eau.",
+      "duree": null,
+      "prix": null,
+      "horaires": {
+        "nature": "ouverture",
+        "jours": {
+          "lundi": "ferme",
+          "mardi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "20:00"
+            }
+          ],
+          "mercredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "20:00"
+            }
+          ],
+          "jeudi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "20:00"
+            }
+          ],
+          "vendredi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "20:00"
+            }
+          ],
+          "samedi": [
+            {
+              "ouvre": "10:00",
+              "ferme": "20:00"
+            }
+          ],
+          "dimanche": [
+            {
+              "ouvre": "10:00",
+              "ferme": "20:00"
+            }
+          ]
+        },
+        "fermetures": [],
+        "derniereEntree": "",
+        "note": "Horaires de la fiche Wanderlog : du mardi au dimanche de 10 h à 20 h, fermé le lundi. L'article de Time Out de juin 2021 donnait 10 h à 18 h (fermé le lundi) : la fermeture a pu changer. À confirmer, surtout les jours fériés et les fêtes de fin d'année.",
+        "source": {
+          "lien": "https://wanderlog.com/place/details/1252989",
+          "libelle": "Wanderlog, fiche du lieu (horaires, adresse, téléphone)",
+          "consulteLe": "2026-12-06",
+          "officielle": false
+        }
+      },
+      "reservation": null,
+      "tenue": null,
+      "interieur": "mixte",
+      "public": null,
+      "attention": [],
+      "acces": [],
+      "lienOfficiel": "https://www.facebook.com/hongsiengkong",
+      "verifieLe": "2026-12-06",
+      "notes": "Les sources l'appellent surtout un café (Time Out : « Restaurants | Cafés ») ; la carte exacte n'a pas été lue. Prix à vérifier : aucune source de prix lue. Téléphone : +66 95 998 9895. Accès (Time Out) : métro MRT Hua Lamphong puis un peu de marche jusqu'à Soi Wanit 2, près du sanctuaire Chao Sue Kong. Un avis cité par Wanderlog signale un panneau « au moins une commande par personne ». Position : OpenStreetMap (café), cohérente avec la fiche Wanderlog. Sources lues : Time Out, Wanderlog."
     }
   ]
 }
