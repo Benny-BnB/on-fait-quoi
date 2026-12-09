@@ -8,6 +8,7 @@ import { ACompleter } from './ui/ACompleter.tsx';
 import { Accueil } from './ui/Accueil.tsx';
 import { actualiserTauxSiBesoin } from './ui/actualiserTaux.ts';
 import { Budget } from './ui/Budget.tsx';
+import { Chat } from './ui/Chat.tsx';
 import { Depenses } from './ui/Depenses.tsx';
 import { actualiserMeteoSiBesoin } from './ui/meteo.ts';
 import { actualiserVeilleSiBesoin } from './ui/veille.ts';
@@ -237,6 +238,9 @@ export function App() {
         break;
       case 'boite':
         page = <Boite />;
+        break;
+      case 'chat':
+        page = <Chat />;
         break;
       case 'reglages':
         page = <Reglages />;

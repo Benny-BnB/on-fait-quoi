@@ -17,6 +17,7 @@ export type Contenu = {
 export const CONTENUS = [
   { id: 'programme', nom: 'Programme', modes: ['icone', 'widget'], taille: 'carre', grand: true, detail: 'Les jours du voyage ; en widget : le jour et ses prochaines choses' },
   { id: 'idees', nom: 'Idées', modes: ['icone'], taille: 'carre', detail: 'Quoi faire, où manger, où se poser' },
+  { id: 'chat', nom: 'Demander', modes: ['icone'], taille: 'carre', detail: 'Poser une question sur le voyage à Claude et recevoir la réponse en direct' },
   { id: 'ajouter', nom: 'Ajouter', modes: ['icone'], taille: 'carre', detail: 'Photo, lien, texte ou demande à envoyer' },
   { id: 'rentrer', nom: 'Rentrer', modes: ['icone'], taille: 'carre', detail: 'Retrouver le chemin du logement' },
   { id: 'besoin', nom: 'Besoin de…', modes: ['icone'], taille: 'carre', detail: 'Pharmacie, distributeur, toilettes, supermarché, hôpital près de toi' },
@@ -68,6 +69,7 @@ const ORDRE_DE_DEPART: readonly PlaceDeDepart[] = [
   'maintenant',
   'programme',
   'idees',
+  'chat',
   'ajouter',
   'rentrer',
   'besoin',

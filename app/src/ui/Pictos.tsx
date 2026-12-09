@@ -7,6 +7,7 @@ export type NomPicto =
   | 'accueil'
   | 'programme'
   | 'idees'
+  | 'chat'
   | 'plus'
   | 'proposer'
   | 'valise'
@@ -58,6 +59,12 @@ export type NomPicto =
   | 'meteo-neige';
 
 const GLYPHES: Record<NomPicto, ComponentChildren> = {
+  chat: (
+    <>
+      <path d="M4 6a2.5 2.5 0 0 1 2.5-2.5h11A2.5 2.5 0 0 1 20 6v8a2.5 2.5 0 0 1-2.5 2.5H11L6.8 20.5v-4H6.5A2.5 2.5 0 0 1 4 14z" />
+      <path d="M8.5 8.5h7M8.5 12h4.5" />
+    </>
+  ),
   accueil: <path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />,
   programme: (
     <>
@@ -259,6 +266,7 @@ export const TEINTES: Record<NomPicto, string> = {
   accueil: '#3b82f6',
   programme: '#ef5b4c',
   idees: '#f2a516',
+  chat: '#7c6cf0',
   plus: '#8e8e93',
   proposer: '#a259f0',
   valise: '#2fa564',

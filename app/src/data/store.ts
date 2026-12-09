@@ -3,6 +3,7 @@
 
 import { useEffect, useState } from 'preact/hooks';
 import type { Compteur, Creneau, Depense, Donnees, Etape, FichePratique, Groupe, Lieu, Logement, Personne, Reglages, SuiviLieu, Tache, Trajet, Vol } from './types.ts';
+import { effacerChatLocal } from '../lib/chat.ts';
 import { aujourdhuiIso } from '../lib/temps.ts';
 import { echanger, promouvoirPlanB, suivrePlace } from '../lib/creneaux.ts';
 import { ID_PROCHAIN_VOL } from './types.ts';
@@ -514,6 +515,12 @@ export async function annulerDernierImport(): Promise<boolean> {
 export async function toutSupprimer(): Promise<void> {
   try {
     await effacerTout();
+    // La clé du chat, sa conversation et ses réglages vivent dans la mémoire du navigateur, pas dans la base : ils partent aussi
+    try {
+      effacerChatLocal(window.localStorage);
+    } catch {
+      // mémoire du navigateur inaccessible : rien d'autre à effacer
+    }
     definir({ donnees: donneesVides(), erreurStockage: null, meta: META_VIDE, avantImport: '' });
   } catch {
     definir({ erreurStockage: MESSAGE_ERREUR_STOCKAGE });

@@ -302,3 +302,16 @@ test('passer un widget en icône puis en widget le remet en petit', () => {
   const retour = afficherEn(afficherEn(grand, 'afaire', 'icone'), 'afaire', 'widget');
   assert.equal((retour.elements.find((e) => e.type === 'contenu' && e.id === 'afaire') as { grand?: true }).grand, undefined);
 });
+
+test('« Demander » (le chat avec Claude) est sur l\'accueil de départ, juste après les Idées, en icône', () => {
+  const ordre = ACCUEIL_PAR_DEFAUT.elements.map((e) => e.id);
+  assert.equal(ordre.indexOf('chat'), ordre.indexOf('idees') + 1);
+  assert.deepEqual(ACCUEIL_PAR_DEFAUT.elements.find((e) => e.id === 'chat'), { type: 'contenu', id: 'chat', mode: 'icone' });
+});
+
+test('un accueil réglé avant l\'arrivée du chat reçoit « Demander » sans rien perdre d\'autre', () => {
+  const ancien = { elements: [{ type: 'contenu', id: 'programme', mode: 'icone' }], masques: ['horloge'] };
+  const lu = normaliserAccueil(ancien);
+  assert.ok(lu.elements.some((e) => e.id === 'chat'));
+  assert.equal(lu.elements[0]?.id, 'programme');
+});

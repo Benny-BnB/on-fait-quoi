@@ -11,6 +11,7 @@
     "controle-liens": "node scripts/controle-liens.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
     "preact": "^11.2.0",
     "qrcode-generator": "^2.0.4"
   },

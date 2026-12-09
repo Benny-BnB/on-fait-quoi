@@ -5,6 +5,7 @@ import type { NomPicto } from './Pictos.tsx';
 export const PICTO_DE: Record<IdContenu, NomPicto> = {
   programme: 'programme',
   idees: 'idees',
+  chat: 'chat',
   ajouter: 'boite',
   rentrer: 'rentrer',
   besoin: 'besoin',

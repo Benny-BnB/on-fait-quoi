@@ -73,6 +73,8 @@ export function useRaccourcis(jourCible?: string): ContexteAccueil {
         return { href: '#/planning', nom: 'Programme', picto: 'programme' };
       case 'idees':
         return { href: '#/quoi-faire', nom: 'Idées', picto: 'idees' };
+      case 'chat':
+        return { href: '#/chat', nom: 'Demander', picto: 'chat' };
       case 'ajouter':
         return { href: '#/boite', nom: 'Ajouter', picto: 'boite', badge: dansLaBoite > 0 ? dansLaBoite : undefined, alerte: true };
       case 'rentrer':
